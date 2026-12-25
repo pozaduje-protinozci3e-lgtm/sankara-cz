@@ -1,34 +1,61 @@
 ---
-title: Śrīmad Bhagavadgītā se Šankarovým komentářem
-description: Studijní edice v duchu advaita-védánty (Mūla, Bhāṣya, Český překlad a Filosofický popis).
+title: Bhagavadgítá — Šankarův komentář (Bhāṣya)
+description: Studijní vydání Bhagavadgíty s komentářem Ádi Šankaráčárji v duchu advaita-védánty.
 template: splash
 hero:
-  tagline: Studijní digitální knihovna pro hledající ātmajñānu. Originál v dévanágarí, transliterace IAST, český překlad a výklad Ádi Šankary.
+  tagline: Studijní digitální knihovna pro hledající ātmajñānu. Kořenové verše (mūla) v dévanágarí a transliteraci IAST, doslovný překlad a filosofický výklad podle Ádi Šankaráčárji.
   actions:
-    - text: Začít studovat 2. kapitolu
-      link: /kapitola-02/03-verse-11-38/
+    - text: Začít číst (2. kapitola)
+      link: /kapitola-02/01-predehra/
       icon: right-arrow
-    - text: Stáhnout PDF edici (2. kapitola)
-      link: /pdf/bhagavadgita-kapitola-02-dil-1.pdf
+      variant: primary
+    - text: Šankarův úvod (Upodghāta)
+      link: /kapitola-02/02-upodghata/
+      icon: open-book
+    - text: Stáhnout studijní PDF (2. kapitola)
+      link: /pdf/bhagavadgita-02.pdf
       icon: document
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
 
-## Struktura každého verše
+<Aside type="note" title="Esence advaita-védánty — Ádi Šankaráčárja (Brahmajñānāvalīmālā, 20)">
+  <div class="devanagari">
+    ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ।
+  </div>
+  <div class="iast">
+    *brahma satyaṁ jagan mithyā jīvo brahmaiva nāparaḥ |*
+  </div>
+  
+  „Brahman je jedinou Skutečností, svět je zdáním (*mithyā*) a individuální duše (*jīva*) není nic jiného než samotné Brahman.“
+</Aside>
 
-<CardGrid>
-  <Card title="1. Mūla (Dévanágarí a IAST)" icon="open-book">
-    Původní sanskrtský text v písmu dévanágarí i vědecké transliteraci IAST s možností přepínání pohledů.
+> **Věnování:** *Věnováno všem upřímným hledajícím Pravdy (mumukṣu), kteří touží po přímém poznání svého pravého Já (Ātman), a s hlubokou úctou k linii učitelů (guru-paramparā) v čele s Ádi Šankaráčárjou.*
+
+---
+
+## O tomto studijním vydání
+
+Tento projekt vzniká s cílem zpřístupnit českým čtenářům tradiční výklad **Bhagavadgíty** v nekompromisní perspektivě nedvojné védánty (*advaita-védánta*), jak ji vyložil **Ádi Šankaráčárja** ve své *Gītābhāṣje*.
+
+<CardGrid stagger>
+  <Card title="1. Kořenový verš (Mūla)" icon="document">
+    Každý verš je uveden v původním písmu **dévanágarí** i ve vědecké transliteraci **IAST** s možností přepínat zobrazení podle vašich studijních potřeb.
   </Card>
-  <Card title="2. Śāṅkara-bhāṣya" icon="document">
-    Kompletní originální komentář Ádi Šankary v dévanágarí i v přesném českém překladu.
+  <Card title="2. Přesný český překlad" icon="translate">
+    Překlad respektuje terminologickou přesnost sanskrtského originálu i Šankarovo chápání jednotlivých pojmů (*sat*, *asat*, *ātman*, *avidyā*).
   </Card>
-  <Card title="3. Český překlad" icon="translate">
-    Srozumitelný a terminologicky ukotvený překlad verše i komentáře.
+  <Card title="3. Šankarova Bhāṣya" icon="open-book">
+    Úplný komentář Ádi Šankary v českém překladu spolu s originálním sanskrtským zněním pro hlubší studium tradiční argumentace.
   </Card>
-  <Card title="4. Filosofický popis" icon="star">
-    Shrnutí hlavních argumentů a kontextu v tradici advaita-védánty.
+  <Card title="4. Filosofická syntéza" icon="star">
+    Stručné shrnutí klíčového ontologického a epistemologického vhledu každého verše v kontextu celé nauky advaity.
   </Card>
 </CardGrid>
+
+## Doporučený postup ke studiu
+
+* **Začněte od Šankarovy *Upodghāty* (verš 2.11):** Šankara svůj komentář nezačíná od prvního verše, nýbrž až od verše 2.11, kde klade základní filosofický základ celé Gíty – rozlišení mezi věčným Já (*Ātman*) a pomíjivým světem jmen a tvarů.
+* **Využívejte záložky a vyhledávání:** V horní liště můžete kdykoliv vyhledávat konkrétní české i sanskrtské pojmy (např. *adhyāsa*, *titikṣā*, *karma-joga*) nebo přepnout web do **tmavého režimu** pro večerní čtení.
+* **Offline studium:** Pokud preferujete čtení na čtečce nebo tisk, stáhněte si kompletně vysázené studijní PDF pomocí tlačítka v záhlaví stránky.
