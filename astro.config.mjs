@@ -21,7 +21,7 @@ export default defineConfig({
         {
           label: 'Úvod do studia',
           items: [
-            { label: '0 projektu a metodice', slug: 'index' },
+            { label: 'O projektu a metodice', slug: 'index' },
           ],
         },
         {
@@ -29,7 +29,7 @@ export default defineConfig({
           items: [
             { label: 'Verše 2.1–2.10 (Předehra)', slug: 'kapitola-02/01-predehra' },
             { label: 'Upodghāta (Úvod před 2.11)', slug: 'kapitola-02/02-upodghata' },
-            { label: 'Verše 2.11–2.38 (Ukázka 2.16)', slug: 'kapitola-02/03-verse-11-38' },
+            { label: 'Verše 2.11–2.38', slug: 'kapitola-02/03-verse-11-38' },
           ],
         },
       ],
