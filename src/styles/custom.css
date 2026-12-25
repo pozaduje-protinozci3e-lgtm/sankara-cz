@@ -1,0 +1,18 @@
+:root {
+  --sl-font: 'Gentium Plus', 'Noto Serif', Georgia, serif;
+  --sl-color-accent-low: #3a2312;
+  --sl-color-accent: #9a4d1c;
+  --sl-color-accent-high: #e8b490;
+}
+
+.devanagari {
+  font-size: 1.35rem;
+  line-height: 1.9;
+  font-family: 'Noto Serif Devanagari', 'Siddhanta', sans-serif;
+}
+
+.iast {
+  font-style: italic;
+  color: var(--sl-color-gray-2);
+  line-height: 1.7;
+}
