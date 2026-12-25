@@ -40,3 +40,11 @@
   border-inline-start-color: #c29b61;
   color: #ede6d8;
 }
+/* Roztáhnutí obsahu na plnou šířku mezi levým a pravým sloupcem */
+:root {
+  --sl-content-width: 100%;
+}
+
+.sl-container {
+  max-width: 100%;
+}
