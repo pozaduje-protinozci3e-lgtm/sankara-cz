@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   integrations: [
     starlight({
-      title: 'Bhagavadgítá — Śāṅkara-bhāṣya',
+      title: 'Bhagavadgítá – Šaṅkara-bhāṣya',
       defaultLocale: 'root',
       locales: {
         root: {
@@ -12,12 +12,16 @@ export default defineConfig({
           lang: 'cs',
         },
       },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 2,
+      },
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         {
           label: 'Úvod do studia',
           items: [
-            { label: 'O projektu a metodice', slug: 'index' },
+            { label: '0 projektu a metodice', slug: 'index' },
           ],
         },
         {
