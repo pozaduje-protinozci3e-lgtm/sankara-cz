@@ -48,3 +48,71 @@
 .sl-container {
   max-width: 100%;
 }
+/* Dvousloupcový blok pro Mūlu (Dévanágarí vlevo, IAST vpravo) */
+.mula-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  background-color: #fbf5ec;
+  border-inline-start: 4px solid #8b4513;
+  padding: 1rem 1.25rem;
+  border-radius: 0.35rem;
+  margin: 0.75rem 0 1.25rem;
+  align-items: center;
+}
+
+.mula-devanagari {
+  font-size: 1.2rem;
+  line-height: 1.85;
+  font-weight: 600;
+  color: #2b1d12;
+}
+
+.mula-iast {
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #4a3525;
+  border-inline-start: 1px solid #e6d5c1;
+  padding-inline-start: 1.25rem;
+}
+
+/* Rámeček pro sanskrtskou Bhāṣyu */
+.bhashya-box {
+  background-color: #f8f9fa;
+  border-inline-start: 3px solid #cbd5e1;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.3rem;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+
+/* Tmavý režim pro Mūlu i Bhāṣyu */
+:root[data-theme='dark'] .mula-box {
+  background-color: #29221b;
+  border-inline-start-color: #d48c46;
+}
+:root[data-theme='dark'] .mula-devanagari { color: #f5ebe0; }
+:root[data-theme='dark'] .mula-iast {
+  color: #d6c5b3;
+  border-inline-start-color: #4a3d31;
+}
+:root[data-theme='dark'] .bhashya-box {
+  background-color: #1e2229;
+  border-inline-start-color: #475569;
+}
+
+/* Na mobilu pod sebou, aby se text nemačkal */
+@media (max-width: 640px) {
+  .mula-box {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .mula-iast {
+    border-inline-start: none;
+    border-top: 1px solid #e6d5c1;
+    padding-inline-start: 0;
+    padding-top: 0.75rem;
+  }
+}
