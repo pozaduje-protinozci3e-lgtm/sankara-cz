@@ -1,46 +1,4 @@
-:root {
-  --sl-font: 'Gentium Plus', 'Noto Serif', Georgia, serif;
-  --sl-color-accent-low: #3a2312;
-  --sl-color-accent: #9a4d1c;
-  --sl-color-accent-high: #e8b490;
-}
-
-.devanagari {
-  font-size: 1.35rem;
-  line-height: 1.9;
-  font-family: 'Noto Serif Devanagari', 'Siddhanta', sans-serif;
-}
-
-.iast {
-  font-style: italic;
-  color: var(--sl-color-gray-2);
-  line-height: 1.7;
-}
-/* Styl boxu pro filosofický popis (světlá slonová kost bez ikonky a nadpisu) */
-.starlight-aside--tip {
-  background-color: #faf7f0;
-  border-inline-start: 4px solid #8c6d46;
-  color: #2b2620;
-  padding: 1.1rem 1.35rem;
-  border-radius: 0.35rem;
-}
-
-/* Skrytí ikonky a nadpisu "Klíčový vhled" */
-.starlight-aside--tip .starlight-aside__title {
-  display: none;
-}
-
-.starlight-aside--tip .starlight-aside__content {
-  margin-top: 0;
-}
-
-/* Jemné přizpůsobení pro tmavý režim (aby text zůstal dobře čitelný) */
-:root[data-theme='dark'] .starlight-aside--tip {
-  background-color: #26221b;
-  border-inline-start-color: #c29b61;
-  color: #ede6d8;
-}
-/* Roztáhnutí obsahu na plnou šířku mezi levým a pravým sloupcem */
+/* 1. Roztáhnutí obsahu na celou šířku mezi levým a pravým panelem */
 :root {
   --sl-content-width: 100%;
 }
@@ -48,21 +6,55 @@
 .sl-container {
   max-width: 100%;
 }
-/* Dvousloupcový blok pro Mūlu (Dévanágarí vlevo, IAST vpravo) */
+
+/* 2. Typografie a barvy nadpisů podle knižní předlohy */
+.sl-markdown-content h1 {
+  color: #4a2511;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.sl-markdown-content h2 {
+  color: #7c3f1d;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 2.2rem;
+  margin-bottom: 0.9rem;
+  border-bottom: none;
+}
+
+.sl-markdown-content h3 {
+  color: #8b4513;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+/* 3. Základní velikost a barva běžného textu (Český překlad) */
+.sl-markdown-content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #1f2421;
+}
+
+/* 4. Dvousloupcový blok pro Mūlu (Dévanágarí vlevo, IAST vpravo) */
 .mula-box {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  background-color: #fbf5ec;
+  background-color: #fbf4ea;
   border-inline-start: 4px solid #8b4513;
-  padding: 1rem 1.25rem;
-  border-radius: 0.35rem;
-  margin: 0.75rem 0 1.25rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: 0.25rem;
+  margin: 0.4rem 0 1.1rem;
   align-items: center;
 }
 
 .mula-devanagari {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1.85;
   font-weight: 600;
   color: #2b1d12;
@@ -70,25 +62,51 @@
 
 .mula-iast {
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.75;
-  color: #4a3525;
+  color: #5c4028;
   border-inline-start: 1px solid #e6d5c1;
   padding-inline-start: 1.25rem;
 }
 
-/* Rámeček pro sanskrtskou Bhāṣyu */
+/* 5. Rámeček pro sanskrtskou Bhāṣyu */
 .bhashya-box {
   background-color: #f8f9fa;
   border-inline-start: 3px solid #cbd5e1;
-  padding: 0.9rem 1.2rem;
-  border-radius: 0.3rem;
-  margin: 0.75rem 0 1.25rem;
-  font-size: 1.1rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 0.25rem;
+  margin: 0.4rem 0 1.1rem;
+  font-size: 1.08rem;
   line-height: 1.85;
+  color: #1e293b;
 }
 
-/* Tmavý režim pro Mūlu i Bhāṣyu */
+/* 6. Box pro filosofický popis (světlá slonová kost + sytě zelený pruh jako v PDF) */
+.starlight-aside--tip {
+  background-color: #faf7f0;
+  border-inline-start: 4px solid #1b5e43;
+  color: #1f2923;
+  padding: 0.95rem 1.25rem;
+  border-radius: 0.25rem;
+  margin: 0.4rem 0 1.5rem;
+}
+
+.starlight-aside--tip .starlight-aside__title {
+  display: none;
+}
+
+.starlight-aside--tip .starlight-aside__content {
+  margin-top: 0;
+  font-size: 1.02rem;
+  line-height: 1.68;
+}
+
+/* 7. Tmavý režim (aby všechny barvy zůstaly harmonické i v noci) */
+:root[data-theme='dark'] .sl-markdown-content h1 { color: #f3d5b5; }
+:root[data-theme='dark'] .sl-markdown-content h2 { color: #e09f67; }
+:root[data-theme='dark'] .sl-markdown-content h3 { color: #d48c46; }
+:root[data-theme='dark'] .sl-markdown-content p { color: #e2e8f0; }
+
 :root[data-theme='dark'] .mula-box {
   background-color: #29221b;
   border-inline-start-color: #d48c46;
@@ -98,12 +116,20 @@
   color: #d6c5b3;
   border-inline-start-color: #4a3d31;
 }
+
 :root[data-theme='dark'] .bhashya-box {
   background-color: #1e2229;
   border-inline-start-color: #475569;
+  color: #e2e8f0;
 }
 
-/* Na mobilu pod sebou, aby se text nemačkal */
+:root[data-theme='dark'] .starlight-aside--tip {
+  background-color: #1f2622;
+  border-inline-start-color: #3b8c6b;
+  color: #e2ece6;
+}
+
+/* 8. Responzivní zobrazení na mobilu */
 @media (max-width: 640px) {
   .mula-box {
     grid-template-columns: 1fr;
@@ -116,3 +142,4 @@
     padding-top: 0.75rem;
   }
 }
+
