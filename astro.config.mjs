@@ -30,6 +30,7 @@ export default defineConfig({
             { label: 'Verše 2.1–2.10 (Předehra)', slug: 'kapitola-02/01-predehra' },
             { label: 'Upodghāta (Úvod před 2.11)', slug: 'kapitola-02/02-upodghata' },
             { label: 'Verše 2.11–2.38', slug: 'kapitola-02/03-verse-11-38' },
+            { label: 'Verše 2.39–2.72', slug: 'kapitola-02/04-verse-39-72' },
           ],
         },
       ],
