@@ -16,3 +16,27 @@
   color: var(--sl-color-gray-2);
   line-height: 1.7;
 }
+/* Styl boxu pro filosofický popis (světlá slonová kost bez ikonky a nadpisu) */
+.starlight-aside--tip {
+  background-color: #faf7f0;
+  border-inline-start: 4px solid #8c6d46;
+  color: #2b2620;
+  padding: 1.1rem 1.35rem;
+  border-radius: 0.35rem;
+}
+
+/* Skrytí ikonky a nadpisu "Klíčový vhled" */
+.starlight-aside--tip .starlight-aside__title {
+  display: none;
+}
+
+.starlight-aside--tip .starlight-aside__content {
+  margin-top: 0;
+}
+
+/* Jemné přizpůsobení pro tmavý režim (aby text zůstal dobře čitelný) */
+:root[data-theme='dark'] .starlight-aside--tip {
+  background-color: #26221b;
+  border-inline-start-color: #c29b61;
+  color: #ede6d8;
+}
