@@ -19,12 +19,6 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         {
-          label: 'Úvod do studia',
-          items: [
-            { label: 'O projektu a metodice', slug: 'index' },
-          ],
-        },
-        {
           label: 'Kapitola 2: Sāṅkhyayoga',
           items: [
             { label: 'Verše 2.1–2.10 (Předehra)', slug: 'kapitola-02/01-predehra' },
