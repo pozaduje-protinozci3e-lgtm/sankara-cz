@@ -173,8 +173,13 @@ export default defineConfig({
             },
             {
               label: '12. Kapitola: Bhaktiyoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (20 veršů)', slug: 'kapitola-12' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (20 veršů)', slug: 'kapitola-12' },
+                { label: 'Verše 12.1–12.7', slug: 'kapitola-12/01-verse-01-07' },
+                { label: 'Verše 12.8–12.12', slug: 'kapitola-12/02-verse-08-12' },
+                { label: 'Verše 12.13–12.20', slug: 'kapitola-12/03-verse-13-20' },
+              ],
             },
             {
               label: '13. Kapitola: Kṣetrakṣetrajñavibhāgayoga',

@@ -183,6 +183,21 @@ const CHAPTERS = [
       { slug: 'kapitola-11/05-verse-47-55', sectionTitle: 'V. Verše 11.47–11.55 (Návrat Učitele, výlučná oddanost a esence Gíty)' },
     ],
   },
+  {
+    id: 'kapitola-12',
+    pdf: 'bhagavadgita-kapitola-12.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'द्वादशोऽध्यायः · भक्तियोगः — 12. kapitola: Bhaktiyoga',
+    subtitle: 'Kompletní studijní edice celé 12. kapitoly (verše 12.1–12.20)',
+    footerLeft: 'Bhagavadgítá 12. kapitola (Bhaktiyoga) — sankara.cz',
+    intro:
+      'Dvanáctá kapitola Bhagavadgíty (Bhaktiyoga) porovnává uctívání osobního Pána (saguṇa) a rozjímání o neprojeveném, nehynoucím Brahman (akṣaram avyaktam), předkládá stupňovitou praktickou škálu pro různé stupně duchovní zralosti (soustředění mysli, abhyāsa-yoga, jednání pro Pána a odložení plodů všech činů) a vrcholí nesmrtelným portrétem osvobozeného mudrce a oddaného (adveṣṭā sarvabhūtānām, sa me priyaḥ).',
+    parts: [
+      { slug: 'kapitola-12/01-verse-01-07', sectionTitle: 'I. Verše 12.1–12.7 (Osobní Pán vs. neprojevené Nehynoucí)' },
+      { slug: 'kapitola-12/02-verse-08-12', sectionTitle: 'II. Verše 12.8–12.12 (Stupňovitá praktická škála oddanosti)' },
+      { slug: 'kapitola-12/03-verse-13-20', sectionTitle: 'III. Verše 12.13–12.20 (Portrét osvobozeného mudrce a nektar dharmy)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
