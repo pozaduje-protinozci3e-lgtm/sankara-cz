@@ -284,6 +284,15 @@ starlight-toc,
   color: inherit;
 }
 
+.starlight-aside--tip a {
+  color: #1b5e43;
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .starlight-aside--tip a {
+  color: #7cd4ae;
+}
+
 /* 8. Knižní tabulky (např. Filosofický přehled pojmů Upodghāty podle PDF str. 9) */
 .sl-markdown-content table {
   display: table;

@@ -5,7 +5,7 @@ export default defineConfig({
   site: 'https://sankara.cz',
   integrations: [
     starlight({
-      title: 'Bhagavadgítá – Šaṅkara-bhāṣya',
+      title: 'Ádi Šankaráčárja · sankara.cz',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -58,6 +58,23 @@ export default defineConfig({
             { label: 'Verše 2.41–2.50', slug: 'kapitola-02/06-verse-41-50' },
             { label: 'Verše 2.51–2.60', slug: 'kapitola-02/07-verse-51-60' },
             { label: 'Verše 2.61–2.72', slug: 'kapitola-02/08-verse-61-72' },
+          ],
+        },
+        {
+          label: 'Další spisy',
+          collapsed: false,
+          items: [
+            { label: 'Átmabódha (Probuzení k Já)', slug: 'atmabodha' },
+          ],
+        },
+        {
+          label: 'O webu',
+          collapsed: true,
+          items: [
+            { label: 'O projektu a metodice', slug: 'o-projektu' },
+            { label: 'Podpořte nás', slug: 'podporte-nas' },
+            { label: 'Kontakty', slug: 'kontakty' },
+            { label: 'Ochrana soukromí', slug: 'ochrana-soukromi' },
           ],
         },
       ],
