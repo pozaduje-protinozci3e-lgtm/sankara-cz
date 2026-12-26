@@ -128,8 +128,14 @@ export default defineConfig({
             },
             {
               label: '8. Kapitola: Akṣarabrahmayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (28 veršů)', slug: 'kapitola-08' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (28 veršů)', slug: 'kapitola-08' },
+                { label: 'Verše 8.1–8.7', slug: 'kapitola-08/01-verse-01-07' },
+                { label: 'Verše 8.8–8.16', slug: 'kapitola-08/02-verse-08-16' },
+                { label: 'Verše 8.17–8.22', slug: 'kapitola-08/03-verse-17-22' },
+                { label: 'Verše 8.23–8.28', slug: 'kapitola-08/04-verse-23-28' },
+              ],
             },
             {
               label: '9. Kapitola: Rājavidyārājaguhyayoga',

@@ -118,6 +118,22 @@ const CHAPTERS = [
       { slug: 'kapitola-07/05-verse-26-30', sectionTitle: 'V. Verše 7.26–7.30 (Klam protikladů a poznání Pána v hodině odchodu)' },
     ],
   },
+  {
+    id: 'kapitola-08',
+    pdf: 'bhagavadgita-kapitola-08.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'अष्टमोऽध्यायः · अक्षरब्रह्मयोगः — 8. kapitola: Akṣarabrahmayoga',
+    subtitle: 'Kompletní studijní edice celé 8. kapitoly (verše 8.1–8.28)',
+    footerLeft: 'Bhagavadgítá 8. kapitola (Akṣarabrahmayoga) — sankara.cz',
+    intro:
+      'Osmá kapitola Bhagavadgíty (Akṣarabrahmayoga) podává přesné definice sedmi klíčových pojmů (akṣara brahma, adhyātma, karma, adhibhūta, adhidaiva, adhiyajña a prayāṇakāla), vykládá zákon poslední myšlenky a stálou pamětlivost Pána, kontemplaci Nejvyššího Puruṣy a jednoslabičného Óm, kosmický den a noc Brahmy, rozlišení věčného Neprojeveného (avyakta) a obě upanišadové cesty po odchodu — cestu světla (uttarāyaṇa) a cestu dýmu (dakṣiṇāyana).',
+    parts: [
+      { slug: 'kapitola-08/01-verse-01-07', sectionTitle: 'I. Verše 8.1–8.7 (Sedm definic a zákon poslední myšlenky)' },
+      { slug: 'kapitola-08/02-verse-08-16', sectionTitle: 'II. Verše 8.8–8.16 (Kontemplace Puruṣy, slabika Óm a konec znovuzrození)' },
+      { slug: 'kapitola-08/03-verse-17-22', sectionTitle: 'III. Verše 8.17–8.22 (Den a noc Brahmy a věčné Neprojevené)' },
+      { slug: 'kapitola-08/04-verse-23-28', sectionTitle: 'IV. Verše 8.23–8.28 (Cesta světla a temnoty a plod jógického poznání)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
