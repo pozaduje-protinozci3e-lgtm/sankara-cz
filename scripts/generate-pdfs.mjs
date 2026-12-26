@@ -84,6 +84,23 @@ const CHAPTERS = [
       { slug: 'kapitola-05/05-verse-24-29', sectionTitle: 'V. Verše 5.24–5.29 (Brahmanirvāṇa a příprava k meditaci)' },
     ],
   },
+  {
+    id: 'kapitola-06',
+    pdf: 'bhagavadgita-kapitola-06.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'षष्ठोऽध्यायः · ध्यानयोगः — 6. kapitola: Dhyānayoga',
+    subtitle: 'Kompletní studijní edice celé 6. kapitoly (verše 6.1–6.47)',
+    footerLeft: 'Bhagavadgítá 6. kapitola (Dhyānayoga) — sankara.cz',
+    intro:
+      'Šestá kapitola Bhagavadgíty (Dhyānayoga) přináší ucelený návod ke kázni mysli a meditačnímu spočinutí (dhyāna). Vymezuje pravého saṃnyāsina a jógina, rozdíl mezi výstupem na horu jógy (ārurukṣu) a zakotvením v ní (yogārūḍha), uměřenost (yuktāhāravihāra), obraz plamene lampy v bezvětří, definici jógy jako rozpojení od spojení s utrpením (duḥkhasaṃyogaviyoga), vidění jediného Já ve všech bytostech, zvládnutí mysli praxí a odpoutaností (abhyāsa a vairāgya) i jistotu, že úsilí nedokončeného jógina (yogabhraṣṭa) nikdy nepřijde vniveč.',
+    parts: [
+      { slug: 'kapitola-06/01-verse-01-09', sectionTitle: 'I. Verše 6.1–6.9 (Pravý saṃnyāsī, mysl jako přítel i nepřítel)' },
+      { slug: 'kapitola-06/02-verse-10-19', sectionTitle: 'II. Verše 6.10–6.19 (Kázeň meditace, uměřenost a lampa v bezvětří)' },
+      { slug: 'kapitola-06/03-verse-20-28', sectionTitle: 'III. Verše 6.20–6.28 (Rozpojení od utrpení a blaženost Brahman)' },
+      { slug: 'kapitola-06/04-verse-29-36', sectionTitle: 'IV. Verše 6.29–6.36 (Jednota vidění Já, abhyāsa a vairāgya)' },
+      { slug: 'kapitola-06/05-verse-37-47', sectionTitle: 'V. Verše 6.37–6.47 (Osud yogabhraṣṭy a chvála meditujícího)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

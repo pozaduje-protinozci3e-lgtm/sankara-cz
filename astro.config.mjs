@@ -104,8 +104,15 @@ export default defineConfig({
             },
             {
               label: '6. Kapitola: Dhyānayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (47 veršů)', slug: 'kapitola-06' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (47 veršů)', slug: 'kapitola-06' },
+                { label: 'Verše 6.1–6.9', slug: 'kapitola-06/01-verse-01-09' },
+                { label: 'Verše 6.10–6.19', slug: 'kapitola-06/02-verse-10-19' },
+                { label: 'Verše 6.20–6.28', slug: 'kapitola-06/03-verse-20-28' },
+                { label: 'Verše 6.29–6.36', slug: 'kapitola-06/04-verse-29-36' },
+                { label: 'Verše 6.37–6.47', slug: 'kapitola-06/05-verse-37-47' },
+              ],
             },
             {
               label: '7. Kapitola: Jñānavijñānayoga',
