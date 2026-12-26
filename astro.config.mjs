@@ -150,8 +150,14 @@ export default defineConfig({
             },
             {
               label: '10. Kapitola: Vibhūtiyoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (42 veršů)', slug: 'kapitola-10' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (42 veršů)', slug: 'kapitola-10' },
+                { label: 'Verše 10.1–10.11', slug: 'kapitola-10/01-verse-01-11' },
+                { label: 'Verše 10.12–10.20', slug: 'kapitola-10/02-verse-12-20' },
+                { label: 'Verše 10.21–10.31', slug: 'kapitola-10/03-verse-21-31' },
+                { label: 'Verše 10.32–10.42', slug: 'kapitola-10/04-verse-32-42' },
+              ],
             },
             {
               label: '11. Kapitola: Viśvarūpadarśanayoga',

@@ -150,6 +150,22 @@ const CHAPTERS = [
       { slug: 'kapitola-09/04-verse-27-34', sectionTitle: 'IV. Verše 9.27–9.34 (Odevzdání činů, rovnost Pána a univerzální cesta)' },
     ],
   },
+  {
+    id: 'kapitola-10',
+    pdf: 'bhagavadgita-kapitola-10.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'दशमोऽध्यायः · विभूतियोगः — 10. kapitola: Vibhūtiyoga',
+    subtitle: 'Kompletní studijní edice celé 10. kapitoly (verše 10.1–10.42)',
+    footerLeft: 'Bhagavadgítá 10. kapitola (Vibhūtiyoga) — sankara.cz',
+    intro:
+      'Desátá kapitola Bhagavadgíty (Vibhūtiyoga) učí mysl poznávat jedinou Skutečnost uprostřed rozmanitosti světa skrze kontemplaci jejích nejvýraznějších projevů (vibhūti). Obsahuje čtyři jádrové verše Gíty (catuḥślokī Gītā, 10.8–10.11) o buddhi-józe a lampě poznání v srdci, výrok „Jsem Já v srdci všech bytostí“ (10.20), výčet vrcholných projevů v přírodě, Védách i vědách (adhyātmavidyā) a závěrečné shrnutí, že celý vesmír je nesen jediným zlomkem Pána (ekāṃśena sthito jagat).',
+    parts: [
+      { slug: 'kapitola-10/01-verse-01-11', sectionTitle: 'I. Verše 10.1–10.11 (Prvotní zdroj a catuḥślokī Gītā)' },
+      { slug: 'kapitola-10/02-verse-12-20', sectionTitle: 'II. Verše 10.12–10.20 (Ardžunova chvála a Já v srdci všech bytostí)' },
+      { slug: 'kapitola-10/03-verse-21-31', sectionTitle: 'III. Verše 10.21–10.31 (Božské projevy mezi bohy, Védami a živly)' },
+      { slug: 'kapitola-10/04-verse-32-42', sectionTitle: 'IV. Verše 10.32–10.42 (Poznání Já mezi vědami a vesmír v jediném zlomku)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
