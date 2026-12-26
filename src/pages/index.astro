@@ -1,14 +1,4 @@
 ---
-const chapter2QuickLinks = [
-  { label: "Verše 2.1–2.10", href: "/kapitola-02/01-verse-01-10/" },
-  { label: "Upodghāta", href: "/kapitola-02/02-upodghata/" },
-  { label: "Verše 2.11–2.20", href: "/kapitola-02/03-verse-11-20/" },
-  { label: "Verše 2.21–2.30", href: "/kapitola-02/04-verse-21-30/" },
-  { label: "Verše 2.31–2.40", href: "/kapitola-02/05-verse-31-40/" },
-  { label: "Verše 2.41–2.50", href: "/kapitola-02/06-verse-41-50/" },
-  { label: "Verše 2.51–2.60", href: "/kapitola-02/07-verse-51-60/" },
-  { label: "Verše 2.61–2.72", href: "/kapitola-02/08-verse-61-72/" },
-];
 ---
 
 <html lang="cs">
@@ -72,7 +62,8 @@ const chapter2QuickLinks = [
 
           <div class="hero-actions">
             <a class="btn-primary" href="/bhagavadgita/">Bhagavadgítá (18 kapitol) →</a>
-            <a class="btn-secondary" href="/kapitola-02/">2. kapitola (Sāṅkhyayoga)</a>
+            <a class="btn-secondary" href="/kapitola-02/">2. kapitola</a>
+            <a class="btn-secondary" href="/kapitola-03/">3. kapitola</a>
             <a class="btn-secondary" href="/atmabodha/">Átmabódha</a>
           </div>
         </div>
@@ -120,32 +111,34 @@ const chapter2QuickLinks = [
                 <img src="/images/bhagavadgita-cover.jpg" alt="Bhagavadgítá – komentář Ádi Šankaráčárji" />
               </a>
               <div class="book-info">
-                <span class="book-badge">18 kapitol · 2. kap. kompletní</span>
+                <span class="book-badge">18 kapitol · 2. a 3. kap. kompletní</span>
                 <h3>
                   <a class="book-title" href="/bhagavadgita/">
                     Bhagavadgítá – komentář Ádi Šankaráčárji
                   </a>
                 </h3>
                 <p class="book-sub">
-                  Úvod a přehled všech <strong>18 kapitol (700 veršů)</strong> · <strong>2. kapitola (Sāṅkhyayoga)</strong> kompletně online i v jednom souhrnném PDF.
+                  Úvod a přehled všech <strong>18 kapitol (700 veršů)</strong> · <strong>2. kapitola (Sāṅkhyayoga)</strong> a <strong>3. kapitola (Karmayoga)</strong> kompletně online i v souhrnných PDF.
                 </p>
                 <div class="book-actions">
                   <a class="btn-primary btn-sm" href="/bhagavadgita/">Úvod a 18 kapitol →</a>
                   <a class="btn-secondary btn-sm" href="/kapitola-02/">2. kapitola</a>
-                  <a class="btn-secondary btn-sm" href="/pdf/bhagavadgita-kapitola-02.pdf" target="_blank" rel="noopener">↓ Kompletní PDF 2. kap.</a>
+                  <a class="btn-secondary btn-sm" href="/kapitola-03/">3. kapitola</a>
                 </div>
               </div>
             </div>
 
             <div class="pdf-section">
-              <div class="pdf-section-title">Rychlý vstup do 2. kapitoly (Sāṅkhyayoga — 72 veršů a Upodghāta)</div>
+              <div class="pdf-section-title">Kompletní kapitoly ke stažení v PDF (1 PDF = celá kapitola)</div>
               <div class="pdf-grid">
-                {chapter2QuickLinks.map((item) => (
-                  <a class="pdf-chip" href={item.href}>
-                    <span class="pdf-icon" aria-hidden="true">→</span>
-                    <span>{item.label}</span>
-                  </a>
-                ))}
+                <a class="pdf-chip" href="/pdf/bhagavadgita-kapitola-02.pdf" target="_blank" rel="noopener">
+                  <span class="pdf-icon" aria-hidden="true">↓</span>
+                  <span>2. kapitola: Sāṅkhyayoga (PDF)</span>
+                </a>
+                <a class="pdf-chip" href="/pdf/bhagavadgita-kapitola-03.pdf" target="_blank" rel="noopener">
+                  <span class="pdf-icon" aria-hidden="true">↓</span>
+                  <span>3. kapitola: Karmayoga (PDF)</span>
+                </a>
               </div>
             </div>
           </article>

@@ -33,6 +33,23 @@ const CHAPTERS = [
       { slug: 'kapitola-02/08-verse-61-72', sectionTitle: 'VIII. Verše 2.61–2.72' },
     ],
   },
+  {
+    id: 'kapitola-03',
+    pdf: 'bhagavadgita-kapitola-03.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'तृतीयोऽध्यायः · कर्मयोगः — 3. kapitola: Karmayoga',
+    subtitle: 'Kompletní studijní edice celé 3. kapitoly (verše 3.1–3.43)',
+    footerLeft: 'Bhagavadgítá 3. kapitola (Karmayoga) — sankara.cz',
+    intro:
+      'Třetí kapitola Bhagavadgíty (Karmayoga) vymezuje dvě odlišná duchovní zakotvení (jñāna-niṣṭhā a karma-niṣṭhā), odmítá falešné vnější odříkání (mithyācāra), vysvětluje nezištný čin jako oběť (yajña) a jednání mudrců pro udržení řádu světa (lokasaṅgraha), objasňuje působení gun přírody a v závěru odhaluje žádostivost a hněv (kāma-krodha) jako kořenového nepřítele, jenž je překonán poznáním Já.',
+    parts: [
+      { slug: 'kapitola-03/01-verse-01-08', sectionTitle: 'I. Verše 3.1–3.8 (Dvě zakotvení a odmítnutí falešného odříkání)' },
+      { slug: 'kapitola-03/02-verse-09-16', sectionTitle: 'II. Verše 3.9–3.16 (Čin jako oběť a kosmický koloběh)' },
+      { slug: 'kapitola-03/03-verse-17-24', sectionTitle: 'III. Verše 3.17–3.24 (Svoboda znalce Já a lokasaṅgraha)' },
+      { slug: 'kapitola-03/04-verse-25-35', sectionTitle: 'IV. Verše 3.25–3.35 (Působení gun a bezpečnost svadharmy)' },
+      { slug: 'kapitola-03/05-verse-36-43', sectionTitle: 'V. Verše 3.36–3.43 (Žádost a hněv a vítězství skrze Já)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
@@ -224,8 +241,14 @@ async function main() {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
 
+  const filterArg = process.argv[2];
+  const targets = filterArg ? CHAPTERS.filter((c) => c.id === filterArg) : CHAPTERS;
+  if (!targets.length) {
+    throw new Error(`Unknown chapter filter: ${filterArg}`);
+  }
+
   try {
-    for (const chapter of CHAPTERS) {
+    for (const chapter of targets) {
       activeHtml = buildCombinedHtml(chapter, customCss);
       const outPdf = path.join(PDF_DIR, chapter.pdf);
       const podkladyPdf = path.join(PODKLADY_DIR, chapter.pdf);

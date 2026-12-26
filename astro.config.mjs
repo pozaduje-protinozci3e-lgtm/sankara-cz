@@ -68,8 +68,15 @@ export default defineConfig({
             },
             {
               label: '3. Kapitola: Karmayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (43 veršů)', slug: 'kapitola-03' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (43 veršů)', slug: 'kapitola-03' },
+                { label: 'Verše 3.1–3.8', slug: 'kapitola-03/01-verse-01-08' },
+                { label: 'Verše 3.9–3.16', slug: 'kapitola-03/02-verse-09-16' },
+                { label: 'Verše 3.17–3.24', slug: 'kapitola-03/03-verse-17-24' },
+                { label: 'Verše 3.25–3.35', slug: 'kapitola-03/04-verse-25-35' },
+                { label: 'Verše 3.36–3.43', slug: 'kapitola-03/05-verse-36-43' },
+              ],
             },
             {
               label: '4. Kapitola: Jñānakarmasaṃnyāsayoga',
