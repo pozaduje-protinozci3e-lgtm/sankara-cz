@@ -67,6 +67,23 @@ const CHAPTERS = [
       { slug: 'kapitola-04/05-verse-34-42', sectionTitle: 'V. Verše 4.34–4.42 (Učitel, oheň poznání a konec pochybností)' },
     ],
   },
+  {
+    id: 'kapitola-05',
+    pdf: 'bhagavadgita-kapitola-05.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'पञ्चमोऽध्यायः · कर्मसंन्यासयोगः — 5. kapitola: Karmasaṃnyāsayoga',
+    subtitle: 'Kompletní studijní edice celé 5. kapitoly (verše 5.1–5.29)',
+    footerLeft: 'Bhagavadgítá 5. kapitola (Karmasaṃnyāsayoga) — sankara.cz',
+    intro:
+      'Pátá kapitola Bhagavadgíty (Karmasaṃnyāsayoga) porovnává úplné zřeknutí se činů (karmasaṃnyāsa) a nezištné jednání (karma-yoga), vysvětluje postoj znalce „nic nekonám“ a nedotčenost lotosového listu na vodě, vyjevuje absolutní nekonatelství Já v „městě o devíti branách“, rozvíjí rovnost pohledu (samadarśana) napříč všemi bytostmi a vrcholí v dosažení brahmanirvāṇy a přípravě k meditaci.',
+    parts: [
+      { slug: 'kapitola-05/01-verse-01-07', sectionTitle: 'I. Verše 5.1–5.7 (Srovnání karmasaṃnyāsy a karma-jógy)' },
+      { slug: 'kapitola-05/02-verse-08-12', sectionTitle: 'II. Verše 5.8–5.12 (Postoj „nic nekonám“ a lotosový list)' },
+      { slug: 'kapitola-05/03-verse-13-17', sectionTitle: 'III. Verše 5.13–5.17 (Město o devíti branách a slunce poznání)' },
+      { slug: 'kapitola-05/04-verse-18-23', sectionTitle: 'IV. Verše 5.18–5.23 (Rovnost pohledu a přemožení touhy a hněvu)' },
+      { slug: 'kapitola-05/05-verse-24-29', sectionTitle: 'V. Verše 5.24–5.29 (Brahmanirvāṇa a příprava k meditaci)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

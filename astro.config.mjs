@@ -92,8 +92,15 @@ export default defineConfig({
             },
             {
               label: '5. Kapitola: Karmasaṃnyāsayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (29 veršů)', slug: 'kapitola-05' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (29 veršů)', slug: 'kapitola-05' },
+                { label: 'Verše 5.1–5.7', slug: 'kapitola-05/01-verse-01-07' },
+                { label: 'Verše 5.8–5.12', slug: 'kapitola-05/02-verse-08-12' },
+                { label: 'Verše 5.13–5.17', slug: 'kapitola-05/03-verse-13-17' },
+                { label: 'Verše 5.18–5.23', slug: 'kapitola-05/04-verse-18-23' },
+                { label: 'Verše 5.24–5.29', slug: 'kapitola-05/05-verse-24-29' },
+              ],
             },
             {
               label: '6. Kapitola: Dhyānayoga',
