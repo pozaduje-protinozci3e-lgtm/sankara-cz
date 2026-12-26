@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & env
+npm-debug.log*
+.env
+.env.*

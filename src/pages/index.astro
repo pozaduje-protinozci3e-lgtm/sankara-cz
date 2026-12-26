@@ -1,10 +1,15 @@
 ---
 const books = [
   {
-    title: "Bhagavadgíta – komentář Ádi Šankaráčárji",
+    title: "Bhagavadgítá – komentář Ádi Šankaráčárji",
+    subtitle: "2. kapitola (Sāṅkhyayoga) · Verše 2.1–2.72 a Upodghāta",
     cover: "/images/bhagavadgita-cover.jpg",
     href: "/kapitola-02/01-verse-01-10/",
-    cta: "Přejít na text →",
+    cta: "Studovat online →",
+    pdfs: [
+      { label: "PDF I. díl (2.1–2.38)", href: "/pdf/bhagavadgita-02.pdf" },
+      { label: "PDF II. díl (2.39–2.72)", href: "/pdf/bhagavadgita-02-2.pdf" },
+    ],
   },
 ];
 ---
@@ -14,36 +19,60 @@ const books = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ádi Šankaráčárja — Esence advaita-védánty</title>
+    <meta
+      name="description"
+      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty — Mūla (dévanágarí a IAST), Šankarova Bhāṣya, český překlad a filosofický výklad."
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
   </head>
   <body class="page">
     <header class="topbar">
-      <div>
-        <div class="brand">Ádi Šankaráčárja</div>
-        <div class="domain">sankara.cz</div>
-      </div>
-      <div class="meta">
-        <span>⚙ Nastavení · 文A Čeština (Czech)</span>
-      </div>
+      <a class="brand-wrap" href="/">
+        <span class="brand">Ádi Šankaráčárja</span>
+        <span class="domain">sankara.cz</span>
+      </a>
+      <nav class="top-links" aria-label="Rychlá navigace">
+        <a href="/kapitola-02/01-verse-01-10/">2. kapitola</a>
+        <a href="/kapitola-02/02-upodghata/">Upodghāta</a>
+        <a href="/pdf/bhagavadgita-02.pdf" target="_blank" rel="noopener">PDF edice</a>
+      </nav>
     </header>
 
     <main class="container">
       <section class="hero">
         <div class="hero-text">
+          <p class="eyebrow">Šrímad Bhagavadgítá &amp; tradice advaita-védánty</p>
           <h1>Esence advaita-védánty — Ádi Šankaráčárja</h1>
-          <p class="sanskrit-deva">ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ।</p>
-          <p class="sanskrit-iast">brahma satyaṁ jagan mithyā jīvo brahmaiva nāparaḥ |</p>
-          <blockquote>
-            „Brahman je jedinou Skutečností, svět je zdáním (mithyā) a individuální duše (jīva) není nic jiného než samotné Brahman.“
+
+          <div class="mula-box">
+            <div class="mula-devanagari">
+              ब्रह्म सत्यं जगन्मिथ्या<br />
+              जीवो ब्रह्मैव नापरः ।
+            </div>
+            <div class="mula-iast">
+              brahma satyaṁ jagan mithyā<br />
+              jīvo brahmaiva nāparaḥ |
+            </div>
+          </div>
+
+          <blockquote class="phil-quote">
+            „Brahman je jedinou Skutečností, svět je zdáním (<em>mithyā</em>) a individuální duše (<em>jīva</em>) není nic jiného než samotné Brahman.“
           </blockquote>
+
           <p class="dedication">
-            Věnováno všem upřímným hledajícím Pravdy (mumukṣu), kteří touží po přímém poznání svého pravého Já (Ātman), a s hlubokou úctou k linii učitelů (guru-paramparā) v čele s Ádi Šankaráčárjou.
+            Věnováno všem upřímným hledajícím Pravdy (<em>mumukṣu</em>), kteří touží po přímém poznání svého pravého Já (<em>Ātman</em>), a s hlubokou úctou k linii učitelů (<em>guru-paramparā</em>) v čele s Ádi Šankaráčárjou.
           </p>
 
-          <form class="search" action="/kapitola-02/01-verse-01-10/" method="get">
-            <input type="search" name="q" placeholder="Hledat v textech..." aria-label="Hledat v textech" />
-            <button type="submit" aria-label="Hledat">🔍</button>
-          </form>
+          <div class="hero-actions">
+            <a class="btn-primary" href="/kapitola-02/01-verse-01-10/">Začít studovat 2. kapitolu →</a>
+            <a class="btn-secondary" href="/kapitola-02/02-upodghata/">Šankarova Upodghāta</a>
+          </div>
         </div>
 
         <div class="hero-art">
@@ -51,216 +80,533 @@ const books = [
         </div>
       </section>
 
-      <nav class="subnav" aria-label="Hlavní sekce">
-        <a href="/kapitola-02/01-verse-01-10/" class="active">Knihovna</a>
-        <a href="/kapitola-02/01-verse-01-10/">Vyhledávání</a>
-        <a href="/kapitola-02/02-upodghata/">Podpořte nás</a>
-        <a href="/kapitola-02/03-verse-11-20/">Kontakty</a>
-        <a href="/kapitola-02/01-verse-01-10/">O projektu</a>
-      </nav>
+      <section class="edition-pillars" aria-label="Struktura studijní edice">
+        <div class="pillar">
+          <span class="pillar-num">1. Mūla</span>
+          <p>Původní sanskrtský verš v dévanágarí i vědecké transliteraci IAST.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">2. Bhāṣya</span>
+          <p>Originální komentář Ádi Šankaráčárji v písmu dévanágarí.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">3. Český překlad</span>
+          <p>Přesný český překlad verše i komentáře s terminologickým ukotvením.</p>
+        </div>
+        <div class="pillar pillar-green">
+          <span class="pillar-num">4. Filosofický popis</span>
+          <p>Výklad v duchu advaita-védánty pro hlubší studium a kontemplaci.</p>
+        </div>
+      </section>
 
-      <section class="library">
-        <h2>Knihy</h2>
+      <section class="library" id="knihovna">
+        <div class="section-head">
+          <h2>Studijní knihovna</h2>
+          <a class="all-books" href="/kapitola-02/01-verse-01-10/">Otevřít 2. kapitolu →</a>
+        </div>
+
         <div class="shelf">
           {books.map((book) => (
-            <div class="book-card">
+            <article class="book-card">
               <a class="cover-link" href={book.href}>
                 <img src={book.cover} alt={book.title} />
               </a>
-              <a class="btn" href={book.href}>{book.cta}</a>
-              <a class="book-title" href={book.href}>{book.title}</a>
-            </div>
+              <div class="book-info">
+                <a class="book-title" href={book.href}>{book.title}</a>
+                <p class="book-sub">{book.subtitle}</p>
+                <a class="btn-primary btn-sm" href={book.href}>{book.cta}</a>
+                <div class="pdf-links">
+                  {book.pdfs.map((pdf) => (
+                    <a class="pdf-chip" href={pdf.href} target="_blank" rel="noopener">↓ {pdf.label}</a>
+                  ))}
+                </div>
+              </div>
+            </article>
           ))}
 
           <div class="placeholder-card">
-            <span>Upanišady<br /><small>(s komentáři)</small></span>
+            <span class="placeholder-title">Upanišady</span>
+            <small>s komentáři Ádi Šankary<br />(připravujeme)</small>
           </div>
 
-          <a class="all-books" href="/kapitola-02/01-verse-01-10/">Všechny knihy →</a>
+          <div class="placeholder-card">
+            <span class="placeholder-title">Átmabódha</span>
+            <small>studijní edice<br />(připravujeme)</small>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
-      <div class="footer-social">
-        <span>✈</span> <span>f</span>
-      </div>
-      <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena. | <a href="#">Ochrana soukromí</a></p>
+      <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena.</p>
     </footer>
   </body>
 </html>
 
 <style>
   :root {
-    --bg: #f6efe2;
-    --surface: #efe3cc;
-    --ink: #2b2118;
+    --bg: #ffffff;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #faf7f0;
+    --ink: #1f2421;
     --muted: #5c4b3b;
-    --accent: #2c7a86;
-    --border: #dcc9a6;
-    --bar: #fbf7ef;
-    --nav-accent: #e5d7ba;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #e6d5c1;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
+
   * { box-sizing: border-box; }
+
   body.page {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-serif);
+    line-height: 1.65;
   }
+
   .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 14px 40px;
     border-bottom: 1px solid var(--border);
-    background: var(--bar);
+    background: var(--paper-warm);
   }
-  .brand { font-weight: 700; font-size: 1.2rem; color: #7a2b18; }
-  .domain, .meta { font-size: 0.85rem; color: var(--muted); }
-  .container { max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; }
+
+  .brand-wrap {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.18rem;
+    color: var(--title);
+    line-height: 1.2;
+  }
+
+  .domain {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  .top-links {
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .top-links a {
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .top-links a:hover {
+    color: var(--title);
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 44px 32px 72px;
+  }
+
   .hero {
     display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 40px;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 44px;
     align-items: center;
-    margin-bottom: 32px;
+    padding-bottom: 36px;
+    border-bottom: 2px solid var(--heading);
+    margin-bottom: 36px;
   }
-  h1 { margin: 0 0 16px; font-size: 2.4rem; line-height: 1.15; color: #7a2b18; font-weight: normal; }
-  .sanskrit-deva { font-size: 1.35rem; margin: 0 0 4px; color: var(--ink); }
-  .sanskrit-iast { font-style: italic; color: var(--muted); margin: 0 0 16px; font-size: 0.95rem; }
-  blockquote {
-    margin: 0 0 16px;
-    padding-left: 16px;
-    border-left: 3px solid #7a2b18;
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    font-size: 2.25rem;
+    line-height: 1.2;
+    color: var(--title);
+    font-weight: 700;
+  }
+
+  .mula-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    background: var(--mula-bg);
+    border-left: 4px solid var(--accent);
+    padding: 0.95rem 1.25rem;
+    border-radius: 4px;
+    margin: 0 0 18px;
+    align-items: center;
+  }
+
+  .mula-devanagari {
+    font-family: var(--font-deva);
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: #2b1d12;
+  }
+
+  .mula-iast {
     font-style: italic;
-    color: #443224;
-    font-size: 1.05rem;
-    line-height: 1.45;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #5c4028;
+    border-left: 1px solid var(--border);
+    padding-left: 1.25rem;
   }
-  .dedication { color: var(--muted); line-height: 1.55; font-size: 0.92rem; }
-  .search { display: flex; margin-top: 24px; max-width: 380px; }
-  .search input {
-    flex: 1;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    background: #fffdf9;
-    border-radius: 6px 0 0 6px;
+
+  .phil-quote {
+    margin: 0 0 18px;
+    padding: 0.85rem 1.15rem;
+    background: var(--phil-bg);
+    border-left: 4px solid var(--green);
+    border-radius: 4px;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #1f2923;
+  }
+
+  .dedication {
+    color: var(--muted);
+    line-height: 1.65;
     font-size: 0.95rem;
+    margin: 0 0 24px;
   }
-  .search button {
-    padding: 10px 16px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
-    border-radius: 0 6px 6px 0;
-    cursor: pointer;
-    font-size: 1rem;
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 5px;
+    background: var(--heading);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--title);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 5px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--title);
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    background: #f2e5d0;
+  }
+
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+
   .hero-art img {
     width: 100%;
-    max-width: 340px;
+    max-width: 310px;
     border-radius: 50%;
     display: block;
     margin: 0 auto;
-    box-shadow: 0 8px 24px rgba(43, 33, 24, 0.1);
+    border: 3px solid var(--border);
+    box-shadow: 0 10px 28px rgba(74, 37, 17, 0.12);
   }
-  .subnav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin: 0 0 36px;
-    padding: 14px 24px;
-    background: var(--surface);
-    border-radius: 6px;
+
+  .edition-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .pillar {
+    background: var(--paper-warm);
     border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 14px 16px;
   }
-  .subnav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-  .subnav a:hover, .subnav a.active { color: #7a2b18; text-decoration: underline; }
-  .library h2 { font-size: 1.6rem; color: #7a2b18; margin: 0 0 20px; font-weight: normal; }
+
+  .pillar-green {
+    background: var(--phil-bg);
+    border-left-color: var(--green);
+  }
+
+  .pillar-num {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .pillar-green .pillar-num {
+    color: var(--green);
+  }
+
+  .pillar p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 24px;
+  }
+
+  .library h2 {
+    font-size: 1.55rem;
+    color: var(--heading);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .all-books {
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .all-books:hover {
+    text-decoration: underline;
+  }
+
   .shelf {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 32px;
+    align-items: stretch;
+    gap: 28px;
   }
+
   .book-card {
-    width: 210px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
+    gap: 22px;
+    padding: 18px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    max-width: 520px;
+    flex: 1 1 380px;
   }
+
   .cover-link {
-    width: 100%;
+    flex: 0 0 140px;
     display: block;
     transition: transform 0.2s ease;
   }
-  .cover-link:hover { transform: translateY(-4px); }
+
+  .cover-link:hover {
+    transform: translateY(-3px);
+  }
+
   .cover-link img {
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 6px;
-    box-shadow: 0 12px 28px rgba(43, 33, 24, 0.16);
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(74, 37, 17, 0.16);
     border: 1px solid var(--border);
   }
-  .btn {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--ink);
+
+  .book-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .book-title {
+    color: var(--title);
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .book-title:hover {
+    text-decoration: underline;
+  }
+
+  .book-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .pdf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .pdf-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--heading);
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
     font-weight: 600;
   }
-  .btn:hover { background: var(--nav-accent); }
-  .book-title { color: var(--ink); text-decoration: none; font-size: 0.9rem; font-weight: bold; line-height: 1.3; }
-  .book-title:hover { text-decoration: underline; }
+
+  .pdf-chip:hover {
+    background: var(--mula-bg);
+  }
+
   .placeholder-card {
-    width: 160px;
-    height: 220px;
+    flex: 0 1 180px;
+    min-height: 190px;
     border: 1px dashed var(--border);
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
     padding: 20px;
     text-align: center;
     color: var(--muted);
-    background: #fbf7ef;
-    font-size: 0.9rem;
+    background: #fcfaf5;
   }
-  .all-books {
-    align-self: center;
-    padding: 10px 16px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
+
+  .placeholder-title {
+    font-weight: 700;
+    color: var(--heading);
+    font-size: 1rem;
   }
-  .all-books:hover { background: var(--nav-accent); }
+
+  .placeholder-card small {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
   .footer {
     text-align: center;
-    padding: 36px 24px;
+    padding: 32px 24px;
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     border-top: 1px solid var(--border);
-    background: #f9f3e8;
+    background: var(--paper-warm);
   }
-  .footer-quote { font-style: italic; margin: 0 0 12px; }
-  .footer-social { font-size: 1.1rem; margin-bottom: 12px; opacity: 0.7; }
-  .footer-social span { margin: 0 8px; cursor: pointer; }
-  .footer-copy a { color: var(--muted); text-decoration: underline; }
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 24px; }
-    .hero-art { order: -1; }
-    .hero-art img { max-width: 260px; }
+
+  .footer-quote {
+    font-style: italic;
+    margin: 0 0 8px;
+  }
+
+  .footer-copy {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .hero-art {
+      order: -1;
+    }
+    .hero-art img {
+      max-width: 220px;
+    }
+    .edition-pillars {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar {
+      padding: 12px 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .container {
+      padding: 28px 18px 48px;
+    }
+    h1 {
+      font-size: 1.75rem;
+    }
+    .mula-box {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .mula-iast {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-left: 0;
+      padding-top: 0.75rem;
+    }
+    .edition-pillars {
+      grid-template-columns: 1fr;
+    }
+    .book-card {
+      flex-direction: column;
+    }
+    .cover-link {
+      flex: 0 0 auto;
+      max-width: 160px;
+    }
   }
 </style>

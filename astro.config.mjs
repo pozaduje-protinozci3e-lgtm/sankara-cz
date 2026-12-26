@@ -2,9 +2,11 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
+  site: 'https://sankara.cz',
   integrations: [
     starlight({
       title: 'Bhagavadgítá – Šaṅkara-bhāṣya',
+      favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
         root: {
@@ -12,6 +14,27 @@ export default defineConfig({
           lang: 'cs',
         },
       },
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.gstatic.com',
+            crossorigin: '',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap',
+          },
+        },
+      ],
       tableOfContents: {
         minHeadingLevel: 2,
         maxHeadingLevel: 2,
@@ -27,46 +50,14 @@ export default defineConfig({
           label: '2. Kapitola: Sāṅkhyayoga',
           collapsed: false,
           items: [
-            {
-              label: 'Verš 1–10',
-              collapsed: true,
-              items: [{ label: 'Verše 2.1–2.10', slug: 'kapitola-02/01-verse-01-10' }],
-            },
-            {
-              label: 'Upodghāta (za 10. veršem)',
-              collapsed: true,
-              items: [{ label: 'Úvodní výklad před 2.11', slug: 'kapitola-02/02-upodghata' }],
-            },
-            {
-              label: 'Verš 11–20',
-              collapsed: true,
-              items: [{ label: 'Verše 2.11–2.20', slug: 'kapitola-02/03-verse-11-20' }],
-            },
-            {
-              label: 'Verš 21–30',
-              collapsed: true,
-              items: [{ label: 'Verše 2.21–2.30', slug: 'kapitola-02/04-verse-21-30' }],
-            },
-            {
-              label: 'Verš 31–40',
-              collapsed: true,
-              items: [{ label: 'Verše 2.31–2.40', slug: 'kapitola-02/05-verse-31-40' }],
-            },
-            {
-              label: 'Verš 41–50',
-              collapsed: true,
-              items: [{ label: 'Verše 2.41–2.50', slug: 'kapitola-02/06-verse-41-50' }],
-            },
-            {
-              label: 'Verš 51–60',
-              collapsed: true,
-              items: [{ label: 'Verše 2.51–2.60', slug: 'kapitola-02/07-verse-51-60' }],
-            },
-            {
-              label: 'Verš 61–72',
-              collapsed: true,
-              items: [{ label: 'Verše 2.61–2.72', slug: 'kapitola-02/08-verse-61-72' }],
-            },
+            { label: 'Verše 2.1–2.10 (Předehra)', slug: 'kapitola-02/01-verse-01-10' },
+            { label: 'Upodghāta (Úvod před 2.11)', slug: 'kapitola-02/02-upodghata' },
+            { label: 'Verše 2.11–2.20', slug: 'kapitola-02/03-verse-11-20' },
+            { label: 'Verše 2.21–2.30', slug: 'kapitola-02/04-verse-21-30' },
+            { label: 'Verše 2.31–2.40', slug: 'kapitola-02/05-verse-31-40' },
+            { label: 'Verše 2.41–2.50', slug: 'kapitola-02/06-verse-41-50' },
+            { label: 'Verše 2.51–2.60', slug: 'kapitola-02/07-verse-51-60' },
+            { label: 'Verše 2.61–2.72', slug: 'kapitola-02/08-verse-61-72' },
           ],
         },
       ],
