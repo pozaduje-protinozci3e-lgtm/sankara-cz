@@ -161,8 +161,15 @@ export default defineConfig({
             },
             {
               label: '11. Kapitola: Viśvarūpadarśanayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (55 veršů)', slug: 'kapitola-11' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (55 veršů)', slug: 'kapitola-11' },
+                { label: 'Verše 11.1–11.14', slug: 'kapitola-11/01-verse-01-14' },
+                { label: 'Verše 11.15–11.25', slug: 'kapitola-11/02-verse-15-25' },
+                { label: 'Verše 11.26–11.34', slug: 'kapitola-11/03-verse-26-34' },
+                { label: 'Verše 11.35–11.46', slug: 'kapitola-11/04-verse-35-46' },
+                { label: 'Verše 11.47–11.55', slug: 'kapitola-11/05-verse-47-55' },
+              ],
             },
             {
               label: '12. Kapitola: Bhaktiyoga',

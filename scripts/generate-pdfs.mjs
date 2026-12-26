@@ -166,6 +166,23 @@ const CHAPTERS = [
       { slug: 'kapitola-10/04-verse-32-42', sectionTitle: 'IV. Verše 10.32–10.42 (Poznání Já mezi vědami a vesmír v jediném zlomku)' },
     ],
   },
+  {
+    id: 'kapitola-11',
+    pdf: 'bhagavadgita-kapitola-11.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'एकादशोऽध्यायः · विश्वरूपदर्शनयोगः — 11. kapitola: Viśvarūpadarśanayoga',
+    subtitle: 'Kompletní studijní edice celé 11. kapitoly (verše 11.1–11.55)',
+    footerLeft: 'Bhagavadgítá 11. kapitola (Viśvarūpadarśanayoga) — sankara.cz',
+    intro:
+      'Jedenáctá kapitola Bhagavadgíty (Viśvarūpadarśanayoga) zachycuje velkolepé zjevení vesmírné podoby Pána (viśvarūpa) darované božským zrakem (divyaṃ cakṣuḥ): záři tisíce sluncí, nezadržitelný proud času (kālo ’smi lokakṣayakṛt pravṛddhaḥ), výzvu k odložení egoistického konatelství (nimittamātraṃ bhava), Ardžunův chvalozpěv, návrat k vlídné lidské podobě Učitele a vrcholný závěrečný verš 11.55 — esenci celé Gíty.',
+    parts: [
+      { slug: 'kapitola-11/01-verse-01-14', sectionTitle: 'I. Verše 11.1–11.14 (Dar božského zraku a záře tisíce sluncí)' },
+      { slug: 'kapitola-11/02-verse-15-25', sectionTitle: 'II. Verše 11.15–11.25 (Zření vesmírného těla a zachvění tří světů)' },
+      { slug: 'kapitola-11/03-verse-26-34', sectionTitle: 'III. Verše 11.26–11.34 (Proud času a výzva „buď pouhým nástrojem“)' },
+      { slug: 'kapitola-11/04-verse-35-46', sectionTitle: 'IV. Verše 11.35–11.46 (Ardžunův chvalozpěv a prosba o vlídnou podobu)' },
+      { slug: 'kapitola-11/05-verse-47-55', sectionTitle: 'V. Verše 11.47–11.55 (Návrat Učitele, výlučná oddanost a esence Gíty)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
