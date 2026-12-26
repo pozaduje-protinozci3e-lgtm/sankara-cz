@@ -206,6 +206,11 @@ starlight-toc,
   align-items: center;
 }
 
+.mula-box > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
 .mula-devanagari {
   font-family: var(--sl-font-deva);
   font-size: 1.12rem;
@@ -393,5 +398,228 @@ starlight-toc,
 
   .sl-markdown-content tbody td:first-child {
     white-space: normal;
+  }
+}
+
+/* 11. Tisk a export do PDF (A4 knižní sazba totožná s webem) */
+@page {
+  size: A4 portrait;
+  margin: 18mm 17mm 20mm 17mm;
+  @bottom-left {
+    content: "Bhagavadgítá 2. kapitola (Sāṅkhyayoga) — sankara.cz";
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 8pt;
+    color: #7c6a58;
+    border-top: 0.5pt solid #e2d1b8;
+    padding-top: 6pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: "Strana " counter(page) " z " counter(pages);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 8pt;
+    color: #7c6a58;
+    border-top: 0.5pt solid #e2d1b8;
+    padding-top: 6pt;
+    vertical-align: top;
+  }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  :root {
+    --sl-color-bg: #ffffff;
+    --sl-color-text: #1f2421;
+    --sl-color-accent: #8b4513;
+    --sl-color-accent-high: #4a2511;
+    --sl-color-accent-low: #fbf4ea;
+    --sl-content-width: 100%;
+    --sl-sidebar-width: 0px;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1f2421 !important;
+    font-size: 10pt;
+  }
+
+  header.header,
+  nav.sidebar,
+  .sidebar,
+  .right-sidebar-container,
+  .right-sidebar,
+  mobile-starlight-toc,
+  starlight-toc,
+  .pdf-edition-banner,
+  .sl-anchor-link,
+  footer,
+  .pagination-links {
+    display: none !important;
+  }
+
+  .page,
+  .main-frame,
+  .main-pane,
+  main,
+  .content-panel,
+  .sl-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .content-panel h1#_top {
+    font-size: 18pt;
+    line-height: 1.25;
+    color: #4a2511 !important;
+    border-bottom: 1.5pt solid #7c3f1d !important;
+    padding-bottom: 8pt;
+    margin-top: 0 !important;
+    margin-bottom: 14pt !important;
+  }
+
+  .content-panel h1#_top::before {
+    content: "ŠRÍMAD BHAGAVADGÍTÁ SE ŠANKAROVÝM KOMENTÁŘEM (ŚĀṄKARA-BHĀṢYA)";
+    display: block;
+    font-family: var(--sl-font-ui);
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #8b4513;
+    margin-bottom: 5pt;
+  }
+
+  .sl-heading-wrapper,
+  .sl-markdown-content h1,
+  .sl-markdown-content h2,
+  .sl-markdown-content h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .sl-markdown-content h2 {
+    font-size: 13pt;
+    color: #7c3f1d !important;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+    padding-bottom: 4pt;
+    border-bottom: 0.75pt solid #ead8c3 !important;
+  }
+
+  .sl-markdown-content h2:first-of-type {
+    margin-top: 6pt;
+  }
+
+  .sl-markdown-content h3 {
+    font-size: 7.8pt;
+    color: #8b4513 !important;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+  }
+
+  .sl-markdown-content p {
+    font-size: 9.8pt;
+    line-height: 1.65;
+    color: #1f2421 !important;
+    margin-top: 3pt;
+    margin-bottom: 7pt;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .mula-box {
+    background-color: #fbf4ea !important;
+    border-inline-start: 3.5pt solid #8b4513 !important;
+    padding: 8pt 11pt;
+    margin: 4pt 0 9pt;
+    gap: 12pt;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .mula-devanagari {
+    font-size: 10.4pt;
+    line-height: 1.75;
+    color: #2b1d12 !important;
+  }
+
+  .mula-iast {
+    font-size: 9.2pt;
+    line-height: 1.65;
+    color: #5c4028 !important;
+    border-inline-start: 0.75pt solid #e6d5c1 !important;
+    padding-inline-start: 11pt;
+  }
+
+  .bhashya-box {
+    background-color: #f8f9fa !important;
+    border-inline-start: 2.5pt solid #cbd5e1 !important;
+    padding: 8pt 10pt;
+    margin: 4pt 0 9pt;
+    font-size: 9.5pt;
+    line-height: 1.78;
+    color: #1e293b !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .bhashya-box:not(:has(p)) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bhashya-box p {
+    font-size: 9.5pt;
+    line-height: 1.78;
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  .starlight-aside--tip {
+    background-color: #faf7f0 !important;
+    border-inline-start: 3.5pt solid #1b5e43 !important;
+    color: #1f2923 !important;
+    padding: 8pt 11pt;
+    margin: 4pt 0 12pt;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .starlight-aside--tip .starlight-aside__content,
+  .starlight-aside--tip .starlight-aside__content p {
+    font-size: 9.4pt;
+    line-height: 1.62;
+    color: #1f2923 !important;
+  }
+
+  .sl-markdown-content table {
+    font-size: 9pt;
+    border: 0.75pt solid #e6d5c1 !important;
+  }
+
+  .sl-markdown-content thead th {
+    background-color: #fbf4ea !important;
+    color: #7c3f1d !important;
+    font-size: 8.2pt;
+    padding: 6pt 8pt;
+    border-bottom: 1.25pt solid #e0cbb2 !important;
+  }
+
+  .sl-markdown-content tbody td {
+    padding: 6pt 8pt;
+    border-bottom: 0.5pt solid #efe4d4 !important;
+  }
+
+  .sl-markdown-content tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }
