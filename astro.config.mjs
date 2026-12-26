@@ -116,8 +116,15 @@ export default defineConfig({
             },
             {
               label: '7. Kapitola: Jñānavijñānayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (30 veršů)', slug: 'kapitola-07' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (30 veršů)', slug: 'kapitola-07' },
+                { label: 'Verše 7.1–7.7', slug: 'kapitola-07/01-verse-01-07' },
+                { label: 'Verše 7.8–7.14', slug: 'kapitola-07/02-verse-08-14' },
+                { label: 'Verše 7.15–7.19', slug: 'kapitola-07/03-verse-15-19' },
+                { label: 'Verše 7.20–7.25', slug: 'kapitola-07/04-verse-20-25' },
+                { label: 'Verše 7.26–7.30', slug: 'kapitola-07/05-verse-26-30' },
+              ],
             },
             {
               label: '8. Kapitola: Akṣarabrahmayoga',

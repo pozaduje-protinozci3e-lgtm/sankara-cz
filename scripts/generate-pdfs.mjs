@@ -101,6 +101,23 @@ const CHAPTERS = [
       { slug: 'kapitola-06/05-verse-37-47', sectionTitle: 'V. Verše 6.37–6.47 (Osud yogabhraṣṭy a chvála meditujícího)' },
     ],
   },
+  {
+    id: 'kapitola-07',
+    pdf: 'bhagavadgita-kapitola-07.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'सप्तमोऽध्यायः · ज्ञानविज्ञानयोगः — 7. kapitola: Jñānavijñānayoga',
+    subtitle: 'Kompletní studijní edice celé 7. kapitoly (verše 7.1–7.30)',
+    footerLeft: 'Bhagavadgítá 7. kapitola (Jñānavijñānayoga) — sankara.cz',
+    intro:
+      'Sedmá kapitola Bhagavadgíty (Jñānavijñānayoga) odhaluje povahu Nejvyšší Skutečnosti (Īśvara / Brahman) a její vztah ke světu: rozlišuje nižší a vyšší prakṛti Pána, ukazuje svět spočívající v Pánu jako perly na niti, vyjevuje moc božské māyi ze tří gun, rozděluje čtyři druhy oddaných s výjimečným postavením znalce (jñānī = ātmaiva me matam) a vysvětluje pomíjivost zištného uctívání i klam protikladů (dvandvamoha).',
+    parts: [
+      { slug: 'kapitola-07/01-verse-01-07', sectionTitle: 'I. Verše 7.1–7.7 (Jñāna a vijñāna, dvojí prakṛti a perly na niti)' },
+      { slug: 'kapitola-07/02-verse-08-14', sectionTitle: 'II. Verše 7.8–7.14 (Podstata Pána ve stvoření a božská māyā)' },
+      { slug: 'kapitola-07/03-verse-15-19', sectionTitle: 'III. Verše 7.15–7.19 (Čtyři druhy oddaných a znalec jako Já Pána)' },
+      { slug: 'kapitola-07/04-verse-20-25', sectionTitle: 'IV. Verše 7.20–7.25 (Zištné uctívání a zahalení yogamāyou)' },
+      { slug: 'kapitola-07/05-verse-26-30', sectionTitle: 'V. Verše 7.26–7.30 (Klam protikladů a poznání Pána v hodině odchodu)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
