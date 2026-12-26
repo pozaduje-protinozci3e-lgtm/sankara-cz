@@ -12,51 +12,194 @@ const PDF_DIR = path.resolve('public/pdf');
 const PODKLADY_DIR = path.resolve('podklady');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-const PARTS = [
-  { slug: '01-verse-01-10', pdf: 'bhagavadgita-02-01-verse-01-10.pdf' },
-  { slug: '02-upodghata', pdf: 'bhagavadgita-02-02-upodghata.pdf' },
-  { slug: '03-verse-11-20', pdf: 'bhagavadgita-02-03-verse-11-20.pdf' },
-  { slug: '04-verse-21-30', pdf: 'bhagavadgita-02-04-verse-21-30.pdf' },
-  { slug: '05-verse-31-40', pdf: 'bhagavadgita-02-05-verse-31-40.pdf' },
-  { slug: '06-verse-41-50', pdf: 'bhagavadgita-02-06-verse-41-50.pdf' },
-  { slug: '07-verse-51-60', pdf: 'bhagavadgita-02-07-verse-51-60.pdf' },
-  { slug: '08-verse-61-72', pdf: 'bhagavadgita-02-08-verse-61-72.pdf' },
+const CHAPTERS = [
+  {
+    id: 'kapitola-02',
+    pdf: 'bhagavadgita-kapitola-02.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'द्वितीयोऽध्यायः · सांख्ययोगः — 2. kapitola: Sāṅkhyayoga',
+    subtitle: 'Kompletní studijní edice celé 2. kapitoly (verše 2.1–2.72 a Šankarova Upodghāta)',
+    footerLeft: 'Bhagavadgítá 2. kapitola (Sāṅkhyayoga) — sankara.cz',
+    intro:
+      'Druhá kapitola Bhagavadgíty (Sāṅkhyayoga) představuje úhelný kámen celé védántové interpretace Gíty. Obsahuje dějovou předehru (2.1–2.10), proslulou Šankarovu metodologickou předmluvu (Upodghāta), výklad čisté védántové ontologie (sāṅkhya-buddhi, 2.11–30), pohled kšatrijské povinnosti (2.31–38), učení o karma-józe (2.39–53) a portrét mudrce upevněného v poznání (sthitaprajña, 2.54–72).',
+    parts: [
+      { slug: 'kapitola-02/01-verse-01-10', sectionTitle: 'I. Verše 2.1–2.10 (Předehra)' },
+      { slug: 'kapitola-02/02-upodghata', sectionTitle: 'II. Šankarova Upodghāta (Úvod před veršem 2.11)' },
+      { slug: 'kapitola-02/03-verse-11-20', sectionTitle: 'III. Verše 2.11–2.20' },
+      { slug: 'kapitola-02/04-verse-21-30', sectionTitle: 'IV. Verše 2.21–2.30' },
+      { slug: 'kapitola-02/05-verse-31-40', sectionTitle: 'V. Verše 2.31–2.40' },
+      { slug: 'kapitola-02/06-verse-41-50', sectionTitle: 'VI. Verše 2.41–2.50' },
+      { slug: 'kapitola-02/07-verse-51-60', sectionTitle: 'VII. Verše 2.51–2.60' },
+      { slug: 'kapitola-02/08-verse-61-72', sectionTitle: 'VIII. Verše 2.61–2.72' },
+    ],
+  },
 ];
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.woff2': 'font/woff2',
-  '.json': 'application/json',
-};
+function extractMarkdownContent(html) {
+  const marker = '<div class="sl-markdown-content">';
+  const start = html.indexOf(marker);
+  if (start === -1) throw new Error('Could not find .sl-markdown-content in built HTML');
+  let i = start + marker.length;
+  let depth = 1;
+  while (i < html.length && depth > 0) {
+    const nextOpen = html.indexOf('<div', i);
+    const nextClose = html.indexOf('</div>', i);
+    if (nextClose === -1) break;
+    if (nextOpen !== -1 && nextOpen < nextClose) {
+      depth++;
+      i = nextOpen + 4;
+    } else {
+      depth--;
+      if (depth === 0) {
+        return html.slice(start + marker.length, nextClose);
+      }
+      i = nextClose + 6;
+    }
+  }
+  throw new Error('Unclosed .sl-markdown-content div');
+}
 
-function startStaticServer() {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
-      let filePath = path.join(DIST_DIR, reqPath);
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(filePath, 'index.html');
+function stripBannerAndAnchors(fragment) {
+  // Remove .pdf-edition-banner div
+  let out = fragment.replace(/<div class="pdf-edition-banner">[\s\S]*?<\/div>\s*<\/div>/g, '');
+  // Remove Starlight heading anchor links
+  out = out.replace(/<a class="sl-anchor-link"[\s\S]*?<\/a>/g, '');
+  return out.trim();
+}
+
+function buildCombinedHtml(chapter, customCss) {
+  const sectionsHtml = chapter.parts
+    .map((part, idx) => {
+      const htmlPath = path.join(DIST_DIR, part.slug, 'index.html');
+      if (!fs.existsSync(htmlPath)) {
+        throw new Error(`Missing built page: ${htmlPath}`);
       }
-      if (!fs.existsSync(filePath)) {
-        res.writeHead(404);
-        res.end('Not found');
-        return;
-      }
-      const ext = path.extname(filePath).toLowerCase();
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-      fs.createReadStream(filePath).pipe(res);
-    });
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      resolve({ server, port });
-    });
-  });
+      const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
+      const content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
+      const breakClass = idx === 0 ? 'chapter-part' : 'chapter-part chapter-part-break';
+      return `<section class="${breakClass}">
+        <div class="part-divider">${part.sectionTitle}</div>
+        ${content}
+      </section>`;
+    })
+    .join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <title>${chapter.title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" />
+  <style>
+${customCss}
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 17mm 20mm 17mm;
+  @bottom-left {
+    content: "${chapter.footerLeft}";
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 8pt;
+    color: #7c6a58;
+    border-top: 0.5pt solid #e2d1b8;
+    padding-top: 6pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: "Strana " counter(page) " z " counter(pages);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 8pt;
+    color: #7c6a58;
+    border-top: 0.5pt solid #e2d1b8;
+    padding-top: 6pt;
+    vertical-align: top;
+  }
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+html, body { margin: 0; padding: 0; background: #ffffff; color: #1f2421; font-family: var(--sl-font); }
+
+.book-header {
+  padding-bottom: 11pt;
+  border-bottom: 1.8pt solid #7c3f1d;
+  margin-bottom: 14pt;
+}
+.book-eyebrow {
+  font-family: var(--sl-font-ui);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b4513;
+  margin: 0 0 5pt;
+}
+.book-title {
+  font-family: var(--sl-font-deva), var(--sl-font);
+  font-size: 18pt;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #4a2511;
+  margin: 0 0 5pt;
+}
+.book-subtitle {
+  font-family: var(--sl-font);
+  font-style: italic;
+  font-size: 9.6pt;
+  color: #5c4b3b;
+  margin: 0;
+}
+.book-intro {
+  font-family: var(--sl-font);
+  font-size: 9.8pt;
+  line-height: 1.68;
+  color: #2b2118;
+  margin: 0 0 14pt;
+}
+.part-divider {
+  font-family: var(--sl-font-ui);
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c3f1d;
+  background: #fbf4ea;
+  border: 0.75pt solid #e6d5c1;
+  border-inline-start: 3.5pt solid #7c3f1d;
+  padding: 5pt 10pt;
+  border-radius: 3pt;
+  margin: 14pt 0 10pt;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.chapter-part-break {
+  break-before: page;
+  page-break-before: always;
+}
+.chapter-part-break .part-divider {
+  margin-top: 0;
+}
+.sl-markdown-content {
+  width: 100%;
+}
+.sl-markdown-content .starlight-aside {
+  display: block;
+}
+  </style>
+</head>
+<body>
+  <header class="book-header">
+    <p class="book-eyebrow">${chapter.eyebrow}</p>
+    <h1 class="book-title">${chapter.title}</h1>
+    <p class="book-subtitle">${chapter.subtitle}</p>
+  </header>
+  <p class="book-intro">${chapter.intro}</p>
+  <main class="sl-markdown-content">
+    ${sectionsHtml}
+  </main>
+</body>
+</html>`;
 }
 
 async function main() {
@@ -69,13 +212,23 @@ async function main() {
   fs.mkdirSync(PDF_DIR, { recursive: true });
   fs.mkdirSync(PODKLADY_DIR, { recursive: true });
 
+  const customCss = fs.readFileSync(path.resolve('src/styles/custom.css'), 'utf-8');
   const tmpProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'sankara-chrome-'));
-  const { server, port } = await startStaticServer();
+
+  let activeHtml = '';
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(activeHtml);
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
   try {
-    for (const part of PARTS) {
-      const url = `http://127.0.0.1:${port}/kapitola-02/${part.slug}/`;
-      const outPdf = path.join(PDF_DIR, part.pdf);
-      const podkladyPdf = path.join(PODKLADY_DIR, part.pdf);
+    for (const chapter of CHAPTERS) {
+      activeHtml = buildCombinedHtml(chapter, customCss);
+      const outPdf = path.join(PDF_DIR, chapter.pdf);
+      const podkladyPdf = path.join(PODKLADY_DIR, chapter.pdf);
       await execFileAsync(
         CHROME,
         [
@@ -86,15 +239,15 @@ async function main() {
           '--no-default-browser-check',
           '--no-pdf-header-footer',
           '--run-all-compositor-stages-before-draw',
-          '--virtual-time-budget=3000',
+          '--virtual-time-budget=4000',
           `--print-to-pdf=${outPdf}`,
-          url,
+          `http://127.0.0.1:${port}/`,
         ],
-        { timeout: 30000 }
+        { timeout: 60000 }
       );
       fs.copyFileSync(outPdf, podkladyPdf);
       const sizeKb = Math.round(fs.statSync(outPdf).size / 1024);
-      console.log(`Generated ${part.pdf} (${sizeKb} KB) -> public/pdf/ & podklady/`);
+      console.log(`Generated ${chapter.pdf} (${sizeKb} KB) -> public/pdf/ & podklady/`);
     }
   } finally {
     server.close();

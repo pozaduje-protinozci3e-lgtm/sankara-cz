@@ -1,13 +1,13 @@
 ---
-const chapter2Pdfs = [
-  { label: "1. Verše 2.1–2.10", href: "/pdf/bhagavadgita-02-01-verse-01-10.pdf" },
-  { label: "2. Upodghāta", href: "/pdf/bhagavadgita-02-02-upodghata.pdf" },
-  { label: "3. Verše 2.11–2.20", href: "/pdf/bhagavadgita-02-03-verse-11-20.pdf" },
-  { label: "4. Verše 2.21–2.30", href: "/pdf/bhagavadgita-02-04-verse-21-30.pdf" },
-  { label: "5. Verše 2.31–2.40", href: "/pdf/bhagavadgita-02-05-verse-31-40.pdf" },
-  { label: "6. Verše 2.41–2.50", href: "/pdf/bhagavadgita-02-06-verse-41-50.pdf" },
-  { label: "7. Verše 2.51–2.60", href: "/pdf/bhagavadgita-02-07-verse-51-60.pdf" },
-  { label: "8. Verše 2.61–2.72", href: "/pdf/bhagavadgita-02-08-verse-61-72.pdf" },
+const chapter2QuickLinks = [
+  { label: "Verše 2.1–2.10", href: "/kapitola-02/01-verse-01-10/" },
+  { label: "Upodghāta", href: "/kapitola-02/02-upodghata/" },
+  { label: "Verše 2.11–2.20", href: "/kapitola-02/03-verse-11-20/" },
+  { label: "Verše 2.21–2.30", href: "/kapitola-02/04-verse-21-30/" },
+  { label: "Verše 2.31–2.40", href: "/kapitola-02/05-verse-31-40/" },
+  { label: "Verše 2.41–2.50", href: "/kapitola-02/06-verse-41-50/" },
+  { label: "Verše 2.51–2.60", href: "/kapitola-02/07-verse-51-60/" },
+  { label: "Verše 2.61–2.72", href: "/kapitola-02/08-verse-61-72/" },
 ];
 ---
 
@@ -127,23 +127,23 @@ const chapter2Pdfs = [
                   </a>
                 </h3>
                 <p class="book-sub">
-                  Úvod a přehled všech <strong>18 kapitol (700 veršů)</strong> · <strong>2. kapitola (Sāṅkhyayoga)</strong> kompletně online i v 8 PDF.
+                  Úvod a přehled všech <strong>18 kapitol (700 veršů)</strong> · <strong>2. kapitola (Sāṅkhyayoga)</strong> kompletně online i v jednom souhrnném PDF.
                 </p>
                 <div class="book-actions">
                   <a class="btn-primary btn-sm" href="/bhagavadgita/">Úvod a 18 kapitol →</a>
                   <a class="btn-secondary btn-sm" href="/kapitola-02/">2. kapitola</a>
-                  <a class="btn-secondary btn-sm" href="/kapitola-02/02-upodghata/">Upodghāta</a>
+                  <a class="btn-secondary btn-sm" href="/pdf/bhagavadgita-kapitola-02.pdf" target="_blank" rel="noopener">↓ Kompletní PDF 2. kap.</a>
                 </div>
               </div>
             </div>
 
             <div class="pdf-section">
-              <div class="pdf-section-title">Ke stažení v PDF (8 částí 2. kapitoly — shodná forma s webem)</div>
+              <div class="pdf-section-title">Rychlý vstup do 2. kapitoly (Sāṅkhyayoga — 72 veršů a Upodghāta)</div>
               <div class="pdf-grid">
-                {chapter2Pdfs.map((pdf) => (
-                  <a class="pdf-chip" href={pdf.href} target="_blank" rel="noopener">
-                    <span class="pdf-icon" aria-hidden="true">↓</span>
-                    <span>{pdf.label}</span>
+                {chapter2QuickLinks.map((item) => (
+                  <a class="pdf-chip" href={item.href}>
+                    <span class="pdf-icon" aria-hidden="true">→</span>
+                    <span>{item.label}</span>
                   </a>
                 ))}
               </div>
