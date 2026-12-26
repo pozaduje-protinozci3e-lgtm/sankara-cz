@@ -134,6 +134,22 @@ const CHAPTERS = [
       { slug: 'kapitola-08/04-verse-23-28', sectionTitle: 'IV. Verše 8.23–8.28 (Cesta světla a temnoty a plod jógického poznání)' },
     ],
   },
+  {
+    id: 'kapitola-09',
+    pdf: 'bhagavadgita-kapitola-09.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'नवमोऽध्यायः · राजविद्याराजगुह्ययोगः — 9. kapitola: Rājavidyārājaguhyayoga',
+    subtitle: 'Kompletní studijní edice celé 9. kapitoly (verše 9.1–9.34)',
+    footerLeft: 'Bhagavadgítá 9. kapitola (Rājavidyārājaguhyayoga) — sankara.cz',
+    intro:
+      'Devátá kapitola Bhagavadgíty (Rājavidyārājaguhyayoga) oslavuje poznání nedvojného Brahman jako královskou vědu a tajemství bezprostředně ověřitelné přímou zkušeností (pratyakṣāvagamam). Vykládá paradox imanence a transcendence (příměr větru v prostoru), neulpívání Pána na tvoření skrze prakṛti, trojí oběť poznání (ekatvena, pṛthaktvena, viśvatomukham), dočasnost nebeských světů, příslib yogakṣema, čistou oběť lístku, květu, plodu či vody i univerzální otevřenost nejvyššího cíle všem bytostem.',
+    parts: [
+      { slug: 'kapitola-09/01-verse-01-10', sectionTitle: 'I. Verše 9.1–9.10 (Královské poznání a paradox imanence a transcendence)' },
+      { slug: 'kapitola-09/02-verse-11-19', sectionTitle: 'II. Verše 9.11–9.19 (Uctívání mahātmů, oběť poznání a Pán jako celek)' },
+      { slug: 'kapitola-09/03-verse-20-26', sectionTitle: 'III. Verše 9.20–9.26 (Dočasnost nebe, yogakṣema a oběť čistého srdce)' },
+      { slug: 'kapitola-09/04-verse-27-34', sectionTitle: 'IV. Verše 9.27–9.34 (Odevzdání činů, rovnost Pána a univerzální cesta)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

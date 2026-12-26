@@ -139,8 +139,14 @@ export default defineConfig({
             },
             {
               label: '9. Kapitola: Rājavidyārājaguhyayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (34 veršů)', slug: 'kapitola-09' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (34 veršů)', slug: 'kapitola-09' },
+                { label: 'Verše 9.1–9.10', slug: 'kapitola-09/01-verse-01-10' },
+                { label: 'Verše 9.11–9.19', slug: 'kapitola-09/02-verse-11-19' },
+                { label: 'Verše 9.20–9.26', slug: 'kapitola-09/03-verse-20-26' },
+                { label: 'Verše 9.27–9.34', slug: 'kapitola-09/04-verse-27-34' },
+              ],
             },
             {
               label: '10. Kapitola: Vibhūtiyoga',
