@@ -61,10 +61,17 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Další spisy',
+          label: 'Átmabódha (Probuzení k Já)',
           collapsed: false,
           items: [
-            { label: 'Átmabódha (Probuzení k Já)', slug: 'atmabodha' },
+            { label: 'Úvod a přehled (68 veršů)', slug: 'atmabodha' },
+            { label: 'Verše 1–10', slug: 'atmabodha/01-verse-01-10' },
+            { label: 'Verše 11–20', slug: 'atmabodha/02-verse-11-20' },
+            { label: 'Verše 21–30', slug: 'atmabodha/03-verse-21-30' },
+            { label: 'Verše 31–40', slug: 'atmabodha/04-verse-31-40' },
+            { label: 'Verše 41–50', slug: 'atmabodha/05-verse-41-50' },
+            { label: 'Verše 51–60', slug: 'atmabodha/06-verse-51-60' },
+            { label: 'Verše 61–68', slug: 'atmabodha/07-verse-61-68' },
           ],
         },
         {
