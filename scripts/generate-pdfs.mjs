@@ -50,6 +50,23 @@ const CHAPTERS = [
       { slug: 'kapitola-03/05-verse-36-43', sectionTitle: 'V. Verše 3.36–3.43 (Žádost a hněv a vítězství skrze Já)' },
     ],
   },
+  {
+    id: 'kapitola-04',
+    pdf: 'bhagavadgita-kapitola-04.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'चतुर्थोऽध्यायः · ज्ञानकर्मसंन्यासयोगः — 4. kapitola: Jñānakarmasaṃnyāsayoga',
+    subtitle: 'Kompletní studijní edice celé 4. kapitoly (verše 4.1–4.42)',
+    footerLeft: 'Bhagavadgítá 4. kapitola (Jñānakarmasaṃnyāsayoga) — sankara.cz',
+    intro:
+      'Čtvrtá kapitola Bhagavadgíty (Jñānakarmasaṃnyāsayoga) odkrývá linii předávání učení (guru-paramparā), tajemství božského vtělení (avatāra), rozlišení činu a nečinění (akarma), portrét mudrce, jehož činy shořely v ohni poznání (brahmārpaṇam), rozmanité podoby vnitřní oběti (yajña) a vyvrcholení v oběti poznání, jež jako loď převáží přes oceán provinění a mečem poznání rozetne všechny pochybnosti.',
+    parts: [
+      { slug: 'kapitola-04/01-verse-01-10', sectionTitle: 'I. Verše 4.1–4.10 (Linie učitelů a tajemství avatárů)' },
+      { slug: 'kapitola-04/02-verse-11-18', sectionTitle: 'II. Verše 4.11–4.18 (Čtyři varny a nečinění v činu — akarma)' },
+      { slug: 'kapitola-04/03-verse-19-24', sectionTitle: 'III. Verše 4.19–4.24 (Osvobozený mudrc a brahmārpaṇam)' },
+      { slug: 'kapitola-04/04-verse-25-33', sectionTitle: 'IV. Verše 4.25–4.33 (Podoby oběti a nadřazenost jñāna-yajñy)' },
+      { slug: 'kapitola-04/05-verse-34-42', sectionTitle: 'V. Verše 4.34–4.42 (Učitel, oheň poznání a konec pochybností)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

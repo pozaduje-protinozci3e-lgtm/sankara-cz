@@ -80,8 +80,15 @@ export default defineConfig({
             },
             {
               label: '4. Kapitola: Jñānakarmasaṃnyāsayoga',
-              collapsed: true,
-              items: [{ label: 'Úvod a přehled (42 veršů)', slug: 'kapitola-04' }],
+              collapsed: false,
+              items: [
+                { label: 'Úvod a přehled (42 veršů)', slug: 'kapitola-04' },
+                { label: 'Verše 4.1–4.10', slug: 'kapitola-04/01-verse-01-10' },
+                { label: 'Verše 4.11–4.18', slug: 'kapitola-04/02-verse-11-18' },
+                { label: 'Verše 4.19–4.24', slug: 'kapitola-04/03-verse-19-24' },
+                { label: 'Verše 4.25–4.33', slug: 'kapitola-04/04-verse-25-33' },
+                { label: 'Verše 4.34–4.42', slug: 'kapitola-04/05-verse-34-42' },
+              ],
             },
             {
               label: '5. Kapitola: Karmasaṃnyāsayoga',
