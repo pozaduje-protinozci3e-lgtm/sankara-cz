@@ -975,6 +975,113 @@ const CHAPTERS = [
       { slug: 'upanisady/brihadaranyaka/adhyaya-06/06-brahmana-5', sectionTitle: '6.5 Brāhmaṇa: Závěrečný Vaṃśa a kolofon celé Upanišady (6.5.1–6.5.4)' },
     ],
   },
+  {
+    id: 'upadesasahasri-01',
+    pdf: 'upadesasahasri-01-gadya.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 1. svazek (Gadyabandha)',
+    title: 'उपदेशसाहस्री · गद्यबन्धः — 1. svazek: Prozaická část (Gadyabandha)',
+    subtitle: 'Kompletní studijní edice prozaické části Upadeśasāhasrī (3 kapitoly · §§ 1–116) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Upadeśasāhasrī · 1. svazek: Gadyabandha (§§ 1–116) — sankara.cz',
+    intro:
+      'První svazek Upadeśasāhasrī („Tisíce poučení“) přináší kompletní prozaickou část (Gadyabandha, 3 kapitoly, 116 odstavců): 1. kapitolu o metodice učitele a kvalifikaci žáka (Śiṣyānuśāsana-vidhi, 1.1–1.44), 2. kapitolu jako živý rozhovor učitele a žáka o příčině saṃsāry a čistém Vědomí Avagati (Avagati-prakaraṇa, 2.45–2.111) a 3. kapitolu o kontemplaci rozlišování (Parisaṅkhyāna-prakaraṇa, 3.112–3.116).',
+    parts: [
+      { slug: 'upadesasahasri/gadya/01-kapitola-1a-par-01-22', sectionTitle: '1. kapitola I: Metodika učitele a smysl písma (Gadya 1.1–1.22)' },
+      { slug: 'upadesasahasri/gadya/02-kapitola-1b-par-23-44', sectionTitle: '1. kapitola II: Kvalifikace žáka a praxe (Gadya 1.23–1.44)' },
+      { slug: 'upadesasahasri/gadya/03-kapitola-2a-par-45-66', sectionTitle: '2. kapitola I: Dialog učitele a žáka o saṃsáře (Gadya 2.45–2.66)' },
+      { slug: 'upadesasahasri/gadya/04-kapitola-2b-par-67-88', sectionTitle: '2. kapitola II: Rozlišení Svědka a Avagati (Gadya 2.67–2.88)' },
+      { slug: 'upadesasahasri/gadya/05-kapitola-2c-par-89-111', sectionTitle: '2. kapitola III: Vyvrácení přenosu a rozpuštění omylu (Gadya 2.89–2.111)' },
+      { slug: 'upadesasahasri/gadya/06-kapitola-3-par-112-116', sectionTitle: '3. kapitola: Parisaṅkhyāna — Meditace rozlišování (Gadya 3.112–3.116)' },
+    ],
+  },
+  {
+    id: 'upadesasahasri-02',
+    pdf: 'upadesasahasri-02-padya-01-13.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 2. svazek (Padyabandha I)',
+    title: 'उपदेशसाहस्री · पद्यबन्धः (१–१३) — 2. svazek: Kapitoly 1–13',
+    subtitle: 'Kompletní studijní edice 1.–13. kapitoly veršované části (147 veršů) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Upadeśasāhasrī · 2. svazek: Padyabandha (Kapitoly 1–13) — sankara.cz',
+    intro:
+      'Druhý svazek otevírá veršovanou část (Padyabandha) spisu Upadeśasāhasrī prvními třinácti kapitolami (147 veršů): úvodní Upodghātou proti kombinaci činů a poznání (jñāna-karma-samuccaya), krátkými traktáty kapitol 2–9 o odstranění falešných přívlastků a ztišení mysli i hlubokými rozpravami o podstatě Zření (Dṛśi, kap. 10), Svědka (Īkṣitṛ, kap. 11), Světla Vědomí (Prakāśa, kap. 12) a bezsmyslového Já (Acakṣuṣṭva, kap. 13).',
+    parts: [
+      { slug: 'upadesasahasri/padya-01-13/01-kapitola-01', sectionTitle: '1. kapitola: Upodghāta (Verše 1.1–1.26)' },
+      { slug: 'upadesasahasri/padya-01-13/02-kapitoly-02-06', sectionTitle: 'Kapitoly 2–6: Pratiṣedha, Īśvara, Pratyaya, Bhrānti, Viśeṣaṇāpoha (2.1–6.6)' },
+      { slug: 'upadesasahasri/padya-01-13/03-kapitoly-07-09', sectionTitle: 'Kapitoly 7–9: Buddhyārūḍha, Mativilāpana, Sūkṣmatā-vyāpitva (7.1–9.9)' },
+      { slug: 'upadesasahasri/padya-01-13/04-kapitoly-10-11', sectionTitle: 'Kapitoly 10–11: Dṛśi-svarūpa a Īkṣitṛtva (10.1–11.16)' },
+      { slug: 'upadesasahasri/padya-01-13/05-kapitola-12', sectionTitle: '12. kapitola: Prakāśa — Světlo Vědomí (Verše 12.1–12.19)' },
+      { slug: 'upadesasahasri/padya-01-13/06-kapitola-13', sectionTitle: '13. kapitola: Acakṣuṣṭva — Bez očí (Verše 13.1–13.27)' },
+    ],
+  },
+  {
+    id: 'upadesasahasri-03',
+    pdf: 'upadesasahasri-03-padya-14-15.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 3. svazek (Padyabandha II)',
+    title: 'उपदेशसाहस्री · पद्यबन्धः (१४–१५) — 3. svazek: Kapitoly 14–15',
+    subtitle: 'Kompletní studijní edice 14. kapitoly (Svapna-smṛti) a 15. kapitoly (Nānyad-anyat) — 104 veršů ve FORMÁTU 4',
+    footerLeft: 'Upadeśasāhasrī · 3. svazek: Padyabandha (Kapitoly 14–15) — sankara.cz',
+    intro:
+      'Třetí svazek Upadeśasāhasrī přináší dvě rozsáhlé epistemologické kapitoly (104 veršů): 14. kapitolu Svapna-smṛti (50 veršů) dokazující neproměnnost věčného Svědka rozborem snu a paměti, a 15. kapitolu Nānyad-anyat (54 veršů) o ontologické neměnnosti vlastní podstaty (svabhāva) a sebezářivosti Ātmanu.',
+    parts: [
+      { slug: 'upadesasahasri/padya-14-15/01-kapitola-14a-01-25', sectionTitle: '14. kapitola I: Svapna-smṛti (Verše 14.1–14.25)' },
+      { slug: 'upadesasahasri/padya-14-15/02-kapitola-14b-26-50', sectionTitle: '14. kapitola II: Svapna-smṛti (Verše 14.26–14.50)' },
+      { slug: 'upadesasahasri/padya-14-15/03-kapitola-15a-01-27', sectionTitle: '15. kapitola I: Nānyad-anyat (Verše 15.1–15.27)' },
+      { slug: 'upadesasahasri/padya-14-15/04-kapitola-15b-28-54', sectionTitle: '15. kapitola II: Nānyad-anyat (Verše 15.28–15.54)' },
+    ],
+  },
+  {
+    id: 'upadesasahasri-04',
+    pdf: 'upadesasahasri-04-padya-16-17.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 4. svazek (Padyabandha III)',
+    title: 'उपदेशसाहस्री · पद्यबन्धः (१६–१७) — 4. svazek: Kapitoly 16–17',
+    subtitle: 'Kompletní studijní edice 16. kapitoly (Pārthiva) a 17. kapitoly (Samyag-mati) — 162 veršů ve FORMÁTU 4',
+    footerLeft: 'Upadeśasāhasrī · 4. svazek: Padyabandha (Kapitoly 16–17) — sankara.cz',
+    intro:
+      'Čtvrtý svazek Upadeśasāhasrī sdružuje 16. kapitolu Pārthiva (74 veršů) o složené povaze těla a pěti živlů včetně polemiky se školami sāṅkhya, vaiśeṣika a vijñāna-vāda, a 17. kapitolu Samyag-mati (88 veršů) o mechanismu pravého poznání (samyag-jñāna), třech stavech vědomí a rozpuštění klamu avidyi.',
+    parts: [
+      { slug: 'upadesasahasri/padya-16-17/01-kapitola-16a-01-25', sectionTitle: '16. kapitola I: Pārthiva (Verše 16.1–16.25)' },
+      { slug: 'upadesasahasri/padya-16-17/02-kapitola-16b-26-50', sectionTitle: '16. kapitola II: Pārthiva (Verše 16.26–16.50)' },
+      { slug: 'upadesasahasri/padya-16-17/03-kapitola-16c-51-74', sectionTitle: '16. kapitola III: Pārthiva (Verše 16.51–16.74)' },
+      { slug: 'upadesasahasri/padya-16-17/04-kapitola-17a-01-30', sectionTitle: '17. kapitola I: Samyag-mati (Verše 17.1–17.30)' },
+      { slug: 'upadesasahasri/padya-16-17/05-kapitola-17b-31-60', sectionTitle: '17. kapitola II: Samyag-mati (Verše 17.31–17.60)' },
+      { slug: 'upadesasahasri/padya-16-17/06-kapitola-17c-61-89', sectionTitle: '17. kapitola III: Samyag-mati (Verše 17.61–17.88)' },
+    ],
+  },
+  {
+    id: 'upadesasahasri-05',
+    pdf: 'upadesasahasri-05-padya-18a.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 5. svazek (Padyabandha IV)',
+    title: 'उपदेशसाहस्री · तत्त्वमसिप्रकरणम् (१८.१–११६) — 5. svazek: Kapitola 18 I',
+    subtitle: 'První polovina proslulé 18. kapitoly Tat tvam asi (verše 18.1–18.116) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Upadeśasāhasrī · 5. svazek: Kapitola 18 I (18.1–18.116) — sankara.cz',
+    intro:
+      'Pátý svazek přináší první polovinu monumentální 18. kapitoly (Tat tvam asi-prakaraṇa, verše 18.1–18.116): vyvrácení závislosti poznání na příkazu (niyoga / prasaṅkhyāna), slavnou Šankarovu teorii odrazu Vědomí v intelektu (ābhāsa-vāda — tvář v zrcadle), analýzu slova „já“ (ahaṃ-śabda) a metodu anvaya-vyatireka.',
+    parts: [
+      { slug: 'upadesasahasri/padya-18a/01-verse-001-020', sectionTitle: '18. kapitola · Verše 18.1–18.20 (Niyoga a nezávislost mokṣy)' },
+      { slug: 'upadesasahasri/padya-18a/02-verse-021-040', sectionTitle: '18. kapitola · Verše 18.21–18.40 (Teorie odrazu — ābhāsa-vāda)' },
+      { slug: 'upadesasahasri/padya-18a/03-verse-041-060', sectionTitle: '18. kapitola · Verše 18.41–18.60 (Buddhi-vṛtti a prasaṅkhyāna)' },
+      { slug: 'upadesasahasri/padya-18a/04-verse-061-080', sectionTitle: '18. kapitola · Verše 18.61–18.80 (Slovo „já“ a intelekt)' },
+      { slug: 'upadesasahasri/padya-18a/05-verse-081-098', sectionTitle: '18. kapitola · Verše 18.81–18.98 (Metoda anvaya-vyatireka)' },
+      { slug: 'upadesasahasri/padya-18a/06-verse-099-116', sectionTitle: '18. kapitola · Verše 18.99–18.116 (Śabda-pramāṇa a desátý muž)' },
+    ],
+  },
+  {
+    id: 'upadesasahasri-06',
+    pdf: 'upadesasahasri-06-padya-18b-19.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 6. svazek (Padyabandha V)',
+    title: 'उपदेशसाहस्री · तत्त्वमसि (१८.११७–२२९) व ज्वरनाश (१९) — 6. svazek',
+    subtitle: 'Dokončení 18. kapitoly Tat tvam asi (18.117–18.229) a závěrečná 19. kapitola Jvara-nāśa (19.1–19.28) ve FORMÁTU 4',
+    footerLeft: 'Upadeśasāhasrī · 6. svazek: Kapitola 18 II a 19 — sankara.cz',
+    intro:
+      'Šestý a závěrečný svazek Upadeśasāhasrī dovršuje 18. kapitolu (Tat tvam asi, verše 18.117–18.229) rozborem sāmānādhikaraṇyi, modrého lotosu (nīlotpala), podobenství o desátém muži i bezprostřední jistoty Ahaṃ brahmāsmi, a uzavírá celý spis poetickou 19. kapitolou Jvara-nāśa (28 veršů) — laskavým rozhovorem Já s vlastní myslí, v němž mizí horečka saṃsāry.',
+    parts: [
+      { slug: 'upadesasahasri/padya-18b-19/01-verse-117-136', sectionTitle: '18. kapitola · Verše 18.117–18.136 (Přímý vhled z Tat tvam asi)' },
+      { slug: 'upadesasahasri/padya-18b-19/02-verse-137-156', sectionTitle: '18. kapitola · Verše 18.137–18.156 (Polemika s mīmāṃsou a nyāyou)' },
+      { slug: 'upadesasahasri/padya-18b-19/03-verse-157-176', sectionTitle: '18. kapitola · Verše 18.157–18.176 (Sāmānādhikaraṇya a nīlotpala)' },
+      { slug: 'upadesasahasri/padya-18b-19/04-verse-177-196', sectionTitle: '18. kapitola · Verše 18.177–18.196 (Desátý muž a konec utrpení)' },
+      { slug: 'upadesasahasri/padya-18b-19/05-verse-197-214', sectionTitle: '18. kapitola · Verše 18.197–18.211 (Bezprostřední Ahaṃ brahmāsmi)' },
+      { slug: 'upadesasahasri/padya-18b-19/06-verse-215-232', sectionTitle: '18. kapitola · Verše 18.212–18.229 (Závěrečná syntéza 18. kapitoly)' },
+      { slug: 'upadesasahasri/padya-18b-19/07-kapitola-19', sectionTitle: '19. kapitola: Jvara-nāśa — Dialog Já a mysli (Verše 19.1–19.28)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

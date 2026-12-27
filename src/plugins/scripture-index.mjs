@@ -229,6 +229,45 @@ export function buildAparoksanubhutiIndex() {
 }
 
 /**
+ * 3e. Upadeśasāhasrī — Padyabandha (674 veršů: ch.v)
+ */
+export function buildUpadesasahasriIndex() {
+  const store = createStore('upadesasahasri', 'Upadeśasāhasrī', 2);
+  const usRoot = path.join(DOCS_ROOT, 'upadesasahasri');
+  if (!fs.existsSync(usRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(usRoot).sort()) {
+    if (filePath.includes(`${path.sep}gadya${path.sep}`)) continue;
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:Upadeśasāhasrī|Upadéšasáhasrí|Upadesasahasri)\s+(\d+)\.(\d+)\b/.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}.${Number(vm[2])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
+ * 3f. Upadeśasāhasrī — Gadyabandha (116 odstavců: ch.par)
+ */
+export function buildUpadesasahasriGadyaIndex() {
+  const store = createStore('upadesasahasriGadya', 'Upadeśasāhasrī Gadya', 2);
+  const gadyaRoot = path.join(DOCS_ROOT, 'upadesasahasri', 'gadya');
+  if (!fs.existsSync(gadyaRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(gadyaRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const gm = /^(?:Upadeśasāhasrī|Upadéšasáhasrí|Upadesasahasri)\s+Gadya\s+(\d+)\.(\d+)\b/.exec(cleanHeading);
+      if (gm) {
+        store.add(`${Number(gm[1])}.${Number(gm[2])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -347,6 +386,8 @@ export function getScriptureRegistry() {
       tattvabodha: buildTattvabodhaIndex(),
       vivekacudamani: buildVivekacudamaniIndex(),
       aparoksanubhuti: buildAparoksanubhutiIndex(),
+      upadesasahasri: buildUpadesasahasriIndex(),
+      upadesasahasriGadya: buildUpadesasahasriGadyaIndex(),
       ...upanishads,
     };
   }
