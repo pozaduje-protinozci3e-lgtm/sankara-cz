@@ -393,6 +393,30 @@ const CHAPTERS = [
       { slug: 'brahmasutra/adhyaya-02/11-pada-4-sutry-14-22', sectionTitle: '4. Páda · Oddíl XI: Božstva smyslů, trivṛtkaraṇa a závěr 2. Adhyāyi (Sútry 2.4.14–2.4.22)' },
     ],
   },
+  {
+    id: 'brahmasutra-adhyaya-03',
+    pdf: 'brahmasutra-adhyaya-03.pdf',
+    eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · 3. Adhyāya',
+    title: 'तृतीयोऽध्यायः · साधनाध्यायः — 3. Adhyāya: Sādhana-adhyāya',
+    subtitle: 'Kompletní studijní edice celé 3. Adhyāyi Brahmasúter (všechny 4 pády · 186 súter v čtyřbodovém formátu)',
+    footerLeft: 'Brahmasútra — 3. Adhyāya (Sādhana-adhyāya) — sankara.cz',
+    intro:
+      'Třetí kniha Brahmasúter (Sādhana-adhyāya) ve 186 sútrách rozdělených do čtyř pádů vykládá cestu a prostředky vedoucí k přímému poznání nedvojného Brahman: pěstuje odpoutanost skrze analýzu koloběhu saṃsāry a pañcāgnividyi (1. páda), osvětluje povahu snu (māyāmātra), hlubokého spánku, bezpřívlastkového nirguṇa Brahman (neti neti) i úlohu Īśvary jako dárce plodů činů (2. páda), sjednocuje meditační nauky (vidyā) napříč Upanišadami a vyvrací materialismus (3. páda) a v 4. pádě prokazuje nezávislost osvobozujícího poznání na obřadech (Puruṣārtha), hodnotu vnitřní kázně (śama-dama), stupně pāṇḍitya–bālya–mauna i nedělitelnost konečného osvobození.',
+    parts: [
+      { slug: 'brahmasutra/adhyaya-03/01-pada-1-sutry-01-11', sectionTitle: '1. Páda · Oddíl I: Pañcāgnividyā a zbytek karmy anuśaya (Sútry 3.1.1–3.1.11)' },
+      { slug: 'brahmasutra/adhyaya-03/02-pada-1-sutry-12-27', sectionTitle: '1. Páda · Oddíl II: Aniṣṭādikārin, sestup duše a nový zrod (Sútry 3.1.12–3.1.27)' },
+      { slug: 'brahmasutra/adhyaya-03/03-pada-2-sutry-01-10', sectionTitle: '2. Páda · Oddíl III: Sen (māyāmātra), hluboký spánek a mdloba (Sútry 3.2.1–3.2.10)' },
+      { slug: 'brahmasutra/adhyaya-03/04-pada-2-sutry-11-26', sectionTitle: '2. Páda · Oddíl IV: Ubhayaliṅgādhikaraṇa a výklad neti neti (Sútry 3.2.11–3.2.26)' },
+      { slug: 'brahmasutra/adhyaya-03/05-pada-2-sutry-27-41', sectionTitle: '2. Páda · Oddíl V: Beztvarost Brahman a Īśvara jako dárce plodů (Sútry 3.2.27–3.2.41)' },
+      { slug: 'brahmasutra/adhyaya-03/06-pada-3-sutry-01-17', sectionTitle: '3. Páda · Oddíl VI: Jednota meditací a syntéza atributů (Sútry 3.3.1–3.3.17)' },
+      { slug: 'brahmasutra/adhyaya-03/07-pada-3-sutry-18-33', sectionTitle: '3. Páda · Oddíl VII: Sāmparāya, Yāvadadhikāra a Akṣaradhi (Sútry 3.3.18–3.3.33)' },
+      { slug: 'brahmasutra/adhyaya-03/08-pada-3-sutry-34-52', sectionTitle: '3. Páda · Oddíl VIII: Antaratva, Vyatihāra, Kāmādi a Liṅgabhūyastva (Sútry 3.3.34–3.3.52)' },
+      { slug: 'brahmasutra/adhyaya-03/09-pada-3-sutry-53-66', sectionTitle: '3. Páda · Oddíl IX: Vyvrácení čárvákovského materialismu a svoboda volby meditací (Sútry 3.3.53–3.3.66)' },
+      { slug: 'brahmasutra/adhyaya-03/10-pada-4-sutry-01-20', sectionTitle: '4. Páda · Oddíl X: Puruṣārthādhikaraṇa a védské oprávnění saṃnyāsy (Sútry 3.4.1–3.4.20)' },
+      { slug: 'brahmasutra/adhyaya-03/11-pada-4-sutry-21-39', sectionTitle: '4. Páda · Oddíl XI: Pomocná role činů, vnitřní kázeň śama-dama a Vidhura (Sútry 3.4.21–3.4.39)' },
+      { slug: 'brahmasutra/adhyaya-03/12-pada-4-sutry-40-52', sectionTitle: '4. Páda · Oddíl XII: Pāṇḍitya–bālya–mauna, Aihika a závěr 3. Adhyāyi (Sútry 3.4.40–3.4.52)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
