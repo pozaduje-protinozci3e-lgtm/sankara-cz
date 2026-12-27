@@ -140,6 +140,29 @@
 
           <article class="book-card">
             <div class="book-top">
+              <a class="cover-link" href="/brahmasutra/">
+                <img src="/images/brahmasutra-cover.jpg" alt="Brahmasútra – komentář Ádi Šankaráčárji" />
+              </a>
+              <div class="book-info">
+                <span class="book-badge book-badge-green">Kompletní · 4 Adhyāyi · 555 súter</span>
+                <h3>
+                  <a class="book-title" href="/brahmasutra/">
+                    Brahmasútra – komentář Ádi Šankaráčárji
+                  </a>
+                </h3>
+                <p class="book-sub">
+                  Úvodní <em>Adhyāsa-bhāṣya</em> a všech <strong>555 súter ve 4 knihách</strong> (<em>Adhyāya</em>) kompletně online i v <strong>5 knižních PDF</strong>.
+                </p>
+                <div class="book-actions">
+                  <a class="btn-primary btn-sm" href="/brahmasutra/">Studovat online →</a>
+                  <a class="btn-secondary btn-sm" href="/pdf-soubory/">Kompletní PDF ke stažení</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div class="book-top">
               <a class="cover-link" href="/atmabodha/">
                 <img src="/images/atmabodha-cover.svg" alt="Átmabódha – Probuzení k Já" />
               </a>
@@ -159,10 +182,23 @@
                 </div>
               </div>
             </div>
+          </article>
 
-            <div class="upcoming-inline">
-              <span class="upcoming-label">Připravujeme dále:</span>
-              <span>Hlavní <strong>Upanišady</strong> s komentáři Ádi Šankaráčárji (<em>Īśa</em>, <em>Kena</em>, <em>Kaṭha</em>, <em>Māṇḍūkya</em>…) a vybrané <em>prakaraṇa-granthy</em> (<strong>Bhagavadgítá</strong> i <strong>Brahmasútra</strong> jsou již kompletní).</span>
+          <article class="book-card book-card-upcoming">
+            <div class="book-info">
+              <span class="book-badge">Připravujeme dále</span>
+              <h3>
+                <a class="book-title" href="/upanisady/">
+                  Deset hlavních Upanišad a další texty
+                </a>
+              </h3>
+              <p class="book-sub">
+                Zjevený pilíř <em>Prasthānatrayi</em> (<em>Īśa</em>, <em>Kena</em>, <em>Kaṭha</em>, <em>Praśna</em>, <em>Muṇḍaka</em>, <em>Māṇḍūkya</em>, <em>Taittirīya</em>, <em>Aitareya</em>, <em>Chāndogya</em> a <em>Bṛhadāraṇyaka</em>) s komentáři Ádi Šankaráčárji a vybrané <em>prakaraṇa-granthy</em> (<em>Tattvabodha</em>, <em>Vivekacūḍāmaṇi</em>).
+              </p>
+              <div class="book-actions">
+                <a class="btn-secondary btn-sm" href="/upanisady/">Přehled Upanišad →</a>
+                <a class="btn-secondary btn-sm" href="/prakarana-granthas/">Prakarana granthas →</a>
+              </div>
             </div>
           </article>
         </div>
@@ -925,23 +961,21 @@
     text-align: center;
   }
 
-  .upcoming-inline {
-    border-top: 1px dashed var(--border);
-    padding-top: 12px;
-    font-size: 0.85rem;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  .book-card-upcoming {
+    background: var(--paper-warm);
+    border-style: dashed;
+    box-shadow: none;
+    justify-content: center;
   }
 
-  .upcoming-label {
-    font-family: var(--font-ui);
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
+  .book-card-upcoming .book-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .book-card-upcoming .book-actions .btn-sm {
+    min-width: auto;
   }
 
   /* Unified FORMÁT 4 light frame */
