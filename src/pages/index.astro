@@ -37,9 +37,38 @@
     </header>
 
     <main class="container">
+      <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
+        <div class="search-header">
+          <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 326 stran</span>
+        </div>
+        <form class="search-form" id="site-search-form" role="search">
+          <input
+            id="site-search-input"
+            type="search"
+            name="q"
+            autocomplete="off"
+            placeholder="Zadejte hledaný pojem, mantru nebo číslo verše (např. Tat tvam asi, adhyāsa, 2.47)..."
+            aria-label="Hledat v textech knihovny"
+          />
+          <button type="submit">Hledat</button>
+        </form>
+        <div class="search-chips" aria-label="Rychlé příklady vyhledávání">
+          <span class="chips-label">Vyzkoušejte:</span>
+          <button type="button" class="search-chip" data-query="Tat tvam asi">Tat tvam asi</button>
+          <button type="button" class="search-chip" data-query="Ahaṃ brahmāsmi">Ahaṃ brahmāsmi</button>
+          <button type="button" class="search-chip" data-query="neti neti">neti neti</button>
+          <button type="button" class="search-chip" data-query="sthitaprajña">sthitaprajña</button>
+          <button type="button" class="search-chip" data-query="adhyāsa">adhyāsa</button>
+          <button type="button" class="search-chip" data-query="jīvanmukti">jīvanmukti</button>
+        </div>
+        <div id="search-status" class="search-status" aria-live="polite"></div>
+        <ul id="search-results" class="search-results" hidden></ul>
+      </section>
+
       <section class="hero">
         <div class="hero-text">
-          <p class="eyebrow">Šrímad Bhagavadgítá &amp; tradice advaita-védánty</p>
+          <p class="eyebrow">Kompletní Prasthānatrayī &amp; tradice advaita-védánty</p>
           <h1>Esence advaita-védánty — Ádi Šankaráčárja</h1>
 
           <div class="mula-box">
@@ -61,16 +90,14 @@
             Věnováno všem upřímným hledajícím Pravdy (<em>mumukṣu</em>), kteří touží po přímém poznání svého pravého Já (<em>Ātman</em>), a s hlubokou úctou k linii učitelů (<em>guru-paramparā</em>) v čele s Ádi Šankaráčárjou.
           </p>
 
-          <div class="prasthana-block">
-            <p class="prasthana-title">Základní pilíře textů védánty (Prasthānatraya)</p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="/bhagavadgita/">Bhagavadgítá</a>
-              <a class="btn-secondary" href="/brahmasutra/">Brahmasútra</a>
-              <a class="btn-secondary" href="/upanisady/">Upanišady</a>
-            </div>
-            <div class="hero-actions-sub">
-              <a class="btn-prakarana" href="/prakarana-granthas/">Prakarana granthas – další pomocné texty</a>
-            </div>
+          <div class="hero-stats" aria-label="Rozsah knihovny sankara.cz">
+            <span><strong>18</strong> kapitol Gíty</span>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <span><strong>555</strong> súter Brahmasútry</span>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <span><strong>10</strong> hlavních Upanišad</span>
+            <span class="stat-dot" aria-hidden="true">·</span>
+            <span><strong>46</strong> knižních PDF</span>
           </div>
         </div>
 
@@ -85,24 +112,34 @@
         </div>
       </section>
 
-      <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
-        <div class="search-header">
-          <label for="site-search-input" class="search-label">Plnotextové vyhledávání v knihovně</label>
-          <span class="search-hint">Hledejte česky, v IAST i v dévanágarí (např. <em>karma</em>, <em>sthitaprajña</em>, <em>upodghāta</em>, <em>2.47</em>)</span>
+      <section class="study-path" aria-label="Doporučený postup studia">
+        <div class="study-path-head">
+          <span class="study-path-eyebrow">Kudy začít se studiem?</span>
+          <a class="study-path-link" href="/knihovna/">Zobrazit strom celé knihovny →</a>
         </div>
-        <form class="search-form" id="site-search-form" role="search">
-          <input
-            id="site-search-input"
-            type="search"
-            name="q"
-            autocomplete="off"
-            placeholder="Zadejte hledaný výraz nebo číslo verše..."
-            aria-label="Hledat v textech knihovny"
-          />
-          <button type="submit">Hledat</button>
-        </form>
-        <div id="search-status" class="search-status" aria-live="polite"></div>
-        <ul id="search-results" class="search-results" hidden></ul>
+        <ol class="study-steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Vstup a základy</strong>
+              <p>Začněte krátkým úvodem <a href="/advaita-vedanta/">Co je advaita-védánta</a> a 68 verši <a href="/atmabodha/">Átmabódhy</a>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Živá praxe a etika</strong>
+              <p>Pokračujte <a href="/bhagavadgita/">Bhagavadgítou</a> s kompletním Šankarovým komentářem.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Hluboké studium pramenů</strong>
+              <p>Pronikněte do <a href="/upanisady/">10 hlavních Upanišad</a> a systematické <a href="/brahmasutra/">Brahmasútry</a>.</p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section class="library" id="knihovna">
@@ -219,7 +256,7 @@
         </div>
 
         <p class="format4-lead">
-          Každý verš i každá sútra napříč celou studijní knihovnou na <strong>www.sankara.cz</strong> (v <em>Bhagavadgítě</em>, <em>Brahmasútrách</em>, <em>Átmabódze</em> i připravovaných <em>Upanišadách</em> — online i ve všech PDF edicích) jsou zpracovány v jednotné čtyřvrstvé struktuře <strong>FORMÁT 4</strong>. Ta vede čtenáře krok za krokem od autentického sanskrtského pramene až k jasnému pochopení jeho smyslu v kontextu advaita-védánty, a to i bez předchozí znalosti sanskrtu:
+          Každý verš i každá sútra napříč celou studijní knihovnou na <strong>www.sankara.cz</strong> (v <em>Bhagavadgítě</em>, <em>Brahmasútrách</em>, <em>Átmabódze</em> i všech deseti hlavních <em>Upanišadách</em> — online i ve všech PDF edicích) jsou zpracovány v jednotné čtyřvrstvé struktuře <strong>FORMÁT 4</strong>. Ta vede čtenáře krok za krokem od autentického sanskrtského pramene až k jasnému pochopení jeho smyslu v kontextu advaita-védánty, a to i bez předchozí znalosti sanskrtu:
         </p>
 
         <ol class="format4-list">
@@ -285,6 +322,7 @@
       <div class="footer-inner">
         <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
         <nav class="footer-links" aria-label="Odkazy v patičce">
+          <a href="/knihovna/">Knihovna</a>
           <a href="/pdf-soubory/">PDF soubory</a>
           <a href="/o-projektu/">O projektu</a>
           <a href="/sdilejte/">Sdílejte</a>
@@ -386,6 +424,16 @@
             runSearch('');
           }
         });
+
+        document.querySelectorAll('.search-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const q = chip.getAttribute('data-query') || '';
+            input.value = q;
+            input.focus();
+            clearTimeout(debounceTimer);
+            runSearch(q);
+          });
+        });
       })();
     </script>
   </body>
@@ -483,20 +531,20 @@
   .container {
     max-width: 1160px;
     margin: 0 auto;
-    padding: 36px 32px 68px;
+    padding: 24px 32px 68px;
   }
 
   .hero {
     display: grid;
-    grid-template-columns: 1.4fr 0.6fr;
-    gap: 40px;
+    grid-template-columns: 1.45fr 0.55fr;
+    gap: 36px;
     align-items: center;
     background: var(--paper);
     border: 1px solid var(--border);
     border-top: 3px solid var(--heading);
     border-radius: 8px;
-    padding: 36px 40px;
-    margin-bottom: 28px;
+    padding: 28px 36px;
+    margin-bottom: 24px;
     box-shadow: 0 8px 28px rgba(74, 37, 17, 0.06);
   }
 
@@ -561,50 +609,130 @@
     color: var(--muted);
     line-height: 1.65;
     font-size: 0.93rem;
-    margin: 0 0 22px;
+    margin: 0 0 16px;
   }
 
-  .prasthana-block {
-    margin-top: 2px;
-  }
-
-  .prasthana-title {
-    font-family: var(--font-ui);
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--title);
-    margin: 0 0 10px;
-  }
-
-  .hero-actions {
+  .hero-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 6px 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--muted);
   }
 
-  .hero-actions-sub {
-    margin-top: 10px;
+  .hero-stats strong {
+    color: var(--title);
+    font-weight: 700;
   }
 
-  .btn-prakarana {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 5px;
+  .stat-dot {
+    color: #c2a07a;
+  }
+
+  /* Doporučený postup studia pro nové studenty */
+  .study-path {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px 20px;
+    margin-bottom: 34px;
+  }
+
+  .study-path-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+
+  .study-path-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--heading);
+  }
+
+  .study-path-link {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .study-path-link:hover {
+    text-decoration: underline;
+  }
+
+  .study-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .study-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .step-num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
     background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
     border: 1px solid #c9ab80;
-    color: #4a2511;
-    text-decoration: none;
+    color: var(--title);
     font-family: var(--font-ui);
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
   }
 
-  .btn-prakarana:hover {
-    background: linear-gradient(135deg, #ebd9bc 0%, #dec39a 100%);
-    border-color: #8b4513;
-    color: #361a0a;
+  .study-steps strong {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    color: var(--title);
+    margin-bottom: 3px;
+  }
+
+  .study-steps p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .study-steps a {
+    color: var(--heading);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(124, 63, 29, 0.4);
+    text-underline-offset: 2px;
+  }
+
+  .study-steps a:hover {
+    color: var(--title);
+    text-decoration-color: var(--title);
   }
 
   .btn-primary {
@@ -671,9 +799,9 @@
   }
 
   .portrait-frame {
-    max-width: 290px;
+    max-width: 245px;
     margin: 0 auto;
-    padding: 8px;
+    padding: 7px;
     border-radius: 50%;
     background: var(--paper-warm);
     border: 1px solid var(--border);
@@ -688,14 +816,49 @@
     display: block;
   }
 
-  /* Live Pagefind search */
+  /* Live Pagefind search — nahoře pod záhlavím */
   .search-panel {
     background: var(--paper);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 20px 24px;
-    margin-bottom: 36px;
+    padding: 16px 22px 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(74, 37, 17, 0.04);
     scroll-margin-top: 84px;
+  }
+
+  .search-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-family: var(--font-ui);
+  }
+
+  .chips-label {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+
+  .search-chip {
+    border: 1px solid var(--border-soft);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .search-chip:hover {
+    background: #efe2cb;
+    border-color: var(--accent);
+    color: var(--heading);
   }
 
   .search-header {
@@ -1233,6 +1396,9 @@
       max-width: 210px;
     }
     .books-grid {
+      grid-template-columns: 1fr;
+    }
+    .study-steps {
       grid-template-columns: 1fr;
     }
     .format4-list {
