@@ -1,0 +1,973 @@
+---
+const upanishads = [
+  { name: 'Īśa', href: '/upanisady/isavasya/' },
+  { name: 'Kena', href: '/upanisady/kena/' },
+  { name: 'Kaṭha', href: '/upanisady/katha/' },
+  { name: 'Praśna', href: '/upanisady/prasna/' },
+  { name: 'Muṇḍaka', href: '/upanisady/mundaka/' },
+  { name: 'Māṇḍūkya', href: '/upanisady/mandukya/' },
+  { name: 'Taittirīya', href: '/upanisady/taittiriya/' },
+  { name: 'Aitareya', href: '/upanisady/aitareya/' },
+  { name: 'Chāndogya', href: '/upanisady/chandogya/' },
+  { name: 'Bṛhadāraṇyaka', href: '/upanisady/brihadaranyaka/' },
+];
+
+const prakaranaBooks = [
+  {
+    title: 'Átmabódha',
+    subtitle: 'Probuzení k Já',
+    cover: '/images/atmabodha-cover.svg',
+    href: '/atmabodha/',
+    status: 'Kompletní · 68 veršů + PDF',
+    ready: true,
+    desc: 'Klenot úvodních spisů Ádi Šankaráčárji o rozpuštění nevědomosti a poznání Já s rozborem složenin (samāsa).',
+  },
+  {
+    title: 'Tattvabódha',
+    subtitle: 'Poznání pravdy',
+    cover: '/images/tattvabodha-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Přehledný katechismus základních pojmů advaita-védánty: čtyři předpoklady studia, tři těla a pět obalů.',
+  },
+  {
+    title: 'Dṛg-dṛśya-viveka',
+    subtitle: 'Pozorovatel a pozorované',
+    cover: '/images/drg-drsya-viveka-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Pronikavé rozlišení mezi neměnným Svědkem (Sākṣin) a vším, co se jeví jako předmět vnímání (dṛśya).',
+  },
+  {
+    title: 'Vivekačúdámani',
+    subtitle: 'Klenot rozlišování',
+    cover: '/images/vivekacudamani-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Rozsáhlý veršovaný dialog učitele a žáka o cestě rozlišování (viveka) až k osvobození zaživa (jīvanmukti).',
+  },
+  {
+    title: 'Upadéšasáhasrí',
+    subtitle: 'Tisíc poučení',
+    cover: '/images/upadesasahasri-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Autentický samostatný spis Ádi Šankaráčárji v próze i verších určený pro přímé vyučování nedvojnosti.',
+  },
+];
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Knihovna — Prasthānatrayī a Prakaraṇa-grantha | sankara.cz</title>
+    <meta
+      name="description"
+      content="Stromový přehled studijní knihovny sankara.cz — tři základní pilíře védánty (Prasthānatrayī: Bhagavadgítá, Upanišady, Brahmasútra) a pomocné texty (Prakaraṇa-grantha) Ádi Šankaráčárji."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+  </head>
+  <body class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-wrap" href="/">
+          <span class="brand">Ádi Šankaráčárja</span>
+          <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
+        </a>
+        <nav class="top-links" aria-label="Hlavní navigace">
+          <a href="/knihovna/" class="active" aria-current="page">Knihovna</a>
+          <a href="/pdf-soubory/">PDF soubory</a>
+          <a href="/#vyhledavani">Vyhledávání</a>
+          <a href="/o-projektu/">O projektu</a>
+          <a href="/sdilejte/">Sdílejte</a>
+          <a href="/kontakty/">Kontakty</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Úvodní vysvětlení struktury knihovny (2 odstavce) -->
+      <section class="intro-panel" aria-labelledby="library-heading">
+        <p class="eyebrow">Studijní knihovna advaita-védánty · sankara.cz</p>
+        <h1 id="library-heading">Knihovna textů Ádi Šankaráčárji</h1>
+
+        <div class="intro-copy">
+          <p>
+            Klasická tradice <strong>Šankarovy advaita-védánty</strong> stojí na trojici základních textových pilířů zvaných <strong><em>Prasthānatrayī</em></strong> („trojí východisko“), které společně tvoří jeden nerozlučný celek: <strong>Upanišady</strong> (<em>Śruti-prasthāna</em>) představují bezprostředně zjevený pramen poznání jednoty <em>Ātmana</em> a <em>Brahman</em>, <strong>Bhagavadgítá</strong> (<em>Smṛti-prasthāna</em>) převádí tuto nejvyšší pravdu do srozumitelné podoby pro každodenní život, etiku a nesobecké jednání, a <strong>Brahmasútra</strong> (<em>Nyāya-prasthāna</em>) přináší systematickou filosofickou a logickou obhajobu celé nauky proti všem námitkám. Ádi Šankaráčárja opatřil všechny tři pilíře podrobným komentářem (<em>bhāṣya</em>), aby ukázal jejich naprostou vnitřní shodu.
+          </p>
+          <p>
+            Vedle tohoto páteřního kánonu zanechala tradice také <strong>pomocné spisy — <em>Prakaraṇa-granthas</em></strong> (tematické traktáty jako <em>Átmabódha</em>, <em>Tattvabódha</em>, <em>Dṛg-dṛśya-viveka</em>, <em>Vivekačúdámani</em> či <em>Upadéšasáhasrí</em>). Zatímco rozsáhlé komentáře k <em>Prasthānatrayi</em> vedou studenta do hlubin písma a filosofické argumentace, pomocné texty <em>Prakaraṇa-grantha</em> nabízejí přehlednou vstupní bránu, přesnou terminologii a soustředěnou oporu pro každodenní rozjímání. Právě proto je celá knihovna na <strong>sankara.cz</strong> přehledně rozčleněna do těchto dvou vzájemně se doplňujících větví — všechny dostupné texty sdílejí jednotný studijní <a href="/o-projektu/">FORMÁT 4</a>, celowebové prolinkování i knižní <a href="/pdf-soubory/">PDF edice</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- VĚTEV 1: 3 základní pilíře védánty ke studiu (Prasthānatraya) -->
+      <section class="tree-section" aria-labelledby="tree-prasthana-heading">
+        <div class="tree-root tree-root-prasthana">
+          <span class="tree-eyebrow">Hlavní kánon advaita-védánty · प्रस्थानत्रयी</span>
+          <h2 id="tree-prasthana-heading">3 základní pilíře védánty ke studiu (Prasthānatraya)</h2>
+          <p class="tree-root-sub">Kompletně zpracováno ve FORMÁTU 4 · online i ve 45 knižních PDF</p>
+        </div>
+
+        <div class="tree-stem" aria-hidden="true"></div>
+
+        <div class="tree-branches tree-branches-3">
+          <!-- 1. VLEVO: Bhagavadgítá -->
+          <div class="tree-branch">
+            <article class="pillar-card">
+              <div class="pillar-tag">Smṛti-prasthāna · 1. pilíř</div>
+              <a class="pillar-cover-wrap" href="/bhagavadgita/">
+                <img src="/images/bhagavadgita-cover.jpg" alt="Bhagavadgítá – komentář Ádi Šankaráčárji" />
+              </a>
+              <span class="status-badge status-ready">Kompletní · 18 kapitol · 700 veršů</span>
+              <h3>
+                <a href="/bhagavadgita/">Bhagavadgítá</a>
+              </h3>
+              <p class="pillar-desc">
+                Rozhovor Kršny a Ardžuny o cestě činu (<em>karma-yoga</em>), oddanosti a osvobozujícího poznání (<em>jñāna</em>) s kompletním Šankarovým komentářem včetně <em>Upodghāty</em>.
+              </p>
+              <div class="pillar-actions">
+                <a class="btn-primary btn-sm" href="/bhagavadgita/">Studovat online →</a>
+                <a class="btn-secondary btn-sm" href="/pdf-soubory/">18 PDF</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. UPROSTŘED: Upanišady -->
+          <div class="tree-branch">
+            <article class="pillar-card pillar-card-center">
+              <div class="pillar-tag">Śruti-prasthāna · 2. pilíř (zjevený pramen)</div>
+              <a class="pillar-cover-wrap" href="/upanisady/">
+                <img src="/images/upanisady-cover.svg" alt="Upanišady – Deset hlavních Upanišad (komentář Ádi Šankaráčárji)" />
+              </a>
+              <span class="status-badge status-ready">Kompletní · všech 10 Upanišad (Daśopaniṣad)</span>
+              <h3>
+                <a href="/upanisady/">Upanišady</a>
+              </h3>
+              <p class="pillar-desc">
+                Zjevené jádro Véd (<em>vedānta</em>) a pramen velkých výroků (<em>Tat tvam asi</em>, <em>Ahaṃ brahmāsmi</em>, <em>Prajñānaṃ brahma</em>) s komentáři Ádi Šankaráčárji.
+              </p>
+              <div class="upanishad-pills" aria-label="Přímé odkazy na deset hlavních Upanišad">
+                {upanishads.map((u) => (
+                  <a class="up-pill" href={u.href}>{u.name}</a>
+                ))}
+              </div>
+              <div class="pillar-actions">
+                <a class="btn-primary btn-sm" href="/upanisady/">Přehled všech 10 Upanišad →</a>
+                <a class="btn-secondary btn-sm" href="/pdf-soubory/">22 PDF</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. NAPRAVO: Brahmasútra -->
+          <div class="tree-branch">
+            <article class="pillar-card">
+              <div class="pillar-tag">Nyāya-prasthāna · 3. pilíř</div>
+              <a class="pillar-cover-wrap" href="/brahmasutra/">
+                <img src="/images/brahmasutra-cover.jpg" alt="Brahmasútra – komentář Ádi Šankaráčárji" />
+              </a>
+              <span class="status-badge status-ready">Kompletní · 4 Adhyāyi · 555 súter</span>
+              <h3>
+                <a href="/brahmasutra/">Brahmasútra</a>
+              </h3>
+              <p class="pillar-desc">
+                Systematická filosofická syntéza Bādarāyaṇy a Šankarovo mistrovské dílo počínaje <em>Adhyāsa-bhāṣyou</em> — logické sjednocení všech výroků Upanišad.
+              </p>
+              <div class="pillar-actions">
+                <a class="btn-primary btn-sm" href="/brahmasutra/">Studovat online →</a>
+                <a class="btn-secondary btn-sm" href="/pdf-soubory/">5 PDF</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vizuální předěl mezi dvěma stromy -->
+      <div class="section-divider" aria-hidden="true">
+        <span>✦</span>
+      </div>
+
+      <!-- VĚTEV 2: Pomocné texty Prakarana grantha -->
+      <section class="tree-section tree-section-prakarana" aria-labelledby="tree-prakarana-heading">
+        <div class="tree-root tree-root-prakarana">
+          <span class="tree-eyebrow">Úvodní a tematické traktáty · प्रकरणग्रन्थाः</span>
+          <h2 id="tree-prakarana-heading">
+            <a href="/prakarana-granthas/">Pomocné texty Prakarana grantha</a>
+          </h2>
+          <p class="tree-root-sub">Samostatné výkladové spisy Ádi Šankaráčárji a tradice advaita-védánty pro vstup do studia i každodenní rozjímání</p>
+        </div>
+
+        <div class="tree-stem tree-stem-prakarana" aria-hidden="true"></div>
+
+        <div class="tree-branches tree-branches-5">
+          {prakaranaBooks.map((book) => (
+            <div class="tree-branch">
+              <article class={`prakarana-card ${book.ready ? 'is-ready' : 'is-upcoming'}`}>
+                <a class="prakarana-cover-wrap" href={book.href}>
+                  <img src={book.cover} alt={`${book.title} — ${book.subtitle}`} />
+                </a>
+                <span class={`status-badge ${book.ready ? 'status-ready' : 'status-upcoming'}`}>
+                  {book.status}
+                </span>
+                <h3>
+                  <a href={book.href}>{book.title}</a>
+                </h3>
+                <p class="prakarana-sub">{book.subtitle}</p>
+                <p class="prakarana-desc">{book.desc}</p>
+                <div class="prakarana-actions">
+                  {book.ready ? (
+                    <a class="btn-primary btn-sm" href={book.href}>Studovat online →</a>
+                  ) : (
+                    <a class="btn-secondary btn-sm" href={book.href}>O traktátu →</a>
+                  )}
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
+        <nav class="footer-links" aria-label="Odkazy v patičce">
+          <a href="/knihovna/">Knihovna</a>
+          <a href="/pdf-soubory/">PDF soubory</a>
+          <a href="/o-projektu/">O projektu</a>
+          <a href="/sdilejte/">Sdílejte</a>
+          <a href="/kontakty/">Kontakty</a>
+          <a href="/ochrana-soukromi/">Ochrana soukromí</a>
+        </nav>
+        <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #fdfaf3;
+    --paper: #ffffff;
+    --paper-warm: #faf6ee;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #1f2421;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #e2d1b8;
+    --border-soft: #eadcc8;
+    --tree-line: #be9465;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  /* Topbar — totožný s hlavní stranou */
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    background: var(--paper-warm);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand-wrap {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--title);
+    line-height: 1.2;
+  }
+
+  .domain {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .top-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: var(--font-ui);
+    font-size: 0.87rem;
+    font-weight: 600;
+  }
+
+  .top-links a {
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .top-links a:hover,
+  .top-links a.active {
+    color: var(--title);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 32px 72px;
+  }
+
+  /* Úvodní panel se 2 odstavci */
+  .intro-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 32px 38px;
+    margin-bottom: 42px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .intro-panel h1 {
+    margin: 0 0 18px;
+    font-size: 2.05rem;
+    line-height: 1.22;
+    color: var(--title);
+    font-weight: 700;
+  }
+
+  .intro-copy {
+    display: grid;
+    gap: 14px;
+    font-size: 0.99rem;
+    line-height: 1.75;
+    color: #2c241d;
+  }
+
+  .intro-copy p {
+    margin: 0;
+  }
+
+  .intro-copy a {
+    color: var(--heading);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(124, 63, 29, 0.45);
+    text-underline-offset: 3px;
+  }
+
+  .intro-copy a:hover {
+    color: var(--title);
+    text-decoration-color: var(--title);
+  }
+
+  /* =========================================================================
+     STROMOVÁ STRUKTURA KNIHOVNY (Prasthānatrayī + Prakaraṇa-grantha)
+     ========================================================================= */
+  .tree-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tree-root {
+    text-align: center;
+    max-width: 720px;
+    width: 100%;
+    padding: 20px 28px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 6px 20px rgba(74, 37, 17, 0.08);
+  }
+
+  .tree-root-prasthana {
+    background: linear-gradient(135deg, #5d2c14 0%, #7c3f1d 100%);
+    color: #fdf8ef;
+    border: 1px solid #4a2511;
+  }
+
+  .tree-root-prasthana .tree-eyebrow {
+    color: #f0cfa0;
+  }
+
+  .tree-root-prasthana h2 {
+    color: #ffffff;
+  }
+
+  .tree-root-prasthana .tree-root-sub {
+    color: #f4e4cc;
+  }
+
+  .tree-root-prakarana {
+    background: linear-gradient(135deg, #f7ecd9 0%, #ebd9bc 100%);
+    color: var(--title);
+    border: 1.5px solid #c9ab80;
+  }
+
+  .tree-root-prakarana .tree-eyebrow {
+    color: var(--accent);
+  }
+
+  .tree-root-prakarana h2,
+  .tree-root-prakarana h2 a {
+    color: var(--title);
+    text-decoration: none;
+  }
+
+  .tree-root-prakarana h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .tree-root-prakarana .tree-root-sub {
+    color: var(--muted);
+  }
+
+  .tree-eyebrow {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .tree-root h2 {
+    margin: 0 0 6px;
+    font-size: 1.48rem;
+    line-height: 1.28;
+    font-weight: 700;
+  }
+
+  .tree-root-sub {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  /* Svislý kmen z kořenového uzlu ke stromovým větvím */
+  .tree-stem {
+    width: 2px;
+    height: 30px;
+    background: var(--tree-line);
+  }
+
+  /* Vodorovná příčka + 3 nebo 5 větví */
+  .tree-branches {
+    width: 100%;
+    display: grid;
+    gap: 24px;
+    position: relative;
+    padding-top: 26px;
+    align-items: stretch;
+  }
+
+  .tree-branches-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tree-branches-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Vodorovná spojovací linka na vrcholu větví */
+  .tree-branches-3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc((100% - 48px) / 6);
+    right: calc((100% - 48px) / 6);
+    height: 2px;
+    background: var(--tree-line);
+  }
+
+  .tree-branches-5::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc((100% - 64px) / 10);
+    right: calc((100% - 64px) / 10);
+    height: 2px;
+    background: var(--tree-line);
+  }
+
+  .tree-branch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Svislá větev od příčky dolů ke kartě knihy */
+  .tree-branch::before {
+    content: '';
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 26px;
+    background: var(--tree-line);
+  }
+
+  /* Drobný ozdobný uzel na napojení karty */
+  .tree-branch::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    z-index: 2;
+  }
+
+  /* Karty tří hlavních pilířů (Prasthānatrayī) */
+  .pillar-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 9px;
+    padding: 20px 20px 22px;
+    box-shadow: 0 6px 20px rgba(74, 37, 17, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(74, 37, 17, 0.11);
+  }
+
+  .pillar-card-center {
+    border-top-color: var(--green);
+    background: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
+  }
+
+  .pillar-tag {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .pillar-card-center .pillar-tag {
+    color: var(--green);
+  }
+
+  .pillar-cover-wrap {
+    display: block;
+    width: 158px;
+    margin: 0 auto 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .pillar-cover-wrap:hover {
+    transform: scale(1.03);
+  }
+
+  .pillar-cover-wrap img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 22px rgba(74, 37, 17, 0.18);
+    display: block;
+  }
+
+  .status-badge {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .status-ready {
+    background: var(--phil-bg);
+    border: 1px solid #c5dfd0;
+    color: var(--green);
+  }
+
+  .status-upcoming {
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+
+  .pillar-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.42rem;
+    line-height: 1.25;
+  }
+
+  .pillar-card h3 a {
+    color: var(--title);
+    text-decoration: none;
+  }
+
+  .pillar-card h3 a:hover {
+    color: var(--heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pillar-desc {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+
+  .upanishad-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 0 16px;
+  }
+
+  .up-pill {
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    color: var(--title);
+    text-decoration: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .up-pill:hover {
+    background: #efe2cb;
+    border-color: var(--accent);
+    color: var(--heading);
+  }
+
+  .pillar-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 6px;
+  }
+
+  /* Oddělovač mezi oběma stromy */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 46px 0 40px;
+    color: var(--tree-line);
+    font-size: 0.95rem;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    max-width: 240px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* Karty pomocných textů (Prakaraṇa-grantha) */
+  .prakarana-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid #c9ab80;
+    border-radius: 8px;
+    padding: 16px 13px 18px;
+    box-shadow: 0 5px 16px rgba(74, 37, 17, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .prakarana-card.is-ready {
+    border-top-color: var(--green);
+  }
+
+  .prakarana-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(74, 37, 17, 0.1);
+  }
+
+  .prakarana-cover-wrap {
+    display: block;
+    width: 118px;
+    margin: 0 auto 12px;
+    transition: transform 0.2s ease;
+  }
+
+  .prakarana-cover-wrap:hover {
+    transform: scale(1.03);
+  }
+
+  .prakarana-cover-wrap img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    box-shadow: 0 7px 16px rgba(74, 37, 17, 0.14);
+    display: block;
+  }
+
+  .prakarana-card.is-upcoming .prakarana-cover-wrap img {
+    opacity: 0.9;
+  }
+
+  .prakarana-card h3 {
+    margin: 0 0 2px;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  .prakarana-card h3 a {
+    color: var(--title);
+    text-decoration: none;
+  }
+
+  .prakarana-card h3 a:hover {
+    color: var(--heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prakarana-sub {
+    margin: 0 0 8px;
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--heading);
+  }
+
+  .prakarana-desc {
+    margin: 0 0 14px;
+    font-size: 0.81rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .prakarana-actions {
+    margin-top: auto;
+  }
+
+  /* Tlačítka — totožná s hlavní stranou */
+  .btn-primary {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 5px;
+    background: var(--heading);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--title);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 5px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--title);
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    background: #efe2cb;
+  }
+
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 0.79rem;
+  }
+
+  /* Patička — totožná s hlavní stranou */
+  .footer {
+    border-top: 1px solid var(--border);
+    background: var(--paper-warm);
+    padding: 28px 32px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .footer-quote {
+    margin: 0 0 12px;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .footer-links a {
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: #827262;
+  }
+
+  /* Responzivita (tablet a mobil) */
+  @media (max-width: 1020px) {
+    .tree-branches-5 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tree-branches-5::before,
+    .tree-section-prakarana .tree-branch::before,
+    .tree-section-prakarana .tree-branch::after {
+      display: none;
+    }
+
+    .tree-branches-5 {
+      padding-top: 6px;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .topbar-inner {
+      padding: 12px 18px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .container {
+      padding: 24px 18px 52px;
+    }
+
+    .intro-panel {
+      padding: 24px 20px;
+    }
+
+    .intro-panel h1 {
+      font-size: 1.65rem;
+    }
+
+    .tree-branches-3 {
+      grid-template-columns: 1fr;
+      padding-top: 8px;
+    }
+
+    .tree-branches-3::before,
+    .tree-branch::before,
+    .tree-branch::after {
+      display: none;
+    }
+
+    .tree-branches-5 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .tree-branches-5 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
