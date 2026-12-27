@@ -543,6 +543,18 @@ export default defineConfig({
                     { label: '5.19–5.24 Khaṇḍy (Prāṇāgnihotra)', slug: 'upanisady/chandogya/prapathaka-05/05-khandy-19-24' },
                   ],
                 },
+                {
+                  label: '6. Prapāṭhaka: Sad-vidyā (Tat tvam asi)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (69 manter)', slug: 'upanisady/chandogya/prapathaka-06' },
+                    { label: '6.1–6.3 Khaṇḍy (Vācārambhaṇa a Sat)', slug: 'upanisady/chandogya/prapathaka-06/01-khandy-01-03' },
+                    { label: '6.4–6.6 Khaṇḍy (Prvky a mysl)', slug: 'upanisady/chandogya/prapathaka-06/02-khandy-04-06' },
+                    { label: '6.7–6.8 Khaṇḍy (Spánek a 1. Tat tvam asi)', slug: 'upanisady/chandogya/prapathaka-06/03-khandy-07-08' },
+                    { label: '6.9–6.12 Khaṇḍy (Med, oceán, fíkovník)', slug: 'upanisady/chandogya/prapathaka-06/04-khandy-09-12' },
+                    { label: '6.13–6.16 Khaṇḍy (Sůl, Gandhāra, sekera)', slug: 'upanisady/chandogya/prapathaka-06/05-khandy-13-16' },
+                  ],
+                },
               ],
             },
           ],

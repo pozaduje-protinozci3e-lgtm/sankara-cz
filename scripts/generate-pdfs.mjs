@@ -667,6 +667,23 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-05/05-khandy-19-24', sectionTitle: '5.19–5.24 Khaṇḍy: Prāṇāgnihotra a jednota všech bytostí (5.19.1–5.24.5)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-06',
+    pdf: 'chandogya-prapathaka-06.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · षष्ठः प्रपाठकः — 6. Prapāṭhaka (Sad-vidyā · Tat tvam asi)',
+    subtitle: 'Kompletní studijní edice 6. Prapāṭhaky se Šankarovým komentářem (16 khaṇḍ · 69 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 6. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Šestý Prapāṭhaka Chāndogya-upaniṣady (Sad-vidyā, 16 khaṇḍ · 69 manter) je korunním klenotem advaita-védánty: v rozpravě Uddālaky Āruṇiho se synem Śvetaketuem vyloží příměr hlíny (vācārambhaṇaṃ vikāro nāmadheyam, 6.1.4), jediné bezdruhé Bytí (sadeva somyedam agra āsīt ekam evādvitīyam, 6.2.1), povahu spánku (svapiti, 6.8.1) a devět nesmrtelných podobenství s velkým prohlášením Sāmavédy Tat tvam asi („To jsi ty“).',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-06/01-khandy-01-03', sectionTitle: '6.1–6.3 Khaṇḍy: Vācārambhaṇa, Sadeva somya a Trivṛtkaraṇa (6.1.1–6.3.4)' },
+      { slug: 'upanisady/chandogya/prapathaka-06/02-khandy-04-06', sectionTitle: '6.4–6.6 Khaṇḍy: Trojí barvy prvků, annamayaṃ manaḥ a stloukání másla (6.4.1–6.6.5)' },
+      { slug: 'upanisady/chandogya/prapathaka-06/03-khandy-07-08', sectionTitle: '6.7–6.8 Khaṇḍy: Patnáctidenní půst, hluboký spánek a 1. Tat tvam asi (6.7.1–6.8.7)' },
+      { slug: 'upanisady/chandogya/prapathaka-06/04-khandy-09-12', sectionTitle: '6.9–6.12 Khaṇḍy: Med, oceán, živoucí strom a semínko fíkovníku (6.9.1–6.12.3)' },
+      { slug: 'upanisady/chandogya/prapathaka-06/05-khandy-13-16', sectionTitle: '6.13–6.16 Khaṇḍy: Sůl ve vodě, muž z Gandhāry, smrt a zkouška sekerou (6.13.1–6.16.3)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
