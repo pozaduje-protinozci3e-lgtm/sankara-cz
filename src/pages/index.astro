@@ -168,23 +168,75 @@
         </div>
       </section>
 
-      <section class="edition-pillars" aria-label="Struktura studijní edice">
-        <div class="pillar">
-          <span class="pillar-num">1. Mūla</span>
-          <p>Původní sanskrtský verš v písmu dévanágarí i vědecké transliteraci IAST.</p>
+      <section class="format4-box" aria-labelledby="format4-heading">
+        <div class="format4-header">
+          <div>
+            <p class="format4-eyebrow">Jednotná ediční metodika · www.sankara.cz</p>
+            <h2 id="format4-heading">Všechny překlady v knihovně spojuje tzv. <span>FORMÁT 4</span></h2>
+          </div>
+          <a class="format4-more" href="/o-projektu/">Více o metodice →</a>
         </div>
-        <div class="pillar">
-          <span class="pillar-num">2. Bhāṣya</span>
-          <p>Originální sanskrtský komentář Ádi Šankaráčárji v čistém knižním rámečku.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-num">3. Český překlad</span>
-          <p>Přesný český překlad verše i komentáře s terminologickým ukotvením.</p>
-        </div>
-        <div class="pillar pillar-green">
-          <span class="pillar-num">4. Filosofický popis</span>
-          <p>Výklad v duchu advaita-védánty pro hlubší studium a kontemplaci.</p>
-        </div>
+
+        <p class="format4-lead">
+          Každý verš i každá sútra napříč celou studijní knihovnou na <strong>www.sankara.cz</strong> (v <em>Bhagavadgítě</em>, <em>Brahmasútrách</em>, <em>Átmabódze</em> i připravovaných <em>Upanišadách</em> — online i ve všech PDF edicích) jsou zpracovány v jednotné čtyřvrstvé struktuře <strong>FORMÁT 4</strong>. Ta vede čtenáře krok za krokem od autentického sanskrtského pramene až k jasnému pochopení jeho smyslu v kontextu advaita-védánty, a to i bez předchozí znalosti sanskrtu:
+        </p>
+
+        <ol class="format4-list">
+          <li class="format4-item">
+            <div class="format4-step">
+              <span class="format4-num">1</span>
+              <span class="format4-title">Mūla — původní text (dévanágarí a IAST)</span>
+            </div>
+            <p class="format4-desc">
+              Věrné znění sanskrtského verše či sútry v původním písmu dévanágarí vedle mezinárodní vědecké transliterace IAST, která umožňuje přesnou výslovnost i studium každého slova.
+            </p>
+            <div class="format4-sample format4-sample-mula">
+              <span class="sample-deva">अथातो ब्रह्मजिज्ञासा ॥ १.१.१ ॥</span>
+              <span class="sample-sep">·</span>
+              <span class="sample-iast">athāto brahmajijñāsā || 1.1.1 ||</span>
+            </div>
+          </li>
+
+          <li class="format4-item">
+            <div class="format4-step">
+              <span class="format4-num">2</span>
+              <span class="format4-title">Śāṅkara-bhāṣya — původní sanskrtský komentář</span>
+            </div>
+            <p class="format4-desc">
+              Autentický sanskrtský komentář Ádi Šankaráčárji v dévanágarí (u pomocných traktátů typu <em>Átmabódhy</em> zde stojí přesný gramatický rozbor složenin <em>samāsa</em>), díky němuž má čtenář vždy přímý kontakt s originálním výkladem.
+            </p>
+            <div class="format4-sample format4-sample-bhashya">
+              <span class="sample-deva">तत्र „अथ“ शब्द आनन्तर्यार्थः परिगृह्यते …</span>
+              <span class="sample-note">— přímý text Šankarova komentáře v knižním rámečku</span>
+            </div>
+          </li>
+
+          <li class="format4-item">
+            <div class="format4-step">
+              <span class="format4-num">3</span>
+              <span class="format4-title">Plný český překlad s terminologickým ukotvením</span>
+            </div>
+            <p class="format4-desc">
+              Úplný, nezkrácený český překlad verše i každé věty Šankarova komentáře. Klíčové sanskrtské pojmy zůstávají pro přesnost a vzájemné srovnávání uvedeny v závorkách v přepisu IAST.
+            </p>
+            <div class="format4-sample format4-sample-cs">
+              „Slovo <em>atha</em> (nyní) zde označuje bezprostřední následnost po naplnění duchovních předpokladů (<em>sādhanacatuṣṭaya</em>)…“
+            </div>
+          </li>
+
+          <li class="format4-item">
+            <div class="format4-step">
+              <span class="format4-num">4</span>
+              <span class="format4-title">Filosofický popis (Šankarova advaita-védánta)</span>
+            </div>
+            <p class="format4-desc">
+              Srozumitelné shrnutí hlubšího smyslu verše či sútry ve třech až pěti větách — zasazuje text do celku nedvojné filosofie (<em>viveka</em>, <em>adhyāsa</em>, <em>jīvanmukti</em>) a slouží jako přímý podnět k rozjímání.
+            </p>
+            <div class="format4-sample format4-sample-phil">
+              Rozjasňuje souvislosti celého díla a překládá klasickou argumentaci do živé praxe sebepoznání.
+            </div>
+          </li>
+        </ol>
       </section>
     </main>
 
@@ -892,45 +944,196 @@
     color: var(--accent);
   }
 
-  /* 4 Pillars */
-  .edition-pillars {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
-
-  .pillar {
+  /* Unified FORMÁT 4 light frame */
+  .format4-box {
     background: var(--paper);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 5px;
-    padding: 14px 16px;
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 28px 32px 30px;
+    box-shadow: 0 6px 22px rgba(74, 37, 17, 0.05);
   }
 
-  .pillar-green {
-    border-left-color: var(--green);
+  .format4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
   }
 
-  .pillar-num {
-    display: block;
+  .format4-eyebrow {
     font-family: var(--font-ui);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--accent);
-    margin-bottom: 5px;
+    margin: 0 0 4px;
   }
 
-  .pillar-green .pillar-num {
-    color: var(--green);
-  }
-
-  .pillar p {
+  .format4-box h2 {
     margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.28;
+    color: var(--title);
+    font-weight: 700;
+  }
+
+  .format4-box h2 span {
+    display: inline-block;
+    background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
+    border: 1px solid #c9ab80;
+    color: #4a2511;
+    padding: 1px 10px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 0.92em;
+    letter-spacing: 0.04em;
+    vertical-align: baseline;
+  }
+
+  .format4-more {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .format4-more:hover {
+    text-decoration: underline;
+  }
+
+  .format4-lead {
+    margin: 0 0 22px;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .format4-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 24px;
+  }
+
+  .format4-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+  }
+
+  .format4-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .format4-num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
+    border: 1px solid #c9ab80;
+    color: #4a2511;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .format4-title {
+    font-family: var(--font-ui);
     font-size: 0.86rem;
-    line-height: 1.55;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.3;
+  }
+
+  .format4-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
     color: var(--muted);
+  }
+
+  .format4-sample {
+    margin-top: auto;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .format4-sample-mula {
+    background: var(--mula-bg);
+    border-left: 3px solid var(--accent);
+    color: #3a2314;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .format4-sample-mula .sample-deva {
+    font-family: var(--font-deva);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .format4-sample-mula .sample-sep {
+    color: #b08a62;
+  }
+
+  .format4-sample-mula .sample-iast {
+    font-style: italic;
+    color: #5c4028;
+  }
+
+  .format4-sample-bhashya {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid #9c6638;
+    color: #463222;
+  }
+
+  .format4-sample-bhashya .sample-deva {
+    font-family: var(--font-deva);
+    font-size: 0.86rem;
+    margin-right: 6px;
+  }
+
+  .format4-sample-bhashya .sample-note {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.79rem;
+  }
+
+  .format4-sample-cs {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--heading);
+    color: var(--ink);
+  }
+
+  .format4-sample-phil {
+    background: var(--phil-bg);
+    border-left: 3px solid var(--green);
+    color: #223027;
+    font-style: italic;
   }
 
   /* Footer */
@@ -993,8 +1196,12 @@
     .books-grid {
       grid-template-columns: 1fr;
     }
-    .edition-pillars {
-      grid-template-columns: repeat(2, 1fr);
+    .format4-list {
+      grid-template-columns: 1fr;
+    }
+    .format4-header {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 
@@ -1034,8 +1241,8 @@
       flex: 0 0 auto;
       width: 140px;
     }
-    .edition-pillars {
-      grid-template-columns: 1fr;
+    .format4-box {
+      padding: 20px 18px 22px;
     }
   }
 </style>
