@@ -494,6 +494,18 @@ export default defineConfig({
                     { label: '1.12–1.13 Khaṇḍy (1.12.1–1.13.4)', slug: 'upanisady/chandogya/prapathaka-01/07-khandy-12-13' },
                   ],
                 },
+                {
+                  label: '2. Prapāṭhaka: Sāma-upāsanā',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (82 manter)', slug: 'upanisady/chandogya/prapathaka-02' },
+                    { label: '2.1–2.7 Khaṇḍy (2.1.1–2.7.2)', slug: 'upanisady/chandogya/prapathaka-02/01-khandy-01-07' },
+                    { label: '2.8–2.10 Khaṇḍy (2.8.1–2.10.6)', slug: 'upanisady/chandogya/prapathaka-02/02-khandy-08-10' },
+                    { label: '2.11–2.20 Khaṇḍy (2.11.1–2.20.2)', slug: 'upanisady/chandogya/prapathaka-02/03-khandy-11-20' },
+                    { label: '2.21–2.23 Khaṇḍy (2.21.1–2.23.3)', slug: 'upanisady/chandogya/prapathaka-02/04-khandy-21-23' },
+                    { label: '2.24 Khaṇḍa (2.24.1–2.24.16)', slug: 'upanisady/chandogya/prapathaka-02/05-khanda-24' },
+                  ],
+                },
               ],
             },
           ],

@@ -598,6 +598,23 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-01/07-khandy-12-13', sectionTitle: '1.12–1.13 Khaṇḍy: Śauva Udgītha a mystické stobhy (1.12.1–1.13.4)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-02',
+    pdf: 'chandogya-prapathaka-02.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · द्वितीयः प्रपाठकः — 2. Prapāṭhaka (Sāma-upāsanā)',
+    subtitle: 'Kompletní studijní edice 2. Prapāṭhaky se Šankarovým komentářem (24 khaṇḍ · 82 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 2. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Druhý Prapāṭhaka Chāndogya-upaniṣady (Sāma-upāsanā, 24 khaṇḍ · 82 manter) vyloží pětinásobnou a sedminásobnou meditaci na posvátný zpěv Sāman, deset klasických védských melodií a jejich sliby (vrata), božstva hlásek, slavnou 23. khaṇḍu o trojím dharmaskandhu, nesmrtelnosti zakotveného v Brahman (brahmasaṃstho ’mṛtatvam eti, 2.23.1) a všeprostoupené slabice Oṃ (2.23.3) i tři obětní savany.',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-02/01-khandy-01-07', sectionTitle: '2.1–2.7 Khaṇḍy: Pětinásobná meditace na Sāman (2.1.1–2.7.2)' },
+      { slug: 'upanisady/chandogya/prapathaka-02/02-khandy-08-10', sectionTitle: '2.8–2.10 Khaṇḍy: Sedminásobný Sāman a překonání smrti (2.8.1–2.10.6)' },
+      { slug: 'upanisady/chandogya/prapathaka-02/03-khandy-11-20', sectionTitle: '2.11–2.20 Khaṇḍy: Deset posvátných melodií Sāman (2.11.1–2.20.2)' },
+      { slug: 'upanisady/chandogya/prapathaka-02/04-khandy-21-23', sectionTitle: '2.21–2.23 Khaṇḍy: Brahmasaṃstha a Oṃ jako vše (2.21.1–2.23.3)' },
+      { slug: 'upanisady/chandogya/prapathaka-02/05-khanda-24', sectionTitle: '2.24 Khaṇḍa: Tři obětní savany a brány světů (2.24.1–2.24.16)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
