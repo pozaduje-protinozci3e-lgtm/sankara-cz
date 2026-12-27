@@ -459,6 +459,26 @@ const CHAPTERS = [
     ],
   },
   {
+    id: 'aparoksanubhuti',
+    pdf: 'aparoksanubhuti.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Prakaraṇa-grantha advaita-védánty',
+    title: 'अपरोक्षानुभूतिः · Aparokṣānubhūti (Bezprostřední zakoušení Skutečnosti)',
+    subtitle: 'Kompletní studijní edice všech 144 veršů — Mūla (dévanágarí a IAST), doslovný český překlad, význam slov s etymologií a filosofický popis',
+    footerLeft: 'Aparokṣānubhūti (Bezprostřední zakoušení Skutečnosti) — sankara.cz',
+    intro:
+      'Spis Aparokṣānubhūti („Bezprostřední zakoušení Skutečnosti“) patří k nejprůzračnějším traktátům (prakaraṇa-grantha) Ádi Šankaráčárji. Ve 144 verších vede hledajícího od čtveré přípravy (sādhana-catuṣṭaya) a přímého zkoumání Já (vicāra) přes vyvrácení ztotožnění s tělem, odhalení klamu promítání (adhyāsa) a nekompromisní rozbor prārabdha-karmy až k patnácti stupňům védántské jógy (Pañcadaśāṅga-yoga), která převádí tradiční jógu přímo do kontemplace nedvojného Brahman.',
+    parts: [
+      { slug: 'aparoksanubhuti/01-verse-001-018', sectionTitle: 'I. Verše 1–18 (Příprava a zkoumání Vicāra)' },
+      { slug: 'aparoksanubhuti/02-verse-019-036', sectionTitle: 'II. Verše 19–36 (Odmítnutí ztotožnění s tělem)' },
+      { slug: 'aparoksanubhuti/03-verse-037-054', sectionTitle: 'III. Verše 37–54 (Jednota Ātmanu a Brahman)' },
+      { slug: 'aparoksanubhuti/04-verse-055-072', sectionTitle: 'IV. Verše 55–72 (Klam promítání — Adhyāsa)' },
+      { slug: 'aparoksanubhuti/05-verse-073-090', sectionTitle: 'V. Verše 73–90 (Jednota příčiny a účinku)' },
+      { slug: 'aparoksanubhuti/06-verse-091-108', sectionTitle: 'VI. Verše 91–108 (Prārabdha a Pañcadaśāṅga-yoga I)' },
+      { slug: 'aparoksanubhuti/07-verse-109-126', sectionTitle: 'VII. Verše 109–126 (Pañcadaśāṅga-yoga II)' },
+      { slug: 'aparoksanubhuti/08-verse-127-144', sectionTitle: 'VIII. Verše 127–144 (Samādhi, jednota jógy a závěr)' },
+    ],
+  },
+  {
     id: 'brahmasutra-adhyasa',
     pdf: 'brahmasutra-adhyasa-bhasya.pdf',
     eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · Úvodní pojednání',

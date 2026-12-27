@@ -792,6 +792,21 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Aparokṣānubhūti (Přímé zakoušení)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (144 veršů)', slug: 'aparoksanubhuti' },
+                { label: 'Verše 1–18 (Příprava a Vicāra)', slug: 'aparoksanubhuti/01-verse-001-018' },
+                { label: 'Verše 19–36 (Odmítnutí tělesnosti)', slug: 'aparoksanubhuti/02-verse-019-036' },
+                { label: 'Verše 37–54 (Jednota Ātmanu a Brahman)', slug: 'aparoksanubhuti/03-verse-037-054' },
+                { label: 'Verše 55–72 (Klam promítání — Adhyāsa)', slug: 'aparoksanubhuti/04-verse-055-072' },
+                { label: 'Verše 73–90 (Příčina a účinek)', slug: 'aparoksanubhuti/05-verse-073-090' },
+                { label: 'Verše 91–108 (Prārabdha a jóga I)', slug: 'aparoksanubhuti/06-verse-091-108' },
+                { label: 'Verše 109–126 (Védántská jóga II)', slug: 'aparoksanubhuti/07-verse-109-126' },
+                { label: 'Verše 127–144 (Samādhi a závěr)', slug: 'aparoksanubhuti/08-verse-127-144' },
+              ],
+            },
           ],
         },
         {

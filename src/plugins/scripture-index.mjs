@@ -210,6 +210,25 @@ export function buildVivekacudamaniIndex() {
 }
 
 /**
+ * 3d. Aparokṣānubhūti (144 veršů: n)
+ */
+export function buildAparoksanubhutiIndex() {
+  const store = createStore('aparoksanubhuti', 'Aparokṣānubhūti', 1);
+  const apRoot = path.join(DOCS_ROOT, 'aparoksanubhuti');
+  if (!fs.existsSync(apRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(apRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:Aparokṣānubhūti|Aparoksanubhuti|Verš)\s+(\d+)\b/.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -327,6 +346,7 @@ export function getScriptureRegistry() {
       atmabodha: buildAtmabodhaIndex(),
       tattvabodha: buildTattvabodhaIndex(),
       vivekacudamani: buildVivekacudamaniIndex(),
+      aparoksanubhuti: buildAparoksanubhutiIndex(),
       ...upanishads,
     };
   }
