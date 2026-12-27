@@ -104,6 +104,11 @@ starlight-toc,
 }
 
 /* 2. Hlavička stránky (H1 + knižní linka jako v PDF) */
+/* Skrytí kotevních ikon (sponek) u nadpisů na všech zařízeních včetně iPadu/mobilů */
+.sl-anchor-link {
+  display: none !important;
+}
+
 .content-panel h1#_top {
   font-family: var(--sl-font);
   color: #4a2511;

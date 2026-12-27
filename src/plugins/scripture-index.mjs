@@ -172,6 +172,25 @@ export function buildAtmabodhaIndex() {
 }
 
 /**
+ * 3b. Tattvabódha (40 oddílů: n)
+ */
+export function buildTattvabodhaIndex() {
+  const store = createStore('tattvabodha', 'Tattvabódha', 1);
+  const tbRoot = path.join(DOCS_ROOT, 'tattvabodha');
+  if (!fs.existsSync(tbRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(tbRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:Tattvabódha|Tattvabodha|Oddíl)\s+(\d+)\b/.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -287,6 +306,7 @@ export function getScriptureRegistry() {
       gita: buildGitaIndex(),
       brahmasutra: buildBrahmasutraIndex(),
       atmabodha: buildAtmabodhaIndex(),
+      tattvabodha: buildTattvabodhaIndex(),
       ...upanishads,
     };
   }

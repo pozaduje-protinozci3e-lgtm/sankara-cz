@@ -695,6 +695,20 @@ export default defineConfig({
                 { label: 'Verše 61–68', slug: 'atmabodha/07-verse-61-68' },
               ],
             },
+            {
+              label: 'Tattvabódha (Poznání pravdy)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (40 oddílů)', slug: 'tattvabodha' },
+                { label: 'Oddíly 1–6 (Sādhana-catuṣṭaya)', slug: 'tattvabodha/01-uvod-a-sadhana-catustaya' },
+                { label: 'Oddíly 7–12 (Tři těla a tři stavy)', slug: 'tattvabodha/02-tri-tela-a-tri-stavy' },
+                { label: 'Oddíly 13–18 (Pět obalů a Sat-cit-ānanda)', slug: 'tattvabodha/03-pet-obalu-a-sat-cit-ananda' },
+                { label: 'Oddíly 19–25 (Kosmologie a Pañcīkaraṇa)', slug: 'tattvabodha/04-stvoreni-vesmiru-a-pancikarana' },
+                { label: 'Oddíly 26–30 (Velký výrok Tat tvam asi)', slug: 'tattvabodha/05-jednota-jivy-a-isvary-tat-tvam-asi' },
+                { label: 'Oddíly 31–36 (Jīvanmukta a tři karmy)', slug: 'tattvabodha/06-jivanmukta-a-tri-druhy-karmy' },
+                { label: 'Oddíly 37–40 (Videhamukti a závěr)', slug: 'tattvabodha/07-vyvrcholeni-poznani-a-phala-sruti' },
+              ],
+            },
           ],
         },
         {

@@ -57,6 +57,11 @@ const SCRIPTURE_PATTERNS = [
     devaRe: /(?:आत्मबोधः?|आत्मबो\.)/u,
   },
   {
+    id: 'tattvabodha',
+    latinRe: /(?:Tattvab[óo]dh(?:a|y|ě|u|ou)?)/iu,
+    devaRe: /(?:तत्त्वबोधः?|तत्त्वबो\.)/u,
+  },
+  {
     id: 'isavasya',
     latinRe: /(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?)/iu,
     devaRe: /(?:ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|ईश\.?)/u,
@@ -167,6 +172,7 @@ function detectPageContext(fileURL) {
   if (/\/(?:kapitola-\d{2}|bhagavadgita)(?:\/|\.)/.test(norm)) return 'gita';
   if (/\/brahmasutra(?:\/|\.)/.test(norm)) return 'brahmasutra';
   if (/\/atmabodha(?:\/|\.)/.test(norm)) return 'atmabodha';
+  if (/\/tattvabodha(?:\/|\.)/.test(norm)) return 'tattvabodha';
   const um = /\/upanisady\/([a-z]+)(?:\/|\.)/.exec(norm);
   if (um) return um[1];
   return null;
@@ -306,7 +312,7 @@ const LATIN_MULTI_RE =
 // C) Latinkové/české 1-dílné citace (jen pro 1-dílná písma: Īśāvāsya 1–18, Māṇḍūkya 1–12, Átmabódha 1–68)
 //    Vyžadují vždy explicitní předchozí název daného písma těsně před číslem (nebo "mantra X" / "verš X" přímo na stránce toho písma).
 const LATIN_SINGLE_RE =
-  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u|ou)?)(?:[,:\s]+(?:mantr[ay]|verš[e]?)?|\s+)))(?<num>\d{1,2})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,2})(?!\d|\.\d))?/gu;
+  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u|ou)?|Tattvab[óo]dh(?:a|y|ě|u|ou)?)(?:[,:\s]+(?:mantr[ay]|verš[e]?|oddíl[uy]?)?|\s+)))(?<num>\d{1,2})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,2})(?!\d|\.\d))?/gu;
 
 // D) Jednoduché číslo za <em>Īśāvāsya-upaniṣad</em> 1 nebo (mantra 6) na stránce Īśāvāsyi / Átmabódhy
 const SIBLING_SINGLE_RE = /(?<![\d.])(?<num>\d{1,2})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,2})(?!\d|\.\d))?/gu;
@@ -511,18 +517,18 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
         store &&
         store.arity === 1 &&
         store.index.size > 0 &&
-        /^[\s,:(]*(?:mantr(?:a|y|u|ě|ou|ách|ami)\s+|verš(?:e|i|ů|ích|em)?\s+)?$/iu.test(closest.afterText)
+        /^[\s,:(]*(?:mantr(?:a|y|u|ě|ou|ách|ami)\s+|verš(?:e|i|ů|ích|em)?\s+|oddíl(?:u|y|ů|ech|em)?\s+)?$/iu.test(closest.afterText)
       ) {
         targetStore = store;
       }
     }
 
-    // Kontextový odkaz na 1-dílné stránce (Īśāvāsya, Māṇḍūkya, Átmabódha) při explicitním "mantra X" / "verš X"
+    // Kontextový odkaz na 1-dílné stránce (Īśāvāsya, Māṇḍūkya, Átmabódha, Tattvabódha) při explicitním "mantra X" / "verš X" / "oddíl X"
     if (!targetStore && pageContext && registry[pageContext]?.arity === 1 && registry[pageContext].index.size > 0) {
       const blockedByOther = closest && closest.id !== pageContext && closest.distance <= 35;
       if (
         !blockedByOther &&
-        /(?:^|[\s(,;:])(?:mantr(?:a|y|u|ě|ou|ách|ami)|verš(?:e|i|ů|ích|em)?)\s+$/iu.test(precedingAll.slice(-40))
+        /(?:^|[\s(,;:])(?:mantr(?:a|y|u|ě|ou|ách|ami)|verš(?:e|i|ů|ích|em)?|oddíl(?:u|y|ů|ech|em)?)\s+$/iu.test(precedingAll.slice(-40))
       ) {
         targetStore = registry[pageContext];
       }

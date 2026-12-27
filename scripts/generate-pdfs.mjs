@@ -334,6 +334,25 @@ const CHAPTERS = [
     ],
   },
   {
+    id: 'tattvabodha',
+    pdf: 'tattvabodha.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Prakaraṇa-grantha advaita-védánty',
+    title: 'तत्त्वबोधः · Tattvabódha (Poznání pravdy)',
+    subtitle: 'Kompletní studijní edice všech 40 oddílů — Mūla (dévanágarí a IAST), doslovný český překlad, význam slov s etymologií a filosofický popis',
+    footerLeft: 'Tattvabódha (Poznání pravdy) — sankara.cz',
+    intro:
+      'Spis Tattvabodha („Poznání pravdy“) je nejproslulejším úvodním katechismem (prakaraṇa-grantha) klasické advaita-védánty připisovaným Ádi Šankaráčárjovi. Formou jasných otázek a odpovědí ve čtyřiceti oddílech provází hledajícího celým pojmovým systémem nedvojné filosofie — od čtveré přípravy (sādhana-catuṣṭaya), tří těl, tří stavů a pěti obalů (pañca-kośa) přes kosmologii (pañcīkaraṇa) a velký výrok Tat tvam asi až k osvobození zaživa (jīvanmukti) a nauce o třech druzích karmy — doplněným o význam klíčových sanskrtských slov a jejich etymologii.',
+    parts: [
+      { slug: 'tattvabodha/01-uvod-a-sadhana-catustaya', sectionTitle: 'I. Oddíly 1–6 (Úvod a čtverá příprava — Sādhana-catuṣṭaya)' },
+      { slug: 'tattvabodha/02-tri-tela-a-tri-stavy', sectionTitle: 'II. Oddíly 7–12 (Já, tři těla a tři stavy vědomí)' },
+      { slug: 'tattvabodha/03-pet-obalu-a-sat-cit-ananda', sectionTitle: 'III. Oddíly 13–18 (Pět obalů a podstata Já — Sat-cit-ānanda)' },
+      { slug: 'tattvabodha/04-stvoreni-vesmiru-a-pancikarana', sectionTitle: 'IV. Oddíly 19–25 (Kosmologie, Māyā a Pañcīkaraṇa)' },
+      { slug: 'tattvabodha/05-jednota-jivy-a-isvary-tat-tvam-asi', sectionTitle: 'V. Oddíly 26–30 (Velký výrok Tat tvam asi)' },
+      { slug: 'tattvabodha/06-jivanmukta-a-tri-druhy-karmy', sectionTitle: 'VI. Oddíly 31–36 (Jīvanmukta a tři druhy karmy)' },
+      { slug: 'tattvabodha/07-vyvrcholeni-poznani-a-phala-sruti', sectionTitle: 'VII. Oddíly 37–40 (Videhamukti, nezávislost na místě a závěr)' },
+    ],
+  },
+  {
     id: 'brahmasutra-adhyasa',
     pdf: 'brahmasutra-adhyasa-bhasya.pdf',
     eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · Úvodní pojednání',
