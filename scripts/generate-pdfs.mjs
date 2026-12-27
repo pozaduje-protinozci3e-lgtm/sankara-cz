@@ -468,6 +468,27 @@ const CHAPTERS = [
       { slug: 'upanisady/kena/04-khanda-4', sectionTitle: '4. Khaṇḍa: Zjevení Umy Haimavatī, Tadvana a základy Upanišady (Mantry 4.1–4.9)' },
     ],
   },
+  {
+    id: 'katha-upanisad',
+    pdf: 'katha-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Kṛṣṇa Yajurveda (Kaṭha)',
+    title: 'कठोपनिषद् · Kaṭha-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 2 Adhyāyi · 6 Vallī · 119 manter ve FORMÁTU 4)',
+    footerLeft: 'Kaṭha-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Kaṭha-upaniṣad (Kāṭhakopaniṣad z Kṛṣṇa Yajurvédy) ve dvou knihách (6 vallī, 119 manter) líčí nesmrtelný rozhovor Načikéty s bohem smrti Jamou o povaze Já přesahujícího smrt. Zahrnuje Šankarovu slavnou předmluvu s etymologií slova Upaniṣad, volbu śreyas vs. preyas, učení o slabice Oṃ, podobenství o voze, výzvu Uttiṣṭhata jāgrata, obrácení zraku dovnitř (āvṛttacakṣuḥ), hymnus na tatra sūryo bhāti, obrácený strom aśvattha i rozetnutí uzlů srdce (hṛdayagranthi).',
+    parts: [
+      { slug: 'upanisady/katha/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Saha nāv avatu) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/katha/01-valli-1-1-mantry-01-15', sectionTitle: '1. Adhyāya · 1. Vallī (I): Načikétův odchod k Jamovi a první dvě přání (Mantry 1.1.1–1.1.15)' },
+      { slug: 'upanisady/katha/02-valli-1-1-mantry-16-29', sectionTitle: '1. Adhyāya · 1. Vallī (II): Třetí přání o smrti a odmítnutí svodů (Mantry 1.1.16–1.1.29)' },
+      { slug: 'upanisady/katha/03-valli-1-2-mantry-01-13', sectionTitle: '1. Adhyāya · 2. Vallī (I): Śreyas a Preyas, vzácný učitel a Adhyātma-yoga (Mantry 1.2.1–1.2.13)' },
+      { slug: 'upanisady/katha/04-valli-1-2-mantry-14-25', sectionTitle: '1. Adhyāya · 2. Vallī (II): Slabika Oṃ, nezrozené Já a aṇor aṇīyān (Mantry 1.2.14–1.2.25)' },
+      { slug: 'upanisady/katha/05-valli-1-3-mantry-01-17', sectionTitle: '1. Adhyāya · 3. Vallī: Podobenství o voze a cesta ostrá jako břitva (Mantry 1.3.1–1.3.17)' },
+      { slug: 'upanisady/katha/06-valli-2-1-mantry-01-15', sectionTitle: '2. Adhyāya · 1. Vallī: Obrácení zraku dovnitř a aṅguṣṭhamātraḥ puruṣaḥ (Mantry 2.1.1–2.1.15)' },
+      { slug: 'upanisady/katha/07-valli-2-2-mantry-01-15', sectionTitle: '2. Adhyāya · 2. Vallī: Město o jedenácti branách a na tatra sūryo bhāti (Mantry 2.2.1–2.2.15)' },
+      { slug: 'upanisady/katha/08-valli-2-3-mantry-01-18', sectionTitle: '2. Adhyāya · 3. Vallī: Obrácený strom aśvattha, rozetnutí uzlů srdce a závěr (Mantry 2.3.1–2.3.18)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

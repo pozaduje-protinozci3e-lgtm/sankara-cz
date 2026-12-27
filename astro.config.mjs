@@ -394,6 +394,22 @@ export default defineConfig({
                 { label: '4. Khaṇḍa (Mantry 4.1–4.9)', slug: 'upanisady/kena/04-khanda-4' },
               ],
             },
+            {
+              label: 'Kaṭha-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (119 manter)', slug: 'upanisady/katha' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/katha/00-santi-patha-a-uvod' },
+                { label: '1.1 Vallī: Mantry 1.1.1–1.1.15', slug: 'upanisady/katha/01-valli-1-1-mantry-01-15' },
+                { label: '1.1 Vallī: Mantry 1.1.16–1.1.29', slug: 'upanisady/katha/02-valli-1-1-mantry-16-29' },
+                { label: '1.2 Vallī: Mantry 1.2.1–1.2.13', slug: 'upanisady/katha/03-valli-1-2-mantry-01-13' },
+                { label: '1.2 Vallī: Mantry 1.2.14–1.2.25', slug: 'upanisady/katha/04-valli-1-2-mantry-14-25' },
+                { label: '1.3 Vallī: Mantry 1.3.1–1.3.17', slug: 'upanisady/katha/05-valli-1-3-mantry-01-17' },
+                { label: '2.1 Vallī: Mantry 2.1.1–2.1.15', slug: 'upanisady/katha/06-valli-2-1-mantry-01-15' },
+                { label: '2.2 Vallī: Mantry 2.2.1–2.2.15', slug: 'upanisady/katha/07-valli-2-2-mantry-01-15' },
+                { label: '2.3 Vallī: Mantry 2.3.1–2.3.18', slug: 'upanisady/katha/08-valli-2-3-mantry-01-18' },
+              ],
+            },
           ],
         },
         {
