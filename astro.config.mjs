@@ -555,6 +555,18 @@ export default defineConfig({
                     { label: '6.13–6.16 Khaṇḍy (Sůl, Gandhāra, sekera)', slug: 'upanisady/chandogya/prapathaka-06/05-khandy-13-16' },
                   ],
                 },
+                {
+                  label: '7. Prapāṭhaka: Bhūma-vidyā',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (51 manter)', slug: 'upanisady/chandogya/prapathaka-07' },
+                    { label: '7.1–7.5 Khaṇḍy (Nārada a stupně 1–5)', slug: 'upanisady/chandogya/prapathaka-07/01-khandy-01-05' },
+                    { label: '7.6–7.8 Khaṇḍy (Dhyāna, Vijñāna, Bala)', slug: 'upanisady/chandogya/prapathaka-07/02a-khandy-06-08' },
+                    { label: '7.9–7.12 Khaṇḍy (Anna až Ākāśa)', slug: 'upanisady/chandogya/prapathaka-07/02b-khandy-09-12' },
+                    { label: '7.13–7.22 Khaṇḍy (Prāṇa, Satya, štěstí)', slug: 'upanisady/chandogya/prapathaka-07/03-khandy-13-22' },
+                    { label: '7.23–7.26 Khaṇḍy (Bhūman a Svarāṭ)', slug: 'upanisady/chandogya/prapathaka-07/04-khandy-23-26' },
+                  ],
+                },
               ],
             },
           ],

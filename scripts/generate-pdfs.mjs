@@ -684,6 +684,23 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-06/05-khandy-13-16', sectionTitle: '6.13–6.16 Khaṇḍy: Sůl ve vodě, muž z Gandhāry, smrt a zkouška sekerou (6.13.1–6.16.3)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-07',
+    pdf: 'chandogya-prapathaka-07.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · सप्तमः प्रपाठकः — 7. Prapāṭhaka (Bhūma-vidyā)',
+    subtitle: 'Kompletní studijní edice 7. Prapāṭhaky se Šankarovým komentářem (26 khaṇḍ · 51 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 7. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Sedmý Prapāṭhaka Chāndogya-upaniṣady (Bhūma-vidyā, 26 khaṇḍ · 51 manter) zachycuje slavnou rozpravu mudrce Nārady (mantravid evāsmi nātmavit, 7.1.3) s věčně mladým učitelem Sanatkumārou: přes patnáct stupňů od jména k životnímu dechu Prāṇě a řetězec Pravdy (Satya) až k nedvojnému Nekonečnému (Yo vai bhūmā tat sukham, 7.23.1), svrchovanosti Svarāṭ (7.25.2) a zlatému výroku āhāraśuddhau sattvaśuddhiḥ (7.26.2).',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-07/01-khandy-01-05', sectionTitle: '7.1–7.5 Khaṇḍy: Nāradovo vyznání a stupně 1–5 (7.1.1–7.5.3)' },
+      { slug: 'upanisady/chandogya/prapathaka-07/02a-khandy-06-08', sectionTitle: '7.6–7.8 Khaṇḍy: Dhyāna, Vijñāna a Síla (7.6.1–7.8.2)' },
+      { slug: 'upanisady/chandogya/prapathaka-07/02b-khandy-09-12', sectionTitle: '7.9–7.12 Khaṇḍy: Potrava, voda, žár a prostor Ākāśa (7.9.1–7.12.2)' },
+      { slug: 'upanisady/chandogya/prapathaka-07/03-khandy-13-22', sectionTitle: '7.13–7.22 Khaṇḍy: Od Prāṇy k Pravdě (Satya) a touze po štěstí (7.13.1–7.22.1)' },
+      { slug: 'upanisady/chandogya/prapathaka-07/04-khandy-23-26', sectionTitle: '7.23–7.26 Khaṇḍy: Bhūman — Nekonečné, Svarāṭ a Āhāraśuddhi (7.23.1–7.26.2)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
