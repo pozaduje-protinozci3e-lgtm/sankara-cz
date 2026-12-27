@@ -333,7 +333,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: 'O projektu a metodice', slug: 'o-projektu' },
-            { label: 'Podpořte nás', slug: 'podporte-nas' },
+            { label: 'Sdílejte', slug: 'sdilejte' },
             { label: 'Kontakty', slug: 'kontakty' },
             { label: 'Ochrana soukromí', slug: 'ochrana-soukromi' },
           ],
