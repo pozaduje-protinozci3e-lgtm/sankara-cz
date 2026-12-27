@@ -14,6 +14,24 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const CHAPTERS = [
   {
+    id: 'kapitola-01',
+    pdf: 'bhagavadgita-kapitola-01.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'प्रथमोऽध्यायः · विषादयोगः — 1. kapitola: Viṣādayoga',
+    subtitle: 'Šankarův obecný úvod k celé Bhagavadgítě a kompletní 1. kapitola (verše 1.1–1.47)',
+    footerLeft: 'Bhagavadgítá 1. kapitola (Viṣādayoga) — sankara.cz',
+    intro:
+      'První kapitola Bhagavadgíty (Viṣādayoga) otevírá celou edici autentickou obecnou předmluvou Ádi Šankaráčárji k celé Bhagavadgítě (Gītā-bhāṣya-upodghāta — dvojí védská dharma pravṛtti a nivṛtti, smysl vtělení Pána a konečný cíl spisu) a přináší všech 47 veršů dramatické předehry na Kurukšétře s kanonickou mūlou (dévanágarí a IAST), přesným českým překladem a filosofickým rozborem v duchu advaita-védánty.',
+    parts: [
+      { slug: 'kapitola-01/00-uvod-k-gite', sectionTitle: 'Úvod k celé Bhagavadgítě (Šankarova předmluva)' },
+      { slug: 'kapitola-01/01-verse-01-11', sectionTitle: 'I. Verše 1.1–1.11 (Dhṛtaráštrova otázka a přehlídka vojsk)' },
+      { slug: 'kapitola-01/02-verse-12-20', sectionTitle: 'II. Verše 1.12–1.20 (Zatroubení na válečné lastury)' },
+      { slug: 'kapitola-01/03-verse-21-30', sectionTitle: 'III. Verše 1.21–1.30 (Vůz mezi vojsky a Ardžunův otřes)' },
+      { slug: 'kapitola-01/04-verse-31-39', sectionTitle: 'IV. Verše 1.31–1.39 (Ardžunovy námitky proti zabíjení příbuzných)' },
+      { slug: 'kapitola-01/05-verse-40-47', sectionTitle: 'V. Verše 1.40–1.47 (Rozpad rodové dharmy a složení luku)' },
+    ],
+  },
+  {
     id: 'kapitola-02',
     pdf: 'bhagavadgita-kapitola-02.pdf',
     eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
@@ -196,6 +214,104 @@ const CHAPTERS = [
       { slug: 'kapitola-12/01-verse-01-07', sectionTitle: 'I. Verše 12.1–12.7 (Osobní Pán vs. neprojevené Nehynoucí)' },
       { slug: 'kapitola-12/02-verse-08-12', sectionTitle: 'II. Verše 12.8–12.12 (Stupňovitá praktická škála oddanosti)' },
       { slug: 'kapitola-12/03-verse-13-20', sectionTitle: 'III. Verše 12.13–12.20 (Portrét osvobozeného mudrce a nektar dharmy)' },
+    ],
+  },
+  {
+    id: 'kapitola-13',
+    pdf: 'bhagavadgita-kapitola-13.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'त्रयोदशोऽध्यायः · क्षेत्रक्षेत्रज्ञविभागयोगः — 13. kapitola: Kṣetrakṣetrajñavibhāgayoga',
+    subtitle: 'Kompletní studijní edice celé 13. kapitoly (verše 13.1–13.34 dle Šankarova číslování)',
+    footerLeft: 'Bhagavadgítá 13. kapitola (Kṣetrakṣetrajñavibhāgayoga) — sankara.cz',
+    intro:
+      'Třináctá kapitola Bhagavadgíty (Kṣetrakṣetrajñavibhāgayoga) vymezuje zásadní védántové rozlišení mezi polem (kṣetra — tělo, smysly, mysl a její stavy) a Znalcem pole (kṣetrajña), odhaluje totožnost Znalce s Nejvyšším (13.2 se slavným Šankarovým rozborem avidyi), vyjmenovává dvacet ctností poznání (amānitva…), popisuje nejvyšší Brahman (jñeya) mimo sat i asat a uzavírá obrazem nedotčeného prostoru a jediného slunce vědomí.',
+    parts: [
+      { slug: 'kapitola-13/01-verse-01-06', sectionTitle: 'I. Verše 13.1–13.6 (Pole, Znalec pole a 24 prvků pole)' },
+      { slug: 'kapitola-13/02-verse-07-11', sectionTitle: 'II. Verše 13.7–13.11 (Dvacet ctností vedoucích k poznání)' },
+      { slug: 'kapitola-13/03-verse-12-18', sectionTitle: 'III. Verše 13.12–13.18 (Nejvyšší Brahman mimo sat i asat)' },
+      { slug: 'kapitola-13/04-verse-19-26', sectionTitle: 'IV. Verše 13.19–13.26 (Prakṛti a puruṣa, cesty nazření Já)' },
+      { slug: 'kapitola-13/05-verse-27-34', sectionTitle: 'V. Verše 13.27–13.34 (Nedotčenost prostoru a slunce vědomí)' },
+    ],
+  },
+  {
+    id: 'kapitola-14',
+    pdf: 'bhagavadgita-kapitola-14.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'चतुर्दशोऽध्यायः · गुणत्रयविभागयोगः — 14. kapitola: Guṇatrayavibhāgayoga',
+    subtitle: 'Kompletní studijní edice celé 14. kapitoly (verše 14.1–14.27)',
+    footerLeft: 'Bhagavadgítá 14. kapitola (Guṇatrayavibhāgayoga) — sankara.cz',
+    intro:
+      'Čtrnáctá kapitola Bhagavadgíty (Guṇatrayavibhāgayoga) odkrývá původ bytostí z mahad brahma a podrobně analyzuje tři kvality přírody — sattvu, rajas a tamas — jež poutají duši k tělu, určují plody činů i posmrtný směr bytosti, a v druhé polovině kreslí portrét mudrce, který všechny tři guny překročil (guṇātīta) a spočívá v nesmrtelném základu Brahman.',
+    parts: [
+      { slug: 'kapitola-14/01-verse-01-09', sectionTitle: 'I. Verše 14.1–14.9 (Mahad brahma a podstata tří gun)' },
+      { slug: 'kapitola-14/02-verse-10-18', sectionTitle: 'II. Verše 14.10–14.18 (Příznaky převahy gun a plody činů)' },
+      { slug: 'kapitola-14/03-verse-19-27', sectionTitle: 'III. Verše 14.19–14.27 (Překročení gun a portrét guṇātīty)' },
+    ],
+  },
+  {
+    id: 'kapitola-15',
+    pdf: 'bhagavadgita-kapitola-15.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'पञ्चदशोऽध्यायः · पुरुषोत्तमयोगः — 15. kapitola: Puruṣottamayoga',
+    subtitle: 'Kompletní studijní edice celé 15. kapitoly (verše 15.1–15.20)',
+    footerLeft: 'Bhagavadgítá 15. kapitola (Puruṣottamayoga) — sankara.cz',
+    intro:
+      'Patnáctá kapitola Bhagavadgíty (Puruṣottamayoga), v tradici uctívaná jako ucelené śāstra celé védánty, začíná obrazem obráceného kosmického stromu saṃsāry (aśvattha), jenž má být proťat sekerou odpoutanosti, vysvětluje povahu vtělené duše (jīva), všudypřítomnost Pána v záři slunce i v srdci bytostí a vrcholí rozlišením kṣara, akṣara a Nejvyššího Já (Puruṣottama).',
+    parts: [
+      { slug: 'kapitola-15/01-verse-01-06', sectionTitle: 'I. Verše 15.1–15.6 (Obrácený strom aśvattha a sídlo bez návratu)' },
+      { slug: 'kapitola-15/02-verse-07-11', sectionTitle: 'II. Verše 15.7–15.11 (Vtělené Já a oko poznání)' },
+      { slug: 'kapitola-15/03-verse-12-15', sectionTitle: 'III. Verše 15.12–15.15 (Záře slunce, oheň vaiśvānara a Pán v srdci)' },
+      { slug: 'kapitola-15/04-verse-16-20', sectionTitle: 'IV. Verše 15.16–15.20 (Kṣara, akṣara a Puruṣottama)' },
+    ],
+  },
+  {
+    id: 'kapitola-16',
+    pdf: 'bhagavadgita-kapitola-16.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'षोडशोऽध्यायः · दैवासुरसम्पद्विभागयोगः — 16. kapitola: Daivāsurasampadvibhāgayoga',
+    subtitle: 'Kompletní studijní edice celé 16. kapitoly (verše 16.1–16.24)',
+    footerLeft: 'Bhagavadgítá 16. kapitola (Daivāsurasampadvibhāgayoga) — sankara.cz',
+    intro:
+      'Šestnáctá kapitola Bhagavadgíty (Daivāsurasampadvibhāgayoga) klade proti sobě dvacet šest ctností božského bohatství (daivī sampat) vedoucího k vysvobození a psychologický portrét démonské povahy (āsurī sampat) zrozené z pýchy, chtivosti a popření řádu, odhaluje trojí bránu záhuby (kāma, krodha, lobha) a stanoví Písmo (śāstra) jako spolehlivé měřítko jednání.',
+    parts: [
+      { slug: 'kapitola-16/01-verse-01-06', sectionTitle: 'I. Verše 16.1–16.6 (Dvacet šest ctností božské povahy)' },
+      { slug: 'kapitola-16/02-verse-07-18', sectionTitle: 'II. Verše 16.7–16.18 (Psychologický portrét démonské povahy)' },
+      { slug: 'kapitola-16/03-verse-19-24', sectionTitle: 'III. Verše 16.19–16.24 (Trojí brána záhuby a měřítko Písma)' },
+    ],
+  },
+  {
+    id: 'kapitola-17',
+    pdf: 'bhagavadgita-kapitola-17.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'सप्तदशोऽध्यायः · श्रद्धात्रयविभागयोगः — 17. kapitola: Śraddhātrayavibhāgayoga',
+    subtitle: 'Kompletní studijní edice celé 17. kapitoly (verše 17.1–17.28)',
+    footerLeft: 'Bhagavadgítá 17. kapitola (Śraddhātrayavibhāgayoga) — sankara.cz',
+    intro:
+      'Sedmnáctá kapitola Bhagavadgíty (Śraddhātrayavibhāgayoga) rozlišuje trojí přirozenou víru člověka (sāttvickou, rājasickou a tāmasickou), promítá působení tří gun do každodenní stravy, oběti, trojí kázně těla, řeči a mysli (tapas) i způsobu darování (dāna) a vrcholí výkladem posvátného trojího označení Brahman — Oṃ Tat Sat.',
+    parts: [
+      { slug: 'kapitola-17/01-verse-01-10', sectionTitle: 'I. Verše 17.1–17.10 (Trojí víra a rozlišení tří druhů stravy)' },
+      { slug: 'kapitola-17/02-verse-11-19', sectionTitle: 'II. Verše 17.11–17.19 (Trojí oběť a kázeň těla, řeči a mysli)' },
+      { slug: 'kapitola-17/03-verse-20-28', sectionTitle: 'III. Verše 17.20–17.28 (Trojí darování a posvátné Oṃ Tat Sat)' },
+    ],
+  },
+  {
+    id: 'kapitola-18',
+    pdf: 'bhagavadgita-kapitola-18.pdf',
+    eyebrow: 'Šrímad Bhagavadgítá se Šankarovým komentářem (Śāṅkara-bhāṣya)',
+    title: 'अष्टादशोऽध्यायः · मोक्षसंन्यासयोगः — 18. kapitola: Mokṣasaṃnyāsayoga',
+    subtitle: 'Kompletní studijní edice celé 18. kapitoly (verše 18.1–18.78)',
+    footerLeft: 'Bhagavadgítá 18. kapitola (Mokṣasaṃnyāsayoga) — sankara.cz',
+    intro:
+      'Osmnáctá kapitola Bhagavadgíty (Mokṣasaṃnyāsayoga) představuje velkou syntézu celého spisu: rozlišuje saṃnyāsu a tyāgu, odhaluje pět příčin činu, třídí poznání, čin, konatele, intelekt, vytrvalost i štěstí podle tří gun, vykládá vrchol cesty poznání (parā jñāna-niṣṭhā, 18.49–55) i korunní výrok sarvadharmān parityajya (18.66) a uzavírá celou Gítu Ardžunovým osvobozujícím zvoláním naṣṭo mohaḥ smṛtir labdhā.',
+    parts: [
+      { slug: 'kapitola-18/01-verse-01-12', sectionTitle: 'I. Verše 18.1–18.12 (Saṃnyāsa, tyāga a trojí zřeknutí)' },
+      { slug: 'kapitola-18/02-verse-13-18', sectionTitle: 'II. Verše 18.13–18.18 (Pět příčin činu a nekonatelství Já)' },
+      { slug: 'kapitola-18/03-verse-19-28', sectionTitle: 'III. Verše 18.19–18.28 (Trojí poznání, čin a konatel)' },
+      { slug: 'kapitola-18/04-verse-29-40', sectionTitle: 'IV. Verše 18.29–18.40 (Trojí intelekt, vytrvalost a štěstí)' },
+      { slug: 'kapitola-18/05-verse-41-48', sectionTitle: 'V. Verše 18.41–18.48 (Přirozené povinnosti jako uctívání Pána)' },
+      { slug: 'kapitola-18/06-verse-49-58', sectionTitle: 'VI. Verše 18.49–18.58 (Vrchol poznání — parā jñāna-niṣṭhā)' },
+      { slug: 'kapitola-18/07-verse-59-66', sectionTitle: 'VII. Verše 18.59–18.66 (Pán v srdci bytostí a závěrečné útočiště)' },
+      { slug: 'kapitola-18/08-verse-67-78', sectionTitle: 'VIII. Verše 18.67–18.78 (Předávání učení, naṣṭo mohaḥ a epilog)' },
     ],
   },
 ];
@@ -389,10 +505,10 @@ async function main() {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
 
-  const filterArg = process.argv[2];
-  const targets = filterArg ? CHAPTERS.filter((c) => c.id === filterArg) : CHAPTERS;
+  const filterArgs = process.argv.slice(2);
+  const targets = filterArgs.length ? CHAPTERS.filter((c) => filterArgs.includes(c.id)) : CHAPTERS;
   if (!targets.length) {
-    throw new Error(`Unknown chapter filter: ${filterArg}`);
+    throw new Error(`Unknown chapter filter: ${filterArgs.join(', ')}`);
   }
 
   try {

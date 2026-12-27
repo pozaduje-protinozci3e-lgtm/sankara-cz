@@ -49,11 +49,19 @@ export default defineConfig({
             {
               label: '1. Kapitola: Viṣādayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (47 veršů)', slug: 'kapitola-01' }],
+              items: [
+                { label: 'Úvod a přehled (47 veršů)', slug: 'kapitola-01' },
+                { label: 'Úvod k celé Gítě (Šankarova předmluva)', slug: 'kapitola-01/00-uvod-k-gite' },
+                { label: 'Verše 1.1–1.11', slug: 'kapitola-01/01-verse-01-11' },
+                { label: 'Verše 1.12–1.20', slug: 'kapitola-01/02-verse-12-20' },
+                { label: 'Verše 1.21–1.30', slug: 'kapitola-01/03-verse-21-30' },
+                { label: 'Verše 1.31–1.39', slug: 'kapitola-01/04-verse-31-39' },
+                { label: 'Verše 1.40–1.47', slug: 'kapitola-01/05-verse-40-47' },
+              ],
             },
             {
               label: '2. Kapitola: Sāṅkhyayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (72 veršů)', slug: 'kapitola-02' },
                 { label: 'Verše 2.1–2.10 (Předehra)', slug: 'kapitola-02/01-verse-01-10' },
@@ -68,7 +76,7 @@ export default defineConfig({
             },
             {
               label: '3. Kapitola: Karmayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (43 veršů)', slug: 'kapitola-03' },
                 { label: 'Verše 3.1–3.8', slug: 'kapitola-03/01-verse-01-08' },
@@ -80,7 +88,7 @@ export default defineConfig({
             },
             {
               label: '4. Kapitola: Jñānakarmasaṃnyāsayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (42 veršů)', slug: 'kapitola-04' },
                 { label: 'Verše 4.1–4.10', slug: 'kapitola-04/01-verse-01-10' },
@@ -92,7 +100,7 @@ export default defineConfig({
             },
             {
               label: '5. Kapitola: Karmasaṃnyāsayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (29 veršů)', slug: 'kapitola-05' },
                 { label: 'Verše 5.1–5.7', slug: 'kapitola-05/01-verse-01-07' },
@@ -104,7 +112,7 @@ export default defineConfig({
             },
             {
               label: '6. Kapitola: Dhyānayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (47 veršů)', slug: 'kapitola-06' },
                 { label: 'Verše 6.1–6.9', slug: 'kapitola-06/01-verse-01-09' },
@@ -116,7 +124,7 @@ export default defineConfig({
             },
             {
               label: '7. Kapitola: Jñānavijñānayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (30 veršů)', slug: 'kapitola-07' },
                 { label: 'Verše 7.1–7.7', slug: 'kapitola-07/01-verse-01-07' },
@@ -128,7 +136,7 @@ export default defineConfig({
             },
             {
               label: '8. Kapitola: Akṣarabrahmayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (28 veršů)', slug: 'kapitola-08' },
                 { label: 'Verše 8.1–8.7', slug: 'kapitola-08/01-verse-01-07' },
@@ -139,7 +147,7 @@ export default defineConfig({
             },
             {
               label: '9. Kapitola: Rājavidyārājaguhyayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (34 veršů)', slug: 'kapitola-09' },
                 { label: 'Verše 9.1–9.10', slug: 'kapitola-09/01-verse-01-10' },
@@ -150,7 +158,7 @@ export default defineConfig({
             },
             {
               label: '10. Kapitola: Vibhūtiyoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (42 veršů)', slug: 'kapitola-10' },
                 { label: 'Verše 10.1–10.11', slug: 'kapitola-10/01-verse-01-11' },
@@ -161,7 +169,7 @@ export default defineConfig({
             },
             {
               label: '11. Kapitola: Viśvarūpadarśanayoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (55 veršů)', slug: 'kapitola-11' },
                 { label: 'Verše 11.1–11.14', slug: 'kapitola-11/01-verse-01-14' },
@@ -173,7 +181,7 @@ export default defineConfig({
             },
             {
               label: '12. Kapitola: Bhaktiyoga',
-              collapsed: false,
+              collapsed: true,
               items: [
                 { label: 'Úvod a přehled (20 veršů)', slug: 'kapitola-12' },
                 { label: 'Verše 12.1–12.7', slug: 'kapitola-12/01-verse-01-07' },
@@ -184,38 +192,76 @@ export default defineConfig({
             {
               label: '13. Kapitola: Kṣetrakṣetrajñavibhāgayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (34 veršů)', slug: 'kapitola-13' }],
+              items: [
+                { label: 'Úvod a přehled (34 veršů)', slug: 'kapitola-13' },
+                { label: 'Verše 13.1–13.6', slug: 'kapitola-13/01-verse-01-06' },
+                { label: 'Verše 13.7–13.11', slug: 'kapitola-13/02-verse-07-11' },
+                { label: 'Verše 13.12–13.18', slug: 'kapitola-13/03-verse-12-18' },
+                { label: 'Verše 13.19–13.26', slug: 'kapitola-13/04-verse-19-26' },
+                { label: 'Verše 13.27–13.34', slug: 'kapitola-13/05-verse-27-34' },
+              ],
             },
             {
               label: '14. Kapitola: Guṇatrayavibhāgayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (27 veršů)', slug: 'kapitola-14' }],
+              items: [
+                { label: 'Úvod a přehled (27 veršů)', slug: 'kapitola-14' },
+                { label: 'Verše 14.1–14.9', slug: 'kapitola-14/01-verse-01-09' },
+                { label: 'Verše 14.10–14.18', slug: 'kapitola-14/02-verse-10-18' },
+                { label: 'Verše 14.19–14.27', slug: 'kapitola-14/03-verse-19-27' },
+              ],
             },
             {
               label: '15. Kapitola: Puruṣottamayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (20 veršů)', slug: 'kapitola-15' }],
+              items: [
+                { label: 'Úvod a přehled (20 veršů)', slug: 'kapitola-15' },
+                { label: 'Verše 15.1–15.6', slug: 'kapitola-15/01-verse-01-06' },
+                { label: 'Verše 15.7–15.11', slug: 'kapitola-15/02-verse-07-11' },
+                { label: 'Verše 15.12–15.15', slug: 'kapitola-15/03-verse-12-15' },
+                { label: 'Verše 15.16–15.20', slug: 'kapitola-15/04-verse-16-20' },
+              ],
             },
             {
               label: '16. Kapitola: Daivāsurasampadvibhāgayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (24 veršů)', slug: 'kapitola-16' }],
+              items: [
+                { label: 'Úvod a přehled (24 veršů)', slug: 'kapitola-16' },
+                { label: 'Verše 16.1–16.6', slug: 'kapitola-16/01-verse-01-06' },
+                { label: 'Verše 16.7–16.18', slug: 'kapitola-16/02-verse-07-18' },
+                { label: 'Verše 16.19–16.24', slug: 'kapitola-16/03-verse-19-24' },
+              ],
             },
             {
               label: '17. Kapitola: Śraddhātrayavibhāgayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (28 veršů)', slug: 'kapitola-17' }],
+              items: [
+                { label: 'Úvod a přehled (28 veršů)', slug: 'kapitola-17' },
+                { label: 'Verše 17.1–17.10', slug: 'kapitola-17/01-verse-01-10' },
+                { label: 'Verše 17.11–17.19', slug: 'kapitola-17/02-verse-11-19' },
+                { label: 'Verše 17.20–17.28', slug: 'kapitola-17/03-verse-20-28' },
+              ],
             },
             {
               label: '18. Kapitola: Mokṣasaṃnyāsayoga',
               collapsed: true,
-              items: [{ label: 'Úvod a přehled (78 veršů)', slug: 'kapitola-18' }],
+              items: [
+                { label: 'Úvod a přehled (78 veršů)', slug: 'kapitola-18' },
+                { label: 'Verše 18.1–18.12', slug: 'kapitola-18/01-verse-01-12' },
+                { label: 'Verše 18.13–18.18', slug: 'kapitola-18/02-verse-13-18' },
+                { label: 'Verše 18.19–18.28', slug: 'kapitola-18/03-verse-19-28' },
+                { label: 'Verše 18.29–18.40', slug: 'kapitola-18/04-verse-29-40' },
+                { label: 'Verše 18.41–18.48', slug: 'kapitola-18/05-verse-41-48' },
+                { label: 'Verše 18.49–18.58', slug: 'kapitola-18/06-verse-49-58' },
+                { label: 'Verše 18.59–18.66', slug: 'kapitola-18/07-verse-59-66' },
+                { label: 'Verše 18.67–18.78', slug: 'kapitola-18/08-verse-67-78' },
+              ],
             },
           ],
         },
         {
           label: 'Átmabódha (Probuzení k Já)',
-          collapsed: false,
+          collapsed: true,
           items: [
             { label: 'Úvod a přehled (68 veršů)', slug: 'atmabodha' },
             { label: 'Verše 1–10', slug: 'atmabodha/01-verse-01-10' },
