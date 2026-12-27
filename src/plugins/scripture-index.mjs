@@ -48,14 +48,72 @@ function filePathToUrl(filePath) {
 }
 
 /**
- * Vybuduje mapu všech 700 šlok Bhagavadgíty:
- *   key: "ch.v" (např. "4.18")
- *   value: { chapter, verse, pageUrl, id, url, heading }
+ * Projde všechny nadpisy v souboru ve stejném pořadí jako Astro/Starlight
+ * a pro každý H2 zavolá callback(cleanHeading, id, pageUrl).
+ */
+function scanFileHeadings(filePath, onH2) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const pageUrl = filePathToUrl(filePath);
+  const slugger = new GithubSlugger();
+  const lines = content.split(/\r?\n/);
+  let inFrontmatter = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (i === 0 && line.trim() === '---') {
+      inFrontmatter = true;
+      continue;
+    }
+    if (inFrontmatter) {
+      if (line.trim() === '---') inFrontmatter = false;
+      continue;
+    }
+    const hm = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
+    if (!hm) continue;
+    const level = hm[1].length;
+    const cleanHeading = stripInlineMarkdown(hm[2]);
+    const id = slugger.slug(cleanHeading);
+    if (level === 2) {
+      onH2(cleanHeading, id, pageUrl);
+    }
+  }
+}
+
+/**
+ * Pomocná struktura pro jednotlivý index písma:
+ *   index: Map<key, entry>
+ *   maxByPrefix: Map<prefix, maxLastNum> (pro rozsahy typu 2.11–20 nebo 3.2.11–30)
+ */
+function createStore(scriptureId, displayName, arity) {
+  const index = new Map();
+  const maxByPrefix = new Map();
+
+  function add(key, pageUrl, id, heading) {
+    const parts = key.split('.').map(Number);
+    const lastNum = parts[parts.length - 1];
+    const prefix = parts.length > 1 ? parts.slice(0, -1).join('.') : '';
+    index.set(key, {
+      scripture: scriptureId,
+      displayName,
+      ref: key,
+      parts,
+      pageUrl,
+      id,
+      url: `${pageUrl}#${id}`,
+      heading,
+    });
+    const prev = maxByPrefix.get(prefix) || 0;
+    if (lastNum > prev) maxByPrefix.set(prefix, lastNum);
+  }
+
+  return { scriptureId, displayName, arity, index, maxByPrefix, add };
+}
+
+/**
+ * 1. Bhagavadgítá (700 veršů: ch.v)
  */
 export function buildGitaIndex() {
-  const index = new Map();
-  const maxVerseByChapter = new Map();
-
+  const store = createStore('gita', 'Bhagavadgítá', 2);
   const entries = fs.existsSync(DOCS_ROOT) ? fs.readdirSync(DOCS_ROOT, { withFileTypes: true }) : [];
   const chapterDirs = entries
     .filter((e) => e.isDirectory() && /^kapitola-\d{2}$/.test(e.name))
@@ -63,74 +121,173 @@ export function buildGitaIndex() {
     .sort();
 
   for (const chDir of chapterDirs) {
-    const files = walkMarkdownFiles(chDir).sort();
-    for (const filePath of files) {
-      const content = fs.readFileSync(filePath, 'utf8');
-      const pageUrl = filePathToUrl(filePath);
-      const slugger = new GithubSlugger();
-
-      // Procházíme nadpisy mimo YAML frontmatter ve stejném pořadí jako Astro
-      const lines = content.split(/\r?\n/);
-      let inFrontmatter = false;
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (i === 0 && line.trim() === '---') {
-          inFrontmatter = true;
-          continue;
+    for (const filePath of walkMarkdownFiles(chDir).sort()) {
+      scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+        const vm = /^Bhagavadgítá\s+(\d+)\.(\d+)\b/.exec(cleanHeading);
+        if (vm) {
+          store.add(`${Number(vm[1])}.${Number(vm[2])}`, pageUrl, id, cleanHeading);
         }
-        if (inFrontmatter) {
-          if (line.trim() === '---') inFrontmatter = false;
-          continue;
-        }
-
-        const hm = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
-        if (!hm) continue;
-
-        const level = hm[1].length;
-        const cleanHeading = stripInlineMarkdown(hm[2]);
-        const id = slugger.slug(cleanHeading);
-
-        if (level === 2) {
-          const vm = /^Bhagavadgítá\s+(\d+)\.(\d+)\b/.exec(cleanHeading);
-          if (vm) {
-            const chapter = Number(vm[1]);
-            const verse = Number(vm[2]);
-            const key = `${chapter}.${verse}`;
-            index.set(key, {
-              scripture: 'gita',
-              chapter,
-              verse,
-              pageUrl,
-              id,
-              url: `${pageUrl}#${id}`,
-              heading: cleanHeading,
-            });
-            const prevMax = maxVerseByChapter.get(chapter) || 0;
-            if (verse > prevMax) maxVerseByChapter.set(chapter, verse);
-          }
-        }
-      }
+      });
     }
   }
-
-  return { index, maxVerseByChapter };
+  return store;
 }
 
 /**
- * Centrální registr indexů písem.
- * Připraveno pro budoucí rozšíření o Brahmasútry a hlavní Upanišady:
- * jakmile přibudou příslušné sekce v src/content/docs/, stačí zde
- * doplnit jejich indexery (např. brahmasutra, upanishads) a pravidla v pluginu.
+ * 2. Brahmasútra (555 súter: a.p.s)
+ */
+export function buildBrahmasutraIndex() {
+  const store = createStore('brahmasutra', 'Brahmasútra', 3);
+  const bsRoot = path.join(DOCS_ROOT, 'brahmasutra');
+  if (!fs.existsSync(bsRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(bsRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const sm = /^Brahmasútra\s+(\d+)\.(\d+)\.(\d+)\b/.exec(cleanHeading);
+      if (sm) {
+        store.add(`${Number(sm[1])}.${Number(sm[2])}.${Number(sm[3])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
+ * 3. Átmabódha (68 veršů: v)
+ */
+export function buildAtmabodhaIndex() {
+  const store = createStore('atmabodha', 'Átmabódha', 1);
+  const abRoot = path.join(DOCS_ROOT, 'atmabodha');
+  if (!fs.existsSync(abRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(abRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:Verš|Átmabódha)\s+(\d+)\b/.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
+ * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
+ *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
+ */
+const UPANISHAD_SPECS = [
+  {
+    id: 'isavasya',
+    dir: 'isavasya',
+    displayName: 'Īśāvāsya-upaniṣad',
+    arity: 1,
+    h2Re: /^Īśāvāsya-upaniṣad,\s*mantra\s+(\d+)\b/,
+  },
+  {
+    id: 'kena',
+    dir: 'kena',
+    displayName: 'Kena-upaniṣad',
+    arity: 2,
+    h2Re: /^Kena-upaniṣad\s+(\d+\.\d+)\b/,
+  },
+  {
+    id: 'katha',
+    dir: 'katha',
+    displayName: 'Kaṭha-upaniṣad',
+    arity: 3,
+    h2Re: /^Kaṭha-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
+  },
+  {
+    id: 'prasna',
+    dir: 'prasna',
+    displayName: 'Praśna-upaniṣad',
+    arity: 2,
+    h2Re: /^Praśna-upaniṣad\s+(\d+\.\d+)\b/,
+  },
+  {
+    id: 'mundaka',
+    dir: 'mundaka',
+    displayName: 'Muṇḍaka-upaniṣad',
+    arity: 3,
+    h2Re: /^Muṇḍaka-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
+  },
+  {
+    id: 'mandukya',
+    dir: 'mandukya',
+    displayName: 'Māṇḍūkya-upaniṣad',
+    arity: 1,
+    h2Re: /^Māṇḍūkya-upaniṣad(?:,\s*mantra|\s+)(\d+)\b/,
+  },
+  {
+    id: 'taittiriya',
+    dir: 'taittiriya',
+    displayName: 'Taittirīya-upaniṣad',
+    arity: 3,
+    h2Re: /^Taittirīya-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
+  },
+  {
+    id: 'aitareya',
+    dir: 'aitareya',
+    displayName: 'Aitareya-upaniṣad',
+    arity: 3,
+    h2Re: /^Aitareya-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
+  },
+  {
+    id: 'chandogya',
+    dir: 'chandogya',
+    displayName: 'Chāndogya-upaniṣad',
+    arity: 3,
+    h2Re: /^Chāndogya-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
+  },
+  {
+    id: 'brihadaranyaka',
+    dir: 'brihadaranyaka',
+    displayName: 'Bṛhadāraṇyaka-upaniṣad',
+    arity: 3,
+    h2Re: /^Bṛhadāraṇyaka-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
+  },
+];
+
+export function buildUpanishadIndices() {
+  const map = {};
+  const upRoot = path.join(DOCS_ROOT, 'upanisady');
+  for (const spec of UPANISHAD_SPECS) {
+    const store = createStore(spec.id, spec.displayName, spec.arity);
+    const dirPath = path.join(upRoot, spec.dir);
+    if (fs.existsSync(dirPath)) {
+      for (const filePath of walkMarkdownFiles(dirPath).sort()) {
+        scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+          const m = spec.h2Re.exec(cleanHeading);
+          if (m) {
+            const normKey = m[1]
+              .split('.')
+              .map((n) => String(Number(n)))
+              .join('.');
+            store.add(normKey, pageUrl, id, cleanHeading);
+          }
+        });
+      }
+    }
+    map[spec.id] = store;
+  }
+  return map;
+}
+
+/**
+ * Centrální registr všech indexů písem na sankara.cz.
+ * Automaticky zahrnuje Bhagavadgítu, Brahmasútry, Átmabódhu a všechny
+ * dokončené Upanišady pod src/content/docs/upanisady/.
  */
 let cachedRegistry = null;
 
 export function getScriptureRegistry() {
   if (!cachedRegistry) {
+    const upanishads = buildUpanishadIndices();
     cachedRegistry = {
       gita: buildGitaIndex(),
-      // Budoucí rozšíření:
-      // brahmasutra: buildBrahmasutraIndex(),
-      // upanishads: buildUpanishadIndex(),
+      brahmasutra: buildBrahmasutraIndex(),
+      atmabodha: buildAtmabodhaIndex(),
+      ...upanishads,
     };
   }
   return cachedRegistry;

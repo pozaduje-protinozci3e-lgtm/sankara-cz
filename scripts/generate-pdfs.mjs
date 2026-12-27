@@ -489,6 +489,25 @@ const CHAPTERS = [
       { slug: 'upanisady/katha/08-valli-2-3-mantry-01-18', sectionTitle: '2. Adhyāya · 3. Vallī: Obrácený strom aśvattha, rozetnutí uzlů srdce a závěr (Mantry 2.3.1–2.3.18)' },
     ],
   },
+  {
+    id: 'prasna-upanisad',
+    pdf: 'prasna-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Atharvaveda (Pippalāda)',
+    title: 'प्रश्नोपनिषद् · Praśna-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 6 praśn · 67 manter ve FORMÁTU 4)',
+    footerLeft: 'Praśna-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Praśna-upaniṣad (škola Pippalāda z Atharvavédy) v šesti otázkách žáků mudrci Pippaládovi (67 manter) systematicky odkrývá kosmickou dvojici Rayi a Prāṇa, svrchovanost životního dechu (Prāṇa-stuti), pět prāṇ, tajemství bdění, snu a hlubokého spánku, meditaci na trojdílnou slabiku Oṃ i nejvyšší poznání Puruši o šestnácti částech (Ṣoḍaśakala Puruṣa), v němž se všechny projevy rozplývají jako řeky v oceánu.',
+    parts: [
+      { slug: 'upanisady/prasna/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Bhadraṃ karṇebhiḥ) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/prasna/01-prasna-1', sectionTitle: '1. Praśna: Původ stvoření, Rayi a Prāṇa (Mantry 1.1–1.16)' },
+      { slug: 'upanisady/prasna/02-prasna-2', sectionTitle: '2. Praśna: Svrchovanost Prāṇy a Prāṇa-stuti (Mantry 2.1–2.13)' },
+      { slug: 'upanisady/prasna/03-prasna-3', sectionTitle: '3. Praśna: Zrod Prāṇy z Já a rozdělení pěti prāṇ (Mantry 3.1–3.12)' },
+      { slug: 'upanisady/prasna/04-prasna-4', sectionTitle: '4. Praśna: Bdění, sen, hluboký spánek a Para Akṣara (Mantry 4.1–4.11)' },
+      { slug: 'upanisady/prasna/05-prasna-5', sectionTitle: '5. Praśna: Meditace na slabiku Oṃ a její tři mātry (Mantry 5.1–5.7)' },
+      { slug: 'upanisady/prasna/06-prasna-6', sectionTitle: '6. Praśna: Ṣoḍaśakala Puruṣa, řeky v oceánu a závěr (Mantry 6.1–6.8)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

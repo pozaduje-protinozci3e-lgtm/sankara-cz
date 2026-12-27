@@ -15,8 +15,8 @@ const DEVA_DIGITS = {
   '९': '9',
 };
 
-function devaToInt(str) {
-  return Number(str.replace(/[०-९]/g, (d) => DEVA_DIGITS[d]));
+function devaToArabic(str) {
+  return str.replace(/[०-९]/g, (d) => DEVA_DIGITS[d]);
 }
 
 const SKIP_TAGS = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'script', 'style']);
@@ -36,15 +36,88 @@ const BLOCK_TAGS = new Set([
   'figcaption',
 ]);
 
-// Ne-gítovská písma (Upanišady, Purány, Smṛti, Védy, Brahmasútry, Mahábhárata, Átmabódha aj.)
-// Pozn.: Jakmile budou zpracovány bhāṣyi Brahmasúter a hlavních Upanišad,
-// místo vyloučení se tato písma napojí na vlastní indexery v scripture-index.mjs.
-const NON_GITA_SCRIPTURE_RE =
-  /(?:upani[ṣšs]ad|opani[ṣšs]ad|pur[āáa][ṇn]|sa[ṃṁm]hit[āáa]|sm[ṛr]ti|[āáa]ra[ṇn]yak|br[āáa]hma[ṇn]a|yogas[ūúu]tr|brahmas[ūúu]tr|ved[āáa]ntas[ūúu]tr|mah[āáa]bh[āáa]rat|str[íiī]parva|[ṛr]gv[ée]d|s[āáa]mav[ée]d|yajurv[ée]d|atharvav[ée]d|kena|ka[ṭt]ha|mu[ṇn][ḍd]aka|ch[āáa]ndogya|b[ṛr]had[āáa]ra[ṇn]yaka|[śšs]vet[āáa][śšs]vatara|taittir[íiī]ya|[īíi][śšs]a|pra[śšs]na|m[āáa][ṇn][ḍd][ūúu]kya|aitareya|kau[ṣšs][íiī]taki|manusm[ṛr]ti|[áa]tmab[óo]dh)/i;
+/**
+ * Pravidla pro rozpoznávání názvů písem (latinka/čeština i dévanágarí) v okolním textu.
+ * Pořadí je důležité: delší a specifičtější vzory před kratšími.
+ */
+const SCRIPTURE_PATTERNS = [
+  {
+    id: 'gita',
+    latinRe: /(?:BG|Bh\.?\s*G\.?|Bhagavadg[íiī]t[áaāěyu]|G[íiī]t[áaāěyu])/iu,
+    devaRe: /(?:भ\.\s*गी\.|गीता|गी\.)/u,
+  },
+  {
+    id: 'brahmasutra',
+    latinRe: /(?:Brahmas[ūúu]tr(?:a|y|ách|ám|ami|ě)?|Br\.\s*S\.|BS|Ved[āáa]ntas[ūúu]tr(?:a|y)?)/iu,
+    devaRe: /(?:ब्र\.\s*सू\.|ब्रह्मसू\.)/u,
+  },
+  {
+    id: 'atmabodha',
+    latinRe: /(?:[ÁAĀ]tmab[óo]dh(?:a|y|ě|u)?)/iu,
+    devaRe: /(?:आत्मबो\.)/u,
+  },
+  {
+    id: 'isavasya',
+    latinRe: /(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o)?(?:[-\s]*upani[ṣšs]ad[aěyu]?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad[aěyu]?|[ĪÍI][śšs]a\s+Up\.)/iu,
+    devaRe: /(?:ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.)/u,
+  },
+  {
+    id: 'kena',
+    latinRe: /(?:Kena(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:के\.\s*उ\.|केन\.\s*उ\.|केन\.)/u,
+  },
+  {
+    id: 'katha',
+    latinRe: /(?:Ka[ṭt]h(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:क\.\s*उ\.|कठ\.\s*उ\.|कठ\.)/u,
+  },
+  {
+    id: 'prasna',
+    latinRe: /(?:Pra[śšs]n(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.))/iu,
+    devaRe: /(?:प्र\.\s*उ\.|प्रश्न\.\s*उ\.|प्रश्न\.)/u,
+  },
+  {
+    id: 'mundaka',
+    latinRe: /(?:Mu[ṇn][ḍd]ak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:मु\.\s*उ\.|मुण्ड\.\s*उ\.|मुण्ड\.)/u,
+  },
+  {
+    id: 'mandukya',
+    latinRe: /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:मा\.\s*उ\.|माण्डू\.)/u,
+  },
+  {
+    id: 'taittiriya',
+    latinRe: /(?:Taittir[īíi]y(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:तै\.\s*उ\.|तैत्ति\.)/u,
+  },
+  {
+    id: 'aitareya',
+    latinRe: /(?:Aitarey(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:ऐ\.\s*उ\.|ऐत\.)/u,
+  },
+  {
+    id: 'chandogya',
+    latinRe: /(?:Ch[āáa]ndogy(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    devaRe: /(?:छा\.\s*उ\.|छान्दो\.)/u,
+  },
+  {
+    id: 'brihadaranyaka',
+    latinRe: /(?:B[ṛr]had[āáa]ra[ṇn]yak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|B[ṛr]h\.\s*(?:Up\.?)?)/iu,
+    devaRe: /(?:बृ\.\s*उ\.|बृह\.\s*उ\.)/u,
+  },
+  // Jiná písma (zatím neindexovaná — zabraňuje falešným shodám při kontextových odkazech)
+  {
+    id: '__other__',
+    latinRe:
+      /(?:[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
+    devaRe: /(?:श्वे\.\s*उ\.|कौ\.\s*उ\.|जा\.\s*उ\.|मनु\.|ऋ\.\s*वे\.|श\.\s*ब्रा\.|तै\.\s*ब्रा\.|यो\.\s*सू\.)/u,
+  },
+];
 
-// Explicitní prefix Bhagavadgíty těsně před číslem verše (včetně situací přes <em>Bhagavadgītā</em> 4.37)
-const EXPLICIT_GITA_BEFORE_RE =
-  /(?:^|[^\p{L}])(?:BG|Bh\.?\s*G\.?|Bhagavadg[íiī]t[áaāěyu]|G[íiī]t[áaāěyu])[\s,:(]*$/iu;
+// Jednotky, které po čísle znamenají rozsah/počet (nikoli odkaz na 1-číselnou mantru)
+const NON_REF_AFTER_SINGLE_RE =
+  /^\s*(?:\.|,?\s*(?:kapitol|manter|mantry|veršů|verše|súter|sútry|stran|str\.|oddíl|pád|knih|adh|vall|khaṇḍ|praśn|MB|KB|%|tisíc|let|dní|nocí|božstev|prvků))/iu;
 
 function getTagName(node) {
   if (!node) return null;
@@ -82,8 +155,8 @@ function shouldSkipNode(node) {
   return false;
 }
 
-function isGitaContextFile(fileURL) {
-  if (!fileURL) return false;
+function detectPageContext(fileURL) {
+  if (!fileURL) return null;
   let fsPath = '';
   try {
     fsPath = fileURLToPath(fileURL);
@@ -91,15 +164,14 @@ function isGitaContextFile(fileURL) {
     fsPath = String(fileURL);
   }
   const norm = fsPath.split(path.sep).join('/');
-  return /\/(?:kapitola-\d{2}|bhagavadgita|o-projektu)(?:\/|\.)/.test(norm);
+  if (/\/(?:kapitola-\d{2}|bhagavadgita)(?:\/|\.)/.test(norm)) return 'gita';
+  if (/\/brahmasutra(?:\/|\.)/.test(norm)) return 'brahmasutra';
+  if (/\/atmabodha(?:\/|\.)/.test(norm)) return 'atmabodha';
+  const um = /\/upanisady\/([a-z]+)(?:\/|\.)/.exec(norm);
+  if (um) return um[1];
+  return null;
 }
 
-/**
- * Zjistí, zda uzel leží uvnitř vynechaného kontejneru (odkaz, nadpis, banner, mūla),
- * a zároveň posbírá text předcházejících sourozenců v rámci téhož blokového prvku
- * (aby např. „<em>Bhagavadgītā</em> 4.37“ i „<em>Kena-upaniṣad</em> 1.6“ správně
- * rozlišilo předchozí název písma).
- */
 function inspectAncestorsAndPrecedingText(textNode, ctx) {
   const chain = [];
   let cur = textNode;
@@ -121,7 +193,6 @@ function inspectAncestorsAndPrecedingText(textNode, ctx) {
     cur = parent;
   }
 
-  // Posbíráme text předcházejících sourozenců od vnějšího bloku směrem k textNode
   let preceding = '';
   for (let i = chain.length - 1; i >= 0; i--) {
     const { child, parent } = chain[i];
@@ -136,133 +207,295 @@ function inspectAncestorsAndPrecedingText(textNode, ctx) {
   return { skip: false, precedingText: preceding };
 }
 
-function makeRefAnchor(label, entry, rangeEndVerse = null) {
-  const tooltip = rangeEndVerse
-    ? `Přejít na Bhagavadgítá ${entry.chapter}.${entry.verse}–${entry.chapter}.${rangeEndVerse} (${entry.heading})`
-    : `Přejít na ${entry.heading}`;
+function makeRefAnchor(label, entry, rangeEndLast = null) {
+  let tooltip;
+  if (rangeEndLast !== null) {
+    const endRef =
+      entry.parts.length > 1
+        ? `${entry.parts.slice(0, -1).join('.')}.${rangeEndLast}`
+        : `${rangeEndLast}`;
+    tooltip = `Přejít na ${entry.displayName} ${entry.ref}–${endRef} (${entry.heading})`;
+  } else {
+    tooltip = `Přejít na ${entry.heading}`;
+  }
   return {
     type: 'element',
     tagName: 'a',
     properties: {
       href: entry.url,
-      class: 'scripture-ref gita-ref',
+      class: `scripture-ref ${entry.scripture}-ref`,
       title: tooltip,
-      'data-scripture': 'gita',
-      'data-ref': `${entry.chapter}.${entry.verse}`,
+      'data-scripture': entry.scripture,
+      'data-ref': entry.ref,
     },
     children: [{ type: 'text', value: label }],
   };
 }
 
-function hasNonGitaPrefix(precedingText) {
-  const tail = precedingText.slice(-90);
-  const lastClose = Math.max(tail.lastIndexOf(')'), tail.lastIndexOf(';'), tail.lastIndexOf('. '));
-  const localClause = lastClose >= 0 ? tail.slice(lastClose + 1) : tail;
-  if (NON_GITA_SCRIPTURE_RE.test(localClause)) return true;
+/**
+ * Zjistí nejbližší explicitně zmíněné písmo v lokální větě/závorce před číselným odkazem.
+ * Vrací { id, distance } nebo null.
+ */
+function findClosestScriptureBefore(precedingText, mode = 'latin') {
+  const tail = precedingText.slice(-110);
+  // Omezíme se na aktuální klauzuli / závorku (od poslední ; nebo . )
+  const lastSemi = tail.lastIndexOf(';');
+  const lastPeriod = tail.lastIndexOf('. ');
+  const lastClose = tail.lastIndexOf(')');
+  let cut = Math.max(lastSemi, lastPeriod);
 
-  if (/\(\s*$/.test(tail)) {
-    const beforeParen = tail.replace(/\(\s*$/, '');
-    const prevBreak = Math.max(
-      beforeParen.lastIndexOf(')'),
-      beforeParen.lastIndexOf(';'),
-      beforeParen.lastIndexOf('. '),
-    );
-    const clauseBeforeParen = prevBreak >= 0 ? beforeParen.slice(prevBreak + 1) : beforeParen;
-    if (NON_GITA_SCRIPTURE_RE.test(clauseBeforeParen)) return true;
+  // Pokud těsně před číslem stojí '(', zohledníme i název písma před touto závorkou
+  const inFreshParen = /\(\s*(?:(?:mantr[ay]|verš[e]?|sútr[ay]|č\.|viz)\s+)?$/iu.test(tail);
+  if (!inFreshParen && lastClose > cut) {
+    cut = lastClose;
   }
 
-  return false;
+  const clause = cut >= 0 ? tail.slice(cut + 1) : tail;
+
+  let best = null;
+  for (const spec of SCRIPTURE_PATTERNS) {
+    const baseRe = mode === 'deva' ? spec.devaRe : spec.latinRe;
+    const re = new RegExp(baseRe.source, baseRe.flags.includes('g') ? baseRe.flags : baseRe.flags + 'g');
+    let m;
+    while ((m = re.exec(clause)) !== null) {
+      const endPos = m.index + m[0].length;
+      const dist = clause.length - endPos;
+      if (!best || dist < best.distance) {
+        best = { id: spec.id, distance: dist, matchEnd: endPos, afterText: clause.slice(endPos) };
+      }
+    }
+  }
+  return best;
 }
 
-// 1) Dévanágarí citace Bhagavadgíty:
-//    भ. गी. १८ । ६६ | गी. ४ । १८ | गीता ६.२५ | भ. गी. ७.२९–३० | गी. ४.३३
-const DEVA_GITA_RE =
-  /(?:भ\.\s*गी\.|गीता|गी\.)\s*([०-९]{1,2})\s*[।.]\s*([०-९]{1,2})(?:([–-])(?:([०-९]{1,2})\s*[।.]\s*)?([०-९]{1,2}))?/g;
+function lookupRangeEnd(store, key, endNum) {
+  const parts = key.split('.').map(Number);
+  const startLast = parts[parts.length - 1];
+  const prefix = parts.length > 1 ? parts.slice(0, -1).join('.') : '';
+  const maxLast = store.maxByPrefix.get(prefix) || 0;
+  if (endNum > startLast && endNum <= maxLast) return endNum;
+  return null;
+}
 
-// 2) Latinkové/české citace Bhagavadgíty:
-//    BG 6.47 | Bh. G. 2.33 | Bhagavadgítá 2.45 | BG 5.27–28 | 1.1–2.10 | 12.13–20 | (7.17)
-const LATIN_GITA_RE =
-  /(?:(?<![\p{L}\d])(?<prefix>(?:BG|Bh\.?\s*G\.?|Bhagavadg[íiī]t[áaāěyu]|G[íiī]t[áaāěyu])\s+))?(?<![\d.])(?<ch>\d{1,2})\.(?<v>\d{1,2})(?![\d.])(?:(?<dash>[–-])(?:(?<ch2>\d{1,2})\.(?<v2>\d{1,2})(?![\d.])|(?<v2short>\d{1,2})(?![\d.])))?/gu;
+// A) Dévanágarí citace se zkratkou písma:
+//    भ. गी. १८.६६ | गी. ४ । १८ | ब्र. सू. ३.२.१८ | क. उ. १.२.१८ | के. उ. १.४ | ई. उ. १ | प्र. उ. ६.३ | बृ. उ. ४.४.६
+const DEVA_CITE_RE =
+  /(?<abbr>भ\.\s*गी\.|गीता|गी\.|ब्र\.\s*सू\.|ब्रह्मसू\.|ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|के\.\s*उ\.|केन\.\s*उ\.|केन\.|क\.\s*उ\.|कठ\.\s*उ\.|कठ\.|प्र\.\s*उ\.|प्रश्न\.\s*उ\.|प्रश्न\.|मु\.\s*उ\.|मुण्ड\.\s*उ\.|मा\.\s*उ\.|तै\.\s*उ\.|ऐ\.\s*उ\.|छा\.\s*उ\.|बृ\.\s*उ\.)\s*(?<n1>[०-९]{1,2})(?:\s*[।.]\s*(?<n2>[०-९]{1,2})(?:\s*[।.]\s*(?<n3>[०-९]{1,2}))?)?(?:(?<dash>[–-])(?<e1>[०-९]{1,2})(?:\s*[।.]\s*(?<e2>[०-९]{1,2})(?:\s*[।.]\s*(?<e3>[०-९]{1,2}))?)?)?/gu;
 
-function transformTextValue(text, blockPrefixText, gitaContext, gita) {
-  const { index: gitaIndex, maxVerseByChapter } = gita;
+function identifyDevaAbbr(abbr) {
+  for (const spec of SCRIPTURE_PATTERNS) {
+    if (spec.devaRe.test(abbr)) return spec.id;
+  }
+  return null;
+}
+
+// B) Latinkové/české 3-dílné a 2-dílné citace (s volitelným inline prefixem písma):
+//    Např. BG 2.47 | Brahmasútra 3.2.18 | Kaṭha-upaniṣad 1.2.18 | Kena 2.4 | Praśna Up. 6.5 | 3.2.11–30
+const LATIN_MULTI_RE =
+  /(?:(?<![\p{L}\d])(?<prefix>(?:BG|Bh\.?\s*G\.?|Bhagavadg[íiī]t[áaāěyu]|G[íiī]t[áaāěyu]|Brahmas[ūúu]tr(?:a|y|ách|ám|ami|ě)?|Br\.\s*S\.|BS|Kena(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Ka[ṭt]h(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Pra[śšs]n(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)|Mu[ṇn][ḍd]ak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Taittir[īíi]y(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Aitarey(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Ch[āáa]ndogy(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|B[ṛr]had[āáa]ra[ṇn]yak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)[,:\s]+))?(?<![\d.])(?<a1>\d{1,2})\.(?<a2>\d{1,2})(?:\.(?<a3>\d{1,2}))?(?![\d.])(?:(?<dash>[–-])(?:(?<b1>\d{1,2})\.(?<b2>\d{1,2})(?:\.(?<b3>\d{1,2}))?(?![\d.])|(?<bshort>\d{1,2})(?![\d.])))?/gu;
+
+// C) Latinkové/české 1-dílné citace (jen pro 1-dílná písma: Īśāvāsya 1–18, Māṇḍūkya 1–12, Átmabódha 1–68)
+//    Vyžadují vždy explicitní předchozí název daného písma těsně před číslem (nebo "mantra X" / "verš X" přímo na stránce toho písma).
+const LATIN_SINGLE_RE =
+  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o)?(?:[-\s]*upani[ṣšs]ad[aěyu]?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad[aěyu]?|[ĪÍI][śšs]a\s+Up\.|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u)?)(?:[,:\s]+(?:mantr[ay]|verš[e]?)?|\s+)))(?<num>\d{1,2})(?![\d.])(?:(?<dash>[–-])(?<num2>\d{1,2})(?![\d.]))?/gu;
+
+// D) Jednoduché číslo za <em>Īśāvāsya-upaniṣad</em> 1 nebo (mantra 6) na stránce Īśāvāsyi / Átmabódhy
+const SIBLING_SINGLE_RE = /(?<![\d.])(?<num>\d{1,2})(?![\d.])(?:(?<dash>[–-])(?<num2>\d{1,2})(?![\d.]))?/gu;
+
+function identifyLatinPrefix(prefixText) {
+  for (const spec of SCRIPTURE_PATTERNS) {
+    if (spec.latinRe.test(prefixText)) return spec.id;
+  }
+  return null;
+}
+
+function transformTextValue(text, blockPrefixText, pageContext, registry) {
   const matches = [];
+  const overlaps = (s, e) => matches.some((m) => s < m.end && e > m.start);
 
-  // A) Dévanágarí citace (vždy explicitní)
-  DEVA_GITA_RE.lastIndex = 0;
+  // 1) Dévanágarí citace (všechna písma)
+  DEVA_CITE_RE.lastIndex = 0;
   let dm;
-  while ((dm = DEVA_GITA_RE.exec(text)) !== null) {
-    const ch = devaToInt(dm[1]);
-    const v = devaToInt(dm[2]);
-    const entry = gitaIndex.get(`${ch}.${v}`);
+  while ((dm = DEVA_CITE_RE.exec(text)) !== null) {
+    const g = dm.groups;
+    const scId = identifyDevaAbbr(g.abbr);
+    if (!scId || scId === '__other__') continue;
+    const store = registry[scId];
+    if (!store || store.index.size === 0) continue;
+
+    const parts = [g.n1, g.n2, g.n3].filter(Boolean).map((x) => String(Number(devaToArabic(x))));
+    if (parts.length !== store.arity) continue;
+    const key = parts.join('.');
+    const entry = store.index.get(key);
     if (!entry) continue;
 
-    let rangeEndVerse = null;
-    if (dm[5] && !dm[4]) {
-      const vEnd = devaToInt(dm[5]);
-      const maxV = maxVerseByChapter.get(ch) || 0;
-      if (vEnd > v && vEnd <= maxV) {
-        rangeEndVerse = vEnd;
-      }
+    let rangeEndLast = null;
+    if (g.dash && g.e1 && !g.e2) {
+      rangeEndLast = lookupRangeEnd(store, key, Number(devaToArabic(g.e1)));
     }
 
     matches.push({
       start: dm.index,
       end: dm.index + dm[0].length,
-      nodes: [makeRefAnchor(dm[0], entry, rangeEndVerse)],
+      nodes: [makeRefAnchor(dm[0], entry, rangeEndLast)],
     });
   }
 
-  // B) Latinkové/české citace
-  LATIN_GITA_RE.lastIndex = 0;
+  // 2) Latinkové/české 2-dílné a 3-dílné citace (Bhagavadgítá, Brahmasútra, Kena, Kaṭha, Praśna, ...)
+  LATIN_MULTI_RE.lastIndex = 0;
   let lm;
-  while ((lm = LATIN_GITA_RE.exec(text)) !== null) {
+  while ((lm = LATIN_MULTI_RE.exec(text)) !== null) {
     const matchStart = lm.index;
     const matchEnd = lm.index + lm[0].length;
-    if (matches.some((m) => matchStart < m.end && matchEnd > m.start)) continue;
+    if (overlaps(matchStart, matchEnd)) continue;
 
     const g = lm.groups;
-    const ch = Number(g.ch);
-    const v = Number(g.v);
-    const entry1 = gitaIndex.get(`${ch}.${v}`);
-    if (!entry1) continue;
+    const arity = g.a3 ? 3 : 2;
+    const key1 = g.a3
+      ? `${Number(g.a1)}.${Number(g.a2)}.${Number(g.a3)}`
+      : `${Number(g.a1)}.${Number(g.a2)}`;
 
     const precedingAll = blockPrefixText + text.slice(0, matchStart);
-    const hasInlinePrefix = Boolean(g.prefix);
-    const hasSiblingExplicitPrefix = !hasInlinePrefix && EXPLICIT_GITA_BEFORE_RE.test(precedingAll);
-    const isExplicit = hasInlinePrefix || hasSiblingExplicitPrefix;
+    let targetId = null;
+    let isExplicit = false;
 
-    if (!isExplicit && !gitaContext) continue;
-    if (!isExplicit && hasNonGitaPrefix(precedingAll)) continue;
+    if (g.prefix) {
+      targetId = identifyLatinPrefix(g.prefix);
+      isExplicit = true;
+    } else {
+      const closest = findClosestScriptureBefore(precedingAll, 'latin');
+      if (closest) {
+        // Explicitní písmo v aktuální větě / před závorkou (včetně přes <em>...</em>)
+        const closestStore = registry[closest.id];
+        if (closest.id === '__other__') {
+          targetId = '__other__';
+          isExplicit = true;
+        } else if (closestStore && closestStore.arity === arity) {
+          // Přijmeme, pokud mezi názvem písma a číslem není nesouvisející text delší než 45 znaků
+          if (closest.distance <= 45) {
+            targetId = closest.id;
+            isExplicit = true;
+          }
+        } else if (closest.distance <= 14) {
+          // Těsně před číslem je jiné písmo odlišné arity -> nesmí spadnout do kontextu stránky
+          targetId = '__other__';
+          isExplicit = true;
+        }
+      }
+    }
+
+    if (!isExplicit) {
+      // Kontextový odkaz podle aktuální stránky (např. holé 3.2.18 na stránce Brahmasúter nebo 2.47 v Gítě)
+      if (pageContext && registry[pageContext] && registry[pageContext].arity === arity) {
+        targetId = pageContext;
+      } else {
+        continue;
+      }
+    }
+
+    if (!targetId || targetId === '__other__') continue;
+    const store = registry[targetId];
+    if (!store || store.arity !== arity || store.index.size === 0) continue;
+
+    const entry1 = store.index.get(key1);
+    if (!entry1) continue;
 
     const nodes = [];
     const prefixStr = g.prefix || '';
+    const ref1Text = g.a3 ? `${g.a1}.${g.a2}.${g.a3}` : `${g.a1}.${g.a2}`;
 
-    if (g.dash && g.ch2 && g.v2) {
-      const ch2 = Number(g.ch2);
-      const v2 = Number(g.v2);
-      const entry2 = gitaIndex.get(`${ch2}.${v2}`);
-      nodes.push(makeRefAnchor(`${prefixStr}${g.ch}.${g.v}`, entry1));
+    if (g.dash && g.b1 && g.b2) {
+      const key2 = g.b3
+        ? `${Number(g.b1)}.${Number(g.b2)}.${Number(g.b3)}`
+        : `${Number(g.b1)}.${Number(g.b2)}`;
+      const ref2Text = g.b3 ? `${g.b1}.${g.b2}.${g.b3}` : `${g.b1}.${g.b2}`;
+      const entry2 = store.index.get(key2);
+      nodes.push(makeRefAnchor(`${prefixStr}${ref1Text}`, entry1));
       nodes.push({ type: 'text', value: g.dash });
       if (entry2) {
-        nodes.push(makeRefAnchor(`${g.ch2}.${g.v2}`, entry2));
+        nodes.push(makeRefAnchor(ref2Text, entry2));
       } else {
-        nodes.push({ type: 'text', value: `${g.ch2}.${g.v2}` });
+        nodes.push({ type: 'text', value: ref2Text });
       }
-    } else if (g.dash && g.v2short) {
-      const v2s = Number(g.v2short);
-      const maxV = maxVerseByChapter.get(ch) || 0;
-      if (v2s > v && v2s <= maxV) {
-        nodes.push(makeRefAnchor(lm[0], entry1, v2s));
+    } else if (g.dash && g.bshort) {
+      const endNum = lookupRangeEnd(store, key1, Number(g.bshort));
+      if (endNum !== null) {
+        nodes.push(makeRefAnchor(lm[0], entry1, endNum));
       } else {
-        nodes.push(makeRefAnchor(`${prefixStr}${g.ch}.${g.v}`, entry1));
-        nodes.push({ type: 'text', value: `${g.dash}${g.v2short}` });
+        nodes.push(makeRefAnchor(`${prefixStr}${ref1Text}`, entry1));
+        nodes.push({ type: 'text', value: `${g.dash}${g.bshort}` });
       }
     } else {
       nodes.push(makeRefAnchor(lm[0], entry1));
     }
 
     matches.push({ start: matchStart, end: matchEnd, nodes });
+  }
+
+  // 3) Latinkové/české 1-dílné citace s inline prefixem (Īśāvāsya 1, Átmabódha 12, Māṇḍūkya 7)
+  LATIN_SINGLE_RE.lastIndex = 0;
+  let sm;
+  while ((sm = LATIN_SINGLE_RE.exec(text)) !== null) {
+    const matchStart = sm.index;
+    const matchEnd = sm.index + sm[0].length;
+    if (overlaps(matchStart, matchEnd)) continue;
+
+    const after = text.slice(matchEnd);
+    if (NON_REF_AFTER_SINGLE_RE.test(after)) continue;
+
+    const g = sm.groups;
+    const scId = identifyLatinPrefix(g.prefix);
+    if (!scId || scId === '__other__') continue;
+    const store = registry[scId];
+    if (!store || store.arity !== 1 || store.index.size === 0) continue;
+
+    const key = String(Number(g.num));
+    const entry = store.index.get(key);
+    if (!entry) continue;
+
+    let rangeEnd = null;
+    if (g.dash && g.num2) {
+      rangeEnd = lookupRangeEnd(store, key, Number(g.num2));
+    }
+    matches.push({
+      start: matchStart,
+      end: matchEnd,
+      nodes: [makeRefAnchor(sm[0], entry, rangeEnd)],
+    });
+  }
+
+  // 4) 1-dílné citace hned za <em>Īśāvāsya-upaniṣad</em> (1) nebo <em>Átmabódha</em> 12
+  SIBLING_SINGLE_RE.lastIndex = 0;
+  let ssm;
+  while ((ssm = SIBLING_SINGLE_RE.exec(text)) !== null) {
+    const matchStart = ssm.index;
+    const matchEnd = ssm.index + ssm[0].length;
+    if (overlaps(matchStart, matchEnd)) continue;
+
+    const after = text.slice(matchEnd);
+    if (NON_REF_AFTER_SINGLE_RE.test(after)) continue;
+
+    const precedingAll = blockPrefixText + text.slice(0, matchStart);
+    const closest = findClosestScriptureBefore(precedingAll, 'latin');
+    if (!closest || closest.id === '__other__') continue;
+    const store = registry[closest.id];
+    if (!store || store.arity !== 1 || store.index.size === 0) continue;
+    // Musí stát bezprostředně za názvem písma (např. "<em>Īśāvāsya-upaniṣad</em> 1", "<em>Īśa</em> (6)")
+    if (!/^[\s,:(]*(?:mantr[ay]\s+|verš[e]?\s+)?$/iu.test(closest.afterText)) continue;
+
+    const key = String(Number(ssm.groups.num));
+    const entry = store.index.get(key);
+    if (!entry) continue;
+
+    let rangeEnd = null;
+    if (ssm.groups.dash && ssm.groups.num2) {
+      rangeEnd = lookupRangeEnd(store, key, Number(ssm.groups.num2));
+    }
+    matches.push({
+      start: matchStart,
+      end: matchEnd,
+      nodes: [makeRefAnchor(ssm[0], entry, rangeEnd)],
+    });
   }
 
   if (matches.length === 0) return null;
@@ -284,24 +517,25 @@ function transformTextValue(text, blockPrefixText, gitaContext, gita) {
 }
 
 /**
- * Sätteri HAST plugin pro automatické prolinkování citací šlok.
+ * Sätteri HAST plugin pro automatické vzájemné prolinkování všech písem
+ * na celém webu sankara.cz (Bhagavadgítá, Brahmasútry, Átmabódha, Upanišady).
  */
 export function satteriScriptureLinksPlugin() {
   const registry = getScriptureRegistry();
 
   return ({ fileURL }) => {
-    const gitaContext = isGitaContextFile(fileURL);
+    const pageContext = detectPageContext(fileURL);
 
     return {
       name: 'sankara-scripture-links',
       text(node, ctx) {
         const value = node.value;
-        if (!value || (!/\d\.\d/.test(value) && !/[०-९]/.test(value))) return;
+        if (!value || (!/\d/.test(value) && !/[०-९]/.test(value))) return;
 
         const { skip, precedingText } = inspectAncestorsAndPrecedingText(node, ctx);
         if (skip) return;
 
-        const replacement = transformTextValue(value, precedingText, gitaContext, registry.gita);
+        const replacement = transformTextValue(value, precedingText, pageContext, registry);
         if (replacement) {
           ctx.replaceNode(node, replacement);
         }
@@ -311,8 +545,7 @@ export function satteriScriptureLinksPlugin() {
 }
 
 /**
- * Astro integrace: zaregistruje plugin do výchozího Sätteri procesoru Astro 7
- * (připraveno pro snadné přidání Brahmasúter a Upanišad v scripture-index.mjs).
+ * Astro integrace: zaregistruje plugin do výchozího Sätteri procesoru Astro 7.
  */
 export default function scriptureLinksIntegration() {
   return {

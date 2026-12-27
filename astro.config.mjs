@@ -410,6 +410,20 @@ export default defineConfig({
                 { label: '2.3 Vallī: Mantry 2.3.1–2.3.18', slug: 'upanisady/katha/08-valli-2-3-mantry-01-18' },
               ],
             },
+            {
+              label: 'Praśna-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (67 manter)', slug: 'upanisady/prasna' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/prasna/00-santi-patha-a-uvod' },
+                { label: '1. Praśna (Mantry 1.1–1.16)', slug: 'upanisady/prasna/01-prasna-1' },
+                { label: '2. Praśna (Mantry 2.1–2.13)', slug: 'upanisady/prasna/02-prasna-2' },
+                { label: '3. Praśna (Mantry 3.1–3.12)', slug: 'upanisady/prasna/03-prasna-3' },
+                { label: '4. Praśna (Mantry 4.1–4.11)', slug: 'upanisady/prasna/04-prasna-4' },
+                { label: '5. Praśna (Mantry 5.1–5.7)', slug: 'upanisady/prasna/05-prasna-5' },
+                { label: '6. Praśna (Mantry 6.1–6.8)', slug: 'upanisady/prasna/06-prasna-6' },
+              ],
+            },
           ],
         },
         {
