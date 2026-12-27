@@ -332,6 +332,8 @@ export default defineConfig({
           label: 'O webu',
           collapsed: true,
           items: [
+            { label: 'Co představuje advaita-védánta', slug: 'advaita-vedanta' },
+            { label: 'Kdo je Ádi Šankaráčárja', slug: 'adi-sankaracarja' },
             { label: 'O projektu a metodice', slug: 'o-projektu' },
             { label: 'Sdílejte', slug: 'sdilejte' },
             { label: 'Kontakty', slug: 'kontakty' },
