@@ -88,7 +88,7 @@ const SCRIPTURE_PATTERNS = [
   },
   {
     id: 'taittiriya',
-    latinRe: /(?:Taittir[īíi]y(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    latinRe: /(?:Taittir[īíi]y(?:a|o)(?!\s*[-\s](?:sa[ṃṁm]hit|br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak))(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
     devaRe: /(?:तै\.\s*उ\.|तैत्ति\.)/u,
   },
   {
@@ -110,8 +110,8 @@ const SCRIPTURE_PATTERNS = [
   {
     id: '__other__',
     latinRe:
-      /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)[-\s]+k[āáa]rik|Gau[ḍd]ap[āáa]d(?:a|o)?[-\s]+k[āáa]rik|Muktik[āáa]|K[āáa]rik[āáaeyu]|[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
-    devaRe: /(?:श्वे\.\s*उ\.|कौ\.\s*उ\.|जा\.\s*उ\.|मनु\.|ऋ\.\s*वे\.|श\.\s*ब्रा\.|तै\.\s*ब्रा\.|यो\.\s*सू\.)/u,
+      /(?:Taittir[īíi]ya[-\s]+(?:sa[ṃṁm]hit|br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak)|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)[-\s]+k[āáa]rik|Gau[ḍd]ap[āáa]d(?:a|o)?[-\s]+k[āáa]rik|Muktik[āáa]|K[āáa]rik[āáaeyu]|[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
+    devaRe: /(?:तै\.\s*सं\.|तै\.\s*ब्रा\.|तै\.\s*आ\.|श्वे\.\s*उ\.|कौ\.\s*उ\.|जा\.\s*उ\.|मनु\.|ऋ\.\s*वे\.|श\.\s*ब्रा\.|यो\.\s*सू\.)/u,
   },
 ];
 
@@ -370,7 +370,7 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
         if (closest.id === '__other__') {
           targetId = '__other__';
           isExplicit = true;
-        } else if (closestStore && closestStore.arity === arity) {
+        } else if (closestStore && (closestStore.arity === arity || (closestStore.arity === 3 && arity === 2 && closestStore.index.has(`${key1}.1`)))) {
           // Přijmeme, pokud mezi názvem písma a číslem není nesouvisející text delší než 45 znaků
           if (closest.distance <= 45) {
             targetId = closest.id;
@@ -386,7 +386,12 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
 
     if (!isExplicit) {
       // Kontextový odkaz podle aktuální stránky (např. holé 3.2.18 na stránce Brahmasúter nebo 2.47 v Gítě)
-      if (pageContext && registry[pageContext] && registry[pageContext].arity === arity) {
+      if (
+        pageContext &&
+        registry[pageContext] &&
+        (registry[pageContext].arity === arity ||
+          (registry[pageContext].arity === 3 && arity === 2 && registry[pageContext].index.has(`${key1}.1`)))
+      ) {
         targetId = pageContext;
       } else {
         continue;
@@ -395,9 +400,10 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
 
     if (!targetId || targetId === '__other__') continue;
     const store = registry[targetId];
-    if (!store || store.arity !== arity || store.index.size === 0) continue;
+    const isShortAnuvaka = store && store.arity === 3 && arity === 2 && store.index.has(`${key1}.1`);
+    if (!store || (store.arity !== arity && !isShortAnuvaka) || store.index.size === 0) continue;
 
-    const entry1 = store.index.get(key1);
+    const entry1 = store.index.get(isShortAnuvaka ? `${key1}.1` : key1);
     if (!entry1) continue;
 
     const nodes = [];
@@ -405,9 +411,10 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
     const ref1Text = g.a3 ? `${g.a1}.${g.a2}.${g.a3}` : `${g.a1}.${g.a2}`;
 
     if (g.dash && g.b1 && g.b2) {
-      const key2 = g.b3
+      const key2Raw = g.b3
         ? `${Number(g.b1)}.${Number(g.b2)}.${Number(g.b3)}`
         : `${Number(g.b1)}.${Number(g.b2)}`;
+      const key2 = isShortAnuvaka && !g.b3 ? `${key2Raw}.1` : key2Raw;
       const ref2Text = g.b3 ? `${g.b1}.${g.b2}.${g.b3}` : `${g.b1}.${g.b2}`;
       const entry2 = store.index.get(key2);
       nodes.push(makeRefAnchor(`${prefixStr}${ref1Text}`, entry1));
@@ -418,7 +425,11 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
         nodes.push({ type: 'text', value: ref2Text });
       }
     } else if (g.dash && g.bshort) {
-      const endNum = lookupRangeEnd(store, key1, Number(g.bshort));
+      const endNum = isShortAnuvaka
+        ? store.index.has(`${Number(g.a1)}.${Number(g.bshort)}.1`)
+          ? Number(g.bshort)
+          : null
+        : lookupRangeEnd(store, key1, Number(g.bshort));
       if (endNum !== null) {
         nodes.push(makeRefAnchor(lm[0], entry1, endNum));
       } else {

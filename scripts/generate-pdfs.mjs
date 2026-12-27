@@ -542,6 +542,25 @@ const CHAPTERS = [
       { slug: 'upanisady/mandukya/02-mantry-08-12', sectionTitle: 'II. Mantry 8–12 (A–U–M a Amātra) a syntéza čtyř prakaraṇ Gaudapādovy Kāriky' },
     ],
   },
+  {
+    id: 'taittiriya-upanisad',
+    pdf: 'taittiriya-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Kṛṣṇa Yajurveda',
+    title: 'तैत्तिरीयोपनिषद् · Taittirīya-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 3 vallí · 31 anuvāk / 51 oddílů ve FORMÁTU 4)',
+    footerLeft: 'Taittirīya-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Taittirīya-upaniṣad (Kṛṣṇa Yajurveda) ve třech kapitolách (Śikṣā-vallī, Brahmānanda-vallī a Bhṛgu-vallī · 31 anuvāk) spojuje védskou disciplínu a absolventskou řeč učitele (satyaṃ vada, dharmaṃ cara) s jedním z nejslavnějších Šankarových komentářů k definici Brahman Satyaṃ jñānam anantaṃ brahma, rozlišením pěti obalů Já (pañcakośa), stupnicí blaženosti (ānanda-mīmāṃsā), definicí yato vā imāni bhūtāni jāyante (3.1.1) a závěrečným zpěvem jednoty (aham annam).',
+    parts: [
+      { slug: 'upanisady/taittiriya/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Śaṃ no mitraḥ a Saha nāv avatu) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/taittiriya/01-siksa-valli-01-06', sectionTitle: '1. Vallī (Śikṣā-vallī) · Anuvāky 1–6 (1.1.1–1.6.2)' },
+      { slug: 'upanisady/taittiriya/02-siksa-valli-07-12', sectionTitle: '1. Vallī (Śikṣā-vallī) · Anuvāky 7–12 (1.7.1–1.12.1)' },
+      { slug: 'upanisady/taittiriya/03-brahmananda-valli-01-05', sectionTitle: '2. Vallī (Brahmānanda-vallī) · Anuvāky 1–5: Satyaṃ jñānam anantaṃ brahma a pět obalů (2.1.1–2.5.1)' },
+      { slug: 'upanisady/taittiriya/04-brahmananda-valli-06-09', sectionTitle: '2. Vallī (Brahmānanda-vallī) · Anuvāky 6–9: Raso vai saḥ a Ānanda-mīmāṃsā (2.6.1–2.9.1)' },
+      { slug: 'upanisady/taittiriya/05-bhrgu-valli-01-06', sectionTitle: '3. Vallī (Bhṛgu-vallī) · Anuvāky 1–6: Bhṛguův tapas a Bhārgavī Vāruṇī vidyā (3.1.1–3.6.1)' },
+      { slug: 'upanisady/taittiriya/06-bhrgu-valli-07-10', sectionTitle: '3. Vallī (Bhṛgu-vallī) · Anuvāky 7–10: Úcta k potravě a Sāma-zpěv jednoty (3.7.1–3.10.6)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

@@ -448,6 +448,20 @@ export default defineConfig({
                 { label: 'Mantry 8–12 a Gauḍapāda-kārikā', slug: 'upanisady/mandukya/02-mantry-08-12' },
               ],
             },
+            {
+              label: 'Taittirīya-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (3 vallí · 31 anuvāk)', slug: 'upanisady/taittiriya' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/taittiriya/00-santi-patha-a-uvod' },
+                { label: '1. Vallī (Śikṣā): Anuvāky 1–6', slug: 'upanisady/taittiriya/01-siksa-valli-01-06' },
+                { label: '1. Vallī (Śikṣā): Anuvāky 7–12', slug: 'upanisady/taittiriya/02-siksa-valli-07-12' },
+                { label: '2. Vallī (Brahmānanda): Anuvāky 1–5', slug: 'upanisady/taittiriya/03-brahmananda-valli-01-05' },
+                { label: '2. Vallī (Brahmānanda): Anuvāky 6–9', slug: 'upanisady/taittiriya/04-brahmananda-valli-06-09' },
+                { label: '3. Vallī (Bhṛgu): Anuvāky 1–6', slug: 'upanisady/taittiriya/05-bhrgu-valli-01-06' },
+                { label: '3. Vallī (Bhṛgu): Anuvāky 7–10', slug: 'upanisady/taittiriya/06-bhrgu-valli-07-10' },
+              ],
+            },
           ],
         },
         {
