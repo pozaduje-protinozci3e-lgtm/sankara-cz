@@ -166,6 +166,126 @@ starlight-toc,
   margin-bottom: 1rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid #ead8c3;
+  scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
+}
+
+@keyframes scripture-target-flash {
+  0% {
+    background-color: #f6e2be;
+    box-shadow: 0 0 0 6px #f6e2be;
+  }
+  70% {
+    background-color: #fbf1df;
+    box-shadow: 0 0 0 6px #fbf1df;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes scripture-target-flash-dark {
+  0% {
+    background-color: rgba(212, 140, 70, 0.28);
+    box-shadow: 0 0 0 6px rgba(212, 140, 70, 0.28);
+  }
+  70% {
+    background-color: rgba(212, 140, 70, 0.14);
+    box-shadow: 0 0 0 6px rgba(212, 140, 70, 0.14);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.sl-markdown-content h2:target {
+  border-radius: 0.2rem;
+  animation: scripture-target-flash 2.2s ease-out;
+}
+
+:root[data-theme='dark'] .sl-markdown-content h2:target {
+  animation: scripture-target-flash-dark 2.2s ease-out;
+}
+
+/* 3b. Interaktivní odkazy na šloky písem (Bhagavadgítá a budoucí Brahmasútry / Upanišady) */
+.sl-markdown-content a.scripture-ref {
+  color: #7c3f1d;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(139, 69, 19, 0.55);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.25px;
+  padding: 0.03em 0.22em;
+  margin: 0 -0.08em;
+  border-radius: 0.24rem;
+  background-color: transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, text-decoration-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sl-markdown-content a.scripture-ref:hover,
+.sl-markdown-content a.scripture-ref:focus-visible {
+  color: #4a2511;
+  background-color: #f5e5cc;
+  text-decoration-style: solid;
+  text-decoration-color: #8b4513;
+  box-shadow: 0 0 0 1px rgba(139, 69, 19, 0.22);
+  outline: none;
+}
+
+.bhashya-box a.scripture-ref {
+  color: #6b3517;
+  font-weight: 600;
+}
+
+.bhashya-box a.scripture-ref:hover,
+.bhashya-box a.scripture-ref:focus-visible {
+  color: #4a2511;
+  background-color: #f3e4cc;
+  box-shadow: 0 0 0 1px rgba(139, 69, 19, 0.25);
+}
+
+.starlight-aside--tip a.scripture-ref {
+  color: #16523a;
+  text-decoration-color: rgba(27, 94, 67, 0.55);
+}
+
+.starlight-aside--tip a.scripture-ref:hover,
+.starlight-aside--tip a.scripture-ref:focus-visible {
+  color: #0e3a28;
+  background-color: #dfeee6;
+  text-decoration-style: solid;
+  text-decoration-color: #1b5e43;
+  box-shadow: 0 0 0 1px rgba(27, 94, 67, 0.25);
+}
+
+:root[data-theme='dark'] .sl-markdown-content a.scripture-ref {
+  color: #e3a76f;
+  text-decoration-color: rgba(227, 167, 111, 0.55);
+}
+
+:root[data-theme='dark'] .sl-markdown-content a.scripture-ref:hover,
+:root[data-theme='dark'] .sl-markdown-content a.scripture-ref:focus-visible {
+  color: #fce2c4;
+  background-color: rgba(212, 140, 70, 0.24);
+  text-decoration-style: solid;
+  text-decoration-color: #f0b984;
+  box-shadow: 0 0 0 1px rgba(227, 167, 111, 0.35);
+}
+
+:root[data-theme='dark'] .starlight-aside--tip a.scripture-ref {
+  color: #7cd4ae;
+  text-decoration-color: rgba(124, 212, 174, 0.55);
+}
+
+:root[data-theme='dark'] .starlight-aside--tip a.scripture-ref:hover,
+:root[data-theme='dark'] .starlight-aside--tip a.scripture-ref:focus-visible {
+  color: #b7f0d6;
+  background-color: rgba(59, 140, 107, 0.28);
+  text-decoration-style: solid;
+  text-decoration-color: #7cd4ae;
+  box-shadow: 0 0 0 1px rgba(124, 212, 174, 0.35);
 }
 
 .sl-markdown-content h2:first-of-type {
@@ -718,5 +838,15 @@ starlight-toc,
   .sl-markdown-content tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  .sl-markdown-content a.scripture-ref {
+    color: inherit !important;
+    font-weight: inherit !important;
+    text-decoration: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }

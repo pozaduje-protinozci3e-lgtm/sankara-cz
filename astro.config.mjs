@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import scriptureLinksIntegration from './src/plugins/scripture-links.mjs';
 
 export default defineConfig({
   site: 'https://sankara.cz',
@@ -285,5 +286,6 @@ export default defineConfig({
         },
       ],
     }),
+    scriptureLinksIntegration(),
   ],
 });
