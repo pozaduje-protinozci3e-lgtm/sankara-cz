@@ -417,6 +417,25 @@ const CHAPTERS = [
       { slug: 'brahmasutra/adhyaya-03/12-pada-4-sutry-40-52', sectionTitle: '4. Páda · Oddíl XII: Pāṇḍitya–bālya–mauna, Aihika a závěr 3. Adhyāyi (Sútry 3.4.40–3.4.52)' },
     ],
   },
+  {
+    id: 'brahmasutra-adhyaya-04',
+    pdf: 'brahmasutra-adhyaya-04.pdf',
+    eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · 4. Adhyāya',
+    title: 'चतुर्थोऽध्यायः · फलाध्यायः — 4. Adhyāya: Phala-adhyāya',
+    subtitle: 'Kompletní studijní edice závěrečné 4. Adhyāyi Brahmasúter (všechny 4 pády · 78 súter v čtyřbodovém formátu)',
+    footerLeft: 'Brahmasútra — 4. Adhyāya (Phala-adhyāya) — sankara.cz',
+    intro:
+      'Čtvrtá, závěrečná kniha Brahmasúter (Phala-adhyāya) v 78 sútrách rozdělených do čtyř pádů korunuje celé Brahmasūtra-śāṅkara-bhāṣya (555 súter): objasňuje opakování meditace (āvṛtti), zničení minulé i budoucí karmy poznáním a doznívání prārabdhy zaživa (1. páda), postupné ponoření smyslů při odchodu i neodcházení prāṇ u znalce nirguṇa Brahman (2. páda), cestu světla Arcirādi-mārga a rozlišení Kārya-brahman a Para-brahman (3. páda) a vrcholí odhalením vlastní věčné přirozenosti Já (svena rūpeṇa), čistého vědomí (cititanmātra), výhradou kosmického tvoření pro Pána (jagadvyāpāravarjam) a závěrečným výrokem anāvṛttiḥ śabdāt — bez návratu do saṃsāry.',
+    parts: [
+      { slug: 'brahmasutra/adhyaya-04/01-pada-1-sutry-01-12', sectionTitle: '1. Páda · Oddíl I: Āvṛtti, Ātmatva, Pratīka, Āsīna a Āprāyaṇa (Sútry 4.1.1–4.1.12)' },
+      { slug: 'brahmasutra/adhyaya-04/02-pada-1-sutry-13-19', sectionTitle: '1. Páda · Oddíl II: Tadadhigama, zničení karmy a doznívání prārabdhy (Sútry 4.1.13–4.1.19)' },
+      { slug: 'brahmasutra/adhyaya-04/03-pada-2-sutry-01-11', sectionTitle: '2. Páda · Oddíl III: Utkrānti — ponoření smyslů, mysli, prāṇy a jemných živlů (Sútry 4.2.1–4.2.11)' },
+      { slug: 'brahmasutra/adhyaya-04/04-pada-2-sutry-12-21', sectionTitle: '2. Páda · Oddíl IV: Neodcházení prāṇ u znalce nirguṇa Brahman a cesta 101. nāḍī (Sútry 4.2.12–4.2.21)' },
+      { slug: 'brahmasutra/adhyaya-04/05-pada-3-sutry-01-16', sectionTitle: '3. Páda · Oddíl V: Cesta světla (Arcirādi-mārga) a cíl Kārya-brahman vs. Para-brahman (Sútry 4.3.1–4.3.16)' },
+      { slug: 'brahmasutra/adhyaya-04/06-pada-4-sutry-01-11', sectionTitle: '4. Páda · Oddíl VI: Odhalení pravé přirozenosti Já (Āvirbhāva) a Cititanmātra (Sútry 4.4.1–4.4.11)' },
+      { slug: 'brahmasutra/adhyaya-04/07-pada-4-sutry-12-22', sectionTitle: '4. Páda · Oddíl VII: Pradīpavat, Jagadvyāpāravarjam, Anāvṛttiḥ śabdāt a závěr Brahmasúter (Sútry 4.4.12–4.4.22)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

@@ -351,6 +351,20 @@ export default defineConfig({
                 { label: '3.4.40–3.4.52 (Mauna, Aihika a závěr)', slug: 'brahmasutra/adhyaya-03/12-pada-4-sutry-40-52' },
               ],
             },
+            {
+              label: '4. Adhyāya: Phala-adhyāya',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (78 súter)', slug: 'brahmasutra/adhyaya-04' },
+                { label: '4.1.1–4.1.12 (Āvṛtti, Pratīka & Āsīna)', slug: 'brahmasutra/adhyaya-04/01-pada-1-sutry-01-12' },
+                { label: '4.1.13–4.1.19 (Zničení karmy & Prārabdha)', slug: 'brahmasutra/adhyaya-04/02-pada-1-sutry-13-19' },
+                { label: '4.2.1–4.2.11 (Utkrānti a jemné živly)', slug: 'brahmasutra/adhyaya-04/03-pada-2-sutry-01-11' },
+                { label: '4.2.12–4.2.21 (Nirguṇa & 101. nāḍī)', slug: 'brahmasutra/adhyaya-04/04-pada-2-sutry-12-21' },
+                { label: '4.3.1–4.3.16 (Devayāna & Kramamukti)', slug: 'brahmasutra/adhyaya-04/05-pada-3-sutry-01-16' },
+                { label: '4.4.1–4.4.11 (Āvirbhāva & Cititanmātra)', slug: 'brahmasutra/adhyaya-04/06-pada-4-sutry-01-11' },
+                { label: '4.4.12–4.4.22 (Jagadvyāpāra & Anāvṛtti)', slug: 'brahmasutra/adhyaya-04/07-pada-4-sutry-12-22' },
+              ],
+            },
           ],
         },
         {
