@@ -370,6 +370,29 @@ const CHAPTERS = [
       { slug: 'brahmasutra/adhyaya-01/12-pada-4-sutry-23-28', sectionTitle: '4. Páda · Oddíl XII: Prakṛtyadhikaraṇa a závěr 1. Adhyāyi (Sútry 1.4.23–1.4.28)' },
     ],
   },
+  {
+    id: 'brahmasutra-adhyaya-02',
+    pdf: 'brahmasutra-adhyaya-02.pdf',
+    eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · 2. Adhyāya',
+    title: 'द्वितीयोऽध्यायः · अविरोधाध्यायः — 2. Adhyāya: Avirodha-adhyāya',
+    subtitle: 'Kompletní studijní edice celé 2. Adhyāyi Brahmasúter (všechny 4 pády · 157 súter v čtyřbodovém formátu)',
+    footerLeft: 'Brahmasútra — 2. Adhyāya (Avirodha-adhyāya) — sankara.cz',
+    intro:
+      'Druhá kniha Brahmasúter (Avirodha-adhyāya) ve 157 sútrách rozdělených do čtyř pádů prokazuje bezrozpornost advaita-védánty vůči smṛti i rozumu (Ārambhaṇādhikaraṇa, tarkāpratiṣṭhāna, līlākaivalya), vede v Tarkapádě filosofický dialog s ostatními indickými školami (Sāṅkhya, Vaiśeṣika, buddhismus, džinismus, Pāśupata, Pāñcarātra) a objasňuje vznik pěti živlů, věčnou přirozenost jīvy (takṣā, ābhāsa eva ca), smyslových orgánů, hlavního prāṇy a trojitého míšení živlů (trivṛtkaraṇa).',
+    parts: [
+      { slug: 'brahmasutra/adhyaya-02/01-pada-1-sutry-01-13', sectionTitle: '1. Páda · Oddíl I: Smṛti, Yoga, Vilakṣaṇatva a Tarkāpratiṣṭhāna (Sútry 2.1.1–2.1.13)' },
+      { slug: 'brahmasutra/adhyaya-02/02-pada-1-sutry-14-25', sectionTitle: '1. Páda · Oddíl II: Ārambhaṇādhikaraṇa a Itaravyapadeśa (Sútry 2.1.14–2.1.25)' },
+      { slug: 'brahmasutra/adhyaya-02/03-pada-1-sutry-26-37', sectionTitle: '1. Páda · Oddíl III: Kṛtsnaprasakti, Līlākaivalya a Vaiṣamyanairghṛṇya (Sútry 2.1.26–2.1.37)' },
+      { slug: 'brahmasutra/adhyaya-02/04-pada-2-sutry-01-17', sectionTitle: '2. Páda (Tarkapāda) · Oddíl IV: Sāṅkhya a Vaiśeṣika (Sútry 2.2.1–2.2.17)' },
+      { slug: 'brahmasutra/adhyaya-02/05-pada-2-sutry-18-32', sectionTitle: '2. Páda (Tarkapāda) · Oddíl V: Buddhistické školy (Sútry 2.2.18–2.2.32)' },
+      { slug: 'brahmasutra/adhyaya-02/06-pada-2-sutry-33-45', sectionTitle: '2. Páda (Tarkapāda) · Oddíl VI: Džinismus, Pāśupata a Pāñcarātra (Sútry 2.2.33–2.2.45)' },
+      { slug: 'brahmasutra/adhyaya-02/07-pada-3-sutry-01-18', sectionTitle: '3. Páda · Oddíl VII: Původ živlů a věčnost jīvy (Sútry 2.3.1–2.3.18)' },
+      { slug: 'brahmasutra/adhyaya-02/08-pada-3-sutry-19-39', sectionTitle: '3. Páda · Oddíl VIII: Upādhi intelektu a konatelství kartṛtva (Sútry 2.3.19–2.3.39)' },
+      { slug: 'brahmasutra/adhyaya-02/09-pada-3-sutry-40-53', sectionTitle: '3. Páda · Oddíl IX: Příměr tesaře a jīva jako odraz ābhāsa (Sútry 2.3.40–2.3.53)' },
+      { slug: 'brahmasutra/adhyaya-02/10-pada-4-sutry-01-13', sectionTitle: '4. Páda · Oddíl X: Smysly a hlavní prāṇa (Sútry 2.4.1–2.4.13)' },
+      { slug: 'brahmasutra/adhyaya-02/11-pada-4-sutry-14-22', sectionTitle: '4. Páda · Oddíl XI: Božstva smyslů, trivṛtkaraṇa a závěr 2. Adhyāyi (Sútry 2.4.14–2.4.22)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
