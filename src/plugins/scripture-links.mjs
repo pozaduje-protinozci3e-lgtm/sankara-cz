@@ -103,7 +103,7 @@ const SCRIPTURE_PATTERNS = [
   },
   {
     id: 'brihadaranyaka',
-    latinRe: /(?:B[ṛr]had[āáa]ra[ṇn]yak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|B[ṛr]h\.\s*(?:Up\.?)?)/iu,
+    latinRe: /(?:B[ṛr]had[āáa]ra[ṇn]yak(?:a|o)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|[-\s]+Up\.?)?|B[ṛr]h\.\s*(?:Up\.?)?)/iu,
     devaRe: /(?:बृ\.\s*उ\.|बृह\.\s*उ\.)/u,
   },
   // Jiná písma (zatím neindexovaná — zabraňuje falešným shodám při kontextových odkazech)
