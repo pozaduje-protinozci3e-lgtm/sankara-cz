@@ -107,7 +107,7 @@ const prakaranaBooks = [
             Klasická tradice <strong>Šankarovy advaita-védánty</strong> stojí na trojici základních textových pilířů zvaných <strong><em>Prasthānatrayī</em></strong> („trojí východisko“), které společně tvoří jeden nerozlučný celek: <strong>Upanišady</strong> (<em>Śruti-prasthāna</em>) představují bezprostředně zjevený pramen poznání jednoty <em>Ātmana</em> a <em>Brahman</em>, <strong>Bhagavadgítá</strong> (<em>Smṛti-prasthāna</em>) převádí tuto nejvyšší pravdu do srozumitelné podoby pro každodenní život, etiku a nesobecké jednání, a <strong>Brahmasútra</strong> (<em>Nyāya-prasthāna</em>) přináší systematickou filosofickou a logickou obhajobu celé nauky proti všem námitkám. Ádi Šankaráčárja opatřil všechny tři pilíře podrobným komentářem (<em>bhāṣya</em>), aby ukázal jejich naprostou vnitřní shodu.
           </p>
           <p>
-            Vedle tohoto páteřního kánonu zanechala tradice také <strong>pomocné spisy — <em>Prakaraṇa-granthas</em></strong> (tematické traktáty jako <em>Átmabódha</em>, <em>Tattvabódha</em>, <em>Dṛg-dṛśya-viveka</em>, <em>Vivekačúdámani</em> či <em>Upadéšasáhasrí</em>). Zatímco rozsáhlé komentáře k <em>Prasthānatrayi</em> vedou studenta do hlubin písma a filosofické argumentace, pomocné texty <em>Prakaraṇa-grantha</em> nabízejí přehlednou vstupní bránu, přesnou terminologii a soustředěnou oporu pro každodenní rozjímání. Právě proto je celá knihovna na <strong>sankara.cz</strong> přehledně rozčleněna do těchto dvou vzájemně se doplňujících větví — všechny dostupné texty sdílejí jednotný studijní <a href="/o-projektu/">FORMÁT 4</a>, celowebové prolinkování i knižní <a href="/pdf-soubory/">PDF edice</a>.
+            Vedle tohoto páteřního kánonu zanechala tradice také <strong>pomocné spisy — <em>Prakaraṇa-granthas</em></strong> (tematické traktáty jako <em>Átmabódha</em>, <em>Tattvabódha</em>, <em>Dṛg-dṛśya-viveka</em>, <em>Vivekačúdámani</em> či <em>Upadéšasáhasrí</em>). Zatímco rozsáhlé komentáře k <em>Prasthānatrayi</em> vedou studenta do hlubin písma a filosofické argumentace, pomocné texty <em>Prakaraṇa-grantha</em> nabízejí přehlednou vstupní bránu, přesnou terminologii a soustředěnou oporu pro každodenní rozjímání. Právě proto je celá knihovna na <strong>sankara.cz</strong> přehledně rozčleněna do těchto dvou vzájemně se doplňujících větví — všechny dostupné texty sdílejí jednotný studijní <a class="format4-pill" href="/o-projektu/#format4-heading" title="Co znamená FORMÁT 4? Přejít na vysvětlení metodiky">FORMÁT 4</a>, celowebové prolinkování i knižní <a href="/pdf-soubory/">PDF edice</a>.
           </p>
         </div>
       </section>
@@ -117,7 +117,7 @@ const prakaranaBooks = [
         <div class="tree-root tree-root-prasthana">
           <span class="tree-eyebrow">Hlavní kánon advaita-védánty · प्रस्थानत्रयी</span>
           <h2 id="tree-prasthana-heading">3 základní pilíře védánty ke studiu (Prasthānatraya)</h2>
-          <p class="tree-root-sub">Kompletně zpracováno ve FORMÁTU 4 · online i ve 45 knižních PDF</p>
+          <p class="tree-root-sub">Kompletně zpracováno ve <a class="format4-pill format4-pill-on-dark" href="/o-projektu/#format4-heading" title="Co znamená FORMÁT 4? Přejít na vysvětlení metodiky">FORMÁTU 4</a> · online i ve 45 knižních PDF</p>
         </div>
 
         <div class="tree-stem" aria-hidden="true"></div>
@@ -444,6 +444,42 @@ const prakaranaBooks = [
 
   .tree-root-prasthana .tree-root-sub {
     color: #f4e4cc;
+  }
+
+  .format4-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
+    border: 1px solid #c9ab80;
+    color: #4a2511 !important;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 0.84em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .format4-pill:hover,
+  .format4-pill:focus-visible {
+    background: linear-gradient(135deg, #efdbb8 0%, #dfc295 100%);
+    border-color: #8b4513;
+    box-shadow: 0 2px 6px rgba(124, 63, 29, 0.2);
+    outline: none;
+  }
+
+  .format4-pill-on-dark {
+    background: rgba(255, 248, 236, 0.94);
+    border-color: #e6cfa9;
+    color: #4a2511 !important;
+    padding: 0 7px;
+  }
+
+  .format4-pill-on-dark:hover,
+  .format4-pill-on-dark:focus-visible {
+    background: #ffffff;
+    border-color: #ffffff;
   }
 
   .tree-root-prakarana {

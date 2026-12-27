@@ -563,28 +563,106 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
   return out;
 }
 
+function isAboutMethodologyPage(fileURL) {
+  if (!fileURL) return false;
+  let fsPath = '';
+  try {
+    fsPath = fileURLToPath(fileURL);
+  } catch {
+    fsPath = String(fileURL);
+  }
+  return /\/o-projektu\.mdx?$/i.test(fsPath.split(path.sep).join('/'));
+}
+
+const FORMAT4_BRAND_RE = /\bFORM[ÁA]T(?:U|EM|Y)?\s+4\b/gu;
+
+function linkFormat4Nodes(nodes) {
+  const result = [];
+  let changed = false;
+  for (const item of nodes) {
+    if (item.type !== 'text' || !FORMAT4_BRAND_RE.test(item.value)) {
+      FORMAT4_BRAND_RE.lastIndex = 0;
+      result.push(item);
+      continue;
+    }
+    FORMAT4_BRAND_RE.lastIndex = 0;
+    const val = item.value;
+    let cursor = 0;
+    let m;
+    while ((m = FORMAT4_BRAND_RE.exec(val)) !== null) {
+      if (m.index > cursor) {
+        result.push({ type: 'text', value: val.slice(cursor, m.index) });
+      }
+      result.push({
+        type: 'element',
+        tagName: 'a',
+        properties: {
+          href: '/o-projektu/#format4-heading',
+          class: 'format4-pill format4-link',
+          title: 'Co znamená FORMÁT 4? Přejít na vysvětlení metodiky na stránce O projektu',
+        },
+        children: [{ type: 'text', value: m[0] }],
+      });
+      cursor = m.index + m[0].length;
+      changed = true;
+    }
+    if (cursor < val.length) {
+      result.push({ type: 'text', value: val.slice(cursor) });
+    }
+  }
+  return changed ? result : null;
+}
+
+function isInsideLinkOrHeading(node, ctx) {
+  let cur = node;
+  while (cur) {
+    const parent = ctx.parent(cur);
+    if (!parent) break;
+    const tag = getTagName(parent);
+    if (tag && SKIP_TAGS.has(tag)) return true;
+    cur = parent;
+  }
+  return false;
+}
+
 /**
  * Sätteri HAST plugin pro automatické vzájemné prolinkování všech písem
- * na celém webu sankara.cz (Bhagavadgítá, Brahmasútry, Átmabódha, Upanišady).
+ * a značky FORMÁT 4 na celém webu sankara.cz.
  */
 export function satteriScriptureLinksPlugin() {
   const registry = getScriptureRegistry();
 
   return ({ fileURL }) => {
     const pageContext = detectPageContext(fileURL);
+    const isMethodologyPage = isAboutMethodologyPage(fileURL);
 
     return {
       name: 'sankara-scripture-links',
       text(node, ctx) {
         const value = node.value;
-        if (!value || (!/\d/.test(value) && !/[०-९]/.test(value))) return;
+        if (!value) return;
+
+        const hasDigits = /\d/.test(value) || /[०-९]/.test(value);
+        if (!hasDigits) return;
 
         const { skip, precedingText } = inspectAncestorsAndPrecedingText(node, ctx);
-        if (skip) return;
+        let nodes = null;
 
-        const replacement = transformTextValue(value, precedingText, pageContext, registry);
-        if (replacement) {
-          ctx.replaceNode(node, replacement);
+        if (!skip) {
+          nodes = transformTextValue(value, precedingText, pageContext, registry);
+        }
+
+        // Prolinkování značky FORMÁT 4 na všech stránkách kromě samotné stránky O projektu a metodice
+        if (!isMethodologyPage && !isInsideLinkOrHeading(node, ctx)) {
+          const base = nodes || [{ type: 'text', value }];
+          const withFormat4 = linkFormat4Nodes(base);
+          if (withFormat4) {
+            nodes = withFormat4;
+          }
+        }
+
+        if (nodes) {
+          ctx.replaceNode(node, nodes);
         }
       },
     };
