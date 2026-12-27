@@ -216,7 +216,7 @@ const UPANISHAD_SPECS = [
     dir: 'mandukya',
     displayName: 'Māṇḍūkya-upaniṣad',
     arity: 1,
-    h2Re: /^Māṇḍūkya-upaniṣad(?:,\s*mantra|\s+)(\d+)\b/,
+    h2Re: /^Māṇḍūkya-upaniṣad(?:,\s*mantra\s+|\s+)(\d+)\b/,
   },
   {
     id: 'taittiriya',

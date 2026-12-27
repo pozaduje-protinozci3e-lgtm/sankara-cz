@@ -527,6 +527,21 @@ const CHAPTERS = [
       { slug: 'upanisady/mundaka/06-mundaka-3-2', sectionTitle: '3. Muṇḍaka · 2. Khaṇḍa: Řeky v oceánu, Brahmaiva bhavati a závěr (Mantry 3.2.1–3.2.11)' },
     ],
   },
+  {
+    id: 'mandukya-upanisad',
+    pdf: 'mandukya-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Atharvaveda',
+    title: 'माण्डूक्योपनिषद् · Māṇḍūkya-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem a syntézou Gaudapādovy Kāriky (Śānti-pāṭha, Upodghāta · 12 manter ve FORMÁTU 4)',
+    footerLeft: 'Māṇḍūkya-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Māṇḍūkya-upaniṣad (Atharvaveda) v pouhých dvanácti mantrách soustřeďuje celé jádro advaita-védánty: prohlašuje mahāvākyu Ayam ātmā brahma, rozebírá tři stavy vědomí (Vaiśvānara, Taijasa, Prājña) i jejich nedvojný základ Turīyu (prapañcopaśamaṃ śāntaṃ śivam advaitam) a ztotožňuje je s posvátnou slabikou Oṃ (a–u–m a bezhláskové ticho Amātra). Součástí edice je Šankarova předmluva s poklonou Paramaguruovi Gauḍapádovi i syntéza všech čtyř kapitol Gaudapādovy Kāriky.',
+    parts: [
+      { slug: 'upanisady/mandukya/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Bhadraṃ karṇebhiḥ) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/mandukya/01-mantry-01-07', sectionTitle: 'I. Mantry 1–7: Oṃ, Ayam ātmā brahma, tři stavy vědomí a Turīya' },
+      { slug: 'upanisady/mandukya/02-mantry-08-12', sectionTitle: 'II. Mantry 8–12 (A–U–M a Amātra) a syntéza čtyř prakaraṇ Gaudapādovy Kāriky' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

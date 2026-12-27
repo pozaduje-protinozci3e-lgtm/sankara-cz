@@ -83,7 +83,7 @@ const SCRIPTURE_PATTERNS = [
   },
   {
     id: 'mandukya',
-    latinRe: /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    latinRe: /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)(?!\s*[-\s]k[āáa]rik)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
     devaRe: /(?:मा\.\s*उ\.|माण्डू\.)/u,
   },
   {
@@ -110,7 +110,7 @@ const SCRIPTURE_PATTERNS = [
   {
     id: '__other__',
     latinRe:
-      /(?:[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
+      /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)[-\s]+k[āáa]rik|Gau[ḍd]ap[āáa]d(?:a|o)?[-\s]+k[āáa]rik|Muktik[āáa]|K[āáa]rik[āáaeyu]|[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
     devaRe: /(?:श्वे\.\s*उ\.|कौ\.\s*उ\.|जा\.\s*उ\.|मनु\.|ऋ\.\s*वे\.|श\.\s*ब्रा\.|तै\.\s*ब्रा\.|यो\.\s*सू\.)/u,
   },
 ];
@@ -464,7 +464,7 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
     });
   }
 
-  // 4) 1-dílné citace hned za <em>Īśāvāsya-upaniṣad</em> (1) nebo <em>Átmabódha</em> 12
+  // 4) 1-dílné citace hned za <em>Īśāvāsya-upaniṣad</em> (1) nebo "mantra 7" / "verš 12" na stránce 1-dílného písma
   SIBLING_SINGLE_RE.lastIndex = 0;
   let ssm;
   while ((ssm = SIBLING_SINGLE_RE.exec(text)) !== null) {
@@ -477,19 +477,40 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
 
     const precedingAll = blockPrefixText + text.slice(0, matchStart);
     const closest = findClosestScriptureBefore(precedingAll, 'latin');
-    if (!closest || closest.id === '__other__') continue;
-    const store = registry[closest.id];
-    if (!store || store.arity !== 1 || store.index.size === 0) continue;
-    // Musí stát bezprostředně za názvem písma (např. "<em>Īśāvāsya-upaniṣad</em> 1", "<em>Īśa</em> (6)")
-    if (!/^[\s,:(]*(?:mantr[ay]\s+|verš[e]?\s+)?$/iu.test(closest.afterText)) continue;
+
+    let targetStore = null;
+    if (closest && closest.id !== '__other__') {
+      const store = registry[closest.id];
+      if (
+        store &&
+        store.arity === 1 &&
+        store.index.size > 0 &&
+        /^[\s,:(]*(?:mantr(?:a|y|u|ě|ou|ách|ami)\s+|verš(?:e|i|ů|ích|em)?\s+)?$/iu.test(closest.afterText)
+      ) {
+        targetStore = store;
+      }
+    }
+
+    // Kontextový odkaz na 1-dílné stránce (Īśāvāsya, Māṇḍūkya, Átmabódha) při explicitním "mantra X" / "verš X"
+    if (!targetStore && pageContext && registry[pageContext]?.arity === 1 && registry[pageContext].index.size > 0) {
+      const blockedByOther = closest && closest.id !== pageContext && closest.distance <= 35;
+      if (
+        !blockedByOther &&
+        /(?:^|[\s(,;:])(?:mantr(?:a|y|u|ě|ou|ách|ami)|verš(?:e|i|ů|ích|em)?)\s+$/iu.test(precedingAll.slice(-40))
+      ) {
+        targetStore = registry[pageContext];
+      }
+    }
+
+    if (!targetStore) continue;
 
     const key = String(Number(ssm.groups.num));
-    const entry = store.index.get(key);
+    const entry = targetStore.index.get(key);
     if (!entry) continue;
 
     let rangeEnd = null;
     if (ssm.groups.dash && ssm.groups.num2) {
-      rangeEnd = lookupRangeEnd(store, key, Number(ssm.groups.num2));
+      rangeEnd = lookupRangeEnd(targetStore, key, Number(ssm.groups.num2));
     }
     matches.push({
       start: matchStart,

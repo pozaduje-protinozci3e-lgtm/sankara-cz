@@ -438,6 +438,16 @@ export default defineConfig({
                 { label: '3.2 Khaṇḍa (Mantry 3.2.1–3.2.11)', slug: 'upanisady/mundaka/06-mundaka-3-2' },
               ],
             },
+            {
+              label: 'Māṇḍūkya-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (12 manter)', slug: 'upanisady/mandukya' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/mandukya/00-santi-patha-a-uvod' },
+                { label: 'Mantry 1–7 (Tři stavy a Turīya)', slug: 'upanisady/mandukya/01-mantry-01-07' },
+                { label: 'Mantry 8–12 a Gauḍapāda-kārikā', slug: 'upanisady/mandukya/02-mantry-08-12' },
+              ],
+            },
           ],
         },
         {
