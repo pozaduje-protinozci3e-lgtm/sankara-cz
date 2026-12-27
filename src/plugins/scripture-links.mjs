@@ -82,6 +82,11 @@ const SCRIPTURE_PATTERNS = [
     devaRe: /(?:उपदेशसाहस्री|उप\.\s*सा\.)/u,
   },
   {
+    id: 'drgdrsyaviveka',
+    latinRe: /(?:D[ṛr]g[-\s]*d[ṛr][śšs]ya[-\s]*vivek(?:a|y|u|ou|ě)?|V[āáa]kyasudh[āáa]|DDV)/iu,
+    devaRe: /(?:दृग्दृश्यविवेकः?|वाक्यसुधा)/u,
+  },
+  {
     id: 'isavasya',
     latinRe: /(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?)/iu,
     devaRe: /(?:ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|ईश\.?)/u,
@@ -197,6 +202,7 @@ function detectPageContext(fileURL) {
   if (/\/aparoksanubhuti(?:\/|\.)/.test(norm)) return 'aparoksanubhuti';
   if (/\/upadesasahasri\/gadya(?:\/|\.)/.test(norm)) return 'upadesasahasriGadya';
   if (/\/upadesasahasri(?:\/|\.)/.test(norm)) return 'upadesasahasri';
+  if (/\/drg-drsya-viveka(?:\/|\.)/.test(norm)) return 'drgdrsyaviveka';
   const um = /\/upanisady\/([a-z]+)(?:\/|\.)/.exec(norm);
   if (um) return um[1];
   return null;
@@ -336,7 +342,7 @@ const LATIN_MULTI_RE =
 // C) Latinkové/české 1-dílné citace (jen pro 1-dílná písma: Īśāvāsya 1–18, Māṇḍūkya 1–12, Átmabódha 1–68)
 //    Vyžadují vždy explicitní předchozí název daného písma těsně před číslem (nebo "mantra X" / "verš X" přímo na stránce toho písma).
 const LATIN_SINGLE_RE =
-  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u|ou)?|Tattvab[óo]dh(?:a|y|ě|u|ou)?|Viveka[čc][ūúu][ḍd][āáa]ma[ṇn][ií](?:ho|m|u)?|VC|Aparok[ṣšs][āáa]nubh[ūúu]t[ií](?:m|y)?)(?:[,:\s]+(?:mantr[ay]|verš[e]?|oddíl[uy]?|v\.)?|\s+)))(?<num>\d{1,3})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,3})(?!\d|\.\d))?/gu;
+  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u|ou)?|Tattvab[óo]dh(?:a|y|ě|u|ou)?|Viveka[čc][ūúu][ḍd][āáa]ma[ṇn][ií](?:ho|m|u)?|VC|Aparok[ṣšs][āáa]nubh[ūúu]t[ií](?:m|y)?|D[ṛr]g[-\s]*d[ṛr][śšs]ya[-\s]*vivek(?:a|y|u|ou|ě)?|V[āáa]kyasudh[āáa]|DDV)(?:[,:\s]+(?:mantr[ay]|verš[e]?|oddíl[uy]?|v\.)?|\s+)))(?<num>\d{1,3})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,3})(?!\d|\.\d))?/gu;
 
 // D) Jednoduché číslo za <em>Īśāvāsya-upaniṣad</em> 1 nebo (mantra 6) na stránce 1-dílného písma
 const SIBLING_SINGLE_RE = /(?<![\d.])(?<num>\d{1,3})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,3})(?!\d|\.\d))?/gu;

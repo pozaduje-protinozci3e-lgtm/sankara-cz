@@ -268,6 +268,25 @@ export function buildUpadesasahasriGadyaIndex() {
 }
 
 /**
+ * 3g. Dṛg-dṛśya-viveka (46 veršů: n)
+ */
+export function buildDrgDrsyaVivekaIndex() {
+  const store = createStore('drgdrsyaviveka', 'Dṛg-dṛśya-viveka', 1);
+  const ddvRoot = path.join(DOCS_ROOT, 'drg-drsya-viveka');
+  if (!fs.existsSync(ddvRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(ddvRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:D[ṛr]g[-\s]*d[ṛr][śšs]ya[-\s]*viveka|Verš)\s+(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -388,6 +407,7 @@ export function getScriptureRegistry() {
       aparoksanubhuti: buildAparoksanubhutiIndex(),
       upadesasahasri: buildUpadesasahasriIndex(),
       upadesasahasriGadya: buildUpadesasahasriGadyaIndex(),
+      drgdrsyaviveka: buildDrgDrsyaVivekaIndex(),
       ...upanishads,
     };
   }

@@ -891,6 +891,16 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Dṛg-dṛśya-viveka (Vidoucí a viděné)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (46 veršů)', slug: 'drg-drsya-viveka' },
+                { label: 'Verše 1–15 (Dṛk–dṛśya a māyā)', slug: 'drg-drsya-viveka/01-verse-01-15' },
+                { label: 'Verše 16–31 (Šest druhů samādhi)', slug: 'drg-drsya-viveka/02-verse-16-31' },
+                { label: 'Verše 32–46 (Trojí jīva a jīvanmukti)', slug: 'drg-drsya-viveka/03-verse-32-46' },
+              ],
+            },
           ],
         },
         {

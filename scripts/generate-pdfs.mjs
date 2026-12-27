@@ -1082,6 +1082,21 @@ const CHAPTERS = [
       { slug: 'upadesasahasri/padya-18b-19/07-kapitola-19', sectionTitle: '19. kapitola: Jvara-nāśa — Dialog Já a mysli (Verše 19.1–19.28)' },
     ],
   },
+  {
+    id: 'drg-drsya-viveka',
+    pdf: 'drg-drsya-viveka.pdf',
+    eyebrow: 'Prakaraṇa-grantha advaita-védánty · Bhāratītīrtha / Svámí Vidyāraṇya',
+    title: 'दृग्दृश्यविवेकः · Dṛg-dṛśya-viveka (Vākyasudhā)',
+    subtitle: 'Kompletní studijní edice všech 46 veršů (Vidoucí a viděné, šest druhů samādhi a trojí jīva) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Dṛg-dṛśya-viveka (Rozlišení Vidoucího a viděného) — sankara.cz',
+    intro:
+      'Dṛg-dṛśya-viveka („Rozlišení Vidoucího a viděného“, zvaný též Vākyasudhā) je křišťálově přesný 46veršový traktát klasické Šankarovy advaita-védánty. Vede hledajícího od prostého pozorování zraku a mysli k neproměnnému Svědkovi (sākṣī), vysvětluje odraz Vědomí (cidābhāsa), dvojí moc māyi (āvaraṇa a vikṣepa), pět aspektů bytí (asti-bhāti-priya-nāma-rūpa), šest druhů vnitřního i vnějšího samādhi a rozlišení tří úrovní individuálního já (jīva) v jednotě Tat tvam asi.',
+    parts: [
+      { slug: 'drg-drsya-viveka/01-verse-01-15', sectionTitle: 'I. Verše 1–15: Vidoucí, viděné, odraz Vědomí a dvě síly māyi' },
+      { slug: 'drg-drsya-viveka/02-verse-16-31', sectionTitle: 'II. Verše 16–31: Sat-cit-ānanda a šest druhů samādhi' },
+      { slug: 'drg-drsya-viveka/03-verse-32-46', sectionTitle: 'III. Verše 32–46: Trojí jīva, Tat tvam asi a jīvanmukti' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
