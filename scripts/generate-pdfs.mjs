@@ -314,6 +314,25 @@ const CHAPTERS = [
       { slug: 'kapitola-18/08-verse-67-78', sectionTitle: 'VIII. Verše 18.67–18.78 (Předávání učení, naṣṭo mohaḥ a epilog)' },
     ],
   },
+  {
+    id: 'atmabodha',
+    pdf: 'atmabodha.pdf',
+    eyebrow: 'Ádi Šankaráčárja · Prakaraṇa-grantha advaita-védánty',
+    title: 'आत्मबोधः · Átmabódha (Probuzení k Já)',
+    subtitle: 'Kompletní studijní edice všech 68 veršů — Mūla (dévanágarí a IAST), doslovný český překlad, gramatický rozbor samās a filosofický popis',
+    footerLeft: 'Átmabódha (Probuzení k Já) — sankara.cz',
+    intro:
+      'Spis Ātmabodha („Probuzení k Já“) patří mezi nejvýznamnější úvodní pojednání (prakaraṇa-grantha) klasické advaita-védánty připisovaná Ádi Šankaráčárjovi. V šedesáti osmi verších v metru anuṣṭubh systematicky provádí hledajícího od duchovní zralosti (adhikāra) a poznání (jñāna) přes analýzu tří těl, pěti obalů (pañcakośa) a mylného přenosu (adhyāsa) až k meditaci Ahaṃ brahmāsmi, osvobození zaživa (jīvanmukti) a rozpoznání všudypřítomného nedvojného Brahman.',
+    parts: [
+      { slug: 'atmabodha/01-verse-01-10', sectionTitle: 'I. Verše 1–10 (Adhikāra, poznání a povaha zdání)' },
+      { slug: 'atmabodha/02-verse-11-20', sectionTitle: 'II. Verše 11–20 (Tři těla, pět obalů a královský Svědek)' },
+      { slug: 'atmabodha/03-verse-21-30', sectionTitle: 'III. Verše 21–30 (Adhyāsa, hluboký spánek, provaz a had, neti neti)' },
+      { slug: 'atmabodha/04-verse-31-40', sectionTitle: 'IV. Verše 31–40 (Meditace Ahaṃ brahmāsmi a nididhyāsana)' },
+      { slug: 'atmabodha/05-verse-41-50', sectionTitle: 'V. Verše 41–50 (Oheň poznání, zrak poznání a jīvanmukti)' },
+      { slug: 'atmabodha/06-verse-51-60', sectionTitle: 'VI. Verše 51–60 (Lampa v nádobě, videhamukti a definice Brahman)' },
+      { slug: 'atmabodha/07-verse-61-68', sectionTitle: 'VII. Verše 61–68 (Světlo všech světel, fata morgána a svātma-tīrtha)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
