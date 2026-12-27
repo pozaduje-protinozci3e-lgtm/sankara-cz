@@ -68,6 +68,41 @@ starlight-toc,
   color: #f3d5b5 !important;
 }
 
+/* 1b. Přehledný levý sloupec (hlavní díla na 1. úrovni + čitelné rozbalování) */
+#starlight__sidebar ul.top-level > li {
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+  padding: 0.2rem 0;
+}
+
+#starlight__sidebar ul.top-level > li:last-child {
+  border-bottom: none;
+}
+
+#starlight__sidebar ul.top-level > li > details > summary,
+#starlight__sidebar ul.top-level > li > a {
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.35rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--sl-color-accent-high);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#starlight__sidebar ul.top-level > li > details > summary:hover,
+#starlight__sidebar ul.top-level > li > a:hover {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-accent);
+}
+
+#starlight__sidebar ul.top-level > li > details[open] > summary {
+  color: var(--sl-color-accent);
+}
+
+#starlight__sidebar ul.top-level > li > details > ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
 /* 2. Hlavička stránky (H1 + knižní linka jako v PDF) */
 .content-panel h1#_top {
   font-family: var(--sl-font);

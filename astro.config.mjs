@@ -35,6 +35,35 @@ export default defineConfig({
             href: 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap',
           },
         },
+        {
+          tag: 'script',
+          content: `
+            document.addEventListener('DOMContentLoaded', () => {
+              const topList = document.querySelector('#starlight__sidebar ul.top-level');
+              if (!topList) return;
+
+              // 1. Po načtení stránky ponechat rozbalenou pouze větev aktuálně otevřeného díla / kapitoly
+              const allDetails = topList.querySelectorAll('details');
+              allDetails.forEach((d) => {
+                d.open = Boolean(d.querySelector('a[aria-current="page"]'));
+              });
+
+              // 2. Harmonika: rozbalení jednoho díla (nebo kapitoly) na stejné úrovni zavře ostatní sourozence
+              topList.addEventListener('toggle', (event) => {
+                const target = event.target;
+                if (!(target instanceof HTMLDetailsElement) || !target.open) return;
+                const parentList = target.closest('ul');
+                if (!parentList) return;
+                Array.from(parentList.children).forEach((li) => {
+                  const sib = li.querySelector(':scope > details');
+                  if (sib && sib !== target && sib.open) {
+                    sib.open = false;
+                  }
+                });
+              }, true);
+            });
+          `,
+        },
       ],
       tableOfContents: {
         minHeadingLevel: 2,
@@ -43,8 +72,8 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         {
-          label: 'Bhagavadgítá (Šaṅkara-bhāṣya)',
-          collapsed: false,
+          label: 'Bhagavadgítá',
+          collapsed: true,
           items: [
             { label: 'Úvod a přehled (18 kapitol)', slug: 'bhagavadgita' },
             {
@@ -261,14 +290,14 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Brahmasútra (Šaṅkara-bhāṣya)',
+          label: 'Brahmasútra',
           collapsed: true,
           items: [
             { label: 'Úvod a přehled (připravujeme)', slug: 'brahmasutra' },
           ],
         },
         {
-          label: 'Upanišady (Šaṅkara-bhāṣya)',
+          label: 'Upanišady',
           collapsed: true,
           items: [
             { label: 'Úvod a přehled (připravujeme)', slug: 'upanisady' },
@@ -296,10 +325,13 @@ export default defineConfig({
           ],
         },
         {
-          label: 'O webu a PDF',
+          label: 'PDF soubory',
+          slug: 'pdf-soubory',
+        },
+        {
+          label: 'O webu',
           collapsed: true,
           items: [
-            { label: 'PDF soubory ke stažení', slug: 'pdf-soubory' },
             { label: 'O projektu a metodice', slug: 'o-projektu' },
             { label: 'Podpořte nás', slug: 'podporte-nas' },
             { label: 'Kontakty', slug: 'kontakty' },
