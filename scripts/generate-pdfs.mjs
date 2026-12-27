@@ -701,6 +701,24 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-07/04-khandy-23-26', sectionTitle: '7.23–7.26 Khaṇḍy: Bhūman — Nekonečné, Svarāṭ a Āhāraśuddhi (7.23.1–7.26.2)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-08',
+    pdf: 'chandogya-prapathaka-08.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · अष्टमः प्रपाठकः — 8. Prapāṭhaka (Dahara a Prajāpati-vidyā)',
+    subtitle: 'Kompletní studijní edice 8. Prapāṭhaky se Šankarovým komentářem (15 khaṇḍ · 62 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 8. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Osmý a závěrečný Prapāṭhaka Chāndogya-upaniṣady (15 khaṇḍ · 62 manter) spojuje proslulou Dahara-vidyi o prostoru v lotosu srdce (8.1–8.6, podobenství o zakopaném pokladu zlata, mostu nesmrtelnosti a 101 žilách srdce) se 101letým učením Pradžápatiho Indrovi a Viročanovi (8.7–8.12: překonání těla, snu a spánku až k beztělesnému Já — aśarīraṃ vāva santaṃ na priyāpriye spṛśataḥ) a vrcholí výrokem ākāśo vai nāma nāmarūpayor nirvahitā (8.14.1) a závěrečnou pečetí osvobození na ca punar āvartate (8.15.1).',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-08/01-khandy-01-02', sectionTitle: '8.1–8.2 Khaṇḍy: Dahara-vidyā a světy zrozené ze saṅkalpy (8.1.1–8.2.10)' },
+      { slug: 'upanisady/chandogya/prapathaka-08/02-khandy-03-05', sectionTitle: '8.3–8.5 Khaṇḍy: Zakopaný poklad zlata, Most nesmrtelnosti a Brahmacarya (8.3.1–8.5.4)' },
+      { slug: 'upanisady/chandogya/prapathaka-08/03-khanda-06', sectionTitle: '8.6 Khaṇḍa: Sto jedna žil srdce, sluneční paprsky a odchod duše (8.6.1–8.6.6)' },
+      { slug: 'upanisady/chandogya/prapathaka-08/04-khandy-07-09', sectionTitle: '8.7–8.9 Khaṇḍy: Prajāpati-vidyā I — Indra, Virocana a tělesné Já (8.7.1–8.9.3)' },
+      { slug: 'upanisady/chandogya/prapathaka-08/05-khandy-10-12', sectionTitle: '8.10–8.12 Khaṇḍy: Prajāpati-vidyā II — Sen, hluboký spánek a beztělesné Já (8.10.1–8.12.6)' },
+      { slug: 'upanisady/chandogya/prapathaka-08/06-khandy-13-15', sectionTitle: '8.13–8.15 Khaṇḍy: Ākāśa, Guru-paramparā, Na ca punar āvartate a závěr Upanišady (8.13.1–8.15.1)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
