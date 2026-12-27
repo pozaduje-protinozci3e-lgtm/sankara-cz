@@ -451,6 +451,23 @@ const CHAPTERS = [
       { slug: 'upanisady/isavasya/02-mantry-09-18', sectionTitle: 'II. Mantry 9–18 (Vidyā a avidyā, Sambhūti, Hiraṇmayena pātreṇa a závěr)' },
     ],
   },
+  {
+    id: 'kena-upanisad',
+    pdf: 'kena-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Sāmaveda (Talavakāra)',
+    title: 'केनोपनिषद् · Kena-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 4 khaṇḍy · 35 manter ve FORMÁTU 4)',
+    footerLeft: 'Kena-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Kena-upaniṣad (Talavakāra-upaniṣad Sāmavédy) ve čtyřech oddílech (35 manter) rozvíjí otázku „Kým je poháněna mysl?“ až k odhalení nedvojného Vědomí (Brahman), jež je uchem ucha, myslí mysli a řečí řeči. Přináší Šankarovo klasické Pada-bhāṣya s klíčovými postřehy z Vākya-bhāṣyi: od překročení známého i neznámého (1. khaṇḍa) přes paradox poznání a výrok pratibodha-viditam (2. khaṇḍa) až po podobenství o zjevení Jakši bohům a Umě Haimavatī (3. a 4. khaṇḍa).',
+    parts: [
+      { slug: 'upanisady/kena/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Ā pyāyantu) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/kena/01-khanda-1', sectionTitle: '1. Khaṇḍa: Kým je poháněna mysl? (Mantry 1.1–1.9)' },
+      { slug: 'upanisady/kena/02-khanda-2', sectionTitle: '2. Khaṇḍa: Paradox poznání a pratibodha-viditam (Mantry 2.1–2.5)' },
+      { slug: 'upanisady/kena/03-khanda-3', sectionTitle: '3. Khaṇḍa: Podobenství o Jakšovi, Agnim, Vájuovi a Indrovi (Mantry 3.1–3.12)' },
+      { slug: 'upanisady/kena/04-khanda-4', sectionTitle: '4. Khaṇḍa: Zjevení Umy Haimavatī, Tadvana a základy Upanišady (Mantry 4.1–4.9)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

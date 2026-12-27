@@ -382,6 +382,18 @@ export default defineConfig({
                 { label: 'Mantry 9–18 (Vidyā–Agne naya)', slug: 'upanisady/isavasya/02-mantry-09-18' },
               ],
             },
+            {
+              label: 'Kena-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (35 manter)', slug: 'upanisady/kena' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/kena/00-santi-patha-a-uvod' },
+                { label: '1. Khaṇḍa (Mantry 1.1–1.9)', slug: 'upanisady/kena/01-khanda-1' },
+                { label: '2. Khaṇḍa (Mantry 2.1–2.5)', slug: 'upanisady/kena/02-khanda-2' },
+                { label: '3. Khaṇḍa (Mantry 3.1–3.12)', slug: 'upanisady/kena/03-khanda-3' },
+                { label: '4. Khaṇḍa (Mantry 4.1–4.9)', slug: 'upanisady/kena/04-khanda-4' },
+              ],
+            },
           ],
         },
         {
