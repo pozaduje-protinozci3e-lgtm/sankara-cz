@@ -287,6 +287,25 @@ export function buildDrgDrsyaVivekaIndex() {
 }
 
 /**
+ * 3h. Pañcadaśī (ch.v)
+ */
+export function buildPancadasiIndex() {
+  const store = createStore('pancadasi', 'Pañcadaśī', 2);
+  const pdRoot = path.join(DOCS_ROOT, 'pancadasi');
+  if (!fs.existsSync(pdRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(pdRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:Pa[ñn][cč]ada[śšs][īíi]|Pančadaší)\s+(\d+)\.(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}.${Number(vm[2])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -408,6 +427,7 @@ export function getScriptureRegistry() {
       upadesasahasri: buildUpadesasahasriIndex(),
       upadesasahasriGadya: buildUpadesasahasriGadyaIndex(),
       drgdrsyaviveka: buildDrgDrsyaVivekaIndex(),
+      pancadasi: buildPancadasiIndex(),
       ...upanishads,
     };
   }

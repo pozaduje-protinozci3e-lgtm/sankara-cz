@@ -901,6 +901,40 @@ export default defineConfig({
                 { label: 'Verše 32–46 (Trojí jīva a jīvanmukti)', slug: 'drg-drsya-viveka/03-verse-32-46' },
               ],
             },
+            {
+              label: 'Pañcadaśī (Patnáct kapitol)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (15 kapitol)', slug: 'pancadasi' },
+                {
+                  label: '1. svazek: Kapitoly 1–2 (174 veršů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (1. svazek)', slug: 'pancadasi/kapitoly-01-02' },
+                    { label: '1. kap. I: Tattvaviveka (1.1–1.22)', slug: 'pancadasi/kapitoly-01-02/01-kapitola-01a-01-22' },
+                    { label: '1. kap. II: Tattvaviveka (1.23–1.44)', slug: 'pancadasi/kapitoly-01-02/02-kapitola-01b-23-44' },
+                    { label: '1. kap. III: Tattvaviveka (1.45–1.65)', slug: 'pancadasi/kapitoly-01-02/03-kapitola-01c-45-65' },
+                    { label: '2. kap. I: Bhūtaviveka (2.1–2.28)', slug: 'pancadasi/kapitoly-01-02/04-kapitola-02a-01-28' },
+                    { label: '2. kap. II: Bhūtaviveka (2.29–2.56)', slug: 'pancadasi/kapitoly-01-02/05-kapitola-02b-29-56' },
+                    { label: '2. kap. III: Bhūtaviveka (2.57–2.83)', slug: 'pancadasi/kapitoly-01-02/06-kapitola-02c-57-83' },
+                    { label: '2. kap. IV: Bhūtaviveka (2.84–2.109)', slug: 'pancadasi/kapitoly-01-02/07-kapitola-02d-84-109' },
+                  ],
+                },
+                {
+                  label: '2. svazek: Kapitoly 3–5 (120 veršů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (2. svazek)', slug: 'pancadasi/kapitoly-03-05' },
+                    { label: '3. kap. I: Pañcakośaviveka (3.1–3.22)', slug: 'pancadasi/kapitoly-03-05/01-kapitola-03a-01-22' },
+                    { label: '3. kap. II: Pañcakośaviveka (3.23–3.43)', slug: 'pancadasi/kapitoly-03-05/02-kapitola-03b-23-43' },
+                    { label: '4. kap. I: Dvaitaviveka (4.1–4.23)', slug: 'pancadasi/kapitoly-03-05/03-kapitola-04a-01-23' },
+                    { label: '4. kap. II: Dvaitaviveka (4.24–4.46)', slug: 'pancadasi/kapitoly-03-05/04-kapitola-04b-24-46' },
+                    { label: '4. kap. III: Dvaitaviveka (4.47–4.69)', slug: 'pancadasi/kapitoly-03-05/05-kapitola-04c-47-69' },
+                    { label: '5. kap.: Mahāvākyaviveka (5.1–5.8)', slug: 'pancadasi/kapitoly-03-05/06-kapitola-05-01-08' },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

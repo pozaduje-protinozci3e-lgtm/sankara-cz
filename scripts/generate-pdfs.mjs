@@ -1097,6 +1097,43 @@ const CHAPTERS = [
       { slug: 'drg-drsya-viveka/03-verse-32-46', sectionTitle: 'III. Verše 32–46: Trojí jīva, Tat tvam asi a jīvanmukti' },
     ],
   },
+  {
+    id: 'pancadasi-01',
+    pdf: 'pancadasi-01-kapitoly-01-02.pdf',
+    eyebrow: 'Svámí Vidyāraṇya · Pañcadaśī · 1. svazek (Viveka-pañcaka I)',
+    title: 'पञ्चदशी · तत्त्वविवेकः व पञ्चमहाभूतविवेकः — Kapitoly 1–2',
+    subtitle: 'Kompletní studijní edice 1. kapitoly (Tattvaviveka, 65 v.) a 2. kapitoly (Pañcamahābhūtaviveka, 109 v.) — 174 veršů ve FORMÁTU 4',
+    footerLeft: 'Pañcadaśī · 1. svazek: Kapitoly 1–2 (Viveka-pañcaka I) — sankara.cz',
+    intro:
+      'První svazek monumentální učebnice advaita-védánty Pañcadaśī Svámího Vidyāraṇyi přináší první dvě kapitoly z pětice rozlišování (Viveka-pañcaka, celkem 174 veršů): 1. kapitolu Tattvaviveka (65 veršů) o jednotě Vědomí, māyi a avidyā, pañcīkaraṇě, pěti obalech a výkladu Tat tvam asi, a 2. kapitolu Pañcamahābhūtaviveka (109 veršů) o pěti živlech, vyvrácení śūnya-vādy a bezrozměrném nedvojném Bytí (Sad-brahma).',
+    parts: [
+      { slug: 'pancadasi/kapitoly-01-02/01-kapitola-01a-01-22', sectionTitle: '1. kapitola I: Tattvaviveka (Verše 1.1–1.22)' },
+      { slug: 'pancadasi/kapitoly-01-02/02-kapitola-01b-23-44', sectionTitle: '1. kapitola II: Tattvaviveka (Verše 1.23–1.44)' },
+      { slug: 'pancadasi/kapitoly-01-02/03-kapitola-01c-45-65', sectionTitle: '1. kapitola III: Tattvaviveka (Verše 1.45–1.65)' },
+      { slug: 'pancadasi/kapitoly-01-02/04-kapitola-02a-01-28', sectionTitle: '2. kapitola I: Pañcamahābhūtaviveka (Verše 2.1–2.28)' },
+      { slug: 'pancadasi/kapitoly-01-02/05-kapitola-02b-29-56', sectionTitle: '2. kapitola II: Pañcamahābhūtaviveka (Verše 2.29–2.56)' },
+      { slug: 'pancadasi/kapitoly-01-02/06-kapitola-02c-57-83', sectionTitle: '2. kapitola III: Pañcamahābhūtaviveka (Verše 2.57–2.83)' },
+      { slug: 'pancadasi/kapitoly-01-02/07-kapitola-02d-84-109', sectionTitle: '2. kapitola IV: Pañcamahābhūtaviveka (Verše 2.84–2.109)' },
+    ],
+  },
+  {
+    id: 'pancadasi-02',
+    pdf: 'pancadasi-02-kapitoly-03-05.pdf',
+    eyebrow: 'Svámí Vidyāraṇya · Pañcadaśī · 2. svazek (Viveka-pañcaka II)',
+    title: 'पञ्चदशी · पञ्चकोश-, द्वैत- व महावाक्यविवेकः — Kapitoly 3–5',
+    subtitle: 'Kompletní studijní edice 3. kapitoly (Pañcakośaviveka, 43 v.), 4. kapitoly (Dvaitaviveka, 69 v.) a 5. kapitoly (Mahāvākyaviveka, 8 v.) — 120 veršů ve FORMÁTU 4',
+    footerLeft: 'Pañcadaśī · 2. svazek: Kapitoly 3–5 (Viveka-pañcaka II) — sankara.cz',
+    intro:
+      'Druhý svazek dovršuje celý 1. oddíl Pañcadaśī (Viveka-pañcaka, kapitoly 3–5 · 120 veršů): 3. kapitolu Pañcakośaviveka (43 veršů) o rozlišení pěti obalů a Sat-cit-ānandě skryté v jeskyni srdce, 4. kapitolu Dvaitaviveka (69 veršů) o zásadním rozdílu mezi dvojností stvořenou Īśvarou a poutavým světem představ jīvy, a 5. kapitolu Mahāvākyaviveka (8 veršů) shrnující všechny čtyři velké výroky čtyř Véd.',
+    parts: [
+      { slug: 'pancadasi/kapitoly-03-05/01-kapitola-03a-01-22', sectionTitle: '3. kapitola I: Pañcakośaviveka (Verše 3.1–3.22)' },
+      { slug: 'pancadasi/kapitoly-03-05/02-kapitola-03b-23-43', sectionTitle: '3. kapitola II: Pañcakośaviveka (Verše 3.23–3.43)' },
+      { slug: 'pancadasi/kapitoly-03-05/03-kapitola-04a-01-23', sectionTitle: '4. kapitola I: Dvaitaviveka (Verše 4.1–4.23)' },
+      { slug: 'pancadasi/kapitoly-03-05/04-kapitola-04b-24-46', sectionTitle: '4. kapitola II: Dvaitaviveka (Verše 4.24–4.46)' },
+      { slug: 'pancadasi/kapitoly-03-05/05-kapitola-04c-47-69', sectionTitle: '4. kapitola III: Dvaitaviveka (Verše 4.47–4.69)' },
+      { slug: 'pancadasi/kapitoly-03-05/06-kapitola-05-01-08', sectionTitle: '5. kapitola: Mahāvākyaviveka — Čtyři velké výroky (Verše 5.1–5.8)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
