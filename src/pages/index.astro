@@ -1,5 +1,6 @@
 ---
 import Format4Box from '../components/Format4Box.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 ---
 
 <html lang="cs">
@@ -18,6 +19,17 @@ import Format4Box from '../components/Format4Box.astro';
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
     />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
   </head>
   <body class="page">
     <header class="topbar">
@@ -26,13 +38,16 @@ import Format4Box from '../components/Format4Box.astro';
           <span class="brand">Ádi Šankaráčárja</span>
           <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
         </a>
-        <nav class="top-links" aria-label="Hlavní navigace">
-          <a href="/knihovna/">Knihovna</a>
-          <a href="/pdf-soubory/">PDF soubory</a>
-          <a href="/o-projektu/">O projektu</a>
-          <a href="/sdilejte/">Sdílejte</a>
-          <a href="/kontakty/">Kontakty</a>
-        </nav>
+        <div class="topbar-right">
+          <nav class="top-links" aria-label="Hlavní navigace">
+            <a href="/knihovna/">Knihovna</a>
+            <a href="/pdf-soubory/">PDF soubory</a>
+            <a href="/o-projektu/">O projektu</a>
+            <a href="/sdilejte/">Sdílejte</a>
+            <a href="/kontakty/">Kontakty</a>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
 
@@ -411,6 +426,13 @@ import Format4Box from '../components/Format4Box.astro';
     font-size: 0.76rem;
     color: var(--muted);
     letter-spacing: 0.02em;
+  }
+
+  .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
   }
 
   .top-links {
@@ -1034,7 +1056,14 @@ import Format4Box from '../components/Format4Box.astro';
       align-items: flex-start;
       gap: 8px;
     }
-    .top-links {
+    .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+  }
+
+  .top-links {
       gap: 14px;
     }
     .container {
@@ -1063,5 +1092,77 @@ import Format4Box from '../components/Format4Box.astro';
       flex: 0 0 auto;
       width: 140px;
     }
+  }
+
+  /* Tmavý režim (synchronizováno se Starlight data-theme="dark") */
+  :root[data-theme='dark'] {
+    --bg: #16120e;
+    --paper: #1d1915;
+    --paper-warm: #241f19;
+    --mula-bg: #2a221a;
+    --phil-bg: #1c241f;
+    --ink: #e6e0d8;
+    --muted: #c2b4a4;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cd4ae;
+    --border: #3d3126;
+    --border-soft: #332920;
+  }
+
+  :root[data-theme='dark'] .hero,
+  :root[data-theme='dark'] .search-panel,
+  :root[data-theme='dark'] .book-card {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  }
+
+  :root[data-theme='dark'] .mula-devanagari {
+    color: #f5ebe0;
+  }
+
+  :root[data-theme='dark'] .mula-iast {
+    color: #d6c2ac;
+  }
+
+  :root[data-theme='dark'] .phil-quote {
+    color: #dce8e1;
+  }
+
+  :root[data-theme='dark'] .search-form input {
+    background: #171310;
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+  :root[data-theme='dark'] .search-form input::placeholder {
+    color: #938474;
+  }
+
+  :root[data-theme='dark'] .search-chip:hover,
+  :root[data-theme='dark'] .btn-secondary:hover {
+    background: #352b20;
+  }
+
+  :root[data-theme='dark'] .btn-primary,
+  :root[data-theme='dark'] .search-form button {
+    background: #b56c2f;
+    color: #ffffff;
+  }
+
+  :root[data-theme='dark'] .btn-primary:hover,
+  :root[data-theme='dark'] .search-form button:hover {
+    background: #cc7d3a;
+  }
+
+  :root[data-theme='dark'] .book-badge-green {
+    background: linear-gradient(135deg, #3c2e20 0%, #2f2318 100%);
+    color: #f3d5b5;
+    border-color: #6b5035;
+  }
+
+  :root[data-theme='dark'] .search-results :global(mark) {
+    background: #5a3f1f;
+    color: #fde8c8;
   }
 </style>

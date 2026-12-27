@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from '../components/ThemeToggle.astro';
+
 const upanishads = [
   { name: 'Īśa', href: '/upanisady/isavasya/' },
   { name: 'Kena', href: '/upanisady/kena/' },
@@ -58,6 +60,51 @@ const prakaranaBooks = [
     ready: true,
     desc: 'Autentický samostatný spis Ádi Šankaráčárji v próze (Gadyabandha, §§ 1–116) i verších (Padyabandha, 19 kapitol · 670 veršů) určený pro přímé vyučování nedvojnosti s etymologií slov.',
   },
+  {
+    title: 'Dṛg-dṛśya-viveka',
+    subtitle: 'Rozlišení Vidoucího a viděného',
+    cover: '/images/drg-drsya-viveka-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Klasický stručný traktát advaita-védánty o rozlišení neproměnného Svědka (dṛk) ode všeho vnímaného (dṛśya) a o šesti druzích samādhi.',
+  },
+  {
+    title: 'Pañcadaśī',
+    subtitle: 'Patnáct kapitol védánty',
+    cover: '/images/pancadasi-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Monumentální systematická učebnice advaita-védánty od Svámího Vidyāraṇyi rozdělená do tří oddílů: Viveka (rozlišení), Dīpa (lampa poznání) a Ānanda (blaženost).',
+  },
+  {
+    title: 'Jīvanmuktiviveka',
+    subtitle: 'Rozlišení osvobození zaživa',
+    cover: '/images/jivanmukti-viveka-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Hluboké dílo Svámího Vidyāraṇyi o životě mudrce osvobozeného zaživa (jīvanmukta), zániku sklonů mysli (vāsanā-kṣaya) a utišení mysli (mano-nāśa).',
+  },
+  {
+    title: 'Vedāntasāra',
+    subtitle: 'Esence védánty',
+    cover: '/images/vedantasara-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Přehledný klasický úvod Sadānandy Yogīndry do metodiky adhyāropy a apavādy, jemné kosmologie, velkých výroků (mahāvākya) a stupňů samādhi.',
+  },
+  {
+    title: 'Naiṣkarmyasiddhi',
+    subtitle: 'Dosažení stavu bez činnosti',
+    cover: '/images/naiskarmyasiddhi-cover.svg',
+    href: '/prakarana-granthas/',
+    status: 'Připravujeme',
+    ready: false,
+    desc: 'Slavný traktát Suréšvaráčárji, přímého žáka Ádi Šankaráčárji, dokazující, že jedině přímé poznání z výroků Upanišad (nikoli rituální čin) vede k osvobození.',
+  },
 ];
 ---
 
@@ -77,6 +124,17 @@ const prakaranaBooks = [
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
     />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
   </head>
   <body class="page">
     <header class="topbar">
@@ -85,14 +143,17 @@ const prakaranaBooks = [
           <span class="brand">Ádi Šankaráčárja</span>
           <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
         </a>
-        <nav class="top-links" aria-label="Hlavní navigace">
-          <a href="/knihovna/" class="active" aria-current="page">Knihovna</a>
-          <a href="/pdf-soubory/">PDF soubory</a>
-          <a href="/#vyhledavani">Vyhledávání</a>
-          <a href="/o-projektu/">O projektu</a>
-          <a href="/sdilejte/">Sdílejte</a>
-          <a href="/kontakty/">Kontakty</a>
-        </nav>
+        <div class="topbar-right">
+          <nav class="top-links" aria-label="Hlavní navigace">
+            <a href="/knihovna/" class="active" aria-current="page">Knihovna</a>
+            <a href="/pdf-soubory/">PDF soubory</a>
+            <a href="/#vyhledavani">Vyhledávání</a>
+            <a href="/o-projektu/">O projektu</a>
+            <a href="/sdilejte/">Sdílejte</a>
+            <a href="/kontakty/">Kontakty</a>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
 
@@ -372,6 +433,13 @@ const prakaranaBooks = [
     font-size: 0.76rem;
     color: var(--muted);
     letter-spacing: 0.02em;
+  }
+
+  .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
   }
 
   .top-links {
@@ -747,7 +815,13 @@ const prakaranaBooks = [
 
   .tree-branches-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
+    gap: 24px 16px;
+  }
+
+  /* Druhá řada karet v 10položkové větvi Prakarana grantha bez horních stopek */
+  .tree-section-prakarana .tree-branch:nth-child(n + 6)::before,
+  .tree-section-prakarana .tree-branch:nth-child(n + 6)::after {
+    display: none;
   }
 
   /* Vodorovná spojovací linka na vrcholu větví */
@@ -1196,6 +1270,88 @@ const prakaranaBooks = [
     .tree-branches-5 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  /* Tmavý režim (synchronizováno se Starlight data-theme="dark") */
+  :root[data-theme='dark'] {
+    --bg: #16120e;
+    --paper: #1d1915;
+    --paper-warm: #241f19;
+    --mula-bg: #2a221a;
+    --phil-bg: #1c241f;
+    --ink: #e6e0d8;
+    --muted: #c2b4a4;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cd4ae;
+    --border: #3d3126;
+    --border-soft: #332920;
+    --tree-line: #7a5c3d;
+  }
+
+  :root[data-theme='dark'] .intro-panel,
+  :root[data-theme='dark'] .pillar-card,
+  :root[data-theme='dark'] .prakarana-card {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  }
+
+  :root[data-theme='dark'] .intro-pillars-list p,
+  :root[data-theme='dark'] .intro-mini-box p {
+    color: #d6cabd;
+  }
+
+  :root[data-theme='dark'] .intro-unified-bar p {
+    color: #dce8e1;
+  }
+
+  :root[data-theme='dark'] .pillar-card-center {
+    background: linear-gradient(180deg, #211c17 0%, #1c1814 100%);
+  }
+
+  :root[data-theme='dark'] .tree-root-prasthana {
+    background: linear-gradient(135deg, #4b2511 0%, #683418 100%);
+    border-color: #8b4d24;
+  }
+
+  :root[data-theme='dark'] .tree-root-prakarana {
+    background: linear-gradient(135deg, #2e241a 0%, #241c14 100%);
+    border-color: #6b5035;
+  }
+
+  :root[data-theme='dark'] .format4-pill {
+    background: linear-gradient(135deg, #3c2e20 0%, #2f2318 100%);
+    border-color: #6b5035;
+    color: #f3d5b5 !important;
+  }
+
+  :root[data-theme='dark'] .format4-pill-on-dark {
+    background: rgba(255, 244, 224, 0.92);
+    color: #4a2511 !important;
+  }
+
+  :root[data-theme='dark'] .status-ready {
+    background: #1b2d24;
+    border-color: #2f5744;
+    color: #8ee0bc;
+  }
+
+  :root[data-theme='dark'] .up-pill:hover,
+  :root[data-theme='dark'] .btn-secondary:hover {
+    background: #352b20;
+  }
+
+  :root[data-theme='dark'] .btn-primary {
+    background: #b56c2f;
+    color: #ffffff;
+  }
+
+  :root[data-theme='dark'] .btn-primary:hover {
+    background: #cc7d3a;
+  }
+
+  :root[data-theme='dark'] .footer-copy {
+    color: #9d8f7e;
   }
 
   @media (max-width: 520px) {

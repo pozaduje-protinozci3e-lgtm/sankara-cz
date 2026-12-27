@@ -1,0 +1,133 @@
+---
+---
+
+<button
+  type="button"
+  class="theme-toggle-btn"
+  data-theme-toggle
+  aria-label="Přepnout světlý a tmavý režim"
+  title="Přepnout světlý / tmavý režim"
+>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-label>Tmavý</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'starlight-theme';
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function resolveTheme(stored) {
+      if (stored === 'dark' || stored === 'light') return stored;
+      return media.matches ? 'dark' : 'light';
+    }
+
+    function applyTheme(stored) {
+      const resolved = resolveTheme(stored);
+      document.documentElement.dataset.theme = resolved;
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        const isDark = resolved === 'dark';
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('title', isDark ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim');
+        const label = btn.querySelector('[data-theme-label]');
+        if (label) label.textContent = isDark ? 'Světlý' : 'Tmavý';
+      });
+    }
+
+    // Inicializace podle uložené volby Starlightu (sdíleno napříč celým webem)
+    let stored = '';
+    try {
+      stored = localStorage.getItem(STORAGE_KEY) || '';
+    } catch {}
+    applyTheme(stored);
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch {}
+        applyTheme(next);
+      });
+    });
+
+    media.addEventListener('change', () => {
+      let currentStored = '';
+      try {
+        currentStored = localStorage.getItem(STORAGE_KEY) || '';
+      } catch {}
+      if (!currentStored) applyTheme('');
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) applyTheme(e.newValue || '');
+    });
+  })();
+</script>
+
+<style>
+  .theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border, #dfd0b8);
+    background: var(--paper, #fffdf9);
+    color: var(--heading, #7c3f1d);
+    font-family: var(--font-ui, 'Inter', -apple-system, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .theme-toggle-btn:hover,
+  .theme-toggle-btn:focus-visible {
+    background: var(--mula-bg, #fbf4ea);
+    border-color: var(--accent, #8b4513);
+    color: var(--title, #4a2511);
+    outline: none;
+  }
+
+  .theme-toggle-btn svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+  }
+
+  /* Ve světlém režimu ukazujeme měsíc (přepnout na tmavý), v tmavém slunce (přepnout na světlý) */
+  .theme-toggle-btn .icon-sun {
+    display: none;
+  }
+
+  .theme-toggle-btn .icon-moon {
+    display: inline-block;
+  }
+
+  :global(:root[data-theme='dark']) .theme-toggle-btn .icon-sun {
+    display: inline-block;
+  }
+
+  :global(:root[data-theme='dark']) .theme-toggle-btn .icon-moon {
+    display: none;
+  }
+</style>
