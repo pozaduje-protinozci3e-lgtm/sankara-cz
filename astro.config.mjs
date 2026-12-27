@@ -261,23 +261,45 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Átmabódha (Probuzení k Já)',
+          label: 'Brahmasútra (Šaṅkara-bhāṣya)',
           collapsed: true,
           items: [
-            { label: 'Úvod a přehled (68 veršů)', slug: 'atmabodha' },
-            { label: 'Verše 1–10', slug: 'atmabodha/01-verse-01-10' },
-            { label: 'Verše 11–20', slug: 'atmabodha/02-verse-11-20' },
-            { label: 'Verše 21–30', slug: 'atmabodha/03-verse-21-30' },
-            { label: 'Verše 31–40', slug: 'atmabodha/04-verse-31-40' },
-            { label: 'Verše 41–50', slug: 'atmabodha/05-verse-41-50' },
-            { label: 'Verše 51–60', slug: 'atmabodha/06-verse-51-60' },
-            { label: 'Verše 61–68', slug: 'atmabodha/07-verse-61-68' },
+            { label: 'Úvod a přehled (připravujeme)', slug: 'brahmasutra' },
           ],
         },
         {
-          label: 'O webu',
+          label: 'Upanišady (Šaṅkara-bhāṣya)',
           collapsed: true,
           items: [
+            { label: 'Úvod a přehled (připravujeme)', slug: 'upanisady' },
+          ],
+        },
+        {
+          label: 'Prakarana granthas',
+          collapsed: true,
+          items: [
+            { label: 'Přehled pomocných textů', slug: 'prakarana-granthas' },
+            {
+              label: 'Átmabódha (Probuzení k Já)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (68 veršů)', slug: 'atmabodha' },
+                { label: 'Verše 1–10', slug: 'atmabodha/01-verse-01-10' },
+                { label: 'Verše 11–20', slug: 'atmabodha/02-verse-11-20' },
+                { label: 'Verše 21–30', slug: 'atmabodha/03-verse-21-30' },
+                { label: 'Verše 31–40', slug: 'atmabodha/04-verse-31-40' },
+                { label: 'Verše 41–50', slug: 'atmabodha/05-verse-41-50' },
+                { label: 'Verše 51–60', slug: 'atmabodha/06-verse-51-60' },
+                { label: 'Verše 61–68', slug: 'atmabodha/07-verse-61-68' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'O webu a PDF',
+          collapsed: true,
+          items: [
+            { label: 'PDF soubory ke stažení', slug: 'pdf-soubory' },
             { label: 'O projektu a metodice', slug: 'o-projektu' },
             { label: 'Podpořte nás', slug: 'podporte-nas' },
             { label: 'Kontakty', slug: 'kontakty' },
