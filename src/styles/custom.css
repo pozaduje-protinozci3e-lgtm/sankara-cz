@@ -356,7 +356,7 @@ starlight-toc,
 /* 5. Dvousloupcový blok pro Mūlu (Dévanágarí vlevo, IAST vpravo) */
 .mula-box {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem;
   background-color: #fbf4ea;
   border-inline-start: 4px solid #8b4513;
@@ -369,6 +369,7 @@ starlight-toc,
 .mula-box > * {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
+  min-width: 0;
 }
 
 .mula-devanagari {
@@ -377,6 +378,8 @@ starlight-toc,
   line-height: 1.9;
   font-weight: 500;
   color: #2b1d12;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .mula-iast {
@@ -387,6 +390,8 @@ starlight-toc,
   color: #5c4028;
   border-inline-start: 1px solid #e6d5c1;
   padding-inline-start: 1.35rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* 6. Rámeček pro sanskrtskou Bhāṣyu */
@@ -400,6 +405,8 @@ starlight-toc,
   font-size: 1.04rem;
   line-height: 1.92;
   color: #1e293b;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .bhashya-box p {
@@ -675,7 +682,7 @@ starlight-toc,
 /* 10. Responzivní zobrazení na mobilu */
 @media (max-width: 680px) {
   .mula-box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     padding: 0.9rem 1.05rem;
   }
