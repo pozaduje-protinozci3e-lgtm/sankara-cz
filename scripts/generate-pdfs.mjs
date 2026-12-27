@@ -346,6 +346,30 @@ const CHAPTERS = [
       { slug: 'brahmasutra/00-adhyasa-bhasya', sectionTitle: 'Úvodní pojednání k Brahmasútrám (Adhyāsa-bhāṣya I–VIII)' },
     ],
   },
+  {
+    id: 'brahmasutra-adhyaya-01',
+    pdf: 'brahmasutra-adhyaya-01.pdf',
+    eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · 1. Adhyāya',
+    title: 'प्रथमोऽध्यायः · समन्वयाध्यायः — 1. Adhyāya: Samanvaya-adhyāya',
+    subtitle: 'Kompletní studijní edice celé 1. Adhyāyi Brahmasúter (všechny 4 pády · 134 súter v čtyřbodovém formátu)',
+    footerLeft: 'Brahmasútra — 1. Adhyāya (Samanvaya-adhyāya) — sankara.cz',
+    intro:
+      'První kniha Brahmasúter (Samanvaya-adhyāya) systematicky dokazuje ve 134 sútrách rozdělených do čtyř pádů, že všechny hlavní výroky Upanišad (vedānta-vākyāni) se harmonicky sbíhají (samanvaya) v jediném nejvyšším základu skutečnosti — v nedvojném, vědomém Brahman, které je současně působící i látkovou příčinou celého vesmíru (abhinna-nimitta-upādāna-kāraṇa).',
+    parts: [
+      { slug: 'brahmasutra/adhyaya-01/01-pada-1-sutry-01-04', sectionTitle: '1. Páda · Oddíl I: Catuḥsūtrī (Sútry 1.1.1–1.1.4)' },
+      { slug: 'brahmasutra/adhyaya-01/02-pada-1-sutry-05-19', sectionTitle: '1. Páda · Oddíl II: Īkṣati a Ānandamaya (Sútry 1.1.5–1.1.19)' },
+      { slug: 'brahmasutra/adhyaya-01/03-pada-1-sutry-20-31', sectionTitle: '1. Páda · Oddíl III: Antara, Ākāśa, Prāṇa, Jyotis a Pratardana (Sútry 1.1.20–1.1.31)' },
+      { slug: 'brahmasutra/adhyaya-01/04-pada-2-sutry-01-12', sectionTitle: '2. Páda · Oddíl IV: Śāṇḍilya, Attṛ a Guhāpraviṣṭa (Sútry 1.2.1–1.2.12)' },
+      { slug: 'brahmasutra/adhyaya-01/05-pada-2-sutry-13-23', sectionTitle: '2. Páda · Oddíl V: Upakosala, Antaryāmin a Adṛśyatva (Sútry 1.2.13–1.2.23)' },
+      { slug: 'brahmasutra/adhyaya-01/06-pada-2-sutry-24-32', sectionTitle: '2. Páda · Oddíl VI: Vaiśvānarādhikaraṇa (Sútry 1.2.24–1.2.32)' },
+      { slug: 'brahmasutra/adhyaya-01/07-pada-3-sutry-01-13', sectionTitle: '3. Páda · Oddíl VII: Dyubhvādi, Bhūman, Akṣara a Oṃ (Sútry 1.3.1–1.3.13)' },
+      { slug: 'brahmasutra/adhyaya-01/08-pada-3-sutry-14-25', sectionTitle: '3. Páda · Oddíl VIII: Dahara, Anukṛti a Pramita (Sútry 1.3.14–1.3.25)' },
+      { slug: 'brahmasutra/adhyaya-01/09-pada-3-sutry-26-43', sectionTitle: '3. Páda · Oddíl IX: Devatā, Apaśūdra, Kampana, Jyotis a Suṣupti (Sútry 1.3.26–1.3.43)' },
+      { slug: 'brahmasutra/adhyaya-01/10-pada-4-sutry-01-13', sectionTitle: '4. Páda · Oddíl X: Ānumānika, Camasa a Saṅkhyopasaṅgraha (Sútry 1.4.1–1.4.13)' },
+      { slug: 'brahmasutra/adhyaya-01/11-pada-4-sutry-14-22', sectionTitle: '4. Páda · Oddíl XI: Kāraṇatva, Balāki a Maitréjí (Sútry 1.4.14–1.4.22)' },
+      { slug: 'brahmasutra/adhyaya-01/12-pada-4-sutry-23-28', sectionTitle: '4. Páda · Oddíl XII: Prakṛtyadhikaraṇa a závěr 1. Adhyāyi (Sútry 1.4.23–1.4.28)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

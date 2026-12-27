@@ -295,6 +295,25 @@ export default defineConfig({
           items: [
             { label: 'Úvod a přehled', slug: 'brahmasutra' },
             { label: 'Úvod: Adhyāsa-bhāṣya', slug: 'brahmasutra/00-adhyasa-bhasya' },
+            {
+              label: '1. Adhyāya: Samanvaya-adhyāya',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (134 súter)', slug: 'brahmasutra/adhyaya-01' },
+                { label: '1.1.1–1.1.4 (Catuḥsūtrī)', slug: 'brahmasutra/adhyaya-01/01-pada-1-sutry-01-04' },
+                { label: '1.1.5–1.1.19 (Īkṣati & Ānandamaya)', slug: 'brahmasutra/adhyaya-01/02-pada-1-sutry-05-19' },
+                { label: '1.1.20–1.1.31 (Antara–Pratardana)', slug: 'brahmasutra/adhyaya-01/03-pada-1-sutry-20-31' },
+                { label: '1.2.1–1.2.12 (Śāṇḍilya–Guhāpraviṣṭa)', slug: 'brahmasutra/adhyaya-01/04-pada-2-sutry-01-12' },
+                { label: '1.2.13–1.2.23 (Upakosala–Adṛśyatva)', slug: 'brahmasutra/adhyaya-01/05-pada-2-sutry-13-23' },
+                { label: '1.2.24–1.2.32 (Vaiśvānara)', slug: 'brahmasutra/adhyaya-01/06-pada-2-sutry-24-32' },
+                { label: '1.3.1–1.3.13 (Dyubhvādi–Oṃ)', slug: 'brahmasutra/adhyaya-01/07-pada-3-sutry-01-13' },
+                { label: '1.3.14–1.3.25 (Dahara–Pramita)', slug: 'brahmasutra/adhyaya-01/08-pada-3-sutry-14-25' },
+                { label: '1.3.26–1.3.43 (Devatā–Suṣupti)', slug: 'brahmasutra/adhyaya-01/09-pada-3-sutry-26-43' },
+                { label: '1.4.1–1.4.13 (Ānumānika–Pañcajanāḥ)', slug: 'brahmasutra/adhyaya-01/10-pada-4-sutry-01-13' },
+                { label: '1.4.14–1.4.22 (Kāraṇatva–Maitreyī)', slug: 'brahmasutra/adhyaya-01/11-pada-4-sutry-14-22' },
+                { label: '1.4.23–1.4.28 (Prakṛti a závěr)', slug: 'brahmasutra/adhyaya-01/12-pada-4-sutry-23-28' },
+              ],
+            },
           ],
         },
         {
