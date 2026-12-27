@@ -1,0 +1,428 @@
+---
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+  moreHref?: string;
+  moreLabel?: string;
+  compactTop?: boolean;
+}
+
+const {
+  headingLevel = 'h2',
+  moreHref = '/o-projektu/',
+  moreLabel = 'Více o metodice →',
+  compactTop = false,
+} = Astro.props;
+---
+
+<section
+  class:list={['format4-box', 'not-content', { 'format4-compact-top': compactTop }]}
+  aria-labelledby="format4-heading"
+>
+  <div class="format4-header">
+    <div>
+      <p class="format4-eyebrow">Jednotná ediční metodika · www.sankara.cz</p>
+      {headingLevel === 'h2' ? (
+        <h2 id="format4-heading">Všechny překlady v knihovně spojuje tzv. <span>FORMÁT 4</span></h2>
+      ) : (
+        <h3 id="format4-heading">Všechny překlady v knihovně spojuje tzv. <span>FORMÁT 4</span></h3>
+      )}
+    </div>
+    {moreHref && moreLabel && (
+      <a class="format4-more" href={moreHref}>{moreLabel}</a>
+    )}
+  </div>
+
+  <p class="format4-lead">
+    Každý verš i každá sútra napříč celou studijní knihovnou na <strong>www.sankara.cz</strong> (v <em>Bhagavadgítě</em>, <em>Brahmasútrách</em>, <em>Átmabódze</em> i všech deseti hlavních <em>Upanišadách</em> — online i ve všech PDF edicích) jsou zpracovány v jednotné čtyřvrstvé struktuře <strong>FORMÁT 4</strong>. Ta vede čtenáře krok za krokem od autentického sanskrtského pramene až k jasnému pochopení jeho smyslu v kontextu advaita-védánty, a to i bez předchozí znalosti sanskrtu:
+  </p>
+
+  <ol class="format4-list">
+    <li class="format4-item">
+      <div class="format4-step">
+        <span class="format4-num">1</span>
+        <span class="format4-title">Mūla — původní text (dévanágarí a IAST)</span>
+      </div>
+      <p class="format4-desc">
+        Věrné znění sanskrtského verše či sútry v původním písmu dévanágarí vedle mezinárodní vědecké transliterace IAST, která umožňuje přesnou výslovnost i studium každého slova.
+      </p>
+      <div class="format4-sample format4-sample-mula">
+        <span class="sample-deva">अथातो ब्रह्मजिज्ञासा ॥ १.१.१ ॥</span>
+        <span class="sample-sep">·</span>
+        <span class="sample-iast">athāto brahmajijñāsā || 1.1.1 ||</span>
+      </div>
+    </li>
+
+    <li class="format4-item">
+      <div class="format4-step">
+        <span class="format4-num">2</span>
+        <span class="format4-title">Śāṅkara-bhāṣya — původní sanskrtský komentář</span>
+      </div>
+      <p class="format4-desc">
+        Autentický sanskrtský komentář Ádi Šankaráčárji v dévanágarí (u pomocných traktátů typu <em>Átmabódhy</em> zde stojí přesný gramatický rozbor složenin <em>samāsa</em>), díky němuž má čtenář vždy přímý kontakt s originálním výkladem.
+      </p>
+      <div class="format4-sample format4-sample-bhashya">
+        <span class="sample-deva">तत्र „अथ“ शब्द आनन्तर्यार्थः परिगृह्यते …</span>
+        <span class="sample-note">— přímý text Šankarova komentáře v knižním rámečku</span>
+      </div>
+    </li>
+
+    <li class="format4-item">
+      <div class="format4-step">
+        <span class="format4-num">3</span>
+        <span class="format4-title">Plný český překlad s terminologickým ukotvením</span>
+      </div>
+      <p class="format4-desc">
+        Úplný, nezkrácený český překlad verše i každé věty Šankarova komentáře. Klíčové sanskrtské pojmy zůstávají pro přesnost a vzájemné srovnávání uvedeny v závorkách v přepisu IAST.
+      </p>
+      <div class="format4-sample format4-sample-cs">
+        „Slovo <em>atha</em> (nyní) zde označuje bezprostřední následnost po naplnění duchovních předpokladů (<em>sādhanacatuṣṭaya</em>)…“
+      </div>
+    </li>
+
+    <li class="format4-item">
+      <div class="format4-step">
+        <span class="format4-num">4</span>
+        <span class="format4-title">Filosofický popis (Šankarova advaita-védánta)</span>
+      </div>
+      <p class="format4-desc">
+        Srozumitelné shrnutí hlubšího smyslu verše či sútry ve třech až pěti větách — zasazuje text do celku nedvojné filosofie (<em>viveka</em>, <em>adhyāsa</em>, <em>jīvanmukti</em>) a slouží jako přímý podnět k rozjímání.
+      </p>
+      <div class="format4-sample format4-sample-phil">
+        Rozjasňuje souvislosti celého díla a překládá klasickou argumentaci do živé praxe sebepoznání.
+      </div>
+    </li>
+  </ol>
+
+  <div class="format4-crosslinks">
+    <div class="format4-crosslinks-title">
+      <svg class="crosslink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Vzájemně propojené texty v celé knihovně www.sankara.cz</span>
+    </div>
+    <p>
+      Všechny knihy v knihovně advaita-védánty na <strong>www.sankara.cz</strong> jsou mezi sebou živě prolinkované. Kdykoli v komentáři nebo výkladu narazíte na odkaz na jiný verš <em>Bhagavadgíty</em>, mantru některé z deseti <em>Upanišad</em>, sútru <em>Brahmasútry</em> či verš <em>Átmabódhy</em>, stačí na něj kliknout — přenese vás okamžitě na přesné citované místo, takže můžete studovat celou tradici v souvislostech.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Unified FORMÁT 4 brand frame — identical across homepage and study pages */
+  .format4-box {
+    --f4-paper: #fffdf9;
+    --f4-paper-warm: #fbf7ef;
+    --f4-mula-bg: #fbf4ea;
+    --f4-phil-bg: #f6f3eb;
+    --f4-ink: #231d17;
+    --f4-muted: #5c4b3b;
+    --f4-title: #4a2511;
+    --f4-heading: #7c3f1d;
+    --f4-accent: #8b4513;
+    --f4-green: #1b5e43;
+    --f4-border: #dfd0b8;
+    --f4-border-soft: #eae0ce;
+    --f4-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --f4-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --f4-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    background: var(--f4-paper);
+    border: 1px solid var(--f4-border);
+    border-top: 3px solid var(--f4-heading);
+    border-radius: 8px;
+    padding: 28px 32px 28px;
+    margin: 0 0 36px;
+    box-shadow: 0 6px 22px rgba(74, 37, 17, 0.05);
+    font-family: var(--f4-serif);
+    color: var(--f4-ink);
+    line-height: 1.65;
+  }
+
+  .format4-compact-top {
+    margin-top: 1.4rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .format4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    border-bottom: 1px solid var(--f4-border-soft);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .format4-eyebrow {
+    font-family: var(--f4-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--f4-accent);
+    margin: 0 0 4px;
+  }
+
+  .format4-box h2,
+  .format4-box h3 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-family: var(--f4-serif);
+    font-size: 1.4rem;
+    line-height: 1.28;
+    color: var(--f4-title);
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .format4-box h2 span,
+  .format4-box h3 span {
+    display: inline-block;
+    background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
+    border: 1px solid #c9ab80;
+    color: #4a2511;
+    padding: 1px 10px;
+    border-radius: 4px;
+    font-family: var(--f4-ui);
+    font-size: 0.92em;
+    letter-spacing: 0.04em;
+    vertical-align: baseline;
+  }
+
+  .format4-more {
+    font-family: var(--f4-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--f4-heading);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .format4-more:hover {
+    text-decoration: underline;
+  }
+
+  .format4-lead {
+    margin: 0 0 22px;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--f4-ink);
+  }
+
+  .format4-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 24px;
+  }
+
+  .format4-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--f4-paper-warm);
+    border: 1px solid var(--f4-border-soft);
+    border-radius: 6px;
+    margin: 0;
+  }
+
+  .format4-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .format4-num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
+    border: 1px solid #c9ab80;
+    color: #4a2511;
+    font-family: var(--f4-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .format4-title {
+    font-family: var(--f4-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--f4-title);
+    line-height: 1.3;
+  }
+
+  .format4-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--f4-muted);
+  }
+
+  .format4-sample {
+    margin-top: auto;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .format4-sample-mula {
+    background: var(--f4-mula-bg);
+    border-left: 3px solid var(--f4-accent);
+    color: #3a2314;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .format4-sample-mula .sample-deva {
+    font-family: var(--f4-deva);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .format4-sample-mula .sample-sep {
+    color: #b08a62;
+  }
+
+  .format4-sample-mula .sample-iast {
+    font-style: italic;
+    color: #5c4028;
+  }
+
+  .format4-sample-bhashya {
+    background: #ffffff;
+    border: 1px solid var(--f4-border-soft);
+    border-left: 3px solid #9c6638;
+    color: #463222;
+  }
+
+  .format4-sample-bhashya .sample-deva {
+    font-family: var(--f4-deva);
+    font-size: 0.86rem;
+    margin-right: 6px;
+  }
+
+  .format4-sample-bhashya .sample-note {
+    font-style: italic;
+    color: var(--f4-muted);
+    font-size: 0.79rem;
+  }
+
+  .format4-sample-cs {
+    background: #ffffff;
+    border: 1px solid var(--f4-border-soft);
+    border-left: 3px solid var(--f4-heading);
+    color: var(--f4-ink);
+  }
+
+  .format4-sample-phil {
+    background: var(--f4-phil-bg);
+    border-left: 3px solid var(--f4-green);
+    color: #223027;
+    font-style: italic;
+  }
+
+  .format4-crosslinks {
+    margin-top: 20px;
+    padding: 15px 18px;
+    background: var(--f4-phil-bg);
+    border: 1px solid var(--f4-border-soft);
+    border-left: 4px solid var(--f4-green);
+    border-radius: 6px;
+  }
+
+  .format4-crosslinks-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--f4-ui);
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--f4-green);
+    margin-bottom: 5px;
+  }
+
+  .crosslink-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+  }
+
+  .format4-crosslinks p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.62;
+    color: #223027;
+  }
+
+  /* Tmavý režim uvnitř Starlight stránek */
+  :global(:root[data-theme='dark']) .format4-box {
+    --f4-paper: #1d1915;
+    --f4-paper-warm: #241f19;
+    --f4-mula-bg: #2a221a;
+    --f4-phil-bg: #1c241f;
+    --f4-ink: #e6e0d8;
+    --f4-muted: #c2b4a4;
+    --f4-title: #f3d5b5;
+    --f4-heading: #e09f67;
+    --f4-accent: #d48c46;
+    --f4-green: #7cd4ae;
+    --f4-border: #3d3126;
+    --f4-border-soft: #332920;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+  }
+
+  :global(:root[data-theme='dark']) .format4-box h2 span,
+  :global(:root[data-theme='dark']) .format4-box h3 span,
+  :global(:root[data-theme='dark']) .format4-num {
+    background: linear-gradient(135deg, #3c2e20 0%, #2f2318 100%);
+    border-color: #6b5035;
+    color: #f3d5b5;
+  }
+
+  :global(:root[data-theme='dark']) .format4-sample-mula {
+    color: #f3e4d2;
+  }
+
+  :global(:root[data-theme='dark']) .format4-sample-mula .sample-iast {
+    color: #d6c2ac;
+  }
+
+  :global(:root[data-theme='dark']) .format4-sample-bhashya,
+  :global(:root[data-theme='dark']) .format4-sample-cs {
+    background: #1a1713;
+    color: #e6e0d8;
+  }
+
+  :global(:root[data-theme='dark']) .format4-sample-phil,
+  :global(:root[data-theme='dark']) .format4-crosslinks p {
+    color: #dce8e1;
+  }
+
+  @media (max-width: 960px) {
+    .format4-list {
+      grid-template-columns: 1fr;
+    }
+    .format4-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .format4-box {
+      padding: 20px 18px 22px;
+    }
+  }
+</style>
