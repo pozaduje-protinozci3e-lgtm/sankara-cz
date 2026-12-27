@@ -191,6 +191,25 @@ export function buildTattvabodhaIndex() {
 }
 
 /**
+ * 3c. Vivekačúdámani (580 veršů: n)
+ */
+export function buildVivekacudamaniIndex() {
+  const store = createStore('vivekacudamani', 'Vivekačúdámani', 1);
+  const vcRoot = path.join(DOCS_ROOT, 'vivekacudamani');
+  if (!fs.existsSync(vcRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(vcRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^(?:Vivekačúdámani|Vivekacūḍāmaṇi|Verš)\s+(\d+)\b/.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -307,6 +326,7 @@ export function getScriptureRegistry() {
       brahmasutra: buildBrahmasutraIndex(),
       atmabodha: buildAtmabodhaIndex(),
       tattvabodha: buildTattvabodhaIndex(),
+      vivekacudamani: buildVivekacudamaniIndex(),
       ...upanishads,
     };
   }
