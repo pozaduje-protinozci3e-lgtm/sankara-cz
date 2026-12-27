@@ -69,7 +69,10 @@ import Format4Box from '../components/Format4Box.astro';
       <section class="hero">
         <div class="hero-text">
           <p class="eyebrow">Kompletní Prasthānatrayī &amp; tradice advaita-védánty</p>
-          <h1>Esence advaita-védánty — Ádi Šankaráčárja</h1>
+          <h1 class="hero-title">
+            <span class="hero-title-main">Esence advaita védánty</span>
+            <span class="hero-title-sub">Ádi Šankaráčárja</span>
+          </h1>
 
           <div class="mula-box">
             <div class="mula-devanagari">
@@ -459,12 +462,29 @@ import Format4Box from '../components/Format4Box.astro';
     margin: 0 0 8px;
   }
 
-  h1 {
+  h1.hero-title {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
     margin: 0 0 18px;
     font-size: 2.15rem;
-    line-height: 1.2;
+    line-height: 1.22;
     color: var(--title);
     font-weight: 700;
+  }
+
+  .hero-title-main {
+    display: block;
+  }
+
+  .hero-title-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--heading);
   }
 
   .mula-box {
@@ -1020,7 +1040,7 @@ import Format4Box from '../components/Format4Box.astro';
     .container {
       padding: 22px 16px 48px;
     }
-    h1 {
+    h1.hero-title {
       font-size: 1.7rem;
     }
     .mula-box {
