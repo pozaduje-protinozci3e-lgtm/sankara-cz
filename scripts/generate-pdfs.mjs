@@ -333,6 +333,19 @@ const CHAPTERS = [
       { slug: 'atmabodha/07-verse-61-68', sectionTitle: 'VII. Verše 61–68 (Světlo všech světel, fata morgána a svātma-tīrtha)' },
     ],
   },
+  {
+    id: 'brahmasutra-adhyasa',
+    pdf: 'brahmasutra-adhyasa-bhasya.pdf',
+    eyebrow: 'Brahmasūtra-śāṅkara-bhāṣya · Úvodní pojednání',
+    title: 'अध्यासभाष्यम् · Adhyāsa-bhāṣya',
+    subtitle: 'Úvodní pojednání Ádi Šankaráčárji k Brahmasútrám — kompletní studijní edice (8 oddílů v čtyřbodovém formátu)',
+    footerLeft: 'Brahmasútra — Úvod: Adhyāsa-bhāṣya — sankara.cz',
+    intro:
+      'Adhyāsa-bhāṣya tvoří slavný filosofický práh velkého komentáře Ádi Šankaráčárji k Brahmasútrám (Śārīraka-mīmāṃsā). V osmi souvislých oddílech Šankara odhaluje absolutní protiklad mezi vědomým subjektem (viṣayī) a poznávaným objektem (viṣaya), definuje mylný přenos (adhyāsa) coby podstatu nevědomosti (avidyā), vysvětluje působení prostředků poznání i Písma v oblasti zkušenosti a vymezuje jediný cíl všech Upanišad: poznání nedvojné jednoty Já (ātmaikatva-vidyā).',
+    parts: [
+      { slug: 'brahmasutra/00-adhyasa-bhasya', sectionTitle: 'Úvodní pojednání k Brahmasútrám (Adhyāsa-bhāṣya I–VIII)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

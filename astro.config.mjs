@@ -293,7 +293,8 @@ export default defineConfig({
           label: 'Brahmasútra',
           collapsed: true,
           items: [
-            { label: 'Úvod a přehled (připravujeme)', slug: 'brahmasutra' },
+            { label: 'Úvod a přehled', slug: 'brahmasutra' },
+            { label: 'Úvod: Adhyāsa-bhāṣya', slug: 'brahmasutra/00-adhyasa-bhasya' },
           ],
         },
         {
