@@ -98,7 +98,7 @@ const SCRIPTURE_PATTERNS = [
   },
   {
     id: 'chandogya',
-    latinRe: /(?:Ch[āáa]ndogy(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    latinRe: /(?:Ch[āáa]ndogy(?:a|o)(?!\s*[-\s]br[āáa]hma[ṇn])(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
     devaRe: /(?:छा\.\s*उ\.|छान्दो\.)/u,
   },
   {

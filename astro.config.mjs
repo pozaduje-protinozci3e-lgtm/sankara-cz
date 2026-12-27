@@ -474,6 +474,28 @@ export default defineConfig({
                 { label: '3. Adhyāya: Prajñānaṃ brahma', slug: 'upanisady/aitareya/04-adhyaya-3' },
               ],
             },
+            {
+              label: 'Chāndogya-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (8 Prapāṭhaků)', slug: 'upanisady/chandogya' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/chandogya/00-santi-patha-a-uvod' },
+                {
+                  label: '1. Prapāṭhaka: Udgītha-vidyā',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (104 manter)', slug: 'upanisady/chandogya/prapathaka-01' },
+                    { label: '1.1 Khaṇḍa (1.1.1–1.1.10)', slug: 'upanisady/chandogya/prapathaka-01/01-khanda-01' },
+                    { label: '1.2 Khaṇḍa (1.2.1–1.2.14)', slug: 'upanisady/chandogya/prapathaka-01/02-khanda-02' },
+                    { label: '1.3–1.5 Khaṇḍy (1.3.1–1.5.5)', slug: 'upanisady/chandogya/prapathaka-01/03-khandy-03-05' },
+                    { label: '1.6–1.7 Khaṇḍy (1.6.1–1.7.9)', slug: 'upanisady/chandogya/prapathaka-01/04-khandy-06-07' },
+                    { label: '1.8–1.9 Khaṇḍy (1.8.1–1.9.4)', slug: 'upanisady/chandogya/prapathaka-01/05-khandy-08-09' },
+                    { label: '1.10–1.11 Khaṇḍy (1.10.1–1.11.9)', slug: 'upanisady/chandogya/prapathaka-01/06-khandy-10-11' },
+                    { label: '1.12–1.13 Khaṇḍy (1.12.1–1.13.4)', slug: 'upanisady/chandogya/prapathaka-01/07-khandy-12-13' },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

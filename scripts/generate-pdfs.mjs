@@ -578,6 +578,26 @@ const CHAPTERS = [
       { slug: 'upanisady/aitareya/04-adhyaya-3', sectionTitle: '3. Adhyāya: Prajñānaṃ brahma — Vědomí jest Brahman (3.1.1–3.1.4)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-01',
+    pdf: 'chandogya-prapathaka-01.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · प्रथमः प्रपाठकः — 1. Prapāṭhaka (Udgītha-vidyā)',
+    subtitle: 'Kompletní studijní edice úvodu a 1. Prapāṭhaky se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 13 khaṇḍ · 104 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 1. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'První Prapāṭhaka Chāndogya-upaniṣady (Udgītha-vidyā, 13 khaṇḍ · 104 manter) vykládá kontemplaci posvátné slabiky Oṃ jako esence všech esencí (rasatama), neporazitelnost hlavního životního dechu (mukhya prāṇa), Zlatého Puruṣu ve Slunci i v oku (1.6.6–1.7.5), prostor Ākāśu jako nejvyšší Brahman (1.9.1), příběh Uṣastiho Cākrāyaṇy (1.10–1.11), Śauva Udgīthu i třináct mystických stobh.',
+    parts: [
+      { slug: 'upanisady/chandogya/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Āpyāyantu mamāṅgāni) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/01-khanda-01', sectionTitle: '1.1 Khaṇḍa: Esence všech esencí — Oṃ a Udgītha (1.1.1–1.1.10)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/02-khanda-02', sectionTitle: '1.2 Khaṇḍa: Zápas bohů a asurů — Mukhya Prāṇa (1.2.1–1.2.14)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/03-khandy-03-05', sectionTitle: '1.3–1.5 Khaṇḍy: Vyāna, útočiště v Oṃ a Kauṣītaki (1.3.1–1.5.5)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/04-khandy-06-07', sectionTitle: '1.6–1.7 Khaṇḍy: Zlatý Puruṣa ve Slunci a v oku (1.6.1–1.7.9)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/05-khandy-08-09', sectionTitle: '1.8–1.9 Khaṇḍy: Pravāhaṇa Jaivali a Ākāśa jako Brahman (1.8.1–1.9.4)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/06-khandy-10-11', sectionTitle: '1.10–1.11 Khaṇḍy: Uṣasti Cākrāyaṇa a božstva zpěvů (1.10.1–1.11.9)' },
+      { slug: 'upanisady/chandogya/prapathaka-01/07-khandy-12-13', sectionTitle: '1.12–1.13 Khaṇḍy: Śauva Udgītha a mystické stobhy (1.12.1–1.13.4)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
