@@ -93,7 +93,7 @@ const SCRIPTURE_PATTERNS = [
   },
   {
     id: 'aitareya',
-    latinRe: /(?:Aitarey(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
+    latinRe: /(?:Aitarey(?:a|o)(?!\s*[-\s](?:br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak))(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
     devaRe: /(?:ऐ\.\s*उ\.|ऐत\.)/u,
   },
   {
@@ -110,8 +110,8 @@ const SCRIPTURE_PATTERNS = [
   {
     id: '__other__',
     latinRe:
-      /(?:Taittir[īíi]ya[-\s]+(?:sa[ṃṁm]hit|br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak)|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)[-\s]+k[āáa]rik|Gau[ḍd]ap[āáa]d(?:a|o)?[-\s]+k[āáa]rik|Muktik[āáa]|K[āáa]rik[āáaeyu]|[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
-    devaRe: /(?:तै\.\s*सं\.|तै\.\s*ब्रा\.|तै\.\s*आ\.|श्वे\.\s*उ\.|कौ\.\s*उ\.|जा\.\s*उ\.|मनु\.|ऋ\.\s*वे\.|श\.\s*ब्रा\.|यो\.\s*सू\.)/u,
+      /(?:(?:Taittir[īíi]ya|Aitareya)[-\s]+(?:sa[ṃṁm]hit|br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak)|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)[-\s]+k[āáa]rik|Gau[ḍd]ap[āáa]d(?:a|o)?[-\s]+k[āáa]rik|Muktik[āáa]|K[āáa]rik[āáaeyu]|[ŚŠS]vet[āáa][śšs]vatar|Kau[ṣšs][īíi]tak|J[āáa]b[āáa]l|Mah[āáa]bh[āáa]rat|Pur[āáa][ṇn]|Sa[ṃṁm]hit[āáa]|Sm[ṛr]ti|[ĀÁA]ra[ṇn]yak|Br[āáa]hma[ṇn]a|Yogas[ūúu]tr|Manusm[ṛr]ti|[ṚR]gv[ée]d|S[āáa]mav[ée]d|Yajurv[ée]d|Atharvav[ée]d|M[īíi]m[āáa][ṃṁm]s[āáa]|P[ūúu]rvam[īíi]m[āáa]|Śatapatha|V[āáa]jasaney)/iu,
+    devaRe: /(?:तै\.\s*सं\.|तै\.\s*ब्रा\.|तै\.\s*आ\.|ऐ\.\s*ब्रा\.|ऐ\.\s*आ\.|श्वे\.\s*उ\.|कौ\.\s*उ\.|जा\.\s*उ\.|मनु\.|ऋ\.\s*वे\.|श\.\s*ब्रा\.|यो\.\s*सू\.)/u,
   },
 ];
 

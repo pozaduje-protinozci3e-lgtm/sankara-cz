@@ -561,6 +561,23 @@ const CHAPTERS = [
       { slug: 'upanisady/taittiriya/06-bhrgu-valli-07-10', sectionTitle: '3. Vallī (Bhṛgu-vallī) · Anuvāky 7–10: Úcta k potravě a Sāma-zpěv jednoty (3.7.1–3.10.6)' },
     ],
   },
+  {
+    id: 'aitareya-upanisad',
+    pdf: 'aitareya-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Ṛgveda',
+    title: 'ऐतरेयोपनिषद् · Aitareya-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 3 Adhyāye · 33 manter ve FORMÁTU 4)',
+    footerLeft: 'Aitareya-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Aitareya-upaniṣad (Ṛgveda) ve třech kapitolách (5 khaṇḍ, 33 manter) líčí stvoření světů, kosmických strážců a lidského těla z jediného Já (Ātmā vā idam eka evāgra āsīt), vstup Já do těla bránou vidṛti a jeho poznání jako Idandra, rozbor trojího zrození a osvobození mudrce Vāmadevy i vrcholnou mahāvākyu Ṛgvédy Prajñānaṃ brahma („Vědomí jest Brahman“, 3.1.3).',
+    parts: [
+      { slug: 'upanisady/aitareya/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Vāṅ me manasi pratiṣṭhitā) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/aitareya/01-adhyaya-1-khandy-1-2', sectionTitle: '1. Adhyāya · Khaṇḍy 1–2: Stvoření světů, kosmických strážců a lidského těla (1.1.1–1.2.5)' },
+      { slug: 'upanisady/aitareya/02-adhyaya-1-khanda-3', sectionTitle: '1. Adhyāya · 3. Khaṇḍa: Stvoření potravy, vstup Já a jméno Idandra (1.3.1–1.3.14)' },
+      { slug: 'upanisady/aitareya/03-adhyaya-2', sectionTitle: '2. Adhyāya: Trojí zrození člověka a osvobození mudrce Vāmadevy (2.1.1–2.1.6)' },
+      { slug: 'upanisady/aitareya/04-adhyaya-3', sectionTitle: '3. Adhyāya: Prajñānaṃ brahma — Vědomí jest Brahman (3.1.1–3.1.4)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

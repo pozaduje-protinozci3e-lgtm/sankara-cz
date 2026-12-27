@@ -462,6 +462,18 @@ export default defineConfig({
                 { label: '3. Vallī (Bhṛgu): Anuvāky 7–10', slug: 'upanisady/taittiriya/06-bhrgu-valli-07-10' },
               ],
             },
+            {
+              label: 'Aitareya-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (3 Adhyāye · 33 manter)', slug: 'upanisady/aitareya' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/aitareya/00-santi-patha-a-uvod' },
+                { label: '1. Adhyāya · Khaṇḍy 1–2 (1.1.1–1.2.5)', slug: 'upanisady/aitareya/01-adhyaya-1-khandy-1-2' },
+                { label: '1. Adhyāya · 3. Khaṇḍa (1.3.1–1.3.14)', slug: 'upanisady/aitareya/02-adhyaya-1-khanda-3' },
+                { label: '2. Adhyāya: Trojí zrození a Vāmadeva', slug: 'upanisady/aitareya/03-adhyaya-2' },
+                { label: '3. Adhyāya: Prajñānaṃ brahma', slug: 'upanisady/aitareya/04-adhyaya-3' },
+              ],
+            },
           ],
         },
         {
