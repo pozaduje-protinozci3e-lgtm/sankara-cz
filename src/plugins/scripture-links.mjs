@@ -48,63 +48,63 @@ const SCRIPTURE_PATTERNS = [
   },
   {
     id: 'brahmasutra',
-    latinRe: /(?:Brahmas[ūúu]tr(?:a|y|ách|ám|ami|ě)?|Br\.\s*S\.|BS|Ved[āáa]ntas[ūúu]tr(?:a|y)?)/iu,
-    devaRe: /(?:ब्र\.\s*सू\.|ब्रह्मसू\.)/u,
+    latinRe: /(?:Brahmas[ūúu]tr(?:a|y|u|ou|ách|ám|ami|ě|er)?(?:-bh[āáa][ṣšs]y[aiě])?|Br\.\s*S\.|BS|Ved[āáa]ntas[ūúu]tr(?:a|y)?)/iu,
+    devaRe: /(?:ब्र\.\s*सू\.|ब्रह्मसूत्र(?:म्)?|ब्रह्मसू\.)/u,
   },
   {
     id: 'atmabodha',
-    latinRe: /(?:[ÁAĀ]tmab[óo]dh(?:a|y|ě|u)?)/iu,
-    devaRe: /(?:आत्मबो\.)/u,
+    latinRe: /(?:[ÁAĀ]tmab[óo]dh(?:a|y|ě|u|ou)?)/iu,
+    devaRe: /(?:आत्मबोधः?|आत्मबो\.)/u,
   },
   {
     id: 'isavasya',
-    latinRe: /(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o)?(?:[-\s]*upani[ṣšs]ad[aěyu]?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad[aěyu]?|[ĪÍI][śšs]a\s+Up\.)/iu,
-    devaRe: /(?:ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.)/u,
+    latinRe: /(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?)/iu,
+    devaRe: /(?:ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|ईश\.?)/u,
   },
   {
     id: 'kena',
-    latinRe: /(?:Kena(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:के\.\s*उ\.|केन\.\s*उ\.|केन\.)/u,
+    latinRe: /(?:Kena(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?)/iu,
+    devaRe: /(?:के\.\s*उ\.|केन\.\s*उ\.|केन\.?)/u,
   },
   {
     id: 'katha',
-    latinRe: /(?:Ka[ṭt]h(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:क\.\s*उ\.|कठ\.\s*उ\.|कठ\.)/u,
+    latinRe: /(?:Ka[ṭt]h(?:a|o|y)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?)/iu,
+    devaRe: /(?:क\.\s*उ\.|कठ\.\s*उ\.|कठ\.?)/u,
   },
   {
     id: 'prasna',
-    latinRe: /(?:Pra[śšs]n(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.))/iu,
-    devaRe: /(?:प्र\.\s*उ\.|प्रश्न\.\s*उ\.|प्रश्न\.)/u,
+    latinRe: /(?:Pra[śšs]n(?:a|o|y)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?)/iu,
+    devaRe: /(?:प्र\.\s*उ\.|प्रश्न\.\s*उ\.|प्रश्न(?:म्)?|प्रश्न\.)/u,
   },
   {
     id: 'mundaka',
-    latinRe: /(?:Mu[ṇn][ḍd]ak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:मु\.\s*उ\.|मुण्ड\.\s*उ\.|मुण्ड\.)/u,
+    latinRe: /(?:Mu[ṇn][ḍd]ak(?:a|o|y)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Mu[ṇn][ḍd]\.\s*(?:Up\.?)?)/iu,
+    devaRe: /(?:मु\.\s*उ\.|मुण्ड\.\s*उ\.|मुण्डक(?:म्)?|मुण्ड\.)/u,
   },
   {
     id: 'mandukya',
-    latinRe: /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)(?!\s*[-\s]k[āáa]rik)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:मा\.\s*उ\.|माण्डू\.)/u,
+    latinRe: /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?!\s*[-\s]k[āáa]rik)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?)/iu,
+    devaRe: /(?:मा\.\s*उ\.|माण्डूक्य(?:म्)?|माण्डू\.)/u,
   },
   {
     id: 'taittiriya',
-    latinRe: /(?:Taittir[īíi]y(?:a|o)(?!\s*[-\s](?:sa[ṃṁm]hit|br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak))(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:तै\.\s*उ\.|तैत्ति\.)/u,
+    latinRe: /(?:Taittir[īíi]y(?:a|o|i)(?!\s*[-\s](?:sa[ṃṁm]hit|br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak))(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Taitt\.\s*(?:Up\.?)?)/iu,
+    devaRe: /(?:तै\.\s*उ\.|तैत्तिरीय(?:म्)?(?!संहिता|ब्राह्मण|आरण्यक)|तैत्ति\.)/u,
   },
   {
     id: 'aitareya',
-    latinRe: /(?:Aitarey(?:a|o)(?!\s*[-\s](?:br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak))(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:ऐ\.\s*उ\.|ऐत\.)/u,
+    latinRe: /(?:Aitarey(?:a|o|i)(?!\s*[-\s](?:br[āáa]hma[ṇn]|[āáa]ra[ṇn]yak))(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Ait\.\s*(?:Up\.?)?)/iu,
+    devaRe: /(?:ऐ\.\s*उ\.|ऐतरेय(?:म्)?(?!ब्राह्मण|आरण्यक)|ऐत\.)/u,
   },
   {
     id: 'chandogya',
-    latinRe: /(?:Ch[āáa]ndogy(?:a|o)(?!\s*[-\s]br[āáa]hma[ṇn])(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)/iu,
-    devaRe: /(?:छा\.\s*उ\.|छान्दो\.)/u,
+    latinRe: /(?:Ch[āáa]ndogy(?:a|o|i)(?!\s*[-\s]br[āáa]hma[ṇn])(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|[-\s]+Up\.?)?|Ch[āáa]nd\.\s*(?:Up\.?)?)/iu,
+    devaRe: /(?:छा\.\s*उ\.|छान्दोग्य(?:म्)?|छान्दो\.)/u,
   },
   {
     id: 'brihadaranyaka',
-    latinRe: /(?:B[ṛr]had[āáa]ra[ṇn]yak(?:a|o)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|[-\s]+Up\.?)?|B[ṛr]h\.\s*(?:Up\.?)?)/iu,
-    devaRe: /(?:बृ\.\s*उ\.|बृह\.\s*उ\.)/u,
+    latinRe: /(?:B[ṛr]had[āáa]ra[ṇn]y(?:ak(?:a|o|y)|ace)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|[-\s]+Up\.?)?|B[ṛr]h\.\s*(?:Up\.?)?)/iu,
+    devaRe: /(?:बृ\.\s*उ\.|बृह\.\s*उ\.|बृहदारण्यक(?:म्)?|बृह\.)/u,
   },
   // Jiná písma (zatím neindexovaná — zabraňuje falešným shodám při kontextových odkazech)
   {
@@ -236,11 +236,20 @@ function makeRefAnchor(label, entry, rangeEndLast = null) {
  * Zjistí nejbližší explicitně zmíněné písmo v lokální větě/závorce před číselným odkazem.
  * Vrací { id, distance } nebo null.
  */
+// Zkratky, jejichž tečka není koncem věty
+const ABBR_PERIOD_RE = /(?:Up|Ch[āáa]nd|B[ṛr]h|Br|Bh|G|S|Taitt|Ait|Mu[ṇn][ḍd]|srov|např|tj|č|sv|kap|str|viz|atd|aj)\.\s/giu;
+
+function findLastSentencePeriod(str) {
+  // Nahradíme tečky ve známých zkratkách mezerou stejné délky, aby neukončovaly větu
+  const masked = str.replace(ABBR_PERIOD_RE, (m) => m.replace('.', ' '));
+  return masked.lastIndexOf('. ');
+}
+
 function findClosestScriptureBefore(precedingText, mode = 'latin') {
   const tail = precedingText.slice(-110);
-  // Omezíme se na aktuální klauzuli / závorku (od poslední ; nebo . )
+  // Omezíme se na aktuální klauzuli / závorku (od poslední ; nebo skutečné tečky za větou)
   const lastSemi = tail.lastIndexOf(';');
-  const lastPeriod = tail.lastIndexOf('. ');
+  const lastPeriod = findLastSentencePeriod(tail);
   const lastClose = tail.lastIndexOf(')');
   let cut = Math.max(lastSemi, lastPeriod);
 
@@ -277,10 +286,10 @@ function lookupRangeEnd(store, key, endNum) {
   return null;
 }
 
-// A) Dévanágarí citace se zkratkou písma:
-//    भ. गी. १८.६६ | गी. ४ । १८ | ब्र. सू. ३.२.१८ | क. उ. १.२.१८ | के. उ. १.४ | ई. उ. १ | प्र. उ. ६.३ | बृ. उ. ४.४.६
+// A) Dévanágarí citace se zkratkou nebo celým názvem písma:
+//    भ. गी. १८.६६ | गी. ४ । १८ | ब्र. सू. ३.२.१८ | ब्रह्मसूत्रम् ४.३.४ | क. उ. १.२.१८ | छान्दोग्य ६.२.१ | बृह. ४.४.६
 const DEVA_CITE_RE =
-  /(?<abbr>भ\.\s*गी\.|गीता|गी\.|ब्र\.\s*सू\.|ब्रह्मसू\.|ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|के\.\s*उ\.|केन\.\s*उ\.|केन\.|क\.\s*उ\.|कठ\.\s*उ\.|कठ\.|प्र\.\s*उ\.|प्रश्न\.\s*उ\.|प्रश्न\.|मु\.\s*उ\.|मुण्ड\.\s*उ\.|मा\.\s*उ\.|तै\.\s*उ\.|ऐ\.\s*उ\.|छा\.\s*उ\.|बृ\.\s*उ\.)\s*(?<n1>[०-९]{1,2})(?:\s*[।.]\s*(?<n2>[०-९]{1,2})(?:\s*[।.]\s*(?<n3>[०-९]{1,2}))?)?(?:(?<dash>[–-])(?<e1>[०-९]{1,2})(?:\s*[।.]\s*(?<e2>[०-९]{1,2})(?:\s*[।.]\s*(?<e3>[०-९]{1,2}))?)?)?/gu;
+  /(?<abbr>भ\.\s*गी\.|गीता|गी\.|ब्र\.\s*सू\.|ब्रह्मसूत्र(?:म्)?|ब्रह्मसू\.|ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|ईश\.?|के\.\s*उ\.|केन\.\s*उ\.|केन\.?|क\.\s*उ\.|कठ\.\s*उ\.|कठ\.?|प्र\.\s*उ\.|प्रश्न\.\s*उ\.|प्रश्न(?:म्)?|प्रश्न\.|मु\.\s*उ\.|मुण्ड\.\s*उ\.|मुण्डक(?:म्)?|मुण्ड\.|मा\.\s*उ\.|माण्डूक्य(?:म्)?|माण्डू\.|तै\.\s*उ\.|तैत्तिरीय(?:म्)?(?!संहिता|ब्राह्मण|आरण्यक)|तैत्ति\.|ऐ\.\s*उ\.|ऐतरेय(?:म्)?(?!ब्राह्मण|आरण्यक)|ऐत\.|छा\.\s*उ\.|छान्दोग्य(?:म्)?|छान्दो\.|बृ\.\s*उ\.|बृह\.\s*उ\.|बृहदारण्यक(?:म्)?|बृह\.)\s*(?<n1>[०-९]{1,2})(?:\s*[।.]\s*(?<n2>[०-९]{1,2})(?:\s*[।.]\s*(?<n3>[०-९]{1,2}))?)?(?:(?<dash>[–-])(?<e1>[०-९]{1,2})(?:\s*[।.]\s*(?<e2>[०-९]{1,2})(?:\s*[।.]\s*(?<e3>[०-९]{1,2}))?)?)?/gu;
 
 function identifyDevaAbbr(abbr) {
   for (const spec of SCRIPTURE_PATTERNS) {
@@ -290,17 +299,17 @@ function identifyDevaAbbr(abbr) {
 }
 
 // B) Latinkové/české 3-dílné a 2-dílné citace (s volitelným inline prefixem písma):
-//    Např. BG 2.47 | Brahmasútra 3.2.18 | Kaṭha-upaniṣad 1.2.18 | Kena 2.4 | Praśna Up. 6.5 | 3.2.11–30
+//    Např. BG 2.47 | Brahmasútra 3.2.18 | Kaṭha-upaniṣad 1.2.18 | Chānd. Up. 6.1.4 | Bṛh. Up. 4.3.7 | Praśna 5.2
 const LATIN_MULTI_RE =
-  /(?:(?<![\p{L}\d])(?<prefix>(?:BG|Bh\.?\s*G\.?|Bhagavadg[íiī]t[áaāěyu]|G[íiī]t[áaāěyu]|Brahmas[ūúu]tr(?:a|y|ách|ám|ami|ě)?|Br\.\s*S\.|BS|Kena(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Ka[ṭt]h(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Pra[śšs]n(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)|Mu[ṇn][ḍd]ak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Taittir[īíi]y(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Aitarey(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|Ch[āáa]ndogy(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|B[ṛr]had[āáa]ra[ṇn]yak(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?)[,:\s]+))?(?<![\d.])(?<a1>\d{1,2})\.(?<a2>\d{1,2})(?:\.(?<a3>\d{1,2}))?(?![\d.])(?:(?<dash>[–-])(?:(?<b1>\d{1,2})\.(?<b2>\d{1,2})(?:\.(?<b3>\d{1,2}))?(?![\d.])|(?<bshort>\d{1,2})(?![\d.])))?/gu;
+  /(?:(?<![\p{L}\d])(?<prefix>(?:BG|Bh\.?\s*G\.?|Bhagavadg[íiī]t[áaāěyu]|G[íiī]t[áaāěyu]|Brahmas[ūúu]tr(?:a|y|u|ou|ách|ám|ami|ě|er)?(?:-bh[āáa][ṣšs]y[aiě])?|Br\.\s*S\.|BS|Kena(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Ka[ṭt]h(?:a|o|y)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Pra[śšs]n(?:a|o|y)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Mu[ṇn][ḍd]ak(?:a|o|y)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Mu[ṇn][ḍd]\.\s*(?:Up\.?)?|Taittir[īíi]y(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Taitt\.\s*(?:Up\.?)?|Aitarey(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|Ait\.\s*(?:Up\.?)?|Ch[āáa]ndogy(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|[-\s]+Up\.?)?|Ch[āáa]nd\.\s*(?:Up\.?)?|B[ṛr]had[āáa]ra[ṇn]y(?:ak(?:a|o|y)|ace)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|[-\s]+Up\.?)?|B[ṛr]h\.\s*(?:Up\.?)?)[,:\s]+))?(?<![\d.])(?<a1>\d{1,2})\.(?<a2>\d{1,2})(?:\.(?<a3>\d{1,2}))?(?!\d|\.\d)(?:(?<dash>[–-])(?:(?<b1>\d{1,2})\.(?<b2>\d{1,2})(?:\.(?<b3>\d{1,2}))?(?!\d|\.\d)|(?<bshort>\d{1,2})(?!\d|\.\d)))?/gu;
 
 // C) Latinkové/české 1-dílné citace (jen pro 1-dílná písma: Īśāvāsya 1–18, Māṇḍūkya 1–12, Átmabódha 1–68)
 //    Vyžadují vždy explicitní předchozí název daného písma těsně před číslem (nebo "mantra X" / "verš X" přímo na stránce toho písma).
 const LATIN_SINGLE_RE =
-  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o)?(?:[-\s]*upani[ṣšs]ad[aěyu]?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad[aěyu]?|[ĪÍI][śšs]a\s+Up\.|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o)(?:[-\s]*upani[ṣšs]ad[aěyu]?|\s+Up\.)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u)?)(?:[,:\s]+(?:mantr[ay]|verš[e]?)?|\s+)))(?<num>\d{1,2})(?![\d.])(?:(?<dash>[–-])(?<num2>\d{1,2})(?![\d.]))?/gu;
+  /(?:(?<![\p{L}\d])(?<prefix>(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?|M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?|[ÁAĀ]tmab[óo]dh(?:a|y|ě|u|ou)?)(?:[,:\s]+(?:mantr[ay]|verš[e]?)?|\s+)))(?<num>\d{1,2})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,2})(?!\d|\.\d))?/gu;
 
 // D) Jednoduché číslo za <em>Īśāvāsya-upaniṣad</em> 1 nebo (mantra 6) na stránce Īśāvāsyi / Átmabódhy
-const SIBLING_SINGLE_RE = /(?<![\d.])(?<num>\d{1,2})(?![\d.])(?:(?<dash>[–-])(?<num2>\d{1,2})(?![\d.]))?/gu;
+const SIBLING_SINGLE_RE = /(?<![\d.])(?<num>\d{1,2})(?!\d|\.\d)(?:(?<dash>[–-])(?<num2>\d{1,2})(?!\d|\.\d))?/gu;
 
 function identifyLatinPrefix(prefixText) {
   for (const spec of SCRIPTURE_PATTERNS) {
@@ -324,14 +333,20 @@ function transformTextValue(text, blockPrefixText, pageContext, registry) {
     if (!store || store.index.size === 0) continue;
 
     const parts = [g.n1, g.n2, g.n3].filter(Boolean).map((x) => String(Number(devaToArabic(x))));
-    if (parts.length !== store.arity) continue;
     const key = parts.join('.');
-    const entry = store.index.get(key);
+    const isShortAnuvaka = store.arity === 3 && parts.length === 2 && store.index.has(`${key}.1`);
+    if (parts.length !== store.arity && !isShortAnuvaka) continue;
+    const entry = store.index.get(isShortAnuvaka ? `${key}.1` : key);
     if (!entry) continue;
 
     let rangeEndLast = null;
     if (g.dash && g.e1 && !g.e2) {
-      rangeEndLast = lookupRangeEnd(store, key, Number(devaToArabic(g.e1)));
+      const endN = Number(devaToArabic(g.e1));
+      rangeEndLast = isShortAnuvaka
+        ? store.index.has(`${parts[0]}.${endN}.1`)
+          ? endN
+          : null
+        : lookupRangeEnd(store, key, endN);
     }
 
     matches.push({
