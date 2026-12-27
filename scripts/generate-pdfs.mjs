@@ -633,6 +633,22 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-03/06-khandy-18-19', sectionTitle: '3.18–3.19 Khaṇḍy: Mysl, Prostor a kosmické vejce Slunce (3.18.1–3.19.4)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-04',
+    pdf: 'chandogya-prapathaka-04.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · चतुर्थः प्रपाठकः — 4. Prapāṭhaka (Saṃvarga a Satyakāma)',
+    subtitle: 'Kompletní studijní edice 4. Prapāṭhaky se Šankarovým komentářem (17 khaṇḍ · 79 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 4. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Čtvrtý Prapāṭhaka Chāndogya-upaniṣady (17 khaṇḍ · 79 manter) zahrnuje Saṃvarga-vidyi mudrce Raikvy s vozem, nesmrtelný příběh pravdomluvného Satyakāmy Jābāly (Ṣoḍaśakala-vidyā, 4.4–4.9), Upakosala-vidyi se třemi posvátnými ohni, Puruṣou v oku (Saṃyadvāma, Vāmanī, Bhāmanī) a cestou světla Devayāna (4.15.5) i pojednání o mlčícím knězi Brahmā.',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-04/01-khandy-01-03', sectionTitle: '4.1–4.3 Khaṇḍy: Saṃvarga-vidyā — Jānaśruti a mudrc Raikva (4.1.1–4.3.8)' },
+      { slug: 'upanisady/chandogya/prapathaka-04/02-khandy-04-09', sectionTitle: '4.4–4.9 Khaṇḍy: Příběh Satyakāmy Jābāly — Ṣoḍaśakala-vidyā (4.4.1–4.9.3)' },
+      { slug: 'upanisady/chandogya/prapathaka-04/03-khandy-10-15', sectionTitle: '4.10–4.15 Khaṇḍy: Upakosala-vidyā, Puruṣa v oku a cesta světla (4.10.1–4.15.6)' },
+      { slug: 'upanisady/chandogya/prapathaka-04/04-khandy-16-17', sectionTitle: '4.16–4.17 Khaṇḍy: Kněz Brahmā a léčení oběti skrze vyāhṛti (4.16.1–4.17.10)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

@@ -519,6 +519,17 @@ export default defineConfig({
                     { label: '3.18–3.19 Khaṇḍy (Manas, Ākāśa, Āditya)', slug: 'upanisady/chandogya/prapathaka-03/06-khandy-18-19' },
                   ],
                 },
+                {
+                  label: '4. Prapāṭhaka: Saṃvarga a Satyakāma',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (79 manter)', slug: 'upanisady/chandogya/prapathaka-04' },
+                    { label: '4.1–4.3 Khaṇḍy (Saṃvarga-vidyā)', slug: 'upanisady/chandogya/prapathaka-04/01-khandy-01-03' },
+                    { label: '4.4–4.9 Khaṇḍy (Satyakāma Jābāla)', slug: 'upanisady/chandogya/prapathaka-04/02-khandy-04-09' },
+                    { label: '4.10–4.15 Khaṇḍy (Upakosala-vidyā)', slug: 'upanisady/chandogya/prapathaka-04/03-khandy-10-15' },
+                    { label: '4.16–4.17 Khaṇḍy (Kněz Brahmā)', slug: 'upanisady/chandogya/prapathaka-04/04-khandy-16-17' },
+                  ],
+                },
               ],
             },
           ],
