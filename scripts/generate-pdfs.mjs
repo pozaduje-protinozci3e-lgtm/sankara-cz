@@ -436,6 +436,21 @@ const CHAPTERS = [
       { slug: 'brahmasutra/adhyaya-04/07-pada-4-sutry-12-22', sectionTitle: '4. Páda · Oddíl VII: Pradīpavat, Jagadvyāpāravarjam, Anāvṛttiḥ śabdāt a závěr Brahmasúter (Sútry 4.4.12–4.4.22)' },
     ],
   },
+  {
+    id: 'isavasya-upanisad',
+    pdf: 'isavasya-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Śukla Yajurveda (Kāṇva)',
+    title: 'ईशावास्योपनिषद् · Īśāvāsya-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta a všech 18 manter ve FORMÁTU 4)',
+    footerLeft: 'Īśāvāsya-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Īśāvāsya-upaniṣad (40. kapitola Vājasaneyi-saṃhity Bílé Jadžurvédy) zahajuje kánon deseti hlavních Upanišad (Daśopaniṣad). V osmnácti hutných mantrách odhaluje svět prostoupený jediným Pánem (īśā vāsyam idaṃ sarvam), vymezuje rozdíl mezi cestou poznání (jñāna-niṣṭhā) a cestou činu (karma-niṣṭhā), překonává klam a žal nazřením jednoty (ekatva-darśana) a vrcholí prosbou o odhalení tváře Pravdy skryté za zlatým kotoučem (hiraṇmayena pātreṇa). Součástí edice je mírová mantra Śānti-pāṭha, Šankarova předmluva (Upodghāta) i závěrečné vyvrácení kombinace poznání a obřadu.',
+    parts: [
+      { slug: 'upanisady/isavasya/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Pūrṇam adaḥ) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/isavasya/01-mantry-01-08', sectionTitle: 'I. Mantry 1–8 (Īśā vāsyam, dvojí cesta, Anejad ekam a Ekatva-darśana)' },
+      { slug: 'upanisady/isavasya/02-mantry-09-18', sectionTitle: 'II. Mantry 9–18 (Vidyā a avidyā, Sambhūti, Hiraṇmayena pātreṇa a závěr)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

@@ -371,7 +371,17 @@ export default defineConfig({
           label: 'Upanišady',
           collapsed: true,
           items: [
-            { label: 'Úvod a přehled (připravujeme)', slug: 'upanisady' },
+            { label: 'Úvod a přehled (Daśopaniṣad)', slug: 'upanisady' },
+            {
+              label: 'Īśāvāsya-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (18 manter)', slug: 'upanisady/isavasya' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/isavasya/00-santi-patha-a-uvod' },
+                { label: 'Mantry 1–8 (Īśā vāsyam–Sa paryagāt)', slug: 'upanisady/isavasya/01-mantry-01-08' },
+                { label: 'Mantry 9–18 (Vidyā–Agne naya)', slug: 'upanisady/isavasya/02-mantry-09-18' },
+              ],
+            },
           ],
         },
         {
