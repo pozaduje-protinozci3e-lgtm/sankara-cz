@@ -615,6 +615,24 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-02/05-khanda-24', sectionTitle: '2.24 Khaṇḍa: Tři obětní savany a brány světů (2.24.1–2.24.16)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-03',
+    pdf: 'chandogya-prapathaka-03.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · तृतीयः प्रपाठकः — 3. Prapāṭhaka (Madhu a Śāṇḍilya-vidyā)',
+    subtitle: 'Kompletní studijní edice 3. Prapāṭhaky se Šankarovým komentářem (19 khaṇḍ · 95 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 3. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Třetí Prapāṭhaka Chāndogya-upaniṣady (19 khaṇḍ · 95 manter) přináší slavnou Madhu-vidyi o Slunci bez západu (sakṛd divā), Gāyatrī-vidyi a nejvyšší Světlo (3.13.7), korunní Śāṇḍilya-vidyi (Sarvaṃ khalv idaṃ brahma tajjalān, 3.14), nauku o lidském životě jako oběti (Puruṣa-yajña) předanou Kṛṣṇovi, synu Devakī (3.17.6), i meditaci na Mysl, Prostor a kosmické vejce Slunce.',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-03/01-khandy-01-05', sectionTitle: '3.1–3.5 Khaṇḍy: Madhu-vidyā — Slunce jako med bohů (3.1.1–3.5.4)' },
+      { slug: 'upanisady/chandogya/prapathaka-03/02-khandy-06-11', sectionTitle: '3.6–3.11 Khaṇḍy: Pět nektarů bohů a Slunce bez západu (3.6.1–3.11.6)' },
+      { slug: 'upanisady/chandogya/prapathaka-03/03-khandy-12-13', sectionTitle: '3.12–3.13 Khaṇḍy: Gāyatrī-vidyā, brány srdce a nejvyšší Světlo (3.12.1–3.13.8)' },
+      { slug: 'upanisady/chandogya/prapathaka-03/04-khandy-14-15', sectionTitle: '3.14–3.15 Khaṇḍy: Śāṇḍilya-vidyā (Sarvaṃ khalv idaṃ brahma) a Kośa-vidyā (3.14.1–3.15.7)' },
+      { slug: 'upanisady/chandogya/prapathaka-03/05-khandy-16-17', sectionTitle: '3.16–3.17 Khaṇḍy: Puruṣa-yajña a poučení Kṛṣṇovi Devakīputrovi (3.16.1–3.17.7)' },
+      { slug: 'upanisady/chandogya/prapathaka-03/06-khandy-18-19', sectionTitle: '3.18–3.19 Khaṇḍy: Mysl, Prostor a kosmické vejce Slunce (3.18.1–3.19.4)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
