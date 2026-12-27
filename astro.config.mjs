@@ -424,6 +424,20 @@ export default defineConfig({
                 { label: '6. Praśna (Mantry 6.1–6.8)', slug: 'upanisady/prasna/06-prasna-6' },
               ],
             },
+            {
+              label: 'Muṇḍaka-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (64 manter)', slug: 'upanisady/mundaka' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/mundaka/00-santi-patha-a-uvod' },
+                { label: '1.1 Khaṇḍa (Mantry 1.1.1–1.1.9)', slug: 'upanisady/mundaka/01-mundaka-1-1' },
+                { label: '1.2 Khaṇḍa (Mantry 1.2.1–1.2.13)', slug: 'upanisady/mundaka/02-mundaka-1-2' },
+                { label: '2.1 Khaṇḍa (Mantry 2.1.1–2.1.10)', slug: 'upanisady/mundaka/03-mundaka-2-1' },
+                { label: '2.2 Khaṇḍa (Mantry 2.2.1–2.2.11)', slug: 'upanisady/mundaka/04-mundaka-2-2' },
+                { label: '3.1 Khaṇḍa (Mantry 3.1.1–3.1.10)', slug: 'upanisady/mundaka/05-mundaka-3-1' },
+                { label: '3.2 Khaṇḍa (Mantry 3.2.1–3.2.11)', slug: 'upanisady/mundaka/06-mundaka-3-2' },
+              ],
+            },
           ],
         },
         {

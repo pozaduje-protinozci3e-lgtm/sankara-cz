@@ -508,6 +508,25 @@ const CHAPTERS = [
       { slug: 'upanisady/prasna/06-prasna-6', sectionTitle: '6. Praśna: Ṣoḍaśakala Puruṣa, řeky v oceánu a závěr (Mantry 6.1–6.8)' },
     ],
   },
+  {
+    id: 'mundaka-upanisad',
+    pdf: 'mundaka-upanisad.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Atharvaveda (Śaunaka)',
+    title: 'मुण्डकोपनिषद् · Muṇḍaka-upaniṣad',
+    subtitle: 'Kompletní studijní edice se Šankarovým komentářem (Śānti-pāṭha, Upodghāta · 3 muṇḍaky · 64 manter ve FORMÁTU 4)',
+    footerLeft: 'Muṇḍaka-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Muṇḍaka-upaniṣad (Atharvaveda) ve třech knihách (6 khaṇḍ, 64 manter) předkládá rozpravu mudrce Aṅgirase se Śaunakou o poznání, jímž je poznáno vše. Zahrnuje rozlišení parā a aparā vidyā, vratký člun obětí a příchod k učiteli (1.2.12), jiskry z ohně, luk slabiky Oṃ (praṇavo dhanuḥ), rozetnutí uzlu srdce (bhidyate hṛdayagranthiḥ), dva ptáky na stromě, satyameva jayate i korunní výrok brahma veda brahmaiva bhavati.',
+    parts: [
+      { slug: 'upanisady/mundaka/00-santi-patha-a-uvod', sectionTitle: 'Úvod: Śānti-pāṭha (Bhadraṃ karṇebhiḥ) a Šankarova předmluva (Upodghāta)' },
+      { slug: 'upanisady/mundaka/01-mundaka-1-1', sectionTitle: '1. Muṇḍaka · 1. Khaṇḍa: Parā a Aparā Vidyā a Akṣara (Mantry 1.1.1–1.1.9)' },
+      { slug: 'upanisady/mundaka/02-mundaka-1-2', sectionTitle: '1. Muṇḍaka · 2. Khaṇḍa: Vratký člun rituálů a příchod k učiteli (Mantry 1.2.1–1.2.13)' },
+      { slug: 'upanisady/mundaka/03-mundaka-2-1', sectionTitle: '2. Muṇḍaka · 1. Khaṇḍa: Jiskry z ohně a kosmický Puruṣa (Mantry 2.1.1–2.1.10)' },
+      { slug: 'upanisady/mundaka/04-mundaka-2-2', sectionTitle: '2. Muṇḍaka · 2. Khaṇḍa: Luk Óm a rozetnutí uzlu srdce (Mantry 2.2.1–2.2.11)' },
+      { slug: 'upanisady/mundaka/05-mundaka-3-1', sectionTitle: '3. Muṇḍaka · 1. Khaṇḍa: Dva ptáci na stromě a Satyameva jayate (Mantry 3.1.1–3.1.10)' },
+      { slug: 'upanisady/mundaka/06-mundaka-3-2', sectionTitle: '3. Muṇḍaka · 2. Khaṇḍa: Řeky v oceánu, Brahmaiva bhavati a závěr (Mantry 3.2.1–3.2.11)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
