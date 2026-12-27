@@ -649,6 +649,24 @@ const CHAPTERS = [
       { slug: 'upanisady/chandogya/prapathaka-04/04-khandy-16-17', sectionTitle: '4.16–4.17 Khaṇḍy: Kněz Brahmā a léčení oběti skrze vyāhṛti (4.16.1–4.17.10)' },
     ],
   },
+  {
+    id: 'chandogya-prapathaka-05',
+    pdf: 'chandogya-prapathaka-05.pdf',
+    eyebrow: 'Daśopaniṣad-śāṅkara-bhāṣya · Chāndogya-upaniṣad (Sāmaveda)',
+    title: 'छान्दोग्योपनिषद् · पञ्चमः प्रपाठकः — 5. Prapāṭhaka (Pañcāgni a Vaiśvānara)',
+    subtitle: 'Kompletní studijní edice 5. Prapāṭhaky se Šankarovým komentářem (24 khaṇḍ · 89 manter ve FORMÁTU 4)',
+    footerLeft: 'Chāndogya-upaniṣad · 5. Prapāṭhaka (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Pátý Prapāṭhaka Chāndogya-upaniṣady (24 khaṇḍ · 89 manter) zahrnuje dramatický spor smyslů o prvenství životního dechu (Prāṇa-saṃvāda, 5.1–5.2), proslulou Pañcāgni-vidyi o pěti kosmických ohních a dvou cestách duše (Devayāna a Pitṛyāna, 5.3–5.10) i velkolepou Vaiśvānara-vidyi krále Aśvapatiho Kaikeyi se šesti mudrci a naukou o každodenní Prāṇāgnihotře (5.11–5.24).',
+    parts: [
+      { slug: 'upanisady/chandogya/prapathaka-05/01-khanda-01', sectionTitle: '5.1 Khaṇḍa: Prāṇa-saṃvāda — Spor smyslů o prvenství (5.1.1–5.1.15)' },
+      { slug: 'upanisady/chandogya/prapathaka-05/01b-khanda-02', sectionTitle: '5.2 Khaṇḍa: Potrava a oděv Prāṇy a obřad Mantha (5.2.1–5.2.9)' },
+      { slug: 'upanisady/chandogya/prapathaka-05/02-khandy-03-09', sectionTitle: '5.3–5.9 Khaṇḍy: Pañcāgni-vidyā — Pět otázek a pět kosmických ohňů (5.3.1–5.9.2)' },
+      { slug: 'upanisady/chandogya/prapathaka-05/03-khanda-10', sectionTitle: '5.10 Khaṇḍa: Dvě cesty duše — Devayāna, Pitṛyāna a znovuzrození (5.10.1–5.10.10)' },
+      { slug: 'upanisady/chandogya/prapathaka-05/04-khandy-11-18', sectionTitle: '5.11–5.18 Khaṇḍy: Vaiśvānara-vidyā — Král Aśvapati a šest mudrců (5.11.1–5.18.2)' },
+      { slug: 'upanisady/chandogya/prapathaka-05/05-khandy-19-24', sectionTitle: '5.19–5.24 Khaṇḍy: Prāṇāgnihotra a jednota všech bytostí (5.19.1–5.24.5)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
