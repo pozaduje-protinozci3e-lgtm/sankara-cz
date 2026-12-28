@@ -66,21 +66,24 @@ export default defineConfig({
             document.addEventListener('DOMContentLoaded', () => {
               const topList = document.querySelector('#starlight__sidebar ul.top-level');
               if (topList) {
-                // 1. Po načtení stránky ponechat rozbalenou pouze větev aktuálně otevřeného díla / kapitoly
+                const isAlwaysOpen = (d) => d.querySelector(':scope > summary')?.textContent?.trim() === 'Studijní cesty';
+
+                // 1. Po načtení stránky ponechat rozbalenou větev aktuálně otevřeného díla + stabilně otevřené Studijní cesty
                 const allDetails = topList.querySelectorAll('details');
                 allDetails.forEach((d) => {
-                  d.open = Boolean(d.querySelector('a[aria-current="page"]'));
+                  d.open = isAlwaysOpen(d) || Boolean(d.querySelector('a[aria-current="page"]'));
                 });
 
-                // 2. Harmonika: rozbalení jednoho díla (nebo kapitoly) na stejné úrovni zavře ostatní sourozence
+                // 2. Harmonika: rozbalení jednoho díla (nebo kapitoly) na stejné úrovni zavře ostatní sourozence (kromě Studijních cest)
                 topList.addEventListener('toggle', (event) => {
                   const target = event.target;
                   if (!(target instanceof HTMLDetailsElement) || !target.open) return;
+                  if (isAlwaysOpen(target)) return;
                   const parentList = target.closest('ul');
                   if (!parentList) return;
                   Array.from(parentList.children).forEach((li) => {
                     const sib = li.querySelector(':scope > details');
-                    if (sib && sib !== target && sib.open) {
+                    if (sib && sib !== target && sib.open && !isAlwaysOpen(sib)) {
                       sib.open = false;
                     }
                   });
@@ -276,20 +279,6 @@ export default defineConfig({
         {
           label: 'Knihovna',
           link: '/knihovna/',
-        },
-        {
-          label: 'Průvodce studiem',
-          collapsed: true,
-          items: [
-            { label: 'Studijní cesty (3 stupně)', link: '/studijni-cesty/' },
-            { label: 'Klenoty védánty (Mahāvākyas)', link: '/klenoty-vedanty/' },
-            { label: 'Mapa vědomí (5 obalů)', link: '/mapa-vedomi/' },
-            { label: 'Tematický kompas', link: '/temata/' },
-            { label: 'Verš dne (60 rozjímání)', link: '/vers-dne/' },
-            { label: 'Otázky hledajících (16 FAQ)', link: '/otazky/' },
-            { label: 'Slovník pojmů (108 hesel)', link: '/slovnik/' },
-            { label: 'Moje oblíbené verše', link: '/oblibene/' },
-          ],
         },
         {
           label: 'Bhagavadgítá',
@@ -1354,6 +1343,20 @@ export default defineConfig({
         {
           label: 'PDF & EPUB soubory',
           slug: 'pdf-soubory',
+        },
+        {
+          label: 'Studijní cesty',
+          collapsed: false,
+          items: [
+            { label: 'Přehled cest (3 stupně)', link: '/studijni-cesty/' },
+            { label: 'Klenoty védánty (Mahāvākyas)', link: '/klenoty-vedanty/' },
+            { label: 'Mapa vědomí (5 obalů)', link: '/mapa-vedomi/' },
+            { label: 'Tematický kompas', link: '/temata/' },
+            { label: 'Verš dne (60 rozjímání)', link: '/vers-dne/' },
+            { label: 'Otázky hledajících (16 FAQ)', link: '/otazky/' },
+            { label: 'Slovník pojmů (108 hesel)', link: '/slovnik/' },
+            { label: 'Moje oblíbené verše', link: '/oblibene/' },
+          ],
         },
         {
           label: 'O webu',
