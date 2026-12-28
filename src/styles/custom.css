@@ -1460,6 +1460,7 @@ a.format4-pill:focus-visible {
   .reading-comfort-bar,
   .header-font-controls,
   .gita-audio-bar,
+  .gab-floating-dock,
   .verse-fav-btn {
     display: none !important;
   }
@@ -1782,62 +1783,113 @@ a.format4-pill:focus-visible {
   text-decoration: underline;
 }
 
-.gab-player-shell[hidden] {
-  display: none !important;
-}
-
-.gab-player-shell {
-  margin-top: 0.8rem;
-  padding: 0.65rem 0.75rem;
-  background: #ffffff;
-  border: 1px solid #cce0d5;
-  border-radius: 0.4rem;
-}
-
-.gab-player-shell.is-docked {
+/* Plovoucí rohový přehrávač přímo na document.body (z-index: 99999 — vždy plně klikatelný) */
+.gab-floating-dock {
   position: fixed;
   right: 16px;
   bottom: 16px;
-  width: min(350px, calc(100vw - 32px));
-  margin-top: 0;
-  z-index: 60;
-  box-shadow: 0 12px 32px rgba(20, 40, 30, 0.28);
+  width: min(340px, calc(100vw - 24px));
+  z-index: 99999;
+  pointer-events: auto;
+  background: #ffffff;
   border: 1.5px solid #1b5e43;
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 34px rgba(18, 38, 28, 0.28);
+  overflow: hidden;
+  font-family: var(--sl-font-ui);
+  color: #1f2923;
 }
 
-.gab-player-head {
+.gab-dock-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
-  margin-bottom: 0.5rem;
+  gap: 8px;
+  padding: 0.5rem 0.65rem;
+  background: #f2f8f4;
+  border-bottom: 1px solid #cce0d5;
 }
 
-.gab-player-label {
-  font-size: 0.76rem;
+.gab-dock-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #1b5e43;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.gab-player-btns {
+.gab-dock-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3f5e4d;
+  background: #ffffff;
+  border: 1px solid #cce0d5;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.gab-dock-btns {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.gab-dock-btn {
+  padding: 0.24rem 0.52rem;
+  border-radius: 0.28rem;
+  border: 1px solid #c5dbd0;
+  background: #ffffff;
+  color: #24362b;
+  font-family: var(--sl-font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.gab-dock-btn:hover {
+  background: #e6f2eb;
+  border-color: #1b5e43;
+}
+
+.gab-dock-btn-primary {
+  background: #1b5e43;
+  border-color: #1b5e43;
+  color: #ffffff;
+}
+
+.gab-dock-btn-primary:hover {
+  background: #144933;
+  border-color: #144933;
+}
+
+.gab-dock-body {
+  padding: 0.55rem 0.65rem 0.5rem;
+}
+
+.gab-floating-dock.is-minimized .gab-dock-body {
+  display: none;
+}
+
+.gab-floating-dock.is-minimized .gab-dock-head {
+  border-bottom: none;
 }
 
 .gab-iframe-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 220px;
+  max-height: 185px;
   background: #111;
   border-radius: 0.3rem;
   overflow: hidden;
-}
-
-.gab-player-shell.is-docked .gab-iframe-wrap {
-  max-height: 185px;
 }
 
 .gab-iframe-wrap iframe {
@@ -1848,15 +1900,11 @@ a.format4-pill:focus-visible {
   border: 0;
 }
 
-.gab-tip {
-  margin: 0.48rem 0 0 !important;
-  font-size: 0.74rem !important;
-  line-height: 1.45;
+.gab-dock-status {
+  margin: 0.42rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
   color: #466052;
-}
-
-.gab-player-shell.is-docked .gab-tip {
-  display: none;
 }
 
 :root[data-theme='dark'] .gita-audio-bar {
@@ -1866,8 +1914,7 @@ a.format4-pill:focus-visible {
   color: #dce9e2;
 }
 
-:root[data-theme='dark'] .gab-eyebrow,
-:root[data-theme='dark'] .gab-player-label {
+:root[data-theme='dark'] .gab-eyebrow {
   color: #7cc49f;
 }
 
@@ -1876,8 +1923,7 @@ a.format4-pill:focus-visible {
 }
 
 :root[data-theme='dark'] .gab-dur,
-:root[data-theme='dark'] .gab-voice,
-:root[data-theme='dark'] .gab-tip {
+:root[data-theme='dark'] .gab-voice {
   color: #b4cabe;
 }
 
@@ -1897,12 +1943,44 @@ a.format4-pill:focus-visible {
   color: #cde3d7;
 }
 
-:root[data-theme='dark'] .gab-player-shell {
-  background: #1b221e;
-  border-color: #324a3d;
+:root[data-theme='dark'] .gab-floating-dock {
+  background: #19211d;
+  border-color: #6ab08d;
+  color: #dce9e2;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6);
 }
 
-:root[data-theme='dark'] .gab-player-shell.is-docked {
-  border-color: #6ab08d;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+:root[data-theme='dark'] .gab-dock-head {
+  background: #1f2b25;
+  border-bottom-color: #2f463a;
+}
+
+:root[data-theme='dark'] .gab-dock-title {
+  color: #8ad1ad;
+}
+
+:root[data-theme='dark'] .gab-dock-time {
+  background: #141c18;
+  border-color: #334d40;
+  color: #b9d4c6;
+}
+
+:root[data-theme='dark'] .gab-dock-btn {
+  background: #233029;
+  border-color: #3a5748;
+  color: #dce9e2;
+}
+
+:root[data-theme='dark'] .gab-dock-btn:hover {
+  background: #2d3f36;
+}
+
+:root[data-theme='dark'] .gab-dock-btn-primary {
+  background: #27684b;
+  border-color: #368763;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .gab-dock-status {
+  color: #a8c2b4;
 }
