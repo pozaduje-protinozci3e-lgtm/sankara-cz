@@ -1344,6 +1344,38 @@ const CHAPTERS = [
       { slug: 'naiskarmyasiddhi/cast-02/07-kapitola-04c-53-78', sectionTitle: '4. kapitola III: Znaky jīvanmukty a závěr díla (Verše 4.53–4.78)' },
     ],
   },
+  {
+    id: 'jivanmukti-viveka-01',
+    pdf: 'jivanmukti-viveka-01.pdf',
+    eyebrow: 'Svámí Vidyāraṇya · Prakaraṇa-grantha advaita-védánty · 1. část',
+    title: 'जीवन्मुक्तिविवेकः · Jīvanmuktiviveka — 1. část (1. a 2. Prakaraṇa)',
+    subtitle: 'Kompletní studijní edice 1. a 2. Prakaraṇy (Jīvanmukti-pramāṇa a Vāsanā-kṣaya · 80 oddílů ve FORMÁTU 4 s etymologií slov)',
+    footerLeft: 'Jīvanmuktiviveka · 1. část (1. a 2. Prakaraṇa) — sankara.cz',
+    intro:
+      'První svazek spisu Jīvanmuktiviveka Svámího Vidyāraṇyi (80 oddílů) přináší 1. Prakaraṇu (Jīvanmukti-pramāṇa, 1.1–1.40) s důkazy osvobození zaživa z Upanišad, Bhagavadgíty, Yogavāsiṣṭhy a Bhāgavatapurāṇy i rozlišením vividīṣā- a vidvat-saṃnyāsy, a 2. Prakaraṇu (Vāsanā-kṣaya, 2.1–2.40) o trojici tattvajñāna–vāsanākṣaya–manonāśa, překonání trojí nečisté vāsany a pěstování čistých sklonů srdce.',
+    parts: [
+      { slug: 'jivanmukti-viveka/cast-01/01-prakarana-01a-01-20', sectionTitle: '1. Prakaraṇa I: Důkazy jīvanmukti ze śruti a dvojí saṃnyāsa (1.1–1.20)' },
+      { slug: 'jivanmukti-viveka/cast-01/02-prakarana-01b-21-40', sectionTitle: '1. Prakaraṇa II: Sthitaprajña, guṇātīta a znaky jīvanmukty (1.21–1.40)' },
+      { slug: 'jivanmukti-viveka/cast-01/03-prakarana-02a-01-20', sectionTitle: '2. Prakaraṇa I: Tři pilíře jīvanmukti a trojí nečistá vāsanā (2.1–2.20)' },
+      { slug: 'jivanmukti-viveka/cast-01/04-prakarana-02b-21-40', sectionTitle: '2. Prakaraṇa II: Čisté vāsany, ctnosti srdce a vykořenění sklonů (2.21–2.40)' },
+    ],
+  },
+  {
+    id: 'jivanmukti-viveka-02',
+    pdf: 'jivanmukti-viveka-02.pdf',
+    eyebrow: 'Svámí Vidyāraṇya · Prakaraṇa-grantha advaita-védánty · 2. část',
+    title: 'जीवन्मुक्तिविवेकः · Jīvanmuktiviveka — 2. část (3., 4. a 5. Prakaraṇa)',
+    subtitle: 'Kompletní studijní edice 3., 4. a 5. Prakaraṇy (Mano-nāśa, Svarūpa-siddhi-prayojana a Vidvat-saṃnyāsa · 80 oddílů ve FORMÁTU 4 s etymologií slov)',
+    footerLeft: 'Jīvanmuktiviveka · 2. část (3.–5. Prakaraṇa) — sankara.cz',
+    intro:
+      'Druhý svazek spisu Jīvanmuktiviveka Svámího Vidyāraṇyi (80 oddílů) obsahuje 3. Prakaraṇu (Mano-nāśa, 3.1–3.40) o rozpuštění mysli poznáním, Patañjaliho jógou, prāṇāyāmou a sedmi jñāna-bhūmikami, 4. Prakaraṇu (Svarūpa-siddhi-prayojana, 4.1–4.20) o pěti vznešených účelech jīvanmukti a 5. Prakaraṇu (Vidvat-saṃnyāsa, 5.1–5.20) o odříkání mudrce, paramahaṃsovi, avadhūtovi a závěru celého díla.',
+    parts: [
+      { slug: 'jivanmukti-viveka/cast-02/01-prakarana-03a-01-20', sectionTitle: '3. Prakaraṇa I: Rozpuštění mysli, Patañjaliho jóga a prāṇāyāma (3.1–3.20)' },
+      { slug: 'jivanmukti-viveka/cast-02/02-prakarana-03b-21-40', sectionTitle: '3. Prakaraṇa II: Svarūpa- vs. arūpa-manonāśa a sedm jñāna-bhūmik (3.21–3.40)' },
+      { slug: 'jivanmukti-viveka/cast-02/03-prakarana-04-01-20', sectionTitle: '4. Prakaraṇa: Pět účelů a plodů jīvanmukti — Svarūpa-siddhi-prayojana (4.1–4.20)' },
+      { slug: 'jivanmukti-viveka/cast-02/04-prakarana-05-01-20', sectionTitle: '5. Prakaraṇa: Vidvat-saṃnyāsa, paramahaṃsa, avadhūta a závěr díla (5.1–5.20)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

@@ -1104,6 +1104,35 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Jīvanmuktiviveka (Osvobození zaživa)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 prakaraṇ · 160 oddílů)', slug: 'jivanmukti-viveka' },
+                {
+                  label: '1. část: 1. a 2. Prakaraṇa (80 oddílů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (1. část)', slug: 'jivanmukti-viveka/cast-01' },
+                    { label: '1. Prak. I: Důkazy jīvanmukti (1.1–1.20)', slug: 'jivanmukti-viveka/cast-01/01-prakarana-01a-01-20' },
+                    { label: '1. Prak. II: Sthitaprajña a guṇātīta (1.21–1.40)', slug: 'jivanmukti-viveka/cast-01/02-prakarana-01b-21-40' },
+                    { label: '2. Prak. I: Tři pilíře a vāsany (2.1–2.20)', slug: 'jivanmukti-viveka/cast-01/03-prakarana-02a-01-20' },
+                    { label: '2. Prak. II: Čisté vāsany a ctnosti (2.21–2.40)', slug: 'jivanmukti-viveka/cast-01/04-prakarana-02b-21-40' },
+                  ],
+                },
+                {
+                  label: '2. část: 3., 4. a 5. Prakaraṇa (80 oddílů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (2. část)', slug: 'jivanmukti-viveka/cast-02' },
+                    { label: '3. Prak. I: Mano-nāśa a jóga (3.1–3.20)', slug: 'jivanmukti-viveka/cast-02/01-prakarana-03a-01-20' },
+                    { label: '3. Prak. II: Sedm jñāna-bhūmik (3.21–3.40)', slug: 'jivanmukti-viveka/cast-02/02-prakarana-03b-21-40' },
+                    { label: '4. Prak.: Účel a plody jīvanmukti (4.1–4.20)', slug: 'jivanmukti-viveka/cast-02/03-prakarana-04-01-20' },
+                    { label: '5. Prak.: Vidvat-saṃnyāsa a závěr (5.1–5.20)', slug: 'jivanmukti-viveka/cast-02/04-prakarana-05-01-20' },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {
