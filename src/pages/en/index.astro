@@ -1,0 +1,850 @@
+---
+import ThemeToggle from '../../components/ThemeToggle.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ādi Śaṅkarācārya — Advaita Vedānta Digital Study Library | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/en/" />
+    <link rel="alternate" hreflang="en" href="https://sankara.cz/en/" />
+    <link rel="alternate" hreflang="cs" href="https://sankara.cz/" />
+    <link rel="alternate" hreflang="x-default" href="https://sankara.cz/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Sankara.cz is an open, ad-free digital study library of Ādi Śaṅkarācārya and Advaita Vedānta: complete Prasthānatrayī (Bhagavadgītā, Brahmasūtra, 10 Principal Upaniṣads) and 10 Prakaraṇa Granthas with Devanāgarī, IAST, Śaṅkara's Bhāṣya, Sanskrit etymology, audio chanting, and free PDF/EPUB editions."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:site_name" content="Ādi Śaṅkarācārya · sankara.cz" />
+    <meta property="og:title" content="Ādi Śaṅkarācārya — Advaita Vedānta Digital Study Library | sankara.cz" />
+    <meta
+      property="og:description"
+      content="Complete digital study library of Advaita Vedānta: 22 classical Sanskrit works with Devanāgarī, IAST, Śaṅkara's Bhāṣya, glossary, chanting, and free PDF & EPUB downloads."
+    />
+    <meta property="og:url" content="https://sankara.cz/en/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ādi Śaṅkarācārya — Advaita Vedānta Digital Study Library | sankara.cz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ādi Śaṅkarācārya — Advaita Vedānta Digital Study Library" />
+    <meta
+      name="twitter:description"
+      content="Complete Prasthānatrayī, 10 Prakaraṇa Granthas, 108-term Sanskrit glossary, chanting, and free PDF/EPUB editions."
+    />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AboutPage',
+            '@id': 'https://sankara.cz/en/#page',
+            url: 'https://sankara.cz/en/',
+            name: 'Ādi Śaṅkarācārya — Advaita Vedānta Digital Study Library',
+            inLanguage: 'en',
+            description:
+              'Overview of sankara.cz, an open digital study library of Ādi Śaṅkarācārya and Advaita Vedānta covering the complete Prasthānatrayī and 10 Prakaraṇa Granthas.',
+            isPartOf: {
+              '@type': 'WebSite',
+              '@id': 'https://sankara.cz/#website',
+              url: 'https://sankara.cz/',
+              name: 'Ādi Śaṅkarācārya · sankara.cz',
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'sankara.cz', item: 'https://sankara.cz/' },
+              { '@type': 'ListItem', position: 2, name: 'English Overview', item: 'https://sankara.cz/en/' },
+            ],
+          },
+        ],
+      })}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <header class="en-topbar">
+      <div class="en-topbar-inner">
+        <a class="en-brand-wrap" href="/en/">
+          <span class="en-brand">Ādi Śaṅkarācārya</span>
+          <span class="en-domain">sankara.cz · Advaita Vedānta Digital Study Library</span>
+        </a>
+        <div class="en-topbar-right">
+          <nav class="en-nav" aria-label="Main links">
+            <a href="#format4">Format 4</a>
+            <a href="#canon">22 Works</a>
+            <a href="#tools">Study Tools</a>
+            <a href="#reading">Reading in English</a>
+            <a href="/" class="en-cz-pill" hreflang="cs" lang="cs">Česká verze (CZ) →</a>
+          </nav>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Open Non-Commercial Study Library · Prague / Central Europe</p>
+            <h1>Essence of Advaita Vedānta</h1>
+            <p class="hero-sub">
+              <strong>sankara.cz</strong> is a calm, ad-free digital study library dedicated to the scriptural legacy of
+              <strong>Ādi Śaṅkarācārya</strong> (8th century CE) and the classical Advaita Vedānta tradition.
+              Published primarily in Czech alongside complete <strong>Sanskrit originals (Devanāgarī &amp; IAST)</strong>
+              and Śaṅkara's traditional <em>bhāṣyas</em>, it brings all <strong>22 core works</strong>, a 108-term Sanskrit glossary,
+              traditional Bhagavadgītā chanting, and free PDF &amp; EPUB editions together in one unified space.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="/knihovna/">Explore the Library (CZ + Sanskrit) →</a>
+              <a class="btn-secondary" href="/pdf-soubory/">Free PDF &amp; EPUB Editions</a>
+            </div>
+          </div>
+          <div class="hero-portrait-col">
+            <img
+              src="/images/shankara-hero.jpg"
+              alt="Ādi Śaṅkarācārya portrait"
+              class="hero-portrait"
+              width="220"
+              height="220"
+            />
+            <div class="hero-quote-box">
+              <div class="mula-devanagari notranslate" translate="no" lang="sa">
+                ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ॥
+              </div>
+              <div class="mula-iast notranslate" translate="no">
+                brahma satyaṃ jagan mithyā jīvo brahmaiva nāparaḥ ||
+              </div>
+              <p class="hero-quote-en">“Brahman alone is Real; the world is apparent; the individual self is none other than Brahman.”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mangala-strip">
+          <div class="mangala-devanagari notranslate" translate="no" lang="sa">
+            ॐ सह नाववतु । सह नौ भुनक्तु । सह वीर्यं करवावहै । तेजस्वि नावधीतमस्तु मा विद्विषावहै ॥ ॐ शान्तिः शान्तिः शान्तिः ॥
+          </div>
+          <div class="mangala-iast notranslate" translate="no">
+            oṃ saha nāv avatu | saha nau bhunaktu | saha vīryaṃ karavāvahai | tejasvi nāv adhītam astu mā vidviṣāvahai || oṃ śāntiḥ śāntiḥ śāntiḥ ||
+          </div>
+          <p class="mangala-tr">
+            Traditional invocation for teacher and student (<a href="/upanisady/taittiriya/">Taittirīya Upaniṣad</a> &amp; <a href="/upanisady/katha/">Kaṭha Upaniṣad</a>)
+          </p>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="Library overview statistics">
+        <div class="stat-card">
+          <span class="stat-num">22</span>
+          <span class="stat-label">Complete Sanskrit Works</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">556</span>
+          <span class="stat-label">Interlinked Study Pages</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">108</span>
+          <span class="stat-label">Glossary Entries (Vyākaraṇa &amp; Amarakośa)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">76 + 22</span>
+          <span class="stat-label">Free PDF Books &amp; EPUB 3.0 Editions</span>
+        </div>
+      </section>
+
+      <section id="format4" class="section-card">
+        <p class="eyebrow">Signature Study Methodology</p>
+        <h2>Every Verse Presented in “Format 4”</h2>
+        <p class="section-intro">
+          Rather than offering isolated translations, every verse, mantra, and sūtra across the entire library is presented
+          in a consistent four-part scholarly layout designed for contemplative reading and Sanskrit study:
+        </p>
+        <div class="four-grid">
+          <article class="f4-item">
+            <span class="f4-num">1</span>
+            <h3>Sanskrit Original (Mūla)</h3>
+            <p>Original verse in crisp <strong>Devanāgarī</strong> script paired side by side with exact <strong>IAST</strong> transliteration.</p>
+          </article>
+          <article class="f4-item">
+            <span class="f4-num">2</span>
+            <h3>Śaṅkara's Bhāṣya</h3>
+            <p>Full classical Sanskrit commentary (<em>Śāṅkara-bhāṣya</em>) in Devanāgarī for the Prasthānatrayī, or direct textual exposition for Prakaraṇa texts.</p>
+          </article>
+          <article class="f4-item">
+            <span class="f4-num">3</span>
+            <h3>Translation &amp; Word Etymology</h3>
+            <p>Faithful translation of both root verse and commentary, complemented in Prakaraṇa treatises by <strong>word-by-word meanings and Sanskrit etymology</strong>.</p>
+          </article>
+          <article class="f4-item">
+            <span class="f4-num">4</span>
+            <h3>Advaita Philosophical Insight</h3>
+            <p>Clear contemplative synthesis connecting the verse to Śaṅkara's non-dual vision — with automatic <strong>cross-links</strong> between cited scriptures across the entire canon.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="canon" class="section-card">
+        <p class="eyebrow">Two Branches of the Library</p>
+        <h2>Complete 22-Work Advaita Vedānta Canon</h2>
+        <div class="two-grid">
+          <div class="branch-box">
+            <h3>1. Prasthānatrayī — The Three Pillars (12 Works)</h3>
+            <p class="branch-desc">The foundational triple canon of Vedānta with Ādi Śaṅkarācārya's complete commentaries:</p>
+            <ul class="work-list">
+              <li>
+                <a href="/bhagavadgita/"><strong>Śrīmad Bhagavadgītā</strong></a> — all 18 chapters (700 verses) with <em>Śāṅkara-bhāṣya</em> &amp; complete chapter-by-chapter Sanskrit chanting by <strong>Swami Dayananda Saraswati</strong> (<em>anuṣṭubh</em> &amp; <em>triṣṭubh</em> meters).
+              </li>
+              <li>
+                <a href="/upanisady/"><strong>Daśopaniṣadaḥ (10 Principal Upaniṣads)</strong></a> — Īśāvāsya, Kena, Kaṭha, Praśna, Muṇḍaka, Māṇḍūkya (with Gauḍapāda-kārikā), Taittirīya, Aitareya, Chāndogya, and Bṛhadāraṇyaka.
+              </li>
+              <li>
+                <a href="/brahmasutra/"><strong>Brahmasūtra (Vedānta-sūtra)</strong></a> — complete <em>Adhyāsa-bhāṣya</em> and all 4 Adhyāyas / 555 sūtras with Śaṅkara's commentary.
+              </li>
+            </ul>
+          </div>
+
+          <div class="branch-box">
+            <h3>2. Prakaraṇa Granthas — Independent Treatises (10 Works)</h3>
+            <p class="branch-desc">Classic introductory and advanced manuals of Advaita Vedānta with word-by-word Sanskrit etymology:</p>
+            <ul class="work-list">
+              <li><a href="/tattvabodha/"><strong>Tattvabodha</strong></a> — essential primer of Vedāntic terminology</li>
+              <li><a href="/atmabodha/"><strong>Ātmabodha</strong></a> — 68 verses on Self-knowledge</li>
+              <li><a href="/aparoksanubhuti/"><strong>Aparokṣānubhūti</strong></a> — 144 verses on direct realization</li>
+              <li><a href="/vivekacudamani/"><strong>Vivekacūḍāmaṇi</strong></a> — 580 verses, the Crest-Jewel of Discrimination</li>
+              <li><a href="/upadesasahasri/"><strong>Upadeśasāhasrī</strong></a> — Śaṅkara's Prose (<em>Gadya</em>) and Metrical (<em>Padya</em>) masterwork</li>
+              <li><a href="/drg-drsya-viveka/"><strong>Dṛg-dṛśya-viveka</strong></a> — 46 verses distinguishing the Seer and the Seen</li>
+              <li><a href="/pancadasi/"><strong>Pañcadaśī</strong></a> (Swami Vidyāraṇya) — all 15 chapters (1,536 verses)</li>
+              <li><a href="/vedantasara/"><strong>Vedāntasāra</strong></a> (Sadānanda Yogīndra) — complete 227 sections</li>
+              <li><a href="/naiskarmyasiddhi/"><strong>Naiṣkarmyasiddhi</strong></a> (Sureśvarācārya) — 4 chapters (423 verses)</li>
+              <li><a href="/jivanmukti-viveka/"><strong>Jīvanmuktiviveka</strong></a> (Swami Vidyāraṇya) — 5 prakaraṇas on living liberation</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="section-card">
+        <p class="eyebrow">Built for Deep Contemplative Study</p>
+        <h2>Interactive Study Tools &amp; Open Downloads</h2>
+        <div class="tools-grid">
+          <a class="tool-item" href="/slovnik/">
+            <h3>108-Term Sanskrit Glossary</h3>
+            <p>Each entry includes Devanāgarī, IAST, contextual meaning, grammatical analysis (<em>Vyākaraṇa</em>), etymology, <em>Amarakośa</em> synonyms, and direct links to source verses.</p>
+          </a>
+          <a class="tool-item" href="/klenoty-vedanty/">
+            <h3>Jewels of Vedānta</h3>
+            <p>The four great sayings (<em>Mahāvākyas</em>), visual <em>bhāga-tyāga-lakṣaṇā</em> analysis, and 10 classic Advaita analogies (rope–snake, ocean–waves, clay–pots).</p>
+          </a>
+          <a class="tool-item" href="/mapa-vedomi/">
+            <h3>Interactive Map of Consciousness</h3>
+            <p>Clickable concentric diagram of the three bodies (<em>śarīra-traya</em>), five sheaths (<em>pañca-kośa</em>), three states, and pure witness <em>Turīya</em>.</p>
+          </a>
+          <a class="tool-item" href="/studijni-cesty/">
+            <h3>Guided Study Paths &amp; Daily Verse</h3>
+            <p>A structured 3-stage curriculum (30-day beginner path to major Upaniṣads &amp; Brahmasūtra), 60 contemplative daily verses, and private local bookmarks.</p>
+          </a>
+          <a class="tool-item" href="/adi-sankaracarja/">
+            <h3>Life of Ādi Śaṅkarācārya &amp; 4 Maṭhas</h3>
+            <p>Illustrated biography with maps of Kālaḍī and the four cardinal Āmnāya Pīṭhas (Śṛṅgerī, Purī, Dvārakā, Jyotirmaṭha) linked to their official institutions.</p>
+          </a>
+          <a class="tool-item" href="/pdf-soubory/">
+            <h3>76 PDF Books &amp; 22 EPUB 3.0 E-Books</h3>
+            <p>Every work in the library is freely downloadable for offline reading, printing, or e-readers (Kindle, PocketBook, Apple Books) — no registration required.</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="reading" class="section-card reading-box">
+        <p class="eyebrow">For International Visitors &amp; Collaborators</p>
+        <h2>Reading sankara.cz in English</h2>
+        <p>
+          All commentaries and study guides on <strong>sankara.cz</strong> are currently authored in Czech. If you are visiting from abroad,
+          you can comfortably browse any of the 556 pages using your browser's built-in translator (Chrome, Safari, Edge, or Firefox):
+        </p>
+        <ul class="reading-tips">
+          <li>
+            <strong>Protected Sanskrit originals:</strong> Every Devanāgarī verse, IAST transliteration, and <em>Śāṅkara-bhāṣya</em> block across the entire site carries
+            <code>translate="no"</code> protection so automated browser translators preserve the original Sanskrit intact while translating the surrounding explanations.
+          </li>
+          <li>
+            <strong>Full-text search in Sanskrit:</strong> The library search on the <a href="/#vyhledavani">homepage</a> works directly with <strong>Devanāgarī</strong> and <strong>IAST</strong> terms
+            (e.g. <em>Tat tvam asi</em>, <em>adhyāsa</em>, <em>sthitaprajña</em>, <em>jīvanmukti</em>) as well as verse numbers.
+          </li>
+          <li>
+            <strong>Contact &amp; collaboration:</strong> We warmly welcome greetings, scholarly feedback, and ideas for future English editions from Advaita Vedānta teachers, students, and institutions worldwide.
+            Reach us at <a href="mailto:info@eshaman.cz">info@eshaman.cz</a> or via the <a href="/kontakty/">Contact page</a>.
+          </li>
+        </ul>
+        <div class="hero-actions" style="margin-top: 1.25rem;">
+          <a class="btn-primary" href="/">Open Full Library (Czech + Sanskrit) →</a>
+          <a class="btn-secondary" href="/bhagavadgita/">Listen to Bhagavadgītā Chanting</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="en-footer">
+      <div class="en-footer-inner">
+        <p class="en-footer-quote">“sankara.cz — Dedicated to the timeless teaching of Ādi Śaṅkarācārya and the Advaita Vedānta tradition.”</p>
+        <nav class="en-footer-links" aria-label="Footer links">
+          <a href="/">Home (CZ)</a>
+          <a href="/knihovna/">Library</a>
+          <a href="/studijni-cesty/">Study Paths</a>
+          <a href="/slovnik/">Glossary</a>
+          <a href="/pdf-soubory/">PDF &amp; EPUB</a>
+          <a href="/kontakty/">Contact</a>
+          <a href="/ochrana-soukromi/">Privacy</a>
+        </nav>
+        <p class="en-footer-copy">© sankara.cz · Non-commercial open educational project.</p>
+      </div>
+    </footer>
+
+    <style>
+      :root {
+        --paper: #fdfbf7;
+        --paper-warm: #f8f2e6;
+        --paper-card: #ffffff;
+        --border: #dfd0b8;
+        --title: #4a2511;
+        --heading: #7c3f1d;
+        --ink: #2b2118;
+        --muted: #5c4b3b;
+        --accent: #7c3f1d;
+        --accent-soft: #f4e8d4;
+        --green-bg: #eaf4ee;
+        --green-border: #c0dacb;
+        --green-ink: #1b5e43;
+        --font-serif: 'Noto Serif', Georgia, serif;
+        --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+        --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      :root[data-theme='dark'] {
+        --paper: #171412;
+        --paper-warm: #1f1b17;
+        --paper-card: #241f1a;
+        --border: #3d332a;
+        --title: #f1dfbf;
+        --heading: #e4b77d;
+        --ink: #e8dfd2;
+        --muted: #b6a693;
+        --accent: #d9a05b;
+        --accent-soft: #2e261e;
+        --green-bg: #18231d;
+        --green-border: #2c4337;
+        --green-ink: #8ad1ad;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body.page {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-serif);
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--heading);
+      }
+
+      .en-topbar {
+        border-bottom: 1px solid var(--border);
+        background: var(--paper-warm);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .en-topbar-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 14px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .en-brand-wrap {
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .en-brand {
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 1.18rem;
+        color: var(--title);
+        line-height: 1.2;
+      }
+
+      .en-domain {
+        font-family: var(--font-ui);
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+
+      .en-topbar-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .en-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-family: var(--font-ui);
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .en-nav a {
+        text-decoration: none;
+        color: var(--heading);
+      }
+
+      .en-nav a:hover {
+        text-decoration: underline;
+      }
+
+      .en-cz-pill {
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+        color: var(--title) !important;
+      }
+
+      .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 32px 28px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        font-family: var(--font-ui);
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--heading);
+      }
+
+      .hero,
+      .section-card {
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 30px 32px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.9fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        margin: 0 0 14px;
+        font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+        line-height: 1.18;
+        color: var(--title);
+      }
+
+      .hero-sub {
+        margin: 0 0 22px;
+        font-size: 1.02rem;
+        color: var(--ink);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-family: var(--font-ui);
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+        border: 1px solid var(--accent);
+      }
+
+      :root[data-theme='dark'] .btn-primary {
+        color: #1b1510;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(0.94);
+      }
+
+      .btn-secondary {
+        background: var(--paper-warm);
+        color: var(--title);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: var(--accent-soft);
+      }
+
+      .hero-portrait-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .hero-portrait {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid var(--border);
+      }
+
+      .hero-quote-box {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--paper-warm);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .mula-devanagari,
+      .mangala-devanagari {
+        font-family: var(--font-deva);
+        font-size: 1.04rem;
+        font-weight: 600;
+        color: var(--title);
+      }
+
+      .mula-iast,
+      .mangala-iast {
+        font-style: italic;
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .hero-quote-en {
+        margin: 6px 0 0;
+        font-size: 0.82rem;
+        color: var(--ink);
+      }
+
+      .mangala-strip {
+        margin-top: 24px;
+        padding: 14px 18px;
+        background: var(--green-bg);
+        border: 1px solid var(--green-border);
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .mangala-strip .mangala-devanagari {
+        color: var(--green-ink);
+      }
+
+      .mangala-tr {
+        margin: 6px 0 0;
+        font-family: var(--font-ui);
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .stat-card {
+        background: var(--paper-warm);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .stat-num {
+        font-family: var(--font-serif);
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: var(--title);
+      }
+
+      .stat-label {
+        font-family: var(--font-ui);
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .section-card h2 {
+        margin: 0 0 12px;
+        font-size: 1.5rem;
+        color: var(--title);
+      }
+
+      .section-intro {
+        margin: 0 0 20px;
+        color: var(--muted);
+        max-width: 78ch;
+      }
+
+      .four-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .f4-item {
+        background: var(--paper-warm);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+
+      .f4-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--font-ui);
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      :root[data-theme='dark'] .f4-num {
+        color: #1b1510;
+      }
+
+      .f4-item h3,
+      .branch-box h3,
+      .tool-item h3 {
+        margin: 0 0 6px;
+        font-size: 1rem;
+        color: var(--title);
+      }
+
+      .f4-item p,
+      .tool-item p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink);
+      }
+
+      .two-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 14px;
+      }
+
+      .branch-box {
+        background: var(--paper-warm);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 22px;
+      }
+
+      .branch-desc {
+        margin: 0 0 12px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .work-list {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+
+      .work-list a {
+        text-decoration: none;
+      }
+
+      .work-list a:hover {
+        text-decoration: underline;
+      }
+
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .tool-item {
+        display: block;
+        text-decoration: none;
+        background: var(--paper-warm);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .tool-item:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .reading-box {
+        background: var(--paper-warm);
+      }
+
+      .reading-tips {
+        margin: 12px 0 0;
+        padding-left: 20px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .reading-tips code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.84em;
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+
+      .en-footer {
+        border-top: 1px solid var(--border);
+        background: var(--paper-warm);
+        padding: 26px 28px 34px;
+      }
+
+      .en-footer-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .en-footer-quote {
+        margin: 0 0 12px;
+        font-style: italic;
+        font-size: 0.94rem;
+        color: var(--title);
+      }
+
+      .en-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+        margin-bottom: 12px;
+        font-family: var(--font-ui);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .en-footer-links a {
+        text-decoration: none;
+      }
+
+      .en-footer-links a:hover {
+        text-decoration: underline;
+      }
+
+      .en-footer-copy {
+        margin: 0;
+        font-family: var(--font-ui);
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .two-grid {
+          grid-template-columns: 1fr;
+        }
+        .four-grid,
+        .stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .tools-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .en-topbar-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px 16px 40px;
+        }
+        .hero,
+        .section-card {
+          padding: 20px 18px;
+        }
+        .four-grid,
+        .stats-row,
+        .tools-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>

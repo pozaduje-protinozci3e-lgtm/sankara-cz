@@ -71,6 +71,70 @@ function walkHtml(dir) {
   return out;
 }
 
+const SANSKRIT_CLASSES = new Set([
+  'mula-box',
+  'mula-devanagari',
+  'mula-iast',
+  'bhashya-box',
+  'mangala-devanagari',
+  'mangala-iast',
+  'mv-mula',
+  'mv-deva',
+  'mv-iast',
+  'vd-mula',
+  'vd-deva',
+  'vd-iast',
+  'dw-mula',
+  'dw-deva',
+  'dw-iast',
+  'term-deva',
+  'term-iast',
+  'qc-deva',
+  'qc-iast',
+  'sample-deva',
+  'sample-iast',
+  'track-sanskrit',
+  'topic-iast',
+  'dr-iast',
+  'detail-iast',
+  'center-iast',
+]);
+
+const DEVANAGARI_CLASSES = new Set([
+  'mula-devanagari',
+  'bhashya-box',
+  'mangala-devanagari',
+  'mv-deva',
+  'vd-deva',
+  'dw-deva',
+  'term-deva',
+  'qc-deva',
+  'sample-deva',
+]);
+
+function protectSanskritFromTranslate(html) {
+  let count = 0;
+  const updated = html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)(\s[^>]*?\bclass="([^"]+)"[^>]*)>/g, (full, tag, attrs, classList) => {
+    const tokens = classList.split(/\s+/).filter(Boolean);
+    const hasSanskrit = tokens.some((c) => SANSKRIT_CLASSES.has(c));
+    if (!hasSanskrit) return full;
+
+    let newAttrs = attrs;
+    if (!tokens.includes('notranslate')) {
+      newAttrs = newAttrs.replace(/\bclass="([^"]+)"/, `class="$1 notranslate"`);
+    }
+    if (!/\btranslate="/i.test(newAttrs)) {
+      newAttrs += ' translate="no"';
+    }
+    if (tokens.some((c) => DEVANAGARI_CLASSES.has(c)) && !/\blang="/i.test(newAttrs)) {
+      newAttrs += ' lang="sa"';
+    }
+    if (newAttrs !== attrs) count++;
+    return `<${tag}${newAttrs}>`;
+  });
+  return { html: updated, count };
+}
+
 export default function seoJsonLdIntegration() {
   return {
     name: 'sankara-seo-jsonld',
@@ -79,99 +143,108 @@ export default function seoJsonLdIntegration() {
         const distDir = fileURLToPath(dir);
         const files = walkHtml(distDir);
         let injected = 0;
+        let protectedElements = 0;
 
         for (const file of files) {
           const rel = path.relative(distDir, file).split(path.sep).join('/');
           if (rel === '404.html') continue;
 
-          const html = fs.readFileSync(file, 'utf8');
-          if (html.includes('application/ld+json')) continue;
+          const originalHtml = fs.readFileSync(file, 'utf8');
+          const { html: protectedHtml, count } = protectSanskritFromTranslate(originalHtml);
+          protectedElements += count;
+          let html = protectedHtml;
 
-          const titleMatch = /<title>([^<]+)<\/title>/i.exec(html);
-          const descMatch = /<meta\s+name="description"\s+content="([^"]*)"/i.exec(html);
-          const canonMatch = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
-          if (!titleMatch || !canonMatch) continue;
+          if (!html.includes('application/ld+json')) {
+            const titleMatch = /<title>([^<]+)<\/title>/i.exec(html);
+            const descMatch = /<meta\s+name="description"\s+content="([^"]*)"/i.exec(html);
+            const canonMatch = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
+            if (titleMatch && canonMatch) {
+              const rawTitle = decodeEntities(titleMatch[1]).replace(/\s*\|\s*Ádi Šankaráčárja\s*·\s*sankara\.cz\s*$/, '');
+              const description = descMatch ? decodeEntities(descMatch[1]) : rawTitle;
+              const url = canonMatch[1];
 
-          const rawTitle = decodeEntities(titleMatch[1]).replace(/\s*\|\s*Ádi Šankaráčárja\s*·\s*sankara\.cz\s*$/, '');
-          const description = descMatch ? decodeEntities(descMatch[1]) : rawTitle;
-          const url = canonMatch[1];
+              const pathname = new URL(url).pathname;
+              const segments = pathname.split('/').filter(Boolean);
 
-          const pathname = new URL(url).pathname;
-          const segments = pathname.split('/').filter(Boolean);
+              const breadcrumbItems = [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Úvod',
+                  item: `${SITE}/`,
+                },
+              ];
 
-          const breadcrumbItems = [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Úvod',
-              item: `${SITE}/`,
-            },
-          ];
+              // Pro kapitoly Bhagavadgíty vložíme rodičovskou položku Bhagavadgítá
+              let pos = 2;
+              if (segments.length >= 1 && /^kapitola-\d{2}$/.test(segments[0])) {
+                breadcrumbItems.push({
+                  '@type': 'ListItem',
+                  position: pos++,
+                  name: 'Bhagavadgítá',
+                  item: `${SITE}/bhagavadgita/`,
+                });
+              }
 
-          // Pro kapitoly Bhagavadgíty vložíme rodičovskou položku Bhagavadgítá
-          let pos = 2;
-          if (segments.length >= 1 && /^kapitola-\d{2}$/.test(segments[0])) {
-            breadcrumbItems.push({
-              '@type': 'ListItem',
-              position: pos++,
-              name: 'Bhagavadgítá',
-              item: `${SITE}/bhagavadgita/`,
-            });
+              let acc = '';
+              for (let i = 0; i < segments.length; i++) {
+                acc += `/${segments[i]}`;
+                const isLast = i === segments.length - 1;
+                breadcrumbItems.push({
+                  '@type': 'ListItem',
+                  position: pos++,
+                  name: isLast ? rawTitle : humanizeSegment(segments[i]),
+                  item: `${SITE}${acc}/`,
+                });
+              }
+
+              const graph = {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'ScholarlyArticle',
+                    headline: rawTitle,
+                    description,
+                    inLanguage: 'cs',
+                    url,
+                    image: OG_IMAGE,
+                    author: {
+                      '@type': 'Person',
+                      name: 'Ádi Šankaráčárja',
+                      alternateName: ['Adi Shankaracharya', 'Śaṅkara'],
+                    },
+                    publisher: {
+                      '@type': 'Organization',
+                      name: 'sankara.cz — Studijní knihovna advaita-védánty',
+                      url: `${SITE}/`,
+                    },
+                    isPartOf: {
+                      '@type': 'WebSite',
+                      name: 'Ádi Šankaráčárja · sankara.cz',
+                      url: `${SITE}/`,
+                    },
+                  },
+                  {
+                    '@type': 'BreadcrumbList',
+                    itemListElement: breadcrumbItems,
+                  },
+                ],
+              };
+
+              const jsonLd = `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`;
+              const withLd = html.replace('</head>', `${jsonLd}</head>`);
+              if (withLd !== html) {
+                html = withLd;
+                injected++;
+              }
+            }
           }
 
-          let acc = '';
-          for (let i = 0; i < segments.length; i++) {
-            acc += `/${segments[i]}`;
-            const isLast = i === segments.length - 1;
-            breadcrumbItems.push({
-              '@type': 'ListItem',
-              position: pos++,
-              name: isLast ? rawTitle : humanizeSegment(segments[i]),
-              item: `${SITE}${acc}/`,
-            });
-          }
-
-          const graph = {
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': 'ScholarlyArticle',
-                headline: rawTitle,
-                description,
-                inLanguage: 'cs',
-                url,
-                image: OG_IMAGE,
-                author: {
-                  '@type': 'Person',
-                  name: 'Ádi Šankaráčárja',
-                  alternateName: ['Adi Shankaracharya', 'Śaṅkara'],
-                },
-                publisher: {
-                  '@type': 'Organization',
-                  name: 'sankara.cz — Studijní knihovna advaita-védánty',
-                  url: `${SITE}/`,
-                },
-                isPartOf: {
-                  '@type': 'WebSite',
-                  name: 'Ádi Šankaráčárja · sankara.cz',
-                  url: `${SITE}/`,
-                },
-              },
-              {
-                '@type': 'BreadcrumbList',
-                itemListElement: breadcrumbItems,
-              },
-            ],
-          };
-
-          const jsonLd = `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`;
-          const updated = html.replace('</head>', `${jsonLd}</head>`);
-          if (updated !== html) {
-            fs.writeFileSync(file, updated, 'utf8');
-            injected++;
+          if (html !== originalHtml) {
+            fs.writeFileSync(file, html, 'utf8');
           }
         }
-        console.log(`[sankara-seo-jsonld] Injected JSON-LD structured data into ${injected} pages.`);
+        console.log(`[sankara-seo-jsonld] Injected JSON-LD into ${injected} pages; protected ${protectedElements} Sanskrit blocks (translate="no").`);
       },
     },
   };
