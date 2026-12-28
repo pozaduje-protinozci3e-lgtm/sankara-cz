@@ -265,6 +265,108 @@ export default defineConfig({
 
                   syncFavUI();
                 }
+
+                // 5. Tradiční sanskrtská recitace Bhagavadgíty — hlas Svámího Dajánandy Sarasvatího (youtube-nocookie.com)
+                if (contentEl) {
+                  const GITA_AUDIO = {
+                    '00': { id: '0f2AMcWnyGI', label: 'Celá Bhagavadgítá (všech 18 kapitol)', dur: 'kompletní recitace' },
+                    '01': { id: 'a_No2Jusk-I', label: '1. kapitola Bhagavadgíty (Viṣādayoga)', dur: '9:50' },
+                    '02': { id: 'e3XtMga-_9U', label: '2. kapitola Bhagavadgíty (Sāṅkhyayoga)', dur: '14:41' },
+                    '03': { id: 'st6IK2Lr-Zk', label: '3. kapitola Bhagavadgíty (Karmayoga)', dur: '8:35' },
+                    '04': { id: 'u0EUgRP6Unw', label: '4. kapitola Bhagavadgíty (Jñānakarmasaṃnyāsayoga)', dur: '9:08' },
+                    '05': { id: 'bMPyPqIKj8Y', label: '5. kapitola Bhagavadgíty (Karmasaṃnyāsayoga)', dur: '6:19' },
+                    '06': { id: 'WfvxwsdaU-g', label: '6. kapitola Bhagavadgíty (Dhyānayoga)', dur: '9:36' },
+                    '07': { id: 'ULQlqowVgVk', label: '7. kapitola Bhagavadgíty (Jñānavijñānayoga)', dur: '5:49' },
+                    '08': { id: '6zYNrBZmo-c', label: '8. kapitola Bhagavadgíty (Akṣarabrahmayoga)', dur: '5:30' },
+                    '09': { id: 'pmqSnC9nVbw', label: '9. kapitola Bhagavadgíty (Rājavidyāyoga)', dur: '6:46' },
+                    '10': { id: 'fL8NH2W75tg', label: '10. kapitola Bhagavadgíty (Vibhūtiyoga)', dur: '8:12' },
+                    '11': { id: '1FNlUt09K3o', label: '11. kapitola Bhagavadgíty (Viśvarūpadarśanayoga)', dur: '12:42' },
+                    '12': { id: 'gugvuUeQ4Qw', label: '12. kapitola Bhagavadgíty (Bhaktiyoga)', dur: '4:01' },
+                    '13': { id: 'ZPm7KPIUSyw', label: '13. kapitola Bhagavadgíty (Kṣetrakṣetrajñayoga)', dur: '6:12' },
+                    '14': { id: 'b8KBQrOd55U', label: '14. kapitola Bhagavadgíty (Guṇatrayavibhāgayoga)', dur: '6:10' },
+                    '15': { id: 'heIwV-gVMHY', label: '15. kapitola Bhagavadgíty (Puruṣottamayoga)', dur: '4:22' },
+                    '16': { id: 'dXHFacQHFNk', label: '16. kapitola Bhagavadgíty (Daivāsurasampadyoga)', dur: '4:57' },
+                    '17': { id: 'R7PRhHEqwWo', label: '17. kapitola Bhagavadgíty (Śraddhātrayavibhāgayoga)', dur: '5:46' },
+                    '18': { id: '2Gg985bs4LE', label: '18. kapitola Bhagavadgíty (Mokṣasaṃnyāsayoga)', dur: '17:10' },
+                  };
+                  const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
+                  const audioKey = path === '/bhagavadgita/' ? '00' : (kapMatch ? kapMatch[1] : null);
+                  const track = audioKey ? GITA_AUDIO[audioKey] : null;
+                  if (track) {
+                    const box = document.createElement('section');
+                    box.className = 'gita-audio-bar';
+                    box.setAttribute('data-pagefind-ignore', '');
+                    box.setAttribute('aria-label', 'Poslech sanskrtské recitace Bhagavadgíty');
+                    const ytUrl = 'https://www.youtube.com/watch?v=' + track.id + '&list=PLWz2Kp5vlIMT_5MrkNYmG2tA00QkXonVU';
+                    box.innerHTML =
+                      '<div class="gab-top">' +
+                        '<div class="gab-info">' +
+                          '<span class="gab-eyebrow">Sanskrtská recitace · metrum anuṣṭubh</span>' +
+                          '<div class="gab-title">' + track.label + ' <span class="gab-dur">(' + track.dur + ')</span></div>' +
+                          '<div class="gab-voice">Hlas: <strong>Svámí Dajánanda Sarasvatí</strong> · pro nácvik tradičního rytmu a společnou recitaci</div>' +
+                        '</div>' +
+                        '<div class="gab-actions">' +
+                          '<button type="button" class="gab-play-btn" id="gab-play-btn">▶ Přehrát recitaci</button>' +
+                          '<a class="gab-yt-link" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer" title="Otevřít nahrávku na YouTube">YouTube ↗</a>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="gab-player-shell" id="gab-player-shell" hidden>' +
+                        '<div class="gab-player-head">' +
+                          '<span class="gab-player-label">🔊 ' + track.label + ' — Svámí Dajánanda Sarasvatí</span>' +
+                          '<div class="gab-player-btns">' +
+                            '<button type="button" class="rcb-btn" id="gab-dock-btn" title="Připnout přehrávač dolů do rohu pro čtení při poslechu">📌 Připnout dolů</button>' +
+                            '<button type="button" class="rcb-btn" id="gab-close-btn" title="Zavřít přehrávač">× Zavřít</button>' +
+                          '</div>' +
+                        '</div>' +
+                        '<div class="gab-iframe-wrap" id="gab-iframe-wrap"></div>' +
+                        '<p class="gab-tip">Tip: Klikněte na <strong>Připnout dolů</strong> — přehrávač zůstane v rohu a můžete plynule číst i recitovat verše v dévanágarí a IAST.</p>' +
+                      '</div>';
+
+                    const comfortBar = contentEl.querySelector('.reading-comfort-bar');
+                    const banner = contentEl.querySelector('.pdf-edition-banner');
+                    if (comfortBar) comfortBar.insertAdjacentElement('afterend', box);
+                    else if (banner) banner.insertAdjacentElement('afterend', box);
+                    else contentEl.insertAdjacentElement('afterbegin', box);
+
+                    const playBtn = box.querySelector('#gab-play-btn');
+                    const shell = box.querySelector('#gab-player-shell');
+                    const iframeWrap = box.querySelector('#gab-iframe-wrap');
+                    const dockBtn = box.querySelector('#gab-dock-btn');
+                    const closeBtn = box.querySelector('#gab-close-btn');
+
+                    const openPlayer = () => {
+                      if (!shell || !iframeWrap) return;
+                      if (!iframeWrap.querySelector('iframe')) {
+                        const iframe = document.createElement('iframe');
+                        iframe.src = 'https://www.youtube-nocookie.com/embed/' + track.id + '?autoplay=1&rel=0';
+                        iframe.title = track.label + ' — recitace Svámího Dajánandy Sarasvatího';
+                        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                        iframe.allowFullscreen = true;
+                        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                        iframeWrap.appendChild(iframe);
+                      }
+                      shell.hidden = false;
+                      if (playBtn) playBtn.textContent = '🔊 Přehrávač otevřen';
+                    };
+
+                    const closePlayer = () => {
+                      if (!shell || !iframeWrap) return;
+                      shell.hidden = true;
+                      shell.classList.remove('is-docked');
+                      iframeWrap.innerHTML = '';
+                      if (dockBtn) dockBtn.textContent = '📌 Připnout dolů';
+                      if (playBtn) playBtn.textContent = '▶ Přehrát recitaci';
+                    };
+
+                    playBtn?.addEventListener('click', openPlayer);
+                    closeBtn?.addEventListener('click', closePlayer);
+                    dockBtn?.addEventListener('click', () => {
+                      if (!shell || !dockBtn) return;
+                      const docked = shell.classList.toggle('is-docked');
+                      dockBtn.textContent = docked ? '↩ Vrátit nahoru' : '📌 Připnout dolů';
+                    });
+                  }
+                }
               } catch {}
             });
           `,

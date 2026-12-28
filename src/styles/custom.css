@@ -1459,6 +1459,7 @@ a.format4-pill:focus-visible {
 
   .reading-comfort-bar,
   .header-font-controls,
+  .gita-audio-bar,
   .verse-fav-btn {
     display: none !important;
   }
@@ -1672,4 +1673,236 @@ a.format4-pill:focus-visible {
 
 :root[data-theme='dark'] .sl-markdown-content h2 .verse-fav-btn.is-saved {
   color: #f0b95b;
+}
+
+/* ==========================================================================
+   Audio recitace Bhagavadgíty — Svámí Dajánanda Sarasvatí (metrum anuṣṭubh)
+   ========================================================================== */
+.gita-audio-bar,
+.gita-audio-bar * {
+  font-size: 0.82rem;
+}
+
+.gita-audio-bar {
+  margin: 0 0 1.4rem;
+  padding: 0.72rem 1rem;
+  background: #f3f8f5;
+  border: 1px solid #cce0d5;
+  border-inline-start: 4px solid #1b5e43;
+  border-radius: 0.4rem;
+  font-family: var(--sl-font-ui);
+  color: #1f2923;
+}
+
+.gab-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.gab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gab-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1b5e43;
+}
+
+.gab-title {
+  font-family: var(--sl-font);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #24362b;
+  line-height: 1.3;
+}
+
+.gab-dur {
+  font-family: var(--sl-font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3f5e4d;
+}
+
+.gab-voice {
+  font-size: 0.78rem;
+  color: #3c5446;
+}
+
+.gab-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.gab-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.44rem 0.9rem;
+  border-radius: 0.32rem;
+  border: 1px solid #1b5e43;
+  background: #1b5e43;
+  color: #ffffff;
+  font-family: var(--sl-font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.gab-play-btn:hover {
+  background: #144933;
+}
+
+.gab-yt-link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #3b5949;
+  text-decoration: none;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.28rem;
+  border: 1px solid #c5dbd0;
+  background: #ffffff;
+}
+
+.gab-yt-link:hover {
+  color: #1b5e43;
+  border-color: #1b5e43;
+  text-decoration: underline;
+}
+
+.gab-player-shell[hidden] {
+  display: none !important;
+}
+
+.gab-player-shell {
+  margin-top: 0.8rem;
+  padding: 0.65rem 0.75rem;
+  background: #ffffff;
+  border: 1px solid #cce0d5;
+  border-radius: 0.4rem;
+}
+
+.gab-player-shell.is-docked {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(350px, calc(100vw - 32px));
+  margin-top: 0;
+  z-index: 60;
+  box-shadow: 0 12px 32px rgba(20, 40, 30, 0.28);
+  border: 1.5px solid #1b5e43;
+}
+
+.gab-player-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 0.5rem;
+}
+
+.gab-player-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1b5e43;
+}
+
+.gab-player-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gab-iframe-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  background: #111;
+  border-radius: 0.3rem;
+  overflow: hidden;
+}
+
+.gab-player-shell.is-docked .gab-iframe-wrap {
+  max-height: 185px;
+}
+
+.gab-iframe-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gab-tip {
+  margin: 0.48rem 0 0 !important;
+  font-size: 0.74rem !important;
+  line-height: 1.45;
+  color: #466052;
+}
+
+.gab-player-shell.is-docked .gab-tip {
+  display: none;
+}
+
+:root[data-theme='dark'] .gita-audio-bar {
+  background: #18231d;
+  border-color: #2c4337;
+  border-inline-start-color: #6ab08d;
+  color: #dce9e2;
+}
+
+:root[data-theme='dark'] .gab-eyebrow,
+:root[data-theme='dark'] .gab-player-label {
+  color: #7cc49f;
+}
+
+:root[data-theme='dark'] .gab-title {
+  color: #ecf5f0;
+}
+
+:root[data-theme='dark'] .gab-dur,
+:root[data-theme='dark'] .gab-voice,
+:root[data-theme='dark'] .gab-tip {
+  color: #b4cabe;
+}
+
+:root[data-theme='dark'] .gab-play-btn {
+  background: #27684b;
+  border-color: #368763;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .gab-play-btn:hover {
+  background: #317e5b;
+}
+
+:root[data-theme='dark'] .gab-yt-link {
+  background: #202d26;
+  border-color: #355042;
+  color: #cde3d7;
+}
+
+:root[data-theme='dark'] .gab-player-shell {
+  background: #1b221e;
+  border-color: #324a3d;
+}
+
+:root[data-theme='dark'] .gab-player-shell.is-docked {
+  border-color: #6ab08d;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
 }
