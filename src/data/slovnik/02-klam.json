@@ -1,0 +1,614 @@
+[
+  {
+    "id": "abhimana",
+    "sanskrit": "अभिमानः",
+    "iast": "abhimānaḥ",
+    "headword": "Abhimāna",
+    "aliases": [
+      "abhimana",
+      "abhimanah",
+      "ztotozneni",
+      "sebeztotozneni",
+      "privlastnovani",
+      "pocit ja"
+    ],
+    "category": "klam",
+    "czShort": "ztotožnění, přivlastňování si, klamný pocit „já a moje“",
+    "advaitaContext": "V učení Ádi Šankaráčárji označuje abhimāna falešné ztotožnění čistého svědka (sākṣin) s tělem, smysly a myslí, vyjadřované jako dehātmābhimāna („jsem toto tělo“) a mamābhimāna („toto je moje“). Toto sebeztotožnění vyrůstá bezprostředně ze superimpozice (adhyāsa) a poutá individuální duši (jīva) ke koloběhu znovuzrozování (saṃsāra) tím, že z nevědomých nástrojů činí domnělého konatele a zakusitele. Vysvobození spočívá v rozpuštění tohoto klamného přivlastňování rozlišováním (viveka) mezi neměnným átmanem a pomíjivým ne-já (anātman).",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) utvořený z předpony (upasarga) abhi-, slovesného kořene √man a primární přípony (kṛt-pratyaya) -ghañ (Pāṇini 3.3.18 bhāve) s vṛddhi zesílením kořenové samohlásky a → ā. 1. pád j. č. (prathamā ekavacana): abhimānaḥ.",
+    "etymology": "Předpona abhi- (k, směrem k, na) + kořen √man (4. tř. divādi, manyate – myslet, domnívat se, považovat) + přípona -ghañ (-a s prodloužením a → ā). Významově se vyvinulo od „zaměření mysli na sebe“ přes „hrdost a domýšlivost“ až ke klíčovému védántskému pojmu klamného ztotožnění s tělem a myslí.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa, Nāṭya-varga (1.7) uvádí अभिमानः (abhimānaḥ) přímo v řadě synonym pýchy a sebepřeceňování vedle गर्वः (garvaḥ, pýcha), अहङ्कारः (ahaṅkāraḥ, jáství/domýšlivost), मानः (mānaḥ, hrdost) a चित्तसमुन्नतिः (cittasamunnatiḥ, povýšenost mysli). V Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) jej dále zaznamenává v širším rozsahu významů zahrnujících ज्ञानम् (jñānam, povědomí), प्रणयः (praṇayaḥ, náklonnost) a गर्वः (garvaḥ, pýcha).",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja (falešné ztotožnění)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Vivékačúdámani (překonání dehātmābhimāny)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Upadéšasáhasrí (rozlišení svědka a mysli)",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "adhyaropa",
+    "sanskrit": "अध्यारोपः",
+    "iast": "adhyāropaḥ",
+    "headword": "Adhyāropa",
+    "aliases": [
+      "adhyaropa",
+      "adhyaropah",
+      "prisouzeni",
+      "falesne pripsani",
+      "nadlozeni",
+      "projekce"
+    ],
+    "category": "klam",
+    "czShort": "falešné přisouzení, přenesení neskutečného na skutečné",
+    "advaitaContext": "Adhyāropa označuje v advaitavédántě mylné přisouzení neskutečného (avastu), tedy jevového světa a omezeného já, jediné skutečnosti (vastu), jíž je brahman — obdobně jako když člověk v šeru přisoudí provazu podobu hada. V tradiční výukové metodě zvané adhyāropāpavāda (přisouzení a následné odvolání) učitel nejprve dočasně přijímá výpovědi o stvoření a o brahman jako příčině světa, aby vedl žákovu mysl od známého k neznámému. V dalším kroku (apavāda) jsou tato prozatímní přisouzení negována, čímž se odhalí čistá nedvojná skutečnost.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) z dvojice předpon adhi- + ā- (sandhi i + ā → yā), kauzativního základu kořene √ruh (rop-, s přeměnou h → p dle Pāṇini 7.3.43 ruhaḥ po 'nyatarasyām) a přípony -ghañ (Pāṇini 3.3.18). 1. pád j. č. (prathamā ekavacana): adhyāropaḥ.",
+    "etymology": "Předpony adhi- (na, nad) + ā- (k, úplně) + kauzativní kmen kořene √ruh (1. tř. bhvādi, rohati – stoupat, růst; kauz. ropayati – klást na, vysazovat) + přípona -ghañ (-a). Doslovně znamená „položení či vysazení jedné věci na druhou“, z čehož vzešel védántský význam klamného přisouzení iluzorního jevu skutečnému podkladu.",
+    "amarakosha": "Technický védántský složený výraz अध्यारोपः (adhyāropaḥ) se v Amarakoši jako samostatné heslo nevyskytuje. Amarakoša však v Tṛtīya-kāṇḍa, Avyaya-varga (3.4) dokládá předponu अधि (adhi) ve významu nadřazenosti a umístění nad něčím (उपरि, upari) a v Prathama-kāṇḍa, Dhī-varga (1.5) shromažďuje klíčové výrazy pro mylné přisuzování a klamné vnímání: भ्रान्तिः (bhrāntiḥ, blud), मिथ्यामतिः (mithyāmatiḥ, chybný úsudek) a भ्रमः (bhramaḥ, omyl).",
+    "refs": [
+      {
+        "label": "Védántasára (výklad metody adhyāropa a apavāda)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Úvod do Advaita Védánty",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "adhyasa",
+    "sanskrit": "अध्यासः",
+    "iast": "adhyāsaḥ",
+    "headword": "Adhyāsa",
+    "aliases": [
+      "adhyasa",
+      "adhyasah",
+      "superimpozice",
+      "prekryti",
+      "promitani",
+      "mylne preneseni"
+    ],
+    "category": "klam",
+    "czShort": "superimpozice, mylné přenesení vlastností jednoho na druhé",
+    "advaitaContext": "Adhyāsa stojí v samém středu slavného úvodu k Šankarovu komentáři k Brahmasútrám (Adhyāsabhāṣya), kde jej Šankara definuje jako „vzpomínce podobné zjevení dříve vnímaného v něčem jiném“ (smṛtirūpaḥ paratra pūrvadṛṣṭāvabhāsaḥ). Spočívá v bezpočátečném vzájemném směšování čistého subjektu (viṣayin, „já“) a objektu (viṣaya, „ty“), jež jsou přirozeností opačné jako světlo a tma, čímž vzniká každodenní zkušenost „já jsem toto tělo“ a „toto patří mně“. Šankara ztotožňuje adhyāsu s nevědomostí (avidyā) a ukazuje, že veškerá upanišadová nauka slouží k jejímu vykořenění.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) z předpony adhi-, slovesného kořene √as a přípony -ghañ (Pāṇini 3.3.18) se zesílením (vṛddhi) kořenové samohlásky a → ā a samohláskovým sandhi i + ā → yā. 1. pád j. č. (prathamā ekavacana): adhyāsaḥ.",
+    "etymology": "Předpona adhi- (na, nad) + kořen √as (4. tř. divādi, asyati – vrhat, klást, umisťovat) + přípona -ghañ (-a). Původní význam „vržení či položení na něco“ přenesla advaitavédánta do teorie poznání jako superimpozici — mylné přenesení podstaty a znaků jedné skutečnosti na jinou, jako když perleť vypadá jako stříbro.",
+    "amarakosha": "Filozofický termín अध्यासः (adhyāsaḥ) není v Amarakoši uveden jako samostatné heslo. Amarakoša však v Tṛtīya-kāṇḍa, Avyaya-varga (3.4) zachycuje předponu अधि (adhi, nad/přes) a v Tṛtīya-kāṇḍa, Viśeṣyanighna-varga (3.1) uvádí příčestí téhož kořene √as — अस्तम् (astam, vržené) a निरस्तम् (nirastam, odvržené), zatímco poznávací rovinu klamu vymezuje v Prathama-kāṇḍa, Dhī-varga (1.5) synonymy भ्रान्तिः (bhrāntiḥ, blud), मिथ्यामतिः (mithyāmatiḥ, mylný úsudek) a भ्रमः (bhramaḥ, omyl).",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja (úvodní pojednání o superimpozici)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Brahmasútra (komentář Ádi Šankaráčárji)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Úvod do Advaita Védánty",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "ajnana",
+    "sanskrit": "अज्ञानम्",
+    "iast": "ajñānam",
+    "headword": "Ajñāna",
+    "aliases": [
+      "ajnana",
+      "ajnanam",
+      "nevedomost",
+      "neznalost",
+      "nevideni",
+      "korenova nevedomost"
+    ],
+    "category": "klam",
+    "czShort": "nevědomost, neznalost pravé skutečnosti",
+    "advaitaContext": "V advaitavédántě není ajñāna pouhou zápornou nepřítomností poznání (jñānābhāva), nýbrž pozitivně působícím, nepopsatelným (anirvacanīya) principem složeným ze tří gun, jenž zakrývá skutečnost brahman a promítá iluzorní svět. V tradici Védántasáry se rozlišuje na celkovou, kosmickou nevědomost (samaṣṭi-ajñāna, totožnou s májou) a individuální nevědomost (vyaṣṭi-ajñāna, spojovanou s avidyā). Protože je jejím jediným pravým protikladem poznání (jñāna), nemohou ji odstranit žádné rituální či morální činy (karma), nýbrž jen přímý vhled do jednoty átmanu a brahman.",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), kmen na -a (akārānta). Záporná určovací složenina (nañ-tatpuruṣa-samāsa dle Pāṇini 2.2.6 nañ: na jñānam = ajñānam), kde druhý člen jñāna je kṛdanta z kořene √jñā a přípony -lyuṭ (-ana, Pāṇini 3.3.115). 1. pád j. č. (prathamā ekavacana): ajñānam.",
+    "etymology": "Záporná předpona a- (nañ, ne-) + kořen √jñā (9. tř. kryādi, jānāti – vědět, znát) + přípona -ana (-lyuṭ). Z obecného významu „neznalost, nedostatek vědění“ se v advaitavédántě vyvinulo technické označení pro prvotní kořenovou nevědomost (mūlājñāna), z níž vyrůstá celý jevový klam.",
+    "amarakosha": "Záporná složenina अज्ञानम् (ajñānam) se v Amarakoši jako samostatné heslo nevyskytuje, avšak Prathama-kāṇḍa, Dhī-varga (1.5) přímo dokládá jak její kladný základ ज्ञानम् (jñānam, vědění vedoucí k vysvobození, vymezené v opozici k विज्ञानम्, vijñānam, světské dovednosti) po boku बुद्धिः (buddhiḥ, rozlišující mysl), धीः (dhīḥ, vhled) a प्रज्ञा (prajñā, moudrost), tak její přímé védántské synonymum अविद्या (avidyā), vysvětlené jako अहम्मतिः (ahammatiḥ, klamný pocit jáství).",
+    "refs": [
+      {
+        "label": "Védántasára (definice ajñāny jako sadasadbhyām anirvacanīya)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Tattvabódha (příčinné tělo a nevědomost)",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Paňčadaší (rozbor kořenové nevědomosti)",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "anirvacaniya",
+    "sanskrit": "अनिर्वचनीयम्",
+    "iast": "anirvacanīyam",
+    "headword": "Anirvacanīya",
+    "aliases": [
+      "anirvacaniya",
+      "anirvacaniyam",
+      "nepopsatelne",
+      "nevyjadritelne",
+      "nevyslovitelne",
+      "neurcitelne"
+    ],
+    "category": "klam",
+    "czShort": "nepopsatelné, nevyjádřitelné (ani jsoucí, ani nejsoucí)",
+    "advaitaContext": "Anirvacanīya vymezuje zvláštní ontologický status máji, nevědomosti (avidyā) a celého jevového světa v advaitavédántě: nelze je zařadit ani mezi absolutně jsoucí (sat), protože při poznání brahman zanikají, ani mezi absolutně nejsoucí (asat), protože se zřetelně zakoušejí. Proto se tento status rovněž nazývá sadasadvilakṣaṇa (odlišný od jsoucího i nejsoucího). V teorii poznání stojí za advaitovou naukou o omylu zvanou anirvacanīya-khyāti, podle níž má iluzorní předmět (např. had v provazu) po dobu klamu nevyjádřitelné, zdánlivé bytí.",
+    "vyakarana": "Přídavné jméno (viśeṣaṇa) užívané zpodstatněle ve středním rodě (napuṃsakaliṅga), kmen na -a (akārānta). Záporná určovací složenina (nañ-tatpuruṣa) ze záporné částice a- (nañ) a gerundiva (kṛtya) nirvacanīya, tvořeného předponou nir-, kořenem √vac a příponou -anīyar (Pāṇini 3.1.96 tavyattavyānīyaraḥ). 1. pád j. č. stř. r.: anirvacanīyam.",
+    "etymology": "Záporná předpona a- (ne-) + předpona nir- (ven, úplně, jednoznačně) + kořen √vac (2. tř. adādi, vakti – mluvit, vyslovovat) + přípona -anīya (-anīyar, vyjadřující možnost či vhodnost). Doslova znamená „to, co nelze jednoznačně vyslovit ani zařadit“, tedy ve védántě jev vymykající se kategoriím absolutního bytí i naprostého nebytí.",
+    "amarakosha": "Technický filozofický výraz अनिर्वचनीयम् (anirvacanīyam) se v Amarakoši jako celek nevyskytuje. Amarakoša však v Prathama-kāṇḍa, Śabdādi-varga (1.6) uvádí základní deriváty kořene √vac pro řeč a výpověď: वचः (vacaḥ, slovo/řeč), वचनम् (vacanam, výrok), उक्तिः (uktiḥ, výpověď), भाषितम् (bhāṣitam, řečené) a वाक् (vāk, řeč), zatímco předponu निः (niḥ/nir) dokládá v Tṛtīya-kāṇḍa, Avyaya-varga (3.4) ve významech jistoty (निश्चयः, niścayaḥ) a nepřítomnosti (अभावः, abhāvaḥ).",
+    "refs": [
+      {
+        "label": "Vivékačúdámani (májá jako nepopsatelná moc)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Védántasára (status nevědomosti)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Paňčadaší (nevyjádřitelnost máji)",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "apavada",
+    "sanskrit": "अपवादः",
+    "iast": "apavādaḥ",
+    "headword": "Apavāda",
+    "aliases": [
+      "apavada",
+      "apavadah",
+      "odvolani",
+      "negace",
+      "vyvraceni",
+      "odstraneni klamu"
+    ],
+    "category": "klam",
+    "czShort": "odvolání, negace falešného přisouzení, odstranění klamu",
+    "advaitaContext": "Apavāda představuje druhý, rozhodující krok védántské výukové metody adhyāropāpavāda: spočívá v důsledném odvolání a popření všeho, co bylo na čisté brahman předtím klamně přisouzeno (adhyāropa). Stejně jako přímé poznání provazu okamžitě ruší zdánlivého hada, tak i upanišadový postup „ne toto, ne toto“ (neti neti) rozpouští iluzorní mnohost jmen a tvarů zpět v jejím jediném podkladu. Výsledkem apavády není nicota, nýbrž odhalení samotného nedvojného bytí-vědomí-blaženosti.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) z předpony apa-, slovesného kořene √vad a přípony -ghañ (Pāṇini 3.3.18) se zesílením (vṛddhi) kořenové samohlásky a → ā. 1. pád j. č. (prathamā ekavacana): apavādaḥ.",
+    "etymology": "Předpona apa- (pryč, od, proti) + kořen √vad (1. tř. bhvādi, vadati – mluvit, říkat) + přípona -ghañ (-a s vṛddhi a → ā). Doslovně znamená „odmluvení či odvolání řečeného“; v běžném jazyce přešlo k významu „výtka, hanění“, v gramatice označuje „výjimku z obecného pravidla“ a v advaitavédántě „vyvrácení a zrušení klamného přisouzení“.",
+    "amarakosha": "Amarakośa uvádí अपवादः (apavādaḥ) přímo v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) ve dvou základních významech: निन्दा (nindā, výtka/pohana) a आज्ञा (ājñā, příkaz/pokyn). Významové pole hanění a výtky pak dále rozvíjí v Prathama-kāṇḍa, Śabdādi-varga (1.6) synonymy निन्दा (nindā, pohana), गर्हा (garhā, pokárání) a कुत्सा (kutsā, zavržení).",
+    "refs": [
+      {
+        "label": "Védántasára (apavāda jako zrušení klamného přisouzení)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišada (metoda neti neti)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Úvod do Advaita Védánty",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "avarana",
+    "sanskrit": "आवरणम्",
+    "iast": "āvaraṇam",
+    "headword": "Āvaraṇa",
+    "aliases": [
+      "avarana",
+      "avaranam",
+      "zahaleni",
+      "zakryti",
+      "zavoj nevedomosti",
+      "sila zahaleni"
+    ],
+    "category": "klam",
+    "czShort": "zahalení, zakrytí, závoj zastírající pravou skutečnost",
+    "advaitaContext": "Āvaraṇa-śakti (síla zahalení) je první ze dvou základních sil nevědomosti (ajñāna / māyā), která zastírá pravou, neomezenou přirozenost átmanu a brahman, podobně jako nepatrný mrak dokáže před okem pozorovatele zakrýt obrovské slunce. Ve skutečnosti nezakrývá samotné sebeosvětlující brahman, nýbrž zatemňuje rozlišující schopnost lidského intelektu, čímž umožňuje působení druhé síly — projekce (vikṣepa). Závoj zahalení se trhá jedině přímým poznáním jednoty átmanu a brahman (brahmajñāna).",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) z předpony ā-, slovesného kořene √vṛ a přípony -lyuṭ (-ana, Pāṇini 3.3.115) s guṇou kořenového ṛ → ar a přeměnou dentálního n v cerebrální ṇ po r (Pāṇini 8.4.2 aṭkupvāṅnumvyavāye 'pi). 1. pád j. č. (prathamā ekavacana): āvaraṇam.",
+    "etymology": "Předpona ā- (kolem dokola, zcela) + kořen √vṛ (5. tř. svādi, vṛṇoti – krýt, zakrývat, obklopovat) + přípona -ana (-lyuṭ). Z konkrétního významu „pokryv, ohrada či závoj“ se ve védántě rozvinul technický pojem pro zakrývající moc nevědomosti, jež budí dojem, že brahman „není a nejeví se“.",
+    "amarakosha": "Výraz आवरणम् (āvaraṇam) se v technickém védántském smyslu v Amarakoši jako samostatné heslo nevyskytuje. Amarakoša však v Dvitīya-kāṇḍa, Pura-varga (2.2) dokládá příbuzné jméno od téhož kořene √vṛ — वरणः (varaṇaḥ, hradba/ohrazení) vedle प्राकारः (prākāraḥ, zeď) a सालः (sālaḥ, val) — a v Dvitīya-kāṇḍa, Manuṣya-varga (2.6) uvádí synonyma pokryvu a oděvu jako आच्छादनम् (ācchādanam, přikrytí/roucho), वासः (vāsaḥ, oděv) a वस्त्रम् (vastram, látka).",
+    "refs": [
+      {
+        "label": "Védántasára (síla zahalení a síla projekce)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Drg-dršja-vivéka (dvě síly máji)",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Vivékačúdámani (přirovnání mraku zakrývajícího slunce)",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "avidya",
+    "sanskrit": "अविद्या",
+    "iast": "avidyā",
+    "headword": "Avidyā",
+    "aliases": [
+      "avidya",
+      "nevedomost",
+      "neznalost",
+      "duchovni nevedomost",
+      "prvotni klam",
+      "koren samsary"
+    ],
+    "category": "klam",
+    "czShort": "nevědomost, prvotní klam zakrývající nedvojné brahman",
+    "advaitaContext": "Avidyā je v Šankarově advaitavédántě bezpočáteční (anādi), avšak ukončitelná (sānta) nevědomost, kterou Šankara v Adhyāsabhāṣyi přímo ztotožňuje se superimpozicí (adhyāsa). Jejím působením se jedno nedvojné brahman jeví jako rozdělené na mnohost individuálních duší (jīva), smyslových objektů a koloběh činů a znovuzrozování. Zatímco pozdější advaita často rozlišuje individuální nevědomost (avidyā) od kosmické iluze (māyā), Šankara oba pojmy klade do úzké jednoty; s kořeny ji ruší výlučně osvobozující poznání (vidyā).",
+    "vyakarana": "Podstatné jméno (nāman), ženský rod (strīliṅga), kmen na -ā (ākārānta). Záporná určovací složenina (nañ-tatpuruṣa-samāsa dle Pāṇini 2.2.6: na vidyā = avidyā), kde druhý člen vidyā je utvořen z kořene √vid + primární přípony -kyap (Pāṇini 3.3.99) + ženské přípony -ṭāp (Pāṇini 4.1.4). 1. pád j. č. (prathamā ekavacana): avidyā.",
+    "etymology": "Záporná předpona a- (nañ, ne-) + kořen √vid (2. tř. adādi, vetti – vědět, poznávat) + přípona -yā (-kyap + -ṭāp). Doslovně „nevědění, opak poznání (vidyā)“; v upanišadách a advaitavédántě znamená nikoli nedostatek světských informací, nýbrž zásadní neznalost vlastní přirozenosti átmanu.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa, Dhī-varga (1.5) přímo zaznamenává heslo अविद्या (avidyā) a vykládá je výstižným synonymem अहम्मतिः (ahammatiḥ, klamné přesvědčení „já jsem toto“), přičemž v téže pasáži vymezuje její osvobozující protiklad jako ज्ञानम् (jñānam, poznání vedoucí k vysvobození) oproti světské znalosti विज्ञानम् (vijñānam, znalost umění a nauk).",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja (ztotožnění adhyāsy a avidyā)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Íšávásja-upanišada (vidyā a avidyā)",
+        "href": "/upanisady/isavasya/"
+      },
+      {
+        "label": "Upadéšasáhasrí (odstranění nevědomosti poznáním)",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "bheda",
+    "sanskrit": "भेदः",
+    "iast": "bhedaḥ",
+    "headword": "Bheda",
+    "aliases": [
+      "bheda",
+      "bhedah",
+      "rozdil",
+      "rozliseni",
+      "odlisnost",
+      "rozdeleni"
+    ],
+    "category": "klam",
+    "czShort": "rozdíl, rozlišení, rozdělení, odlišnost",
+    "advaitaContext": "Bheda označuje v advaitavédántě veškerou rozdílnost mezi jsoucny, která je z hlediska absolutní skutečnosti (pāramārthika) pouhým výtvorem nevědomosti (avidyā) a vnějších omezení (upādhi). Klasická védánta rozlišuje tři druhy rozdílu: sajātīya (mezi jedinci téhož druhu), vijātīya (mezi odlišnými druhy) a svagata (vnitřní rozdíl mezi částmi téhož celku). Brahman, o němž Čhándógja-upanišada praví „jediné bez druhého“ (ekam evādvitīyam), je prosto všech tří typů rozdílnosti (bhedatraya-śūnya).",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) ze slovesného kořene √bhid a přípony -ghañ (Pāṇini 3.3.18) se zesílením (guṇa) kořenové samohlásky i → e. 1. pád j. č. (prathamā ekavacana): bhedaḥ.",
+    "etymology": "Kořen √bhid (7. tř. rudhādi, bhinatti – štěpit, rozlamovat, rozdělovat) + přípona -ghañ (-a s guṇou i → e). Z původního fyzického významu „rozštěpení či roztržení“ přešlo slovo k obecnému významu „rozdíl, druh, odlišnost“ a v advaitavédántě k označení iluzorní diferenciace uvnitř nedvojného bytí.",
+    "amarakosha": "Amarakośa uvádí भेदः (bhedaḥ) v Dvitīya-kāṇḍa, Kṣatriya-varga (2.8) jako jednu ze čtyř státnických metod (upāya) po boku साम (sāma, smír), दानम् (dānam, dar) a दण्डः (daṇḍaḥ, trest), a v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) jej vykládá významy विदारणम् (vidāraṇam, rozštěpení), उपजापः (upajāpaḥ, vyvolání rozkolu) a विशेषः (viśeṣaḥ, zvláštnost/odlišnost).",
+    "refs": [
+      {
+        "label": "Paňčadaší (2. kapitola — trojí druh rozdílu bhedatraya)",
+        "href": "/pancadasi/"
+      },
+      {
+        "label": "Čhándógja-upanišada (ekam evādvitīyam)",
+        "href": "/upanisady/chandogya/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišada (překonání zdánlivé rozdílnosti)",
+        "href": "/upanisady/brihadaranyaka/"
+      }
+    ]
+  },
+  {
+    "id": "bhrama",
+    "sanskrit": "भ्रमः",
+    "iast": "bhramaḥ",
+    "headword": "Bhrama",
+    "aliases": [
+      "bhrama",
+      "bhramah",
+      "omyl",
+      "blud",
+      "klam",
+      "zmateni"
+    ],
+    "category": "klam",
+    "czShort": "omyl, blud, smyslový či poznávací klam",
+    "advaitaContext": "Bhrama označuje chybný poznávací akt, při němž je jedna skutečnost mylně vnímána jako jiná — v klasických příkladech provaz jako had (rajju-sarpa-bhrama) nebo perleť jako stříbro (śukti-rajata-bhrama). Advaita rozlišuje dílčí smyslové klamy (prātibhāsika) od hlubšího kosmického omylu, jímž je považování proměnlivého světa a těla za absolutně reálné. Každý omyl vyžaduje skutečný podklad (adhiṣṭhāna) a bez stopy mizí v okamžiku správného poznání tohoto podkladu (bādha).",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) ze slovesného kořene √bhram a přípony -ghañ (Pāṇini 3.3.18), u něhož nedochází k vṛddhi prodloužení kmenové samohlásky na základě výjimky pro kořeny na -m (Pāṇini 7.3.34 nodāttopadeśasya māntasyānācameḥ). 1. pád j. č. (prathamā ekavacana): bhramaḥ.",
+    "etymology": "Kořen √bhram (1. tř. bhvādi / 4. tř. divādi, bhramati / bhrāmyati – kroužit, točit se, bloudit) + přípona -ghañ bez vṛddhi (-a). Původní význam „víření, krouživého pohybu a bezcílného bloudění“ se přenesl do oblasti poznání jako „těkání mysli, pomýlení a klamný úsudek“.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa, Dhī-varga (1.5) uvádí भ्रमः (bhramaḥ) přímo ve významu poznávacího omylu po boku synonym भ्रान्तिः (bhrāntiḥ, blud/klam) a मिथ्यामतिः (mithyāmatiḥ, mylný úsudek). V Prathama-kāṇḍa, Vāri-varga (1.10) jej rovněž zaznamenává v konkrétním fyzickém významu vodního odtoku či víru jako synonymum pro जलनिर्गमः (jalanirgamaḥ, odtok vody).",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja (přirovnání k omylu perleti a stříbra)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Átmabódha (klam provazu a hada)",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Vivékačúdámani (rozptýlení bludu poznáním)",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "cidabhasa",
+    "sanskrit": "चिदाभासः",
+    "iast": "cidābhāsaḥ",
+    "headword": "Cidābhāsa",
+    "aliases": [
+      "cidabhasa",
+      "cidabhasah",
+      "odraz vedomi",
+      "odlesk vedomi",
+      "zdanlive vedomi",
+      "individualni vedomi"
+    ],
+    "category": "klam",
+    "czShort": "odraz vědomí, zdánlivý odlesk čistého vědomí v mysli",
+    "advaitaContext": "Cidābhāsa označuje odraz čistého vědomí (cit / ātman) v jemném vnitřním nástroji (antaḥkaraṇa / buddhi), který je sám o sobě nevědomou hmotou. Díky tomuto odlesku se mysl jeví jako vědomá a vzniká pocit individuálního konatele a zakusitele (jīva), podobně jako jedno slunce odražené ve vodě v různých nádobách vypadá jako mnoho chvějících se sluncí. Nauka o odrazu (ābhāsavāda) rozvinutá u Šankary, Suréšvary a Vidjáranyi vysvětluje, jak čistý átman zůstává naprosto nedotčen změnami a strastmi mysli.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Určovací složenina (ṣaṣṭhī-tatpuruṣa-samāsa: citaḥ ābhāsaḥ, „odraz vědomí“), v níž koncové t prvního členu cit podléhá před samohláskou ā znělostnímu sandhi t → d (Pāṇini 8.2.39 jhalāṃ jaśo 'nte). Druhý člen ābhāsa je kṛdanta z ā- + √bhās + -ghañ. 1. pád j. č.: cidābhāsaḥ.",
+    "etymology": "První člen cit (kořen √cit, 1. tř. cetati – vnímat, uvědomovat si, s nulovou příponou kvip) + druhý člen ābhāsa (předpona ā- + kořen √bhās, 1. tř. bhāsate – zářit, jevit se + přípona -ghañ). Doslova znamená „odlesk či zdánlivé zasvícení vědomí“, tedy vypůjčený jas mysli bez vlastní samostatné existence.",
+    "amarakosha": "Technická védántská složenina चिदाभासः (cidābhāsaḥ) se v Amarakoši jako celek nevyskytuje, avšak obě její složky jsou v ní doloženy: v Prathama-kāṇḍa, Dhī-varga (1.5) uvádí Amarakośa चित् (cit, vědomí) v řadě synonym संवित् (saṃvit, uvědomění), ज्ञप्तिः (jñaptiḥ, poznání) a चेतना (cetanā, vědomí), zatímco světelný základ kořene √bhās dokládá v Prathama-kāṇḍa, Svarga-varga (1.3) výrazy záře भाः (bhāḥ, svit), प्रभा (prabhā, lesk), दीप्तिः (dīptiḥ, jas) a द्युतिः (dyutiḥ, záře).",
+    "refs": [
+      {
+        "label": "Paňčadaší (výklad cidābhāsy a Kūṭastha-dīpa)",
+        "href": "/pancadasi/"
+      },
+      {
+        "label": "Drg-dršja-vivéka (odraz vědomí v intelektu)",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Upadéšasáhasrí (Šankarova nauka o ābhāsa)",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "dvaita",
+    "sanskrit": "द्वैतम्",
+    "iast": "dvaitam",
+    "headword": "Dvaita",
+    "aliases": [
+      "dvaita",
+      "dvaitam",
+      "dvojnost",
+      "dualita",
+      "dualismus",
+      "dvojakost"
+    ],
+    "category": "klam",
+    "czShort": "dvojnost, dualita, rozdělení skutečnosti na dvě",
+    "advaitaContext": "Dvaita označuje zkušenost a pojetí dvojnosti — rozdělení skutečnosti na subjekt a objekt, já a druhé, či Boha a svět. Podle Gaudapádových kárik k Mándúkja-upanišadě a Šankarova komentáře je veškerá dvojnost pouhým výtvorem mysli v bdění a ve snu (manodṛśyam idaṃ dvaitam) a mizí při utišení mysli v nedvojném poznání. Upanišady zároveň upozorňují, že z dvojnosti nevyhnutelně pramení strach a připoutanost (dvitīyād vai bhayaṃ bhavati), zatímco svoboda spočívá v nedvojnosti (advaita).",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), kmen na -a (akārānta). Sekundární derivát (taddhita) ze základu dvita- (od číslovky dvi-, „dva“) s příponou -aṇ (vyjadřující abstraktní povahu či stav), jež způsobuje vṛddhi zesílení počáteční samohlásky i → ai (dvita → dvaita). 1. pád j. č. (prathamā ekavacana): dvaitam.",
+    "etymology": "Číslovkový kmen dvi- (dva) + přípona -ta → dvita (dvojí, rozdělení na dva) + taddhitová přípona -a (-aṇ s vṛddhi zesílením i → ai). Znamená doslovně „stav bytí dvěma, dvojnost“; v dějinách védánty slouží jak k označení iluzorní duality světa, tak jako název dualistické védántské školy.",
+    "amarakosha": "Samotný abstraktní výraz द्वैतम् (dvaitam) není v Amarakoši uveden jako samostatné heslo. Amarakośa však v Dvitīya-kāṇḍa, Siṃhādi-varga (2.5) uvádí běžné výrazy pro dvojici a pár odvozené ze stejného číslovkového okruhu: द्वन्द्वम् (dvandvam, dvojice/pár protikladů), मिथुनम् (mithunam, pár), युग्मम् (yugmam, dvojice), युगुलम् (yugulam, pár) a युगम् (yugam, dvojice), jež vyjadřují základní sémantiku duality.",
+    "refs": [
+      {
+        "label": "Mándúkja-upanišada (Gaudapádův rozbor dvojnosti a nedvojnosti)",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišada (dvitīyād vai bhayaṃ bhavati)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Úvod do Advaita Védánty",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "maya",
+    "sanskrit": "माया",
+    "iast": "māyā",
+    "headword": "Māyā",
+    "aliases": [
+      "maya",
+      "maja",
+      "iluze",
+      "klam",
+      "kosmicky klam",
+      "tvurci sila"
+    ],
+    "category": "klam",
+    "czShort": "iluze, klamná tvůrčí moc, kosmický princip zdání",
+    "advaitaContext": "Māyā je v advaitavédántě bezpočáteční a nepopsatelná (anirvacanīya) moc brahman, skrze niž se jediné neměnné bytí jeví jako mnohotvárný vesmír a Pán (Īśvara) jako jeho stvořitel a vládce. Není ani absolutně skutečná (sat), protože ji ruší pravé poznání, ani absolutně neskutečná (asat), protože zakládá celou světskou zkušenost; působí dvěma silami — zahalením (āvaraṇa) a projekcí (vikṣepa). Je zcela závislá na brahman, aniž by na něm zanechávala jakoukoli změnu, podobně jako kouzelnický přelud nijak neovlivňuje samotného kouzelníka.",
+    "vyakarana": "Podstatné jméno (nāman), ženský rod (strīliṅga), kmen na -ā (ākārānta). Primární derivát ze slovesného kořene √mā (měřit, tvořit) s uṇādi příponou -ya a ženskou příponou -ṭāp (-ā); védántská výkladová tradice užívá též lidovou etymologii yā mā sā māyā („ta, která není“). 1. pád j. č. (prathamā ekavacana): māyā.",
+    "etymology": "Kořen √mā (2. tř. adādi / 3. tř. juhotyādi, māti / mimīte – měřit, vyměřovat, vytvářet podobu) + přípona -yā. V nejstarší védské vrstvě označovalo „nadpřirozenou tvůrčí či kouzelnickou moc“, z čehož se přes význam „kouzelnického přeludu a klamu“ rozvinul védántský pojem kosmické iluze, jež vyměřuje nezměrné brahman do omezených forem.",
+    "amarakosha": "Amarakośa v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) přímo zaznamenává heslo माया (māyā) ve dvou významech: दम्भः (dambhaḥ, klam/přetvářka) a कृपा (kṛpā, soucit/milost). Významový okruh klamu dále doplňuje v Prathama-kāṇḍa, Nāṭya-varga (1.7) synonymy कपटः (kapaṭaḥ, podvod), दम्भः (dambhaḥ, pokrytectví), छद्म (chadma, přestrojení) a कैतवम् (kaitavam, lest), a v Dvitīya-kāṇḍa, Śūdra-varga (2.10) uvádí odvozené मायावी (māyāvī, kouzelník) vedle प्रतिहारकः (pratihārakaḥ, iluzionista).",
+    "refs": [
+      {
+        "label": "Vivékačúdámani (verše 108–111 — povaha máji)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Bhagavadgítá (7. kapitola — daivī māyā)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Paňčadaší (6. kapitola — Čitradípa a moc máji)",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "mithya",
+    "sanskrit": "मिथ्या",
+    "iast": "mithyā",
+    "headword": "Mithyā",
+    "aliases": [
+      "mithya",
+      "zdanlive",
+      "klamne",
+      "neskutecne",
+      "iluzorni",
+      "zavisle byti"
+    ],
+    "category": "klam",
+    "czShort": "zdánlivě, klamně; závislá, nikoli absolutní skutečnost",
+    "advaitaContext": "V advaitavédántě neznamená mithyā naprostou neexistenci typu „rohu zajíce“ (asat), nýbrž závislé bytí, které se sice vnímá na podkladu skutečného brahman, ale postrádá vlastní nezávislou podstatu a zaniká při pravém poznání (jñānanivartya). Slavná formule advaity „brahma satyaṃ jagan mithyā“ vyjadřuje, že jedině brahman je absolutně skutečné, zatímco vesmír má zdánlivou, odvozenou realitu — podobně jako hliněné nádoby nemají bytí oddělené od hlíny. Pochopení pojmu mithyā chrání advaitu před naivním nihilismem i před naivním realismem.",
+    "vyakarana": "Nesklonný výraz (avyaya / nipāta), původně ustrnulý pádový tvar (instrumentál singuláru) staršího kmene mithu- / mithya-. V advaitavédántě se běžně užívá i v přísudkovém postavení (např. jagan mithyā) a tvoří produktivní abstraktum mithyātvam (klamnost, zdánlivost).",
+    "etymology": "Souvisí se slovesným kořenem √mith (1. tř. bhvādi, methati – střídat se, míjet se, střetávat se, klamat) a védským příslovcem mithu (převráceně, chybně). Z obecného významu „převráceně, marně, nepravdivě“ se v advaitavédántě vyvinul přesný ontologický termín pro jev, jenž je zakoušen, avšak neobstojí jako samostatná skutečnost.",
+    "amarakosha": "Amarakośa v Tṛtīya-kāṇḍa, Avyaya-varga (3.4) přímo uvádí nesklonný výraz मिथ्या (mithyā) společně s मृषा (mṛṣā, marně/nepravdivě) ve významu वितथम् (vitatham, nepravdivé/klamné). V Prathama-kāṇḍa, Dhī-varga (1.5) navíc dokládá složeninu मिथ्यामतिः (mithyāmatiḥ, mylný úsudek) jako přímé synonymum pro भ्रान्तिः (bhrāntiḥ, blud) a भ्रमः (bhramaḥ, omyl).",
+    "refs": [
+      {
+        "label": "Vivékačúdámani (brahma satyaṃ jagan mithyā)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Aparókšánubhúti (zdánlivost jevového světa)",
+        "href": "/aparoksanubhuti/"
+      },
+      {
+        "label": "Úvod do Advaita Védánty",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "namarupa",
+    "sanskrit": "नामरूपम्",
+    "iast": "nāmarūpam",
+    "headword": "Nāmarūpa",
+    "aliases": [
+      "namarupa",
+      "namarupam",
+      "jmeno a tvar",
+      "jmena a tvary",
+      "jevovy svet",
+      "rozmanitost"
+    ],
+    "category": "klam",
+    "czShort": "jméno a tvar, pojmenování a podoba jevových věcí",
+    "advaitaContext": "Nāmarūpa označuje v upanišadách a v Šankarově advaitavédántě veškerou mnohotvárnost projeveného světa, která je pouhým zdánlivým rozlišením na podkladu jediného brahman (sat-cit-ānanda). Podobně jako různé šperky jsou jen jménem a tvarem téhož zlata a vlny jen jménem a tvarem téže vody, všechny bytosti i předměty jsou pouhými jmény a tvary jediného bytí. Šankara v komentáři k Brahmasútrám mluví o nerozvinutých zárodcích jmen a tvarů (avyākṛte nāmarūpe) jako o výtvoru nevědomosti, z něhož se rozvíjí celý vesmír.",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), jednotné číslo, kmen na -a (akārānta). Souřadná složenina typu samāhāra-dvandva (Pāṇini 2.2.29, 2.4.2: nāma ca rūpaṃ ca tayoḥ samāhāraḥ, „souhrn jména a tvaru“), kde první člen nāman- (kmen na -an) ztrácí v složenině koncové -n (Pāṇini 8.2.7 nalopaḥ prātipadikāntasya). 1. pád j. č.: nāmarūpam.",
+    "etymology": "První člen nāman (jméno, označení; praindoevropský základ s tradičním sanskrtským napojením na kořen √mnā či √jñā) + druhý člen rūpa (tvar, podoba, barva; tradičně spojováno s kořenem √rūp). Společně vystihuje dvojici mentálně-jazykového určení (nāma) a smyslově vnímatelné formy (rūpa), jíž se jediné bytí jeví jako rozmanitost věcí.",
+    "amarakosha": "Védántská složenina नामरूपम् (nāmarūpam) se v Amarakoši nevyskytuje vcelku, avšak obě její složky jsou v ní bohatě doloženy: नाम (nāma, jméno) uvádí Amarakośa v Prathama-kāṇḍa, Śabdādi-varga (1.6) vedle synonym आख्या (ākhyā, pojmenování), अभिधानम् (abhidhānam, označení) a नामधेयम् (nāmadheyam, název), zatímco रूपम् (rūpam, tvar/podoba) dokládá v Prathama-kāṇḍa, Dhī-varga (1.5) jako viditelnou kvalitu barev a tvarů a v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) ve významech स्वभावः (svabhāvaḥ, povaha), सौन्दर्यम् (saundaryam, krása) a आकारः (ākāraḥ, podoba).",
+    "refs": [
+      {
+        "label": "Čhándógja-upanišada (6. kapitola — rozvinutí jmen a tvarů)",
+        "href": "/upanisady/chandogya/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišada (1.4.7 — vyākṛta nāmarūpa)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Brahmasútra (Šankarův výklad avyākṛte nāmarūpe)",
+        "href": "/brahmasutra/"
+      }
+    ]
+  },
+  {
+    "id": "prapanca",
+    "sanskrit": "प्रपञ्चः",
+    "iast": "prapañcaḥ",
+    "headword": "Prapañca",
+    "aliases": [
+      "prapanca",
+      "prapancah",
+      "rozvinuty svet",
+      "vesmir",
+      "jevova mnohost",
+      "rozprostreni"
+    ],
+    "category": "klam",
+    "czShort": "rozvinutý jevový svět, mnohotvárný vesmír",
+    "advaitaContext": "Prapañca označuje rozprostřenou mnohost projeveného světa, utkanou z pěti živlů (pañcabhūta) a nekonečného množství jmen a tvarů. V sedmém verši Mándúkja-upanišady je čtvrtý stav čistého vědomí (turīya) označen jako prapañcopaśama — naprosté utišení a rozplynutí veškerého jevového světa. Pro advaitavédántu není prapañca samostatnou realitou vedle brahman, nýbrž klamným rozvinutím (vivarta), které ztrácí svou zdánlivou pevnost v okamžiku přímého poznání nedvojné pravdy.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) z předpony pra-, slovesného kořene √pañc (rozprostírat, rozvádět) a přípony -ghañ / -ac (Pāṇini 3.3.18); védántská tradice zároveň často připomíná sémantickou souvislost s číslovkou pañcan (pět, tj. pět prvků). 1. pád j. č. (prathamā ekavacana): prapañcaḥ.",
+    "etymology": "Předpona pra- (vpřed, plně, do šíře) + kořen √pañc (10. tř. curādi, pañcayati – rozkládat, rozšiřovat, rozvádět do podrobností; tradičně spojováno též s pañcan, pět živlů). Z významu „rozšíření, rozvedení a mnohomluvného výkladu“ přešel výraz ve védántě na označení celého rozprostřeného, iluzorního vesmíru.",
+    "amarakosha": "Amarakośa přímo uvádí प्रपञ्चः (prapañcaḥ) v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) ve dvou významech: विस्तारः (vistāraḥ, rozprostření/rozsah) a विपर्यासः (viparyāsaḥ, převrácení/klam), což přesně vystihuje jeho védántský smysl rozvinuté iluze. Obecné výrazy pro svět pak Amarakośa shromažďuje v Dvitīya-kāṇḍa, Bhūmi-varga (2.1): जगत् (jagat, svět), लोकः (lokaḥ, svět/sféra), भुवनम् (bhuvanam, vesmír) a विष्टपम् (viṣṭapam, svět).",
+    "refs": [
+      {
+        "label": "Mándúkja-upanišada (7. verš — prapañcopaśama)",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Átmabódha (rozplynutí jevového světa v brahman)",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Vivékačúdámani (povaha prapañcy)",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "upadhi",
+    "sanskrit": "उपाधिः",
+    "iast": "upādhiḥ",
+    "headword": "Upādhi",
+    "aliases": [
+      "upadhi",
+      "upadhih",
+      "omezujici privesek",
+      "privesek",
+      "podminujici faktor",
+      "vnejsi omezeni"
+    ],
+    "category": "klam",
+    "czShort": "omezující přívěsek, zdánlivě podmiňující faktor",
+    "advaitaContext": "Upādhi je v advaitavédántě vnější přívěsek, který svou blízkostí zdánlivě přenáší vlastní vlastnosti na sousední skutečnost, aniž by ji jakkoli změnil — jako červený květ ibišku položený vedle čirého křišťálu způsobuje, že křišťál vypadá červeně. Tělo, smysly a mysl působí jako omezující přívěsky, kvůli nimž se nekonečný átman jeví jako omezená individuální duše (jīva), zatímco kosmická májá funguje jako upādhi nejvyššího Pána (Īśvara). Poznání odhaluje, že skutečná přirozenost vědomí je od všech přívěsků odjakživa svobodná (nirupādhika brahman).",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -i (ikārānta). Primární derivát (kṛdanta) z předpon upa- + ā-, slovesného kořene √dhā a přípony -ki (Pāṇini 3.3.92 upasarge ghoḥ kiḥ), přičemž se dlouhé ā kořene √dhā před příponou -ki odsouvá (Pāṇini 6.4.64 āto lopa iṭi ca). 1. pád j. č. (prathamā ekavacana): upādhiḥ.",
+    "etymology": "Předpony upa- (blízko, vedle) + ā- (k, při) + kořen √dhā (3. tř. juhotyādi, dadhāti – klást, umisťovat) + přípona -i (-ki). Doslovně znamená „to, co je položeno vedle“; tradiční výklad praví „samīpasthatayā svadharmam ādadāti“ — to, co svou blízkostí zdánlivě propůjčuje vlastní vlastnosti druhému.",
+    "amarakosha": "Amarakośa v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3) přímo zaznamenává उपाधिः (upādhiḥ) ve významu धर्मचिन्ता (dharmacintā, starost o povinnost a dharmu), zatímco v Prathama-kāṇḍa, Nāṭya-varga (1.7) uvádí úzce příbuzný tvar उपधिः (upadhiḥ, lest/záminka) v řadě synonym klamu vedle कपटः (kapaṭaḥ, podvod), व्याजः (vyājaḥ, záminka), दम्भः (dambhaḥ, přetvářka), छद्म (chadma, přestrojení) a कैतवम् (kaitavam, lest).",
+    "refs": [
+      {
+        "label": "Átmabódha (přirovnání křišťálu a červeného květu)",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Tattvabódha (přívěsky džívy a Íšvary)",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Brahmasútra (nirupādhika brahman)",
+        "href": "/brahmasutra/"
+      }
+    ]
+  },
+  {
+    "id": "viksepa",
+    "sanskrit": "विक्षेपः",
+    "iast": "vikṣepaḥ",
+    "headword": "Vikṣepa",
+    "aliases": [
+      "viksepa",
+      "viksepah",
+      "projekce",
+      "promitani",
+      "rozptyleni",
+      "sila projekce"
+    ],
+    "category": "klam",
+    "czShort": "projekce, promítání mnohosti, rozptýlení mysli",
+    "advaitaContext": "Vikṣepa-śakti (síla projekce) je druhou ze dvou základních sil nevědomosti (ajñāna / māyā), která působí na základě zahalení (āvaraṇa) a promítá na čisté brahman celý mnohotvárný vesmír od jemných prvků až po hrubá těla — stejně jako neznalost provazu promítá podobu hada. Na psychologické rovině označuje vikṣepa rovněž neklid a rozptýlení mysli (cittavikṣepa), jež brání soustředěnému rozjímání o pravdě. K utišení mentálního rozptýlení slouží duchovní kázeň a meditace (upāsanā), avšak kořen kosmické projekce zaniká až poznáním skutečnosti.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta). Primární derivát (kṛdanta) z předpony vi-, slovesného kořene √kṣip a přípony -ghañ (Pāṇini 3.3.18) se zesílením (guṇa) kořenové samohlásky i → e. 1. pád j. č. (prathamā ekavacana): vikṣepaḥ.",
+    "etymology": "Předpona vi- (od sebe, různými směry, do šíře) + kořen √kṣip (6. tř. tudādi, kṣipati – vrhat, házet, vysílat) + přípona -ghañ (-a s guṇou i → e). Z původního významu „rozmetání či vrhání různými směry“ vznikl jednak psychologický význam „rozptýlení mysli“, jednak védántský termín pro tvůrčí sílu promítající svět mnohosti.",
+    "amarakosha": "Výraz विक्षेपः (vikṣepaḥ) se v technickém védántském významu v Amarakoši jako samostatné heslo nevyskytuje. Amarakoša však v Tṛtīya-kāṇḍa, Viśeṣyanighna-varga (3.1) dokládá příčestí téhož kořene √kṣip — क्षिप्तम् (kṣiptam, vržené/vyslané) — po boku synonym अस्तम् (astam, vržené), निरस्तम् (nirastam, odvržené), प्रहितम् (prahitam, vyslané) a प्रेरितम् (preritam, popohnané), a v Prathama-kāṇḍa, Dhī-varga (1.5) uvádí protiklad mentálního rozptýlení v pojmech अवधानम् (avadhānam, pozornost) a समाधानम् (samādhānam, soustředění mysli).",
+    "refs": [
+      {
+        "label": "Védántasára (vikṣepa-śakti jako tvůrčí síla nevědomosti)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Drg-dršja-vivéka (působení síly projekce)",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Vivékačúdámani (překonání mentálního rozptýlení)",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  }
+]

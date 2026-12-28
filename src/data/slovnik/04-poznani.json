@@ -1,0 +1,614 @@
+[
+  {
+    "id": "anvaya-vyatireka",
+    "sanskrit": "अन्वयव्यतिरेकः",
+    "iast": "anvayavyatirekaḥ",
+    "headword": "Anvaya-vyatireka",
+    "aliases": [
+      "anvaya",
+      "vyatireka",
+      "anvajavjatireka",
+      "soubeznost a vylucnost",
+      "metoda shody a rozdilu",
+      "rozlisovani"
+    ],
+    "category": "poznani",
+    "czShort": "Metoda souběžné přítomnosti a nepřítomnosti pro rozlišení Já od ne-Já",
+    "advaitaContext": "V Šankarově advaita-védántě představuje anvaya-vyatireka klíčovou logickou a kontemplativní metodu rozlišování mezi neproměnným Svědkem (ātman) a proměnlivými omezeními (upādhi), jako jsou tělo, smysly a mysl. Zatímco vědomí přetrvává souběžně ve všech třech stavech bdění, snění i hlubokého spánku (anvaya), hmotné tělo i vnější předměty ve spánku mizí (vyatireka), z čehož plyne, že vědomí není vlastností těla ani mysli. Šankara tento postup v Upadéšasáhasrí používá také při výkladu významu slov ve velkých výrocích (mahāvākya), aby oddělil přímé bytí Já od pomíjivých představ.",
+    "vyakarana": "Podstatné jméno rodu mužského, a-kmen, dvandva složenina (častěji v dvojném čísle anvaya-vyatirekau, zde v jednotném čísle anvaya-vyatirekaḥ jako souhrnný metodický pojem). První člen anvaya (m., a-kmen) vzniká z anu + √i + přípona ac (Pāṇini 3.3.56 er ac), druhý člen vyatireka (m., a-kmen) z vi + ati + √ric + přípona ghañ (Pāṇini 3.3.18 bhāve) s guṇou a změnou c → k (Pāṇini 7.3.52).",
+    "etymology": "První část anvaya se skládá z předpony anu- (po, v souladu s), kořene √i (jít, následovat) a přípony -a (ac), což vyjadřuje následování, souvislost a kladnou souběžnost. Druhá část vyatireka vychází z předpon vi- (odděleně) a ati- (přes, mimo), kořene √ric (zanechat, vyprázdnit, přesahovat) a přípony -a (ghañ), tedy odloučení, přebytek a výlučnost. Spojením obou slov vznikl odborný filosofický pojem metody shody v přítomnosti a rozdílu v nepřítomnosti.",
+    "amarakosha": "Technická filosofická složenina anvaya-vyatireka v Amarakośe doslovně nestojí, její základní součásti však slovník dokládá. První člen अन्वयः (anvayaḥ) uvádí Amarakośa ve 2. kāṇḍě, Brahmavarga (2.7.1), ve významu souvislé řady a rodu: सन्ततिर्गोत्रजननकुलान्यभिजनान्वयौ (santatir gotra-janana-kulāny abhijanānvayau — potomstvo, rod, původ, pokolení, linie, souvislá návaznost) a ve 3. kāṇḍě, Nānārthavarga, jako výraz pro logickou souvislost a posloupnost. Odlišovací význam druhého členu vyatireka pak v Amarakośe pojmově odrážejí výrazy भेदः (bhedaḥ — rozdíl, oddělení) a विशेषः (viśeṣaḥ — rozlišení, odlišnost) ve 3. kāṇḍě, Nānārthavarga.",
+    "refs": [
+      {
+        "label": "Upadéšasáhasrí",
+        "href": "/upadesasahasri/"
+      },
+      {
+        "label": "Naiškarmjasiddhi",
+        "href": "/naiskarmyasiddhi/"
+      },
+      {
+        "label": "Drg-dršja-vivéka",
+        "href": "/drg-drsya-viveka/"
+      }
+    ]
+  },
+  {
+    "id": "aparoksa",
+    "sanskrit": "अपरोक्षम्",
+    "iast": "aparokṣam",
+    "headword": "Aparokṣa",
+    "aliases": [
+      "aparoksa",
+      "aparoksanubhuti",
+      "bezprostredni",
+      "prime poznani",
+      "neprostredkovane",
+      "prima zkusenost"
+    ],
+    "category": "poznani",
+    "czShort": "Bezprostřední, přímé a neprostředkované poznání skutečnosti",
+    "advaitaContext": "V advaita-védántě označuje aparokṣa bezprostřední, nezakryté poznání v protikladu k poznání nepřímému (parokṣa), které ví o nějakém předmětu pouze z doslechu či úsudku. Podle slavného výroku Brhadáranjaka-upanišady (3.4.1) je Brahman přímo a bezprostředně přítomno (yat sākṣād aparokṣād brahma), protože je totožné s vlastním vědomím poznávajícího (ātman). Osvobozující poznání (aparokṣa-jñāna) proto nevzniká jako nová mystická vize vzdáleného objektu, nýbrž jako okamžité rozpoznání stále přítomného Já, jakmile zmizí nevědomost.",
+    "vyakarana": "Přídavné jméno, v odborném jazyce často zpodstatněné ve středním rodě (aparokṣam), a-kmen. Složenina nañ-tatpuruṣa ze záporné předpony a- (nañ) a výrazu parokṣa (původně avyayībhāva či bahuvrīhi z para + akṣi s příponou ṭac dle Pāṇini 5.4.107 a 5.4.113 měnící akṣi na akṣa a se nepravidelným stažením para + akṣa na parokṣa).",
+    "etymology": "Utvořeno ze záporky a- (ne-), přídavného jména para- (za, vzdálený, mimo) a slova akṣa z akṣi (oko, od kořene √akṣ pronikat, dosahovat). Doslovně znamená to, co není za očima ani mimo dohled, tedy přímo přítomné a nezprostředkované. Ve védántě se význam prohloubil ze smyslové bezprostřednosti na nejvnitřnější sebepřítomnost čistého vědomí, které je bližší než smysly samotné.",
+    "amarakosha": "Védántský záporný termín aparokṣa jako samostatné heslo v Amarakośe nefiguruje, slovník však přesně vymezuje jeho kořenové i významové součásti. Slovo अक्षि (akṣi — oko, zrak) uvádí ve 2. kāṇḍě, Manuṣyavarga, ve verši लोचनं नयनं नेत्रमीक्षणं चक्षुरक्षिणी (locanaṃ nayanaṃ netram īkṣaṇaṃ cakṣur akṣiṇī — zřítelnice, zrak, oko). Pro samotný pojem přímé, nezakryté přítomnosti pak Amarakośa ve 3. kāṇḍě, Avyayavarga, uvádí příslovce साक्षात् (sākṣāt — přímo, zjevně) s výslovným přiřazením ke slovu प्रत्यक्ष (pratyakṣa — přímý vjem).",
+    "refs": [
+      {
+        "label": "Aparókšánubhúti",
+        "href": "/aparoksanubhuti/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Paňčadaší",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "bhasya",
+    "sanskrit": "भाष्यम्",
+    "iast": "bhāṣyam",
+    "headword": "Bhāṣya",
+    "aliases": [
+      "bhasya",
+      "bhasja",
+      "komentar",
+      "vyklad",
+      "sankarabhasya",
+      "brahmasutrabhasya"
+    ],
+    "category": "poznani",
+    "czShort": "Soustavný klasický komentář rozvíjející smysl základních súter či písem",
+    "advaitaContext": "V indické filosofické tradici představuje bhāṣya nejvyšší a nejsměrodatnější druh komentáře, který vykládá stručná znění súter či písem slovo po slovu, přináší námitky odpůrců (pūrvapakṣa) a s logickou přísností obhajuje vlastní stanovisko (siddhānta). Klasický základ advaita-védánty tvoří právě Šankarova bhāṣya k trojímu kánonu (prasthānatrayī), především jeho monumentální Brahmasútrabhášja, komentář k Bhagavadgítě a výklady deseti hlavních Upanišad. Jejich styl proslul průzračnou jasností (prasanna-gambhīra), spojující prostotu jazyka s hloubkou nedvojného vhledu.",
+    "vyakarana": "Podstatné jméno rodu středního (bhāṣyam), a-kmen. Původně slovesné přídavné jméno budoucí trpné (kṛtya čili gerundivum) utvořené z kořene √bhāṣ pomocí přípony ṇyat (Pāṇini 3.1.124 ṛhalor ṇyat), následně zpodstatněné ve středním rodě.",
+    "etymology": "Pochází ze sanskrtského kořene √bhāṣ (mluvit, vykládat, rozmlouvat; 1. třída ātmanepada) a gerundivní přípony -ya (ṇyat). Původní význam zní to, co má být vysloveno nebo rozvinuto řečí, z čehož se vyvinul odborný význam rozsáhlého soustavného komentáře, který objasňuje jak slova základního textu, tak vlastní výkladové věty komentátora.",
+    "amarakosha": "Odborný termín bhāṣya ve smyslu filosofického komentáře Amarakośa samostatně neuvádí, v 1. kāṇḍě, Śabdādivarga, však hned v úvodu uvádí od téhož kořene √bhāṣ odvozené slovo भाषा (bhāṣā — řeč, mluva) ve verši ब्राह्मी तु भारती भाषा गीर्वाग्वाणी सरस्वती (brāhmī tu bhāratī bhāṣā gīr vāg vāṇī sarasvatī — řeč, promluva, jazyk, výrok). V témže oddílu pak zaznamenává i související výrazy pro mluvený výklad, jako jsou वचनम् (vacanam — výrok), उक्तिः (uktiḥ — výpověď) a भाषितम् (bhāṣitam — vyřčené).",
+    "refs": [
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Adhjásabhášja (úvod k Brahmasútrám)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      }
+    ]
+  },
+  {
+    "id": "guru",
+    "sanskrit": "गुरुः",
+    "iast": "guruḥ",
+    "headword": "Guru",
+    "aliases": [
+      "guru",
+      "ucitel",
+      "duchovni ucitel",
+      "acarja",
+      "acarya",
+      "mistr"
+    ],
+    "category": "poznani",
+    "czShort": "Duchovní učitel, znalec védské tradice zakotvený v poznání Brahman",
+    "advaitaContext": "Šankarova advaita-védánta klade na živý vztah k učiteli zásadní důraz, protože poznání nedvojného Já zprostředkované Písmem (śabda-pramāṇa) vyžaduje zasvěcené vedení v rámci nepřerušené tradice (sampradāya). Podle Mundaka-upanišady (1.2.12) má mít pravý guru dvě nezbytné vlastnosti: hlubokou znalost Písem a jejich výkladové metody (śrotriya) a pevné osobní zakotvení v poznání Brahman (brahmaniṣṭha). V Upadéšasáhasrí Šankara ukazuje, že soucitný učitel žákovi nic nového nevyrábí, nýbrž laskavým rozhovorem odstraňuje jeho mylné představy o sobě samém.",
+    "vyakarana": "Podstatné jméno rodu mužského (guruḥ; původně též přídavné jméno guru, ž. gurvī, stř. guru ve významu těžký, vážený), u-kmen. Tradiční gramatika je odvozuje pomocí uṇādi-přípony -ku z kořene √gṝ (vyhlašovat, vyučovat).",
+    "etymology": "Srovnávací jazykověda spojuje slovo guru s praindoevropským základem pro těžký a závažný (srov. řecké barys, latinské gravis), odkud se význam přirozeně přenesl na člověka velké duchovní váhy a autority. Tradiční sanskrtská etymologie odvozuje pojem z kořene √gṝ (hlásat pravdu nebo pohlcovat klam) a pozdější upanišadový výklad (Advayatārakopaniṣad) jej symbolicky dělí na slabiky gu- (temnota nevědomosti) a ru- (ten, kdo ji rozptyluje).",
+    "amarakosha": "Amarakośa uvádí slovo गुरुः (guruḥ) ve 2. kāṇḍě, Brahmavarga, jako označení duchovního učitele vedoucího žáka: उपाध्यायोऽध्यापकोऽथ स्यान्निषेकादिकृद्गुरुः (upādhyāyo 'dhyāpako 'tha syān niṣekādikṛd guruḥ — učitel, vyučující a guru udělující svátosti a duchovní vedení), bezprostředně vedle pojmu आचार्यः (ācāryaḥ — mistr vykládající Védu a kázeň). Ve 3. kāṇḍě, Nānārthavarga, pak slovník zaznamenává šíři jeho významů: otec (पितृ, pitṛ), učitel (आचार्य, ācārya), úctyhodný, těžký a dlouhá slabika.",
+    "refs": [
+      {
+        "label": "Mundaka-upanišad",
+        "href": "/upanisady/mundaka/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Upadéšasáhasrí",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "jnana",
+    "sanskrit": "ज्ञानम्",
+    "iast": "jñānam",
+    "headword": "Jñāna",
+    "aliases": [
+      "jnana",
+      "dznana",
+      "poznani",
+      "vedeni",
+      "atmajnana",
+      "samyagdarsana"
+    ],
+    "category": "poznani",
+    "czShort": "Pravé, osvobozující poznání nedvojné skutečnosti (Brahman)",
+    "advaitaContext": "V Šankarově advaita-védántě není jñāna duševním úkonem (kriyā) závislým na lidské libovůli (puruṣa-tantra), nýbrž se přísně řídí povahou poznávané skutečnosti (vastu-tantra). Protože jediným kořenem spoutanosti je nevědomost (avidyā), jedině pravé poznání (samyag-darśana) přináší vysvobození, a nelze je klást na roveň obřadním činům ani je s nimi kombinovat (odmítnutí nauky jñāna-karma-samuccaya). V nejhlubším smyslu (svarūpa-jñāna) pak jñāna označuje samotné věčné nedvojné vědomí, které Taittiríja-upanišad (2.1.1) vymezuje slovy satyaṃ jñānam anantaṃ brahma.",
+    "vyakarana": "Podstatné jméno rodu středního (jñānam), a-kmen. Slovesné jméno dějové (bhāve) utvořené z kořene √jñā (znát, poznávat; 9. třída kryādi) pomocí přípony lyuṭ (-ana) dle Pāṇini 3.3.115 (lyuṭ ca), přičemž dochází ke stažení kmenového ā s a přípony.",
+    "etymology": "Vychází ze sanskrtského kořene √jñā (znát, chápat, rozpoznávat; příbuzného s řeckým gnōsis, latinským noscere a českým znáti) a dějové přípony -ana (lyuṭ). Z obecného významu vědění a poznávání se v advaita-védántě rozvinulo dvojí přesné rozlišení: vṛtti-jñāna jako poznávací myšlenkový pohyb mysli, jenž rozptyluje nevědomost, a svarūpa-jñāna jako čiré vědomí tvořící vlastní podstatu Átmanu.",
+    "amarakosha": "Amarakośa podává v 1. kāṇḍě, Dhīvarga, proslulé rozlišení mezi osvobozujícím poznáním a světským věděním: मोक्षे धीर्ज्ञानमन्यत्र विज्ञानं शिल्पशास्त्रयोः (mokṣe dhīr jñānam anyatra vijñānaṃ śilpaśāstrayoḥ — poznání zaměřené k vysvobození je jñāna, zatímco znalost řemesel a světských nauk se nazývá vijñāna). V témže oddílu stojí v úzké pojmové souvislosti se synonymy intelektu a chápání बुद्धिः (buddhiḥ — rozlišovací rozum), मनीषा (manīṣā — moudrost), धीः (dhīḥ — vhled), प्रज्ञा (prajñā — poznávací jasnost) a शेमुषी (śemuṣī — bystrý úsudek).",
+    "refs": [
+      {
+        "label": "Taittiríja-upanišad",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Átmabódha",
+        "href": "/atmabodha/"
+      }
+    ]
+  },
+  {
+    "id": "laksana",
+    "sanskrit": "लक्षणा",
+    "iast": "lakṣaṇā",
+    "headword": "Lakṣaṇā",
+    "aliases": [
+      "laksana",
+      "neprimy vyznam",
+      "indikace",
+      "vyklad mahavakji",
+      "bhagatyagalaksana",
+      "jahadajahallaksana"
+    ],
+    "category": "poznani",
+    "czShort": "Nepřímé označení významu slov, klíčové pro výklad velkých výroků",
+    "advaitaContext": "Kdykoli doslovný primární význam slov (vācyārtha) ve větě vede k rozporu, sahá indická sémantika i advaita-védánta k nepřímému významu neboli indikaci (lakṣaṇā). Při výkladu velkých upanišadových výroků jako tat tvam asi (To jsi ty) uplatňuje védánta částečné odložení a zachování významu (bhāga-tyāga-lakṣaṇā čili jahad-ajahal-lakṣaṇā). Odloží se vzájemně neslučitelná omezení — vševědoucnost a stvořitelství u slova tat na jedné straně a omezené tělo s myslí u slova tvam na straně druhé — a zachová se jejich společná nepodmíněná podstata, totiž čiré vědomí.",
+    "vyakarana": "Podstatné jméno rodu ženského (lakṣaṇā), ā-kmen. Odvozeno z kořene √lakṣ (pozorovat, označovat, vymezovat; 10. třída curādi) příponou yuc (Pāṇini 3.3.107 ṇyāsaśrantho yuc) s ženskou koncovkou ṭāp (-ā), na rozdíl od středního rodu lakṣaṇam (znak, definice) tvořeného příponou lyuṭ.",
+    "etymology": "Z kořene √lakṣ (zaměřovat, vnímat, opatřit znakem) a ženské dějové přípony -anā (yuc + ā). Původní význam označuje poukazování prostřednictvím souvisejícího znaku, z něhož se v púrva-mímámse, njáji, sanskrtské poetice a advaita-védántě vyvinul přesný termín pro druhotnou, nepřímou významovou funkci slova (vedle přímého pojmenování abhidhā).",
+    "amarakosha": "Ženský sémantický termín lakṣaṇā ve významu nepřímé indikace Amarakośa jako samostatné heslo neuvádí, zachycuje však jeho bezprostřední základové tvary středního rodu. Ve 3. kāṇḍě, Nānārthavarga, vykládá लक्षणम् (lakṣaṇam) ve významech znaku, určení a pojmenování vedle चिह्नम् (cihnam — znamení, znak) a नाम (nāma — jméno); v 1. a 3. kāṇḍě uvádí rovněž příbuzné výrazy लिङ्गम् (liṅgam — rozlišovací znak) a लक्ष्म (lakṣma — znaménko, rys).",
+    "refs": [
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Čhándógja-upanišad",
+        "href": "/upanisady/chandogya/"
+      }
+    ]
+  },
+  {
+    "id": "mahavakya",
+    "sanskrit": "महावाक्यम्",
+    "iast": "mahāvākyam",
+    "headword": "Mahāvākya",
+    "aliases": [
+      "mahavakya",
+      "mahavakja",
+      "velke prohlaseni",
+      "tat tvam asi",
+      "aham brahmasmi",
+      "prajnanam brahma"
+    ],
+    "category": "poznani",
+    "czShort": "Velký upanišadový výrok odhalující totožnost Átmanu a Brahman",
+    "advaitaContext": "Mahāvākya označuje stručný, vrcholný výrok Upanišad, který sděluje nedělitelný smysl (akhaṇḍārtha) totožnosti nejhlubšího Já (ātman) a nejvyšší skutečnosti (brahman). Klasická advaita-védánta vyzdvihuje zejména čtveřici velkých prohlášení ze všech čtyř Véd: Prajñānaṃ brahma (Aitaréja-upanišad 3.1.3), Ahaṃ brahmāsmi (Brhadáranjaka-upanišad 1.4.10), Tat tvam asi (Čhándógja-upanišad 6.8.7) a Ayam ātmā brahma (Mándúkja-upanišad 2). Když je taková věta vyslechnuta připravenou myslí z úst učitele, působí jako přímý prostředek okamžitého osvobozujícího poznání.",
+    "vyakarana": "Podstatné jméno rodu středního (mahāvākyam), a-kmen. Složenina karmadhāraya z přídavného jména mahat (velký, měnící se v prvním členu souznačné složeniny na mahā dle Pāṇini 6.3.46 ānmahataḥ samānādhikaraṇajātīyayoḥ) a podstatného jména vākya (stř., √vac + ṇyat dle Pāṇini 3.1.124 s vṛddhi a změnou c → k dle Pāṇini 7.3.52).",
+    "etymology": "Spojení mahat / mahā- (velký, vznešený, od kořene √mah ctít, zvelebovat) a vākya (věta, výpověď, od kořene √vac mluvit + přípona -ya). Doslova velká věta či svrchované prohlášení; ve védántské exegezi vyjadřuje hlavní výrok určující celkový smysl Písma, na rozdíl od dílčích pomocných vět (avāntara-vākya).",
+    "amarakosha": "Védántská složenina mahāvākya v Amarakośe jako jeden výraz nestojí, slovník však samostatně uvádí obě její složky. Slovo वाक्यम् (vākyam — věta, souvislý výrok) řadí v 1. kāṇḍě, Śabdādivarga, do řady výrazů pro řeč a výpověď vedle शब्दः (śabdaḥ — slovo), वचनम् (vacanam — výrok), उक्तिः (uktiḥ — promluva) a भाषितम् (bhāṣitam — vyřčené). Přídavné jméno महत् (mahat — velký, rozsáhlý) pak uvádí ve 3. kāṇḍě, Viśeṣyanighnavarga, se synonymy बृहत् (bṛhat — mohutný), पृथु (pṛthu — široký) a विशालम् (viśālam — rozlehlý).",
+    "refs": [
+      {
+        "label": "Čhándógja-upanišad",
+        "href": "/upanisady/chandogya/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Aitaréja-upanišad",
+        "href": "/upanisady/aitareya/"
+      }
+    ]
+  },
+  {
+    "id": "manana",
+    "sanskrit": "मननम्",
+    "iast": "mananam",
+    "headword": "Manana",
+    "aliases": [
+      "manana",
+      "premysleni",
+      "rozumove zkoumani",
+      "reflexe",
+      "uvazovani",
+      "odstraneni pochybnosti"
+    ],
+    "category": "poznani",
+    "czShort": "Soustavné rozumové zkoumání a prověřování vyslechnuté nauky Písem",
+    "advaitaContext": "Manana tvoří druhý krok v klasické védántské trojici śravaṇa–manana–nididhyāsana z Brhadáranjaka-upanišady (2.4.5: śrotavyo mantavyo nididhyāsitavyaḥ). Po pozorném naslouchání Písmu žák samostatně a poctivě prověřuje pravdu o nedvojnosti rozumovými důvody v souladu s Upanišadami (śrutyanugṛhīta-tarka), zkoumá možné námitky a odstraňuje pochybnosti o tom, zda je totožnost Átmanu a Brahman vůbec možná (asaṃbhāvanā). Šankara tak ukazuje, že advaita-védánta nevyžaduje slepou víru, nýbrž jasnou a vnitřně zdůvodněnou rozumovou jistotu.",
+    "vyakarana": "Podstatné jméno rodu středního (mananam), a-kmen. Slovesné jméno dějové (bhāve) utvořené z kořene √man (myslet, uvažovat, poznávat; 4. třída divādi ātmanepada nebo 8. třída tanādi) pomocí přípony lyuṭ (-ana) dle Pāṇini 3.3.115.",
+    "etymology": "Z kořene √man (myslet, rozjímat, posuzovat; příbuzného s latinským mens, řeckým menos a českým mínit) a dějové přípony -ana (lyuṭ). Původně znamená akt myšlení a rozvažování; ve védántské metodice poznání se význam vyhranil na soustředěnou filosofickou reflexi, která přetváří vyslechnuté slovo v neotřesitelné porozumění.",
+    "amarakosha": "V 1. kāṇḍě, Dhīvarga, řadí Amarakośa pojmy související s myšlením a kořenem √man do téhož významového okruhu: pro orgán myšlení uvádí मनस् (manas — mysl) se synonymy चित्तम् (cittam — mysl, vědomí), चेतः (cetaḥ — mysl, chápání), हृदयम् (hṛdayam — nitro, srdce) a स्वान्तम् (svāntam — vnitřní mysl). Samotný děj přemýšlení a úsudku pak v témže vargu vystihují synonyma चिन्ता (cintā — rozvažování, přemýšlení), स्मृतिः (smṛtiḥ — upamatování) a od √man odvozené मतिः (matiḥ — úsudek, mínění).",
+    "refs": [
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Co představuje advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "neti-neti",
+    "sanskrit": "नेति नेति",
+    "iast": "neti neti",
+    "headword": "Neti neti",
+    "aliases": [
+      "neti neti",
+      "neti-neti",
+      "ani to ani to",
+      "ne tak ne tak",
+      "apofaticka cesta",
+      "popreni omezeni"
+    ],
+    "category": "poznani",
+    "czShort": "„Ne tak, ne tak“ („ani to, ani to“) — metoda popření všech omezení Brahman",
+    "advaitaContext": "Slavný výrok neti neti z Brhadáranjaka-upanišady (2.3.6, 4.4.22 aj.) je vrcholným vyjádřením apofatické metody advaita-védánty, která ukazuje, že Brahman nelze ztotožnit se žádným hrubým ani jemným tvarem, vlastností či pojmem. Šankara v Brahmasútrabhášji (3.2.22) výslovně zdůrazňuje, že toto dvojí popření nevede k nihilistické nicotě (śūnya), nýbrž odstraňuje pouze mylně připsané kosmické a tělesné přívlastky (adhyāropa-apavāda). Jakmile je odloženo vše, co může být vnímáno jako objekt, zůstává nezpochybnitelná přítomnost samotného Svědka.",
+    "vyakarana": "Zdvojené nesklonné spojení (avyaya s opakováním vīpsā čili āmreḍita dle Pāṇini 8.1.4 nityavīpsayoḥ). Vzniká pravidlem guṇa-sandhi (Pāṇini 6.1.87 ād guṇaḥ: a + i → e) ze záporné částice na (ne) a citovací částice iti (tak, takto), jež se pro důraz a úplnost vyloučení dvakrát opakuje.",
+    "etymology": "Složeno ze záporné částice na (ne; shodné s českým ne) a deikticko-citovací částice iti (takto, tímto způsobem), spojených v neti a zdvojených na neti neti. Doslovně vyjadřuje nikoli tak, nikoli tak čili ani toto, ani ono, čímž v upanišadovém kontextu popírá jak viditelnou hmotnou, tak neviditelnou jemnou podobu projeveného světa.",
+    "amarakosha": "Samotná zdvojená upanišadová formule neti neti v Amarakośe nestojí, slovník však ve 3. kāṇḍě, Avyayavarga, vykládá obě její nesklonné součásti samostatně. Částici न (na) uvádí ve významu popření a zákazu (प्रतिषेधे, pratiṣedhe — v popření) po boku मा (mā) a नञ् (nañ), zatímco částici इति (iti) vymezuje ve významech důvodu, způsobu, vymezení a zakončení citované výpovědi (हेतुप्रकारसमाप्तिषु — hetu-prakāra-samāptiṣu).",
+    "refs": [
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Mándúkja-upanišad",
+        "href": "/upanisady/mandukya/"
+      }
+    ]
+  },
+  {
+    "id": "nididhyasana",
+    "sanskrit": "निदिध्यासनम्",
+    "iast": "nididhyāsanam",
+    "headword": "Nididhyāsana",
+    "aliases": [
+      "nididhyasana",
+      "nididhjasana",
+      "rozjimani",
+      "hluboka kontemplace",
+      "ustaleni v poznani",
+      "meditace"
+    ],
+    "category": "poznani",
+    "czShort": "Vytrvalé kontemplativní spočívání a ustálení mysli v poznané nedvojnosti",
+    "advaitaContext": "Nididhyāsana završuje upanišadovou trojici śravaṇa–manana–nididhyāsana a navazuje na chvíli, kdy rozumové pochybnosti již pominuly, ale v mysli ještě doznívají dávné návyky ztotožňování se s tělem a egem (viparīta-bhāvanā). Spočívá v klidném, nepřerušovaném proudu vědomého setrvávání v poznané pravdě o Átmanu, při němž se rozpouštějí rušivé protichůdné představy. Na rozdíl od předstírané meditace na vnější objekt (upāsanā) neusiluje nididhyāsana o vytvoření nového zážitku, nýbrž nechává jasné poznání dozrát v přirozenou a stálou zakotvenost v Brahman (brahma-niṣṭhā).",
+    "vyakarana": "Podstatné jméno rodu středního (nididhyāsanam), a-kmen. Slovesné jméno utvořené z předpony ni-, desiderativního kmene (sananta dle Pāṇini 3.1.7) kořene √dhyai (rozjímat; s reduplikací didhyāsa-) a dějové přípony lyuṭ (-ana) dle Pāṇini 3.3.115.",
+    "etymology": "Z předpony ni- (hluboko, dovnitř, pevně), desiderativního základu didhyāsa- od kořene √dhyai (myslet, rozjímat, soustředit mysl) a dějové přípony -ana (lyuṭ). Vyjadřuje hluboké, vytrvalé a niterné směřování mysli k ustálenému kontemplativnímu spočívání v jediné poznané pravdě o vlastním Já.",
+    "amarakosha": "Upanišadový desiderativní termín nididhyāsana Amarakośa doslovně neuvádí, dokládá však jeho základní kořen √dhyai i pojmy kontemplativního soustředění. V 1. kāṇḍě, Dhīvarga, uvádí související výrazy ध्यानम् (dhyānam — rozjímání, soustředěná kontemplace), चिन्ता (cintā — hluboké přemítání) a स्मृतिः (smṛtiḥ — upamatování), a ve 3. kāṇḍě, Nānārthavarga, zaznamenává také समाधिः (samādhiḥ — hluboké soustředění a ztišení mysli).",
+    "refs": [
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Džívanmukti-vivéka",
+        "href": "/jivanmukti-viveka/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "paramarthika",
+    "sanskrit": "पारमार्थिकम्",
+    "iast": "pāramārthikam",
+    "headword": "Pāramārthika",
+    "aliases": [
+      "paramarthika",
+      "paramarthika satta",
+      "absolutni skutecnost",
+      "nejvyssi pravda",
+      "sattatraya",
+      "paramartha"
+    ],
+    "category": "poznani",
+    "czShort": "Rovina absolutní, nepodmíněné a nevyvratitelné skutečnosti (Brahman)",
+    "advaitaContext": "V Šankarově nauce o třech rovinách skutečnosti (sattā-traya) označuje pāramārthika nejvyšší, absolutní rovinu bytí, která přísluší jedině nedvojnému Brahman. Na rozdíl od roviny pouhého zdání (prātibhāsika), jako je sen či klam provazu a hada, a od roviny každodenní sdílené zkušenosti (vyāvahārika) nemůže být pāramārthika vyvrácena v žádném ze tří časů ani žádným dalším poznáním (trikālābādhita). Z tohoto konečného hlediska (Brahmasútrabhášja 2.1.14) neexistuje žádné skutečné vznikání, zánik, oddělenost ani pouto.",
+    "vyakarana": "Přídavné jméno, ve středním rodě často zpodstatněné (pāramārthikam), a-kmen (ve spojení s ženským sattā má podobu pāramārthikī sattā). Sekundární odvozenina (taddhita) z karmadhāraya složeniny paramārtha (parama + artha) příponou ṭhak (-ika) s počátečním prodloužením ādi-vṛddhi (pa → pā dle Pāṇini 7.2.117 taddhiteṣv acām ādeḥ).",
+    "etymology": "Odvozeno od složeniny paramārtha, tvořené superlativem parama (nejvyšší, konečný, od para vzdálený, nadřazený) a podstatným jménem artha (smysl, účel, skutečnost, od √ṛ / √arth), za přidání přípony -ika vyjadřující příslušnost či povahu. Doslova to, co náleží nejvyššímu smyslu a konečné pravdě; v advaita-védántě ustálené označení absolutní roviny skutečnosti.",
+    "amarakosha": "Odvozený filosofický přívlastek pāramārthika Amarakośa přímo neuvádí, obě složky jeho základu paramārtha však přesně vymezuje. Ve 3. kāṇḍě, Viśeṣyanighnavarga, řadí परम (parama — nejvyšší, svrchovaný) mezi synonyma výtečnosti po boku उत्तम (uttama — nejlepší), मुख्य (mukhya — hlavní) a प्रधान (pradhāna — přední). Podstatné jméno अर्थः (arthaḥ) pak definuje ve 3. kāṇḍě, Nānārthavarga, slavným veršem अर्थोऽभिधेयरैवस्तुप्रयोजननिवृत्तिषु (artho 'bhidheya-rai-vastu-prayojana-nivṛttiṣu — význam, bohatství, skutečná věc, účel a odvrácení).",
+    "refs": [
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Mándúkja-upanišad",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Co představuje advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "pramana",
+    "sanskrit": "प्रमाणम्",
+    "iast": "pramāṇam",
+    "headword": "Pramāṇa",
+    "aliases": [
+      "pramana",
+      "zdroj poznani",
+      "pramen poznani",
+      "prostredky poznani",
+      "epistemologie",
+      "meritko pravdy"
+    ],
+    "category": "poznani",
+    "czShort": "Spolehlivý prostředek, pramen a měřítko pravdivého poznání",
+    "advaitaContext": "Klasická advaita-védánta uznává pro oblast každodenní zkušenosti šest spolehlivých pramenů poznání (pramāṇa): smyslový vjem (pratyakṣa), úsudek (anumāna), srovnání (upamāna), slovní svědectví (śabda), logický předpoklad (arthāpatti) a nevnímání (anupalabdhi). Každý pramen má přesně vymezenou působnost; protože Brahman postrádá smyslové vlastnosti i příčinné znaky, jediným samostatným prostředkem jeho poznání je zjevené slovo Upanišad (śabda-pramāṇa, srov. Brahmasútra 1.1.3). Šankara v Adhjásabhášji přitom upozorňuje, že veškerá soustava poznávacích prostředků sama působí v rámci empirické nevědomosti a splní svůj účel v okamžiku probuzení.",
+    "vyakarana": "Podstatné jméno rodu středního (pramāṇam), a-kmen. Utvořeno z předpony pra-, kořene √mā (měřit, přesně poznávat; 2. třída adādi) a přípony lyuṭ (-ana) v nástrojovém významu (karaṇe dle Pāṇini 3.3.117 karaṇādhikaraṇayoś ca), přičemž vlivem hlásky r dochází k retroflexi n → ṇ (Pāṇini 8.4.2).",
+    "etymology": "Z předpony pra- (vpřed, plně, správně), kořene √mā (měřit, vyměřovat; příbuzného s českým měřit) a nástrojové přípony -ana (lyuṭ). Doslova nástroj, jímž se něco přesně měří či určuje, odkud se význam přenesl na důkaz, autoritu a spolehlivý pramen pravdivého poznání (pramā).",
+    "amarakosha": "Amarakośa zaznamenává प्रमाणम् (pramāṇam) ve 3. kāṇḍě, Nānārthavarga, jako mnohoznačný pojem zahrnující důvod a příčinu (हेतुः, hetuḥ), mez a řád (मर्यादा, maryādā), směrodatnou nauku či písmo (शास्त्रम्, śāstram) i přesnou míru či rozsah (इयत्ता, iyattā). Příbuzné výrazy pro měření a vážení मानम् (mānam) a परिमाणम् (parimāṇam) pak uvádí ve 2. kāṇḍě, Vaiśyavarga.",
+    "refs": [
+      {
+        "label": "Adhjásabhášja (úvod k Brahmasútrám)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Kéna-upanišad",
+        "href": "/upanisady/kena/"
+      }
+    ]
+  },
+  {
+    "id": "prasthanatrayi",
+    "sanskrit": "प्रस्थानत्रयी",
+    "iast": "prasthānatrayī",
+    "headword": "Prasthānatrayī",
+    "aliases": [
+      "prasthanatrayi",
+      "troji kanon",
+      "tri pilire vedanty",
+      "upanisady brahmasutry bhagavadgita",
+      "kanon vedanty",
+      "tri zakladni texty"
+    ],
+    "category": "poznani",
+    "czShort": "Trojí základní kánon védánty: Upanišady, Bhagavadgítá a Brahmasútry",
+    "advaitaContext": "Prasthānatrayī označuje tři kanonické pilíře, na nichž stojí veškerá klasická filosofie védánty: hlavní Upanišady jako pilíř zjeveného Písma (śruti-prasthāna), Bhagavadgítu jako pilíř posvátné tradice (smṛti-prasthāna) a Bádarájanovy Brahmasútry jako pilíř soustavného logicko-výkladového rozboru (nyāya-prasthāna). Ádi Šankaráčárja jako první známý učitel sepsal ucelené a dodnes směrodatné komentáře (bhāṣya) ke všem třem částem tohoto kánonu, čímž vyložil jejich jednotný nedvojný záměr. Každý pozdější zakladatel védántské školy navazoval na tento vzor a musel své učení doložit výkladem téže trojice textů.",
+    "vyakarana": "Podstatné jméno rodu ženského (prasthānatrayī), ī-kmen. Složenina ṣaṣṭhī-tatpuruṣa (trojice východisek) z prasthāna (stř., a-kmen; pra + √sthā + lyuṭ dle Pāṇini 3.3.115) a trayī (ž., ī-kmen; z číslovky tri + přípona tayap nahrazená ayac dle Pāṇini 5.2.42–43 a ženská přípona ṅīp).",
+    "etymology": "První člen prasthāna se skládá z předpony pra- (vpřed, na cestu), kořene √sthā (stát, vykročit; příbuzného s českým státi) a přípony -ana, takže znamená vykročení, základní směr či věroučné východisko. Druhý člen trayī (od tri — tři) znamená trojici. Celá složenina tak označuje trojici směrodatných kanonických východisek védántského poznání.",
+    "amarakosha": "Védántská složenina prasthānatrayī se jako celek v Amarakośe nevyskytuje, avšak obě její složky slovník výslovně zachycuje. Slovo त्रयी (trayī) definuje v 1. kāṇḍě, Śabdādivarga, přímo jako trojici Véd ve verši स्त्रियामृक्सामयजुषी इति वेदास्त्रयस्त्रयी (striyām ṛk-sāma-yajuṣī iti vedās trayas trayī — Rgvéda, Sámavéda a Jadžurvéda tvoří trojici zvanou trayī). Výraz प्रस्थानम् (prasthānam) pak uvádí ve 2. kāṇḍě, Kṣatriyavarga, mezi synonymy výpravy a vykročení: यात्रा व्रज्याभिनिर्याणं प्रस्थानं गमनं गमः (yātrā vrajyābhiniryāṇaṃ prasthānaṃ gamanaṃ gamaḥ — cesta, pochod, vyražení, vykročení, kráčení).",
+    "refs": [
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      }
+    ]
+  },
+  {
+    "id": "sabda",
+    "sanskrit": "शब्दः",
+    "iast": "śabdaḥ",
+    "headword": "Śabda",
+    "aliases": [
+      "sabda",
+      "sabda pramana",
+      "slovo",
+      "zvuk",
+      "slovni svedectvi",
+      "autorita pisma"
+    ],
+    "category": "poznani",
+    "czShort": "Zvuk, slovo; v epistemologii spolehlivé slovní svědectví a autorita Písma",
+    "advaitaContext": "V epistemologii advaita-védánty je śabda (přesněji śabda-pramāṇa, slovní svědectví) nezastupitelným pramenem poznání nadsmyslových skutečností, především nedvojného Brahman. Zatímco běžné lidské svědectví (laukika-śabda) závisí na důvěryhodnosti mluvčího (āpta), védské slovo (vaidika-śabda) je samo o sobě platné (svataḥ-pramāṇa) a nepodléhá omylům lidského autorství (apauruṣeya). Šankara na slavném podobenství o desátém člověku (daśamas tvam asi) ukazuje, že slovo dokáže vyvolat i bezprostřední poznání (aparokṣa-jñāna), jakmile vypovídá o bezprostředně přítomném vlastním Já.",
+    "vyakarana": "Podstatné jméno rodu mužského (śabdaḥ), a-kmen. Klasická gramatika a dhātupāṭha je spojují s denominativním či základovým kořenem √śabd (znít, oslovovat, ohlašovat; 10. třída curādi) s příponou ac/ghañ; tvoří též základní kmen indické jazykovědy (śabda-śāstra).",
+    "etymology": "Východiskem je zvukomalebný či slovesný základ √śabd (vydávat zvuk, zvučet, oslovit). Z původního významu slyšitelného zvuku a hlasu se slovo postupně rozšířilo na článkovanou lidskou řeč, gramatické slovo a v indických filosofických školách (púrva-mímámsá, njája, védánta) na pramen poznání skrze spolehlivou výpověď a posvátné Písmo.",
+    "amarakosha": "Amarakośa věnuje pojmu शब्दः (śabdaḥ) zvláštní oddíl 1. kāṇḍy, Śabdādivarga, kde uvádí bohatou řadu jeho synonym pro zvuk a znění: शब्दे निनादनिस्वानध्वनिध्वानरवस्वनाः (śabde nināda-nisvāna-dhvani-dhvāna-rava-svanāḥ — zvuk, hlahol, ohlas, tón, zvučení, hlas). V témže oddílu pak rozlišuje rovněž složky článkované řeči, jako jsou वाक् (vāk — řeč), पदम् (padam — slovo) a वाक्यम् (vākyam — věta).",
+    "refs": [
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Upadéšasáhasrí",
+        "href": "/upadesasahasri/"
+      },
+      {
+        "label": "Naiškarmjasiddhi",
+        "href": "/naiskarmyasiddhi/"
+      }
+    ]
+  },
+  {
+    "id": "smrti",
+    "sanskrit": "स्मृतिः",
+    "iast": "smṛtiḥ",
+    "headword": "Smṛti",
+    "aliases": [
+      "smrti",
+      "smriti",
+      "pamet",
+      "tradice",
+      "zapamatovana pisma",
+      "bhagavadgita"
+    ],
+    "category": "poznani",
+    "czShort": "Paměť; v kánonu tradiční posvátná písma opřená o prvotní zjevení šruti",
+    "advaitaContext": "Slovo smṛti nese v advaita-védántě dvojí spjatý význam: v teorii poznání označuje paměť vznikající z minulých dojmů (saṃskāra), v textovém kánonu pak posvátnou tradici sepsanou lidskými mudrci (pauruṣeya), kam patří Bhagavadgítá, Mahábhárata, Purány i dharmašástry. V oddílu Smrtipáda své Brahmasútrabhášji (2.1.1) Šankara přesně vymezuje pravidlo autority: smṛti je závazná potud, pokud stojí v souladu se šruti (Védami a Upanišadami). Kdykoli se určitý text smṛti dostane s jednoznačnou výpovědí Upanišad do rozporu, má nezávislá autorita šruti bezpodmínečnou přednost.",
+    "vyakarana": "Podstatné jméno rodu ženského (smṛtiḥ), i-kmen. Slovesné jméno dějové utvořené z kořene √smṛ (pamatovat, vzpomínat; 1. třída bhvādi) pomocí ženské přípony ktin (-ti) dle Pāṇini 3.3.94 (striyāṃ ktin) bez zesílení kmenové samohlásky ṛ.",
+    "etymology": "Vychází z kořene √smṛ (vzpomínat, chovat v paměti, dbát; příbuzného s latinským memor a řeckým merimna) a ženské přípony -ti (ktin). Původně znamená paměť a rozpomenutí; odtud se vyvinul kánonický význam posvátné tradice, kterou mudrci uchovali v paměti a předali dalším pokolením jako výklad a rozvedení věčné šruti.",
+    "amarakosha": "Amarakośa vymezuje स्मृतिः (smṛtiḥ) v 1. kāṇḍě, Śabdādivarga, přímo v kánonickém významu posvátné zákonodárné tradice slovy स्मृतिस्तु धर्मसंहिता (smṛtis tu dharmasaṃhitā — smṛti je sbírka mravního a společenského řádu dharmy), hned po definici šruti jako Védy. Ve 3. kāṇḍě, Nānārthavarga, pak slovník zaznamenává oba její základní významy: vzpomínání a paměť (स्मरणम्, smaraṇam) i tradiční nauku dharmy (धर्मशास्त्रम्, dharmaśāstram).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Co představuje advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "sravana",
+    "sanskrit": "श्रवणम्",
+    "iast": "śravaṇam",
+    "headword": "Śravaṇa",
+    "aliases": [
+      "sravana",
+      "sravanam",
+      "naslouchani",
+      "studium upanisad",
+      "vyklad pisma",
+      "sravana manana nididhyasana"
+    ],
+    "category": "poznani",
+    "czShort": "Pozorné naslouchání a soustavné studium upanišadového učení u učitele",
+    "advaitaContext": "Śravaṇa je prvním a základním článkem védántské trojcesty śravaṇa–manana–nididhyāsana, kterou učí Jádžňavalkja v Brhadáranjaka-upanišadě (2.4.5). Neznamená pouhé pasivní poslouchání slov, nýbrž soustavné zkoumání jednotného smyslu všech Upanišad (tātparya-niścaya) pod vedením učitele pomocí šesti tradičních výkladových znaků (ṣaḍ-liṅga), vrcholící porozuměním velkým výrokům. V klasické advaita-védántě tvoří śravaṇa hlavní přímou příčinu osvobozujícího poznání, které odstraňuje základní nevědomost o povaze Písma i Já.",
+    "vyakarana": "Podstatné jméno rodu středního (śravaṇam), a-kmen. Slovesné jméno dějové (bhāve dle Pāṇini 3.3.115) nebo nástrojové ve smyslu ucha (karaṇe dle Pāṇini 3.3.117) z kořene √śru (slyšet; 5. třída svādi) a přípony lyuṭ (-ana); kmenové u prochází guṇou na o (Pāṇini 7.3.84) a před samohláskou na av (Pāṇini 6.1.78 eco 'yavāyāvaḥ), přičemž n přechází vlivem r na retroflexní ṇ (Pāṇini 8.4.2).",
+    "etymology": "Z kořene √śru (slyšet, naslouchat; příbuzného s řeckým klyō a českým slyšet i slovo) a přípony -ana (lyuṭ). Původně znamená jak tělesný akt slyšení, tak samotný sluchový orgán (ucho); v duchovní tradici védánty označuje soustředěné, otevřené a metodické přijímání upanišadového učení z živých úst učitele.",
+    "amarakosha": "Amarakośa uvádí श्रवणम् (śravaṇam) ve 2. kāṇḍě, Manuṣyavarga, v řadě synonym pro ucho a sluchový orgán: कर्णशब्दग्रहौ श्रोत्रं श्रुतिः स्त्री श्रवणं श्रवः (karṇa-śabdagrahau śrotraṃ śrutiḥ strī śravaṇaṃ śravaḥ — ucho, přijímač zvuku, sluch, sluchový orgán). Ve 3. kāṇḍě, Nānārthavarga, pak slovník uvádí šíři jeho významů jako ucho (कर्णः, karṇaḥ), děj slyšení a naslouchání i měsíční souhvězdí Śravaṇa.",
+    "refs": [
+      {
+        "label": "Brhadáranjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Katha-upanišad",
+        "href": "/upanisady/katha/"
+      }
+    ]
+  },
+  {
+    "id": "sruti",
+    "sanskrit": "श्रुतिः",
+    "iast": "śrutiḥ",
+    "headword": "Śruti",
+    "aliases": [
+      "sruti",
+      "vedy",
+      "zjeveni",
+      "slysene pismo",
+      "upanisady",
+      "apauruseya"
+    ],
+    "category": "poznani",
+    "czShort": "„Slyšené“ — prvotní védské zjevení zahrnující čtyři Védy a Upanišady",
+    "advaitaContext": "Śruti označuje prvotní, neosobní (apauruṣeya) védské zjevení čtyř Véd — Rgvédy, Jadžurvédy, Sámavédy a Atharvavédy — včetně jejich závěrečné a nejvyšší části, Upanišad (vedānta). Šankara v rámci šruti funkčně rozlišuje oddíl obřadního jednání (karma-kāṇḍa), který ukládá příkazy a zákazy, od oddílu poznání (jñāna-kāṇḍa), který neodkazuje na nic, co by bylo třeba teprve vykonat, nýbrž odhaluje již jsoucí skutečnost Brahman (siddha-vastu). Jako nejvyšší a samoosvědčující pramen poznání pro nadsmyslovou pravdu má šruti konečnou autoritu, avšak ve smyslové oblasti nepopírá přímou zkušenost.",
+    "vyakarana": "Podstatné jméno rodu ženského (śrutiḥ), i-kmen. Slovesné jméno dějové utvořené z kořene √śru (slyšet; 5. třída svādi) pomocí ženské přípony ktin (-ti) dle Pāṇini 3.3.94 (striyāṃ ktin) bez zesílení kmenové samohlásky u.",
+    "etymology": "Ze sanskrtského kořene √śru (slyšet, naslouchat; příbuzného s českým slyšet a sláva) a ženské přípony -ti (ktin). Doslovně znamená slyšení čili to, co dávní mudrci (ṛṣi) bezprostředně zaslechli ve svém hlubokém zření a věrně předávali ústně v nepřerušené linii, na rozdíl od později sepsané lidské tradice (smṛti).",
+    "amarakosha": "Amarakośa vymezuje श्रुतिः (śrutiḥ) v 1. kāṇḍě, Śabdādivarga, přímo jako synonymum Védy a posvátného ústního podání slovy श्रुतिः स्त्री वेद आम्नायः (śrutiḥ strī veda āmnāyaḥ — śruti v ženském rodě znamená Védu a posvátné podání). Dále ji uvádí ve 2. kāṇḍě, Manuṣyavarga, mezi výrazy pro ucho a sluch (कर्णः, karṇaḥ; श्रोत्रम्, śrotram) a ve 3. kāṇḍě, Nānārthavarga, shrnuje její významy jako Véda, ucho a slyšená zpráva.",
+    "refs": [
+      {
+        "label": "Íšávásja-upanišad",
+        "href": "/upanisady/isavasya/"
+      },
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Mundaka-upanišad",
+        "href": "/upanisady/mundaka/"
+      }
+    ]
+  },
+  {
+    "id": "vyavaharika",
+    "sanskrit": "व्यावहारिकम्",
+    "iast": "vyāvahārikam",
+    "headword": "Vyāvahārika",
+    "aliases": [
+      "vyavaharika",
+      "vyavaharika satta",
+      "empiricka skutecnost",
+      "bezny svet",
+      "svet zkusenosti",
+      "sattatraya"
+    ],
+    "category": "poznani",
+    "czShort": "Rovina empirické, každodenní sdílené skutečnosti a lidského jednání",
+    "advaitaContext": "V trojčlenném rozlišení skutečnosti (sattā-traya) představuje vyāvahārika rovinu sdíleného bdělého světa, v němž platí přírodní zákonitosti, mravní řád (dharma), lidské vztahy, vědecké poznání i duchovní úsilí. Na rozdíl od prchavé roviny zdání (prātibhāsika), kterou vyvrátí již běžné probuzení ze snu nebo bližší pohled, si vyāvahārika uchovává plnou praktickou platnost po celou dobu až do úsvitu přímého poznání Brahman (brahma-sākṣātkāra). Šankara v Adhjásabhášji i v Brahmasútrabhášji (2.1.14) zdůrazňuje, že advaita-védánta každodenní svět nepopírá jako pouhou nicotu, nýbrž rozpoznává jeho podmíněnou, závislou skutečnost.",
+    "vyakarana": "Přídavné jméno, ve středním rodě často zpodstatněné (vyāvahārikam), a-kmen (ve spojení s ženským sattā tvoří vyāvahārikī sattā). Sekundární odvozenina (taddhita) od podstatného jména vyavahāra (vi + ava + √hṛ + ghañ dle Pāṇini 3.3.18) pomocí přípony ṭhak (-ika) s počátečním vṛddhi zesílením (vya → vyā dle Pāṇini 7.2.117).",
+    "etymology": "Z předpon vi- (rozmanitě, vzájemně) a ava- (dolů, mezi), kořene √hṛ (nést, konat, přinášet; 1. třída) a přípony -a (ghañ) vzniká vyavahāra (obcování, jednání, běžný život, praxe, právní styk). Připojením přívlastkové přípony -ika vzniká vyāvahārika — náležející k běžné každodenní praxi, sdílené lidské zkušenosti a jednání ve světě.",
+    "amarakosha": "Filosofické přídavné jméno vyāvahārika Amarakośa doslovně neuvádí, zachycuje však jeho základové podstatné jméno व्यवहारः (vyavahāraḥ) v několika významech: ve 2. kāṇḍě, Vaiśyavarga, v oblasti obchodu a vzájemného styku vedle वाणिज्यम् (vāṇijyam — obchod) a क्रयविक्रयः (krayavikrayaḥ — koupě a prodej), a ve 2. kāṇḍě, Kṣatriyavarga, i ve 3. kāṇḍě, Nānārthavarga, také v právním a praktickém smyslu sporu a jednání (विवादः, vivādaḥ — pře, projednávání).",
+    "refs": [
+      {
+        "label": "Adhjásabhášja (úvod k Brahmasútrám)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Brahmasútrabhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Co představuje advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  }
+]

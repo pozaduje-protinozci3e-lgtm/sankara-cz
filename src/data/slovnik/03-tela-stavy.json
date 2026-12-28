@@ -1,0 +1,614 @@
+[
+  {
+    "id": "ahankara",
+    "sanskrit": "अहङ्कारः",
+    "iast": "ahaṅkāraḥ",
+    "headword": "Ahaṅkāra",
+    "aliases": [
+      "ahankara",
+      "ahamkara",
+      "ego",
+      "jastvi",
+      "jáství",
+      "princip já"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Princip jáství, ego, činitel představy „já“",
+    "advaitaContext": "V Šankarově advaita-védántě je ahaṅkára jednou ze čtyř funkcí vnitřního orgánu (antaḥkaraṇa), konkrétně tou, která vytváří ztotožnění a pocit vlastního já (abhimána). Vzniká na základě vzájemného přenesení (adhjása) mezi čistým vědomím átmanu a nevědomým jemnohmotným intelektem, čímž zakládá představu jednajícího a prožívajícího subjektu. Šankara zdůrazňuje, že ahaṅkára je sám předmětem poznání, a proto nemůže být skutečným Já, které je jeho neměnným svědkem.",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen ahaṅkāra- (kmen na -a). Složenina typu upapada-tatpuruṣa z osobního zájmena aham (já) a dějového substantiva kāra- odvozeného z kořene √kṛ primární příponou -ghañ (Pāṇini 3.3.18) s zesílením vṛddhi; koncové -m přechází před hrdelnicí k v nosovku ṅ podle pravidel Pāṇini 8.3.23 a 8.4.58.",
+    "etymology": "Zájmeno aham (já) + slovesný kořen √kṛ (činit, tvořit; 8. třída tanādi) + primární přípona -ghañ (-a) dávají složeninu ahaṅkāra, doslova „utváření pojmu já“ či „činitel vědomí já“. Z původního významu přivlastňujícího sebevědomí se význam v obecné řeči rozšířil též na pýchu a domýšlivost, zatímco ve védántě označuje psychický uzel egoického ztotožnění.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa, Nāṭya-varga (1.7.22) uvádí अहङ्कारः (ahaṅkāraḥ) jako synonymum pýchy a vyvýšenosti mysli ve verši गर्वोऽभिमानोऽहङ्कारो मानश्चित्तसमुन्नतिः (garvo 'bhimāno 'haṅkāro mānaś cittasamunnatiḥ — pýcha, domýšlivost, jáství, hrdost, povýšenost mysli). Védánta tento lexikální základ prohlubuje v technický pojem ontologicko-psychologického sebeztotožnění.",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja – Adhjása-bhášja",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Vivékacúḍámaṇi",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "anandamaya-kosa",
+    "sanskrit": "आनन्दमयकोशः",
+    "iast": "ānandamayakośaḥ",
+    "headword": "Ānandamaya-kośa",
+    "aliases": [
+      "anandamaya-kosa",
+      "anandamaya kosa",
+      "obal blazenosti",
+      "obal blaženosti",
+      "pouzdro blazenosti",
+      "kosa blazenosti"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Obal z blaženosti, nejvnitřnější z pěti schránek bytosti",
+    "advaitaContext": "Ánandamaja-kóša je pátým, nejjemnějším z pěti obalů (pañca-kóša) vyložených v Taittiríja-upanišadě a odpovídá příčinnému tělu (káraṇa-šaríra) zakoušenému zejména v hlubokém spánku beze snů. V Šankarově komentáři k Brahmasútře (1.1.12–19) a k Taittiríja-upanišadě představuje tento obal podmíněný odraz blaženosti v nevědomosti, nikoli absolutní brahman samo, neboť v sobě připouští stupňování (prija, móda, pramóda). Skutečný átman je bezkvalitním podkladem (brahma puccham pratiṣṭhá), který stojí i za obalem blaženosti.",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen ānandamayakośa-. Určovací složenina karmadhāraya (ānandamaya + kośa); první člen je odvozen sekundární příponou -mayaṭ (Pāṇini 5.4.21, vyjadřující převahu prācurya či látkovou utvořenost vikāra, přičemž Šankara zdůrazňuje právě význam vikāra u podmíněného obalu).",
+    "etymology": "Předpona ā- (zcela, ze všech stran) + kořen √nand (radovat se, těšit se; 1. třída bhvādi) + přípona -ghañ (-a) tvoří ānanda (blaženost), k němuž přistupuje přípona -mayaṭ (utvořený z, oplývající) a slovo kośa (z kořene √kuś, obklopit: pochva, pouzdro, pokladnice). Složenina tak doslova znamená „pouzdro utvořené z blaženosti“.",
+    "amarakosha": "Technická védántská složenina ānandamayakośa se v Amarakośe jako celek nevyskytuje, slovník však zachycuje oba její základní členy. Pro आनन्दः (ānandaḥ) uvádí Prathama-kāṇḍa, Kāla-varga / Dhī-varga (1.4.24–25) řadu synonym: मुत्प्रीतिः प्रमदो हर्षः प्रमोदामोदसम्मदाः, स्यादानन्दथुरानन्दः शर्मशातसुखानि च (mut prītiḥ pramado harṣaḥ pramodāmodasammadāḥ, syād ānandathur ānandaḥ śarma śāta sukhāni ca — radost, zalíbení, veselí, blaženost, štěstí). Pro कोशः (kośaḥ) uvádí Tṛtīya-kāṇḍa, Nānārtha-varga (3.3.214) významy poupě, pochva meče a pokladnice: कोशोऽस्त्री कुड्मले खड्गपिधानेऽर्थौघदिव्ययोः (kośo 'strī kuḍmale khaḍgapidhāne 'rthaughadivyayoḥ).",
+    "refs": [
+      {
+        "label": "Taittiríja-upanišad",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Brahmasútra-bhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "annamaya-kosa",
+    "sanskrit": "अन्नमयकोशः",
+    "iast": "annamayakośaḥ",
+    "headword": "Annamaya-kośa",
+    "aliases": [
+      "annamaya-kosa",
+      "annamaya kosa",
+      "obal z potravy",
+      "potravinovy obal",
+      "hmotny obal",
+      "telesny obal"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Obal z potravy, nejzevnější hrubohmotná schránka bytosti",
+    "advaitaContext": "Annamaja-kóša je prvním a nejvnějším z pěti obalů (pañca-kóša) v Taittiríja-upanišadě a je totožný s hrubým tělem (sthúla-šaríra). Vzniká ze zhuštěné esence potravy přijímané rodiči, potravou je udržován a po smrti se opět rozpadá v potravu země. V metodě postupného odlišování (pañcakóša-vivéka) Šankara ukazuje, že tento pomíjivý obal, který má počátek a konec, nemůže být věčným a neproměnným átmanem.",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen annamayakośa-. Určovací složenina karmadhāraya (annamaya + kośa); základ anna- (střední rod) je tvořen z kořene √ad minulým trpným příčestím -kta s asimilací d a t na nn (Pāṇini 8.2.42 radābhyāṃ niṣṭhāto naḥ) a rozšířen sekundární příponou -mayaṭ (Pāṇini 4.3.143) ve významu látkové přeměny (vikāra).",
+    "etymology": "Kořen √ad (jíst, požívat; 2. třída adādi) + přípona -kta (-ta přecházející v -na) dává anna (požívané, potrava) + přípona -mayaṭ (utvořený z) + kośa (pochva, schránka). Výraz tedy přesně vystihuje fyzické tělo jako „obal utvořený z potravy“, který podobně jako pochva skrývá čepel zakrývá pravé Já.",
+    "amarakosha": "Samotný védántský termín annamayakośa Amarakośa neuvádí, obsahuje však oba klíčové kořenové výrazy. Pro अन्नम् (annam) podává Dvitīya-kāṇḍa, Vaiśya-varga (2.9.48) synonyma pokrmu: भिस्सा स्त्री भक्तमन्धोऽन्नमोदनोऽस्त्री स दीदिविः (bhissā strī bhaktam andho 'nnam odano 'strī sa dīdiviḥ — pokrm, vařená strava, potrava, vařená rýže). Pro कोशः (kośaḥ) viz Tṛtīya-kāṇḍa, Nānārtha-varga (3.3.214): कोशोऽस्त्री कुड्मले खड्गपिधानेऽर्थौघदिव्ययोः (kośo 'strī kuḍmale khaḍgapidhāne 'rthaughadivyayoḥ — poupě, pochva meče, schránka pokladu).",
+    "refs": [
+      {
+        "label": "Taittiríja-upanišad",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Vivékacúḍámaṇi",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "antahkarana",
+    "sanskrit": "अन्तःकरणम्",
+    "iast": "antaḥkaraṇam",
+    "headword": "Antaḥkaraṇa",
+    "aliases": [
+      "antahkarana",
+      "antakarana",
+      "vnitrni organ",
+      "vnitřní orgán",
+      "vnitrni nastroj",
+      "psychicky aparat"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Vnitřní orgán, psychický nástroj poznání a prožívání",
+    "advaitaContext": "Antaḥkaraṇa označuje v advaita-védántě jednotný vnitřní psychický orgán utvořený ze sattvické složky pěti jemných živlů, který leží v samém středu jemného těla. Podle svých proměn (vṛtti) plní čtyři hlavní funkce: zvažování a pochybování jako manas, rozlišující rozhodování jako buddhi, sebeztotožnění jako ahaṅkára a uchovávání paměti jako čitta. Protože je antaḥkaraṇa sám o sobě nevědomý (džaḍa), nabývá zdánlivé vědomosti jedině díky tomu, že se v něm zrcadlí čisté světlo átmanu (čidábhása).",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), kmen antaḥkaraṇa-. Složenina typu karmadhāraya či prādi-tatpuruṣa z příslovce antar (uvnitř) a nástrojového substantiva karaṇa- utvořeného z kořene √kṛ příponou -lyuṭ (-ana, Pāṇini 3.3.117 karaṇādhikaraṇayoś ca); koncové -r v antar přechází před hláskou k v visargu -ḥ (Pāṇini 8.3.15).",
+    "etymology": "Příslovce antar (uvnitř, v nitru) + kořen √kṛ (činit, konat; 8. třída tanādi) + přípona -lyuṭ (-ana ve významu nástroje) dávají antaḥkaraṇa, tedy doslova „vnitřní nástroj“ či „vnitřní prostředek konání“. Pojem jej staví do přímého kontrastu k vnějším smyslovým a činným orgánům (bāhyakaraṇa).",
+    "amarakosha": "Védántská složenina antaḥkaraṇa není v Amarakośe zapsána doslovně, slovník však uvádí řadu synonym pro vnitřní mysl i pro samotný člen karaṇa. V Prathama-kāṇḍa, přechod do Dhī-varga (1.4.3 / 1.5), stojí चित्तं तु चेतो हृदयं स्वान्तं हृन्मानसं मनः (cittaṃ tu ceto hṛdayaṃ svāntaṃ hṛn mānasaṃ manaḥ — mysl, duch, srdce, nitro, mentální orgán), a v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3.50) vysvětluje Amarakośa výraz करणम् (karaṇam) mj. ve významech nejúčinnější nástroj, smyslový orgán a tělo.",
+    "refs": [
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Upadéšasáhasrí",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "buddhi",
+    "sanskrit": "बुद्धिः",
+    "iast": "buddhiḥ",
+    "headword": "Buddhi",
+    "aliases": [
+      "buddhi",
+      "intelekt",
+      "rozum",
+      "rozlisovaci schopnost",
+      "usudek",
+      "soudnost"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Intelekt, rozlišovací a rozhodovací schopnost mysli",
+    "advaitaContext": "Buddhi je nejjemnější, rozhodující a určující funkcí vnitřního orgánu (niščajátmiká antaḥkaraṇa-vṛtti), která náleží k obalu poznání (vidžňánamaja-kóša). Díky své vysoké průzračnosti (sattva) zachycuje odraz vědomí átmanu nejzřetelněji ze všech složek jemného těla, takže v Kaṭha-upanišadě vystupuje jako vozataj řídící spřežení smyslů. Pro Šankaru je buddhi klíčovým nástrojem duchovního rozlišování (vivéka), avšak v okamžiku přímého poznání brahman se i ona rozpoznává jako pouhý objekt svědka.",
+    "vyakarana": "Podstatné jméno, ženský rod (strīliṅga), kmen buddhi- (kmen na -i). Odvozeno ze slovesného kořene √budh primární dějovou příponou -ktin (-ti, Pāṇini 3.3.94 striyāṃ ktin); spojení aspirované znělé souhlásky dh a neznělé t podléhá Bartholomaeovu pravidlu (Pāṇini 8.2.40 a 8.4.53) a dává skupinu ddh.",
+    "etymology": "Kořen √budh (probudit se, vnímat, rozpoznat, pochopit; 1. třída bhvādi / 4. třída divādi) + přípona -ktin (-ti) tvoří jméno buddhi, původně „probuzení“ či „uvědomění“. Postupně se ustálilo jako filozofický pojem pro bystrost, soudnost, intelekt a schopnost jasného rozhodnutí.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa, Dhī-varga (1.5.1) klade बुद्धिः (buddhiḥ) do samotného čela synonym intelektu a poznání: बुद्धिर्मनीषा धिषणा धीः प्रज्ञा शेमुषी मतिः, प्रेक्षोपलब्धिश्चित्संवित्प्रतिपज्ज्ञप्तिचेतनाः (buddhir manīṣā dhiṣaṇā dhīḥ prajñā śemuṣī matiḥ, prekṣopalabdhiś cit saṃvit pratipaj jñapti cetanāḥ — intelekt, moudrost, důvtip, vhled, porozumění, poznání, vědomí).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Kaṭha-upanišad",
+        "href": "/upanisady/katha/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "citta",
+    "sanskrit": "चित्तम्",
+    "iast": "cittam",
+    "headword": "Citta",
+    "aliases": [
+      "citta",
+      "cittam",
+      "mysl",
+      "pamet",
+      "paměť",
+      "uloziste dojmu"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Mysl jako úložiště paměti, vjemů a soustředění",
+    "advaitaContext": "V užším čtyřčlenném rozdělení vnitřního orgánu označuje čitta paměťovou a připomínající funkci mysli (anusandhána), v níž se ukládají minulé dojmy (saṃskára) a latentní sklony (vásaná). V širším smyslu se ve védántské literatuře, například v Džívanmukti-vivéce, užívá také jako souhrnné označení celé mentální činnosti, jejíž očištění (čitta-šuddhi) a zklidnění je nezbytnou průpravou pro poznání átmanu. Stejně jako ostatní složky psychiky je čitta proměnlivým jevem osvětlovaným neměnným vědomím.",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), kmen citta- (kmen na -a). Původně minulé trpné příčestí utvořené z kořene √cit primární příponou -kta (-ta, Pāṇini 3.2.102) a substantivované ve středním rodě (Pāṇini 3.3.114 napuṃsake bhāve ktaḥ).",
+    "etymology": "Slovesný kořen √cit (vnímat, uvědomovat si, myslet, obracet pozornost; 1. třída bhvādi / 10. třída curādi) + přípona -kta (-ta) dávají citta, doslova „uvědoměné, promyšlené“. Význam se přes „to, co je v mysli uchováno“ vyvinul v označení paměťového zásobníku i mysli jako celku.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa na přechodu do Dhī-varga (1.4.3 / 1.5) uvádí चित्तम् (cittam) na prvním místě výčtu synonym mysli: चित्तं तु चेतो हृदयं स्वान्तं हृन्मानसं मनः (cittaṃ tu ceto hṛdayaṃ svāntaṃ hṛn mānasaṃ manaḥ — mysl, duch, srdce, nitro, duševní orgán).",
+    "refs": [
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Džívanmukti-vivéka",
+        "href": "/jivanmukti-viveka/"
+      },
+      {
+        "label": "Dṛg-dṛśya-vivéka",
+        "href": "/drg-drsya-viveka/"
+      }
+    ]
+  },
+  {
+    "id": "jagrat",
+    "sanskrit": "जाग्रत्",
+    "iast": "jāgrat",
+    "headword": "Jāgrat",
+    "aliases": [
+      "jagrat",
+      "bdeni",
+      "bdění",
+      "bdelost",
+      "bdělý stav",
+      "stav bdeni"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Stav bdění, vědomí obrácené k vnějšímu hrubohmotnému světu",
+    "advaitaContext": "Džágrat je prvním ze tří stavů empirického vědomí (avasthá-traja) analyzovaných v Máṇḍúkja-upanišadě a Šankarově komentáři k ní. V tomto stavu je poznávání obráceno navenek (bahiḥ-pradžňa), jedná skrze smyslové orgány v hrubém těle a prožívá hrubohmotné předměty; individuální vědomí se zde nazývá viśva a na kosmické úrovni mu odpovídá viráṭ neboli vaiśvánara. Protože stav bdění pravidelně mizí ve spánku a snění, dokládá advaita jeho relativní, nikoli absolutní skutečnost.",
+    "vyakarana": "Činné příčestí přítomné (kṛdanta), užívané ve středním rodě (napuṃsakaliṅga, nominativ singuláru jāgrat) či jako technický první člen složenin (jāgrad-avasthā), kmen jāgrat-. Odvozeno ze slovesného kořene √jāgṛ (2. třída adādi) příponou -śatṛ (-at, Pāṇini 3.2.124), přičemž podle pravidla Pāṇini 7.1.78 (nābhyastāc chatuḥ) nepřibírá v silném kmeni nosovku.",
+    "etymology": "Kořen √jāgṛ (bdít, být vzhůru; 2. třída adādi, historicky reduplikovaná podoba kořene pro probuzení) + přípona přítomného příčestí -śatṛ (-at) tvoří jāgrat, doslova „bdící“. Z původního označení bdící osoby se ve védántské terminologii ustálilo jako název samotného stavu bdělého prožívání.",
+    "amarakosha": "Substantivovaný védántský tvar jāgrat pro stav bdění v Amarakośe nestojí doslovně, lexikon však zaznamenává odvozeniny ze stejného kořene √jāgṛ v Tṛtīya-kāṇḍa, Viśeṣyanighna-varga (3.1.32): जागरूको जागरिता घूर्णितः प्रचलायितः (jāgarūko jāgaritā ghūrṇitaḥ pracalāyitaḥ — bdělý, ostražitý, v přímém protikladu k ospalému a klimbajícímu).",
+    "refs": [
+      {
+        "label": "Máṇḍúkja-upanišad",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Bṛhadáraṇjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "jiva",
+    "sanskrit": "जीवः",
+    "iast": "jīvaḥ",
+    "headword": "Jīva",
+    "aliases": [
+      "jiva",
+      "dziva",
+      "džíva",
+      "individualni duse",
+      "individuální duše",
+      "ziva bytost"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Individuální vtělená bytost, vědomí omezené psychofyzickými doplňky",
+    "advaitaContext": "Džíva je individuální žijící bytost, která v koloběhu zrození (saṃsára) jedná, zakouší plody svých činů a prochází třemi stavy vědomí. V Šankarově advaitě však džíva není odlišnou ontologickou substancí vedle brahman, nýbrž samým brahman, jak se zdánlivě jeví prostřednictvím omezujících doplňků (upádhi) tří těl a vnitřního orgánu, podobně jako prostor uvnitř džbánu není oddělen od prostoru všudypřítomného. Pozná-li džíva svou pravou podstatu skrze velké výroky upanišad (mahávákja), mizí klamná individualita a zbývá jediné nedvojné brahman (džívo brahmaiva náparaḥ).",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen jīva- (kmen na -a). Odvozeno ze slovesného kořene √jīv primární činitelskou příponou -ac (Pāṇini 3.1.134 pacādyac) či -ka ve významu toho, kdo žije a udržuje životní dechy (jīvati prāṇān dhārayati iti jīvaḥ).",
+    "etymology": "Slovesný kořen √jīv (žít, dýchat, udržovat životní dechy; 1. třída bhvādi) + přípona -ac (-a) dávají jīva, původně „živý, žijící“. Z obecného označení živé bytosti se ve filozofii vyvinul termín pro individuální vtělené já (jīvātman).",
+    "amarakosha": "Amarakośa v Dvitīya-kāṇḍa, Kṣatriya-varga (2.8.119) uvádí जीवः (jīvaḥ) přímo v souvislosti s udržením životních dechů: पुंसि भूम्न्यसवः प्राणाश्चैवं जीवोऽसुधारणम् (puṃsi bhūmny asavaḥ prāṇāś caivaṃ jīvo 'sudhāraṇam — životní dechy a udržování života). Příbuznou oblast individuálního já a živých bytostí doplňuje Prathama-kāṇḍa (1.4–5): क्षेत्रज्ञ आत्मा पुरुषः (kṣetrajña ātmā puruṣaḥ — znalec pole, já, duch) a प्राणी तु चेतनो जन्मी जन्तुजन्युशरीरिणः (prāṇī tu cetano janmī jantu-janyu-śarīriṇaḥ — živá, vědomá, ztělesněná bytost).",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Čhándógja-upanišad",
+        "href": "/upanisady/chandogya/"
+      },
+      {
+        "label": "Pañčadaší",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "karana-sarira",
+    "sanskrit": "कारणशरीरम्",
+    "iast": "kāraṇaśarīram",
+    "headword": "Kāraṇa-śarīra",
+    "aliases": [
+      "karana-sarira",
+      "karana sarira",
+      "pricinne telo",
+      "příčinné tělo",
+      "kauzalni telo",
+      "telo nevedomosti"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Příčinné (kauzální) tělo tvořené nevědomostí, semenný zdroj jemného a hrubého těla",
+    "advaitaContext": "Káraṇa-šaríra je nejjemnější ze tří těl (šaríra-traja) a v advaita-védántě je totožné s individuální nevědomostí (avidjá či adžňána), která je bezpočáteční a nevypověditelná (anirvačaníja). Nazývá se příčinným tělem proto, že v semenné, nerozlišené podobě obsahuje příčinu vzniku jemného i hrubého těla a odpovídá stavu hlubokého spánku (sušupti) i obalu blaženosti (ánandamaja-kóša). Zatímco hrubé tělo umírá a jemné tělo putuje koloběhem zrození, příčinné tělo mizí jedině pravým poznáním brahman.",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), kmen kāraṇaśarīra-. Určovací složenina typu karmadhāraya (kāraṇaṃ ca tat śarīraṃ ca — tělo, které je samo příčinou); první člen kāraṇa- je tvořen z kauzativního základu √kṛ příponou -lyuṭ (-ana), druhý člen śarīra- z kořene √śṝ příponou -īran (Uṇādi-sūtra 4.30).",
+    "etymology": "Kauzativní kmen kāri- od kořene √kṛ (činit; způsobit, že něco vznikne) + -lyuṭ (-ana) dává kāraṇa (příčina, původce) + śarīra (z kořene √śṝ, rozpadat se, chřadnout: to, co podléhá zániku, tělo). Doslova „příčinné tělo“, tedy semenný podklad tělesnosti, který se rozpouští při vzniku poznání.",
+    "amarakosha": "Védántská složenina kāraṇaśarīra se v Amarakośe jako celek neobjevuje, avšak oba její členy mají v lexikonu významné místo. Pro कारणम् (kāraṇam) uvádí Prathama-kāṇḍa, Kāla-varga (1.4.28) verš हेतुर्ना कारणं बीजं निदानं त्वादिकारणम् (hetur nā kāraṇaṃ bījaṃ nidānaṃ tv ādikāraṇam — důvod, příčina, semeno, prapříčina). Pro शरीरम् (śarīram) uvádí Dvitīya-kāṇḍa, Manuṣya-varga (2.6.70–71): गात्रं वपुः संहननं शरीरं वर्ष्म विग्रहः, कायो देहः क्लीबपुंसोः स्त्रियां मूर्तिस्तनुस्तनूः (gātraṃ vapuḥ saṃhananaṃ śarīraṃ varṣma vigrahaḥ, kāyo dehaḥ... mūrtis tanuḥ — tělo, postava, tělesná schránka).",
+    "refs": [
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Átmabodha",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "manas",
+    "sanskrit": "मनः",
+    "iast": "manaḥ",
+    "headword": "Manas",
+    "aliases": [
+      "manas",
+      "manah",
+      "mysl",
+      "citova mysl",
+      "zvazujici mysl",
+      "uvazovani"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Mysl, zvažující, pochybující a citová složka vnitřního orgánu",
+    "advaitaContext": "Manas je funkcí vnitřního orgánu (antaḥkaraṇa), která přijímá vjemy ze smyslů a vyznačuje se kolísáním mezi zvažováním a pochybností (saṅkalpa-vikalpátmaka). Spolu s pěti poznávacími smysly vytváří mentální obal (manómaja-kóša) a stojí v pozadí citových hnutí, přání i připoutanosti; právě z toho důvodu upanišady praví, že mysl je příčinou jak spoutanosti, tak vysvobození. V Šankarově advaitě je manas pouhým nástrojem poznání, a proto je v konečném důsledku nutné rozlišit jej od čistého vědomí svědka.",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), konsonantický kmen manas- (kmen na -as; nominativ a akuzativ singuláru manaḥ). Odvozeno ze slovesného kořene √man primární příponou -asun (Uṇādi-sūtra 4.188).",
+    "etymology": "Kořen √man (myslet, uvažovat, mínit; 4. třída divādi / 8. třída tanādi) + přípona -asun (-as) dávají manas, doslova „to, čím se myslí“ čili orgán myšlení a úvahy. Výraz má přímé indoevropské příbuzné v řeckém menos a latinském mens.",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa na přechodu k Dhī-varga (1.4.3 / 1.5) uvádí मनः (manaḥ) v základní řadě synonym mysli a nitra: चित्तं तु चेतो हृदयं स्वान्तं हृन्मानसं मनः (cittaṃ tu ceto hṛdayaṃ svāntaṃ hṛn mānasaṃ manaḥ — mysl, duch, srdce, vnitřní vědomí, mentální orgán).",
+    "refs": [
+      {
+        "label": "Kéna-upanišad",
+        "href": "/upanisady/kena/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "manomaya-kosa",
+    "sanskrit": "मनोमयकोशः",
+    "iast": "manomayakośaḥ",
+    "headword": "Manomaya-kośa",
+    "aliases": [
+      "manomaya-kosa",
+      "manomaya kosa",
+      "mentalni obal",
+      "mentální obal",
+      "obal mysli",
+      "pouzdro mysli"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Obal z mysli, mentální schránka pocitů, pochybností a smyslového vnímání",
+    "advaitaContext": "Manómaja-kóša je třetím z pěti obalů (pañca-kóša) v Taittiríja-upanišadě; tvoří jej mysl (manas) společně s pěti poznávacími orgány (džňánéndrija) a představuje střední vrstvu jemného těla. Tento obal je nositelem představ „já“ a „moje“, emocí, tužeb, pochybností a představivosti, přičemž proniká a ovládá vitální i potravinový obal. Šankara ukazuje, že pro svou neustálou nestálost a podrobenost radosti i žalu nemůže být mentální obal neměnným átmanem.",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen manomayakośa-. Určovací složenina karmadhāraya (manomaya + kośa); v prvním členu přistupuje sekundární přípona -mayaṭ (Pāṇini 4.3.143 / 5.4.21) ke kmeni manas-, přičemž koncové -as přechází před znělou hláskou m v -o (Pāṇini 6.1.114 haśi ca).",
+    "etymology": "Kmen manas (z kořene √man, myslet) + taddhita přípona -mayaṭ (utvořený z, sestávající z) dávají manomaya (tvořený myslí) + kośa (z √kuś: pochva, pouzdro, obal). Doslova „obal utvořený z mysli“, tj. vrstva mentálních hnutí halící čisté vědomí.",
+    "amarakosha": "Védántská složenina manomayakośa není v Amarakośe uvedena jako jeden výraz, lexikon však zaznamenává oba její nosné členy. Pro मनः (manaḥ) uvádí Prathama-kāṇḍa na prahu Dhī-varga (1.4.3 / 1.5): चित्तं तु चेतो हृदयं स्वान्तं हृन्मानसं मनः (cittaṃ tu ceto hṛdayaṃ svāntaṃ hṛn mānasaṃ manaḥ — mysl, duch, srdce, nitro). Pro कोशः (kośaḥ) viz Tṛtīya-kāṇḍa, Nānārtha-varga (3.3.214): कोशोऽस्त्री कुड्मले खड्गपिधानेऽर्थौघदिव्ययोः (kośo 'strī kuḍmale khaḍgapidhāne 'rthaughadivyayoḥ — poupě, pochva, pokladnice).",
+    "refs": [
+      {
+        "label": "Taittiríja-upanišad",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Vivékacúḍámaṇi",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "pancikarana",
+    "sanskrit": "पञ्चीकरणम्",
+    "iast": "pañcīkaraṇam",
+    "headword": "Pañcīkaraṇa",
+    "aliases": [
+      "pancikarana",
+      "panchikarana",
+      "zpetinasobeni",
+      "zpětinásobení",
+      "smiseni zivlu",
+      "petinasobne smiseni"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Pětinásobné smíšení jemných živlů vedoucí ke vzniku hrubohmotného světa",
+    "advaitaContext": "Pañčíkaraṇa je kosmologická nauka advaita-védánty vysvětlující, jak z pěti jemných, ještě nesmíšených živlů (apáñčíkṛta-mahábhúta: prostor, vzduch, oheň, voda, země) vznikají hrubé živly a celý viditelný vesmír včetně hrubého těla. Každý jemný živel se rozdělí na dvě poloviny; jedna polovina zůstane zachována a druhá se rozdělí na čtyři osminy, které se připojí ke zbývajícím čtyřem živlům, takže každý hrubý živel obsahuje polovinu své vlastní podstaty a po jedné osmině ze čtyř ostatních. Nauka rozvíjí starší trojnásobné smíšení (trivṛtkaraṇa) z Čhándógja-upanišady a v praxi slouží k rozpuštění ztotožnění se světem zpětným nahlédnutím jeho složené a odvozené povahy.",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), kmen pañcīkaraṇa-. Utvořeno ze spojení číslovky pañcan (pět) se sekundární cvi-příponou prodlužující kmen na -ī (Pāṇini 5.4.50 abhūtatadbhāve kṛbhvastiyoge sampadyakartari cviḥ — „učinit pětičlenným to, co dosud pětičlenné nebylo“) a dějového substantiva karaṇa- (√kṛ + -lyuṭ).",
+    "etymology": "Číslovka pañcan (pět) + přípona cvi (-ī, vyjadřující přeměnu v něco nového) + kořen √kṛ (činit; 8. třída tanādi) + přípona -lyuṭ (-ana) dávají pañcīkaraṇa, doslova „učinění pětinásobným“ či „zpětičlenění“. Termín vystihuje proces vzájemného smíšení všech pěti prvků do složených hrubých živlů.",
+    "amarakosha": "Specifický védántský termín pañcīkaraṇa se v Amarakośe nevyskytuje, neboť pochází z poklasické systematizace advaitové kosmologie. Lexikon však zaznamenává klíčový pojem živlů भूतम् (bhūtam) v Tṛtīya-kāṇḍa, Nānārtha-varga (3.3.78): युक्ते क्ष्मादावृते भूतं प्राण्यतीते समे त्रिषु (yukte kṣmādāv ṛte bhūtaṃ prāṇyatīte same triṣu — prvek počínaje zemí, tedy pět velkých živlů, dále pravda, živá bytost a minulost).",
+    "refs": [
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Čhándógja-upanišad",
+        "href": "/upanisady/chandogya/"
+      }
+    ]
+  },
+  {
+    "id": "prana",
+    "sanskrit": "प्राणः",
+    "iast": "prāṇaḥ",
+    "headword": "Prāṇa",
+    "aliases": [
+      "prana",
+      "zivotni sila",
+      "životní síla",
+      "zivotni dech",
+      "životní dech",
+      "vitální energie"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Životní síla, životní dech udržující tělo a smysly v činnosti",
+    "advaitaContext": "Práṇa je jemnohmotná vitální energie vznikající z radžasové složky pěti jemných živlů, která se podle svých tělesných funkcí dělí na pět hlavních proudů (práṇa, apána, vjána, udána, samána) a spolu s pěti činnými orgány tvoří vitální obal (práṇamaja-kóša). V upanišadách (např. Prašna, Kéna či Bṛhadáraṇjaka) bývá práṇa velebena jako nejvyšší životní princip mezi smysly a v některých pasážích dokonce označuje samotné kosmické vědomí (Hiraṇjagarbha či brahman). Šankara však v komentáři k Brahmasútře a upanišadám jasně rozlišuje: individuální práṇa je stvořený, nevědomý nástroj jemného těla, který sám funguje jedině z moci vědomého átmanu.",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen prāṇa- (kmen na -a; často užíváno i v plurálu prāṇāḥ ve významu životní dechy / život). Odvozeno z předpony pra- a slovesného kořene √an příponou -ac / -ghañ (Pāṇini 3.3.18), přičemž a + a splývají v dlouhé ā (Pāṇini 6.1.101) a zubnice n se po r mění v cerebrální ṇ (Pāṇini 8.4.19 aniteḥ).",
+    "etymology": "Předpona pra- (vpřed, ven, intenzivně) + slovesný kořen √an (dýchat, žít, pohybovat se; 2. třída adādi) + přípona -ghañ / -ac (-a) dávají prāṇa, doslova „vydechování, proudění dechu vpřed“. Z tělesného dechu se význam rozšířil na životní sílu, vitální princip a v širším smyslu na samotný život.",
+    "amarakosha": "Amarakośa uvádí प्राणः (prāṇaḥ) hned na dvou významných místech: v Prathama-kāṇḍa, Svarga-varga (1.1.64) podává klasický výčet pěti životních větrů प्राणोऽपानः समानश्चोदानव्यानौ च वायवः (prāṇo 'pānaḥ samānaś codānavyānau ca vāyavaḥ — práṇa, apána, samána, udána a vjána jsou životní dechy), a v Dvitīya-kāṇḍa, Kṣatriya-varga (2.8.119) uvádí plurál प्राणाः (prāṇāḥ) jako synonymum života: पुंसि भूम्न्यसवः प्राणाः (puṃsi bhūmny asavaḥ prāṇāḥ — životní dechy, život).",
+    "refs": [
+      {
+        "label": "Prašna-upanišad",
+        "href": "/upanisady/prasna/"
+      },
+      {
+        "label": "Taittiríja-upanišad",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "sthula-sarira",
+    "sanskrit": "स्थूलशरीरम्",
+    "iast": "sthūlaśarīram",
+    "headword": "Sthūla-śarīra",
+    "aliases": [
+      "sthula-sarira",
+      "sthula sarira",
+      "hrube telo",
+      "hrubé tělo",
+      "fyzicke telo",
+      "hmotne telo"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Hrubé (fyzické) tělo tvořené smíšenými živly, nástroj zakoušení bdělého stavu",
+    "advaitaContext": "Sthúla-šaríra je vnější hmotné tělo vzniklé z pěti pětinásobně smíšených živlů (pañčíkṛta-mahábhúta) v důsledku minulých dobrých a zlých činů (karma) a určené jako místo zakoušení slasti a strasti (bhógájatana). Odpovídá obalu z potravy (annamaja-kóša) i stavu bdění (džágrat) a podléhá šesti proměnám hmotného bytí: existenci, zrození, růstu, přeměně, chřadnutí a zániku. V advaita-védántě tvoří rozeznání pomíjivosti hrubého těla první krok k odložení falešného sebeztotožnění (déhátma-buddhi).",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), kmen sthūlaśarīra-. Určovací složenina karmadhāraya (sthūlaṃ ca tat śarīraṃ ca — tělo, které je hrubé / hmotné); první člen sthūla- je přídavné jméno (z √sthūl / √sthā), druhý člen śarīra- je neutrum odvozené z kořene √śṝ příponou -īran.",
+    "etymology": "Přídavné jméno sthūla (hrubý, hutný, rozměrný, smyslově hmatatelný; příbuzné s √sthā, stát pevně) + podstatné jméno śarīra (z √śṝ, rozpadat se, chřadnout: to, co podléhá rozpadu). Složenina doslova označuje „hrubohmotnou, rozpadu podléhající schránku“.",
+    "amarakosha": "Védántská složenina sthūlaśarīra v Amarakośe jako samostatné heslo nefiguruje, avšak oba její členy jsou doloženy přesně. Pro स्थूल (sthūla) uvádí Tṛtīya-kāṇḍa, Viśeṣyanighna-varga (3.1.60) význam hrubý, mohutný, silný: वड्रोरुविपुलं पीनपीव्नी तु स्थूलपीवरे (vaḍroruvipulaṃ pīnapīvnī tu sthūlapīvare). Pro शरीरम् (śarīram) podává Dvitīya-kāṇḍa, Manuṣya-varga (2.6.70–71) úplnou řadu synonym těla: अङ्गं प्रतीकोऽवयवोऽपघनोऽथ कलेवरम्, गात्रं वपुः संहननं शरीरं वर्ष्म विग्रहः, कायो देहः (kalevaram, gātram, vapuḥ, śarīram, vigrahaḥ, kāyaḥ, dehaḥ — tělo, tělesná schránka).",
+    "refs": [
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Átmabodha",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Vivékacúḍámaṇi",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "suksma-sarira",
+    "sanskrit": "सूक्ष्मशरीरम्",
+    "iast": "sūkṣmaśarīram",
+    "headword": "Sūkṣma-śarīra",
+    "aliases": [
+      "suksma-sarira",
+      "sukshma sarira",
+      "jemne telo",
+      "jemné tělo",
+      "linga sarira",
+      "subtilni telo"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Jemné (subtilní) tělo ze sedmnácti složek, nositel putování zrozeními",
+    "advaitaContext": "Súkšma-šaríra (též liṅga-šaríra) je jemnohmotné tělo utvořené z pěti ještě nesmíšených jemných živlů a sestávající v klasickém výčtu advaita-védánty ze sedmnácti složek: pěti poznávacích smyslů, pěti činných orgánů, pěti životních dechů (práṇa), mysli (manas) a intelektu (buddhi). Zahrnuje tři prostřední obaly (vitální, mentální a obal poznání), je nástrojem snového stavu (svapna) a po smrti hrubého těla přenáší karmické otisky a sklony do nového vtělení. Protože je samo složené, proměnlivé a poznávané, nemůže být nedělitelným átmanem.",
+    "vyakarana": "Podstatné jméno, střední rod (napuṃsakaliṅga), kmen sūkṣmaśarīra-. Určovací složenina karmadhāraya (sūkṣmaṃ ca tat śarīraṃ ca — tělo, které je jemné / subtilní); první člen sūkṣma- je přídavné jméno (jemný, nepostřehnutelný hrubými smysly), druhý člen śarīra- je neutrum z kořene √śṝ s příponou -īran.",
+    "etymology": "Přídavné jméno sūkṣma (jemný, nepatrný, subtilní, tradičně vykládané i v souvislosti s pronikavostí a neviditelností) + śarīra (z √śṝ, podléhat rozpadu: tělo, schránka). Výraz označuje „jemnou schránku“, která sice přežívá rozpad hrubého těla, ale sama zaniká při konečném vysvobození (vidéhamukti).",
+    "amarakosha": "Technická složenina sūkṣmaśarīra v Amarakośe doslovně nestojí, oba její prvky však slovník zachycuje. Pro सूक्ष्म (sūkṣma) uvádí Tṛtīya-kāṇḍa, Viśeṣyanighna-varga (3.1.61) řadu synonym jemnosti a nepatrnosti: स्तोकाल्पक्षुल्लकाः सूक्ष्मं श्लक्ष्णं दभ्रं कृशं तनु (stokālpakṣullakāḥ sūkṣmaṃ ślakṣṇaṃ dabhraṃ kṛśaṃ tanu — drobný, jemný, hladký, útlý, tenký). Pro शरीरम् (śarīram) viz Dvitīya-kāṇḍa, Manuṣya-varga (2.6.70–71): गात्रं वपुः संहननं शरीरं वर्ष्म विग्रहः (gātraṃ vapuḥ saṃhananaṃ śarīraṃ varṣma vigrahaḥ — tělo, postava).",
+    "refs": [
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Átmabodha",
+        "href": "/atmabodha/"
+      }
+    ]
+  },
+  {
+    "id": "susupti",
+    "sanskrit": "सुषुप्तिः",
+    "iast": "suṣuptiḥ",
+    "headword": "Suṣupti",
+    "aliases": [
+      "susupti",
+      "sushupti",
+      "hluboky spanek",
+      "hluboký spánek",
+      "spanek beze snu",
+      "bezesny spanek"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Hluboký spánek beze snů, stav rozpuštění mysli v příčinné nevědomosti",
+    "advaitaContext": "Sušupti je třetím ze tří stavů empirického vědomí (avasthá-traja), v němž ustávají vnější smysly i snové představy a celá mysl se dočasně rozpouští ve své příčinné podobě (káraṇa-šaríra). V Máṇḍúkja-upanišadě se vědomí v tomto stavu nazývá prádžňa: spící po ničem netouží, nevidí žádný sen a prožívá jednotnou masu blaženosti, avšak zahalenou závojem nevědomosti. Šankara dokazuje, že právě vzpomínka po probuzení („spal jsem klidně a o ničem jsem nevěděl“) dosvědčuje nepřetržitou přítomnost čistého vědomí svědka i tehdy, když mysl zcela utichla.",
+    "vyakarana": "Podstatné jméno, ženský rod (strīliṅga), kmen suṣupti- (kmen na -i). Odvozeno ze spojení předpony su- a slovesného kořene √svap (spát) primární dějovou příponou -ktin (-ti, Pāṇini 3.3.94); dochází ke samprasāraṇě (přeměně va v u, Pāṇini 6.1.15 vacisvapiyajādīnāṃ kiti) a k cerebrální asimilaci počátečního s na ṣ po hlásce u (Pāṇini 8.3.59).",
+    "etymology": "Předpona su- (dobře, hluboce, plně) + kořen √svap (spát; 2. třída adādi, v oslabeném stupni sup-) + přípona -ktin (-ti) dávají suṣupti, doslova „dobré, hluboké usnutí“. Ve védántě se výraz stal přesným odborným názvem pro bezesný hluboký spánek odlišený od snového spánku (svapna).",
+    "amarakosha": "Védántský odborný tvar suṣupti není v Amarakośe zaznamenán doslovně, lexikon však v Prathama-kāṇḍa, Nāṭya-varga (1.7.36) uvádí základní výrazy ze stejného kořene √svap i synonyma spánku: स्यान्निद्रा शयनं स्वापः स्वप्नः संवेश इत्यपि (syān nidrā śayanaṃ svāpaḥ svapnaḥ saṃveśa ity api — spánek, ulehnutí, dřímota, usnutí, odpočinek).",
+    "refs": [
+      {
+        "label": "Máṇḍúkja-upanišad",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Bṛhadáraṇjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "svapna",
+    "sanskrit": "स्वप्नः",
+    "iast": "svapnaḥ",
+    "headword": "Svapna",
+    "aliases": [
+      "svapna",
+      "sen",
+      "sneni",
+      "snění",
+      "snovy stav",
+      "snový stav"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Stav snění, vnitřně vytvářený svět jemných dojmů mysli",
+    "advaitaContext": "Svapna je druhým ze tří stavů vědomí (avasthá-traja), v němž jsou vnější smysly staženy a vědomí se obrací dovnitř (antaḥ-pradžňa), aby v jemném těle zakoušelo jemné obrazy vzniklé z otisků bdělého života (vásaná). Individuální vědomí se zde podle Máṇḍúkja-upanišady nazývá taidžasa (zářivý) a jeho kosmickým protějškem je Hiraṇjagarbha. Pro Šankaru a Gauḍapádu má rozbor snu zásadní filozofický význam: ukazuje, jak mysl sama ze sebe promítá zdánlivý rozdíl mezi vnímajícím a vnímaným, který se po probuzení ukáže jako pouhé zdání (mithjá).",
+    "vyakarana": "Podstatné jméno, mužský rod (puṃliṅga), kmen svapna- (kmen na -a). Odvozeno ze slovesného kořene √svap primární příponou -nan (Pāṇini 3.3.91 svapo nan) bez oslabení kořene.",
+    "etymology": "Slovesný kořen √svap (spát; 2. třída adādi; indoevropsky příbuzný s českým spát a řeckým hypnos) + přípona -nan (-na) tvoří svapna. Původně znamená obecně spánek či usnutí, ale v upanišadách a advaita-védántě se význam přesně vymezuje jako stav snění odlišený od bezesného spánku (suṣupti).",
+    "amarakosha": "Amarakośa v Prathama-kāṇḍa, Nāṭya-varga (1.7.36) zaznamenává स्वप्नः (svapnaḥ) přímo v řadě synonym spánku a snění: स्यान्निद्रा शयनं स्वापः स्वप्नः संवेश इत्यपि (syān nidrā śayanaṃ svāpaḥ svapnaḥ saṃveśa ity api — spánek, spaní, usnutí, sen, odpočinek).",
+    "refs": [
+      {
+        "label": "Máṇḍúkja-upanišad",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Bṛhadáraṇjaka-upanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Tattvabodha",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "turiya",
+    "sanskrit": "तुरीयम्",
+    "iast": "turīyam",
+    "headword": "Turīya",
+    "aliases": [
+      "turiya",
+      "ctvrty",
+      "čtvrtý",
+      "ctvrty stav",
+      "ciste vedomi",
+      "čisté vědomí"
+    ],
+    "category": "tela-stavy",
+    "czShort": "„Čtvrté“, čisté nedvojné vědomí prostupující a přesahující tři stavy",
+    "advaitaContext": "Turíja (v Máṇḍúkja-upanišadě též čaturtha) není čtvrtým časovým stavem přicházejícím po bdění, snu a hlubokém spánku, nýbrž jejich věčným, neproměnným podkladem a tichým svědkem. Sedmá mantra Máṇḍúkja-upanišady jej vymezuje převážně záporně — není vědomím obráceným dovnitř ani ven, je neviditelné, neuchopitelné, nevýslovné, klidné, blahé a nedvojné (šántaṃ šivam advaitam). Šankara zdůrazňuje, že turíja není jakýmsi výjimečným zážitkem, kterého je třeba dosáhnout zvenčí, nýbrž samotnou pravou přirozeností átmanu přítomnou vždy a ve všech třech stavech.",
+    "vyakarana": "Přídavné jméno substantivované ve středním rodě (napuṃsakaliṅga, v kontextu slova brahman či ātman též mužský rod turīyaḥ), kmen turīya-. Řadová číslovka utvořená z oslabeného kmene číslovky catur (čtyři, se ztrátou počáteční slabiky ca-) příponou -īya (Pāṇini 5.2.51 a 5.2.53 caturthe turīya- / turya-).",
+    "etymology": "Zkrácený základ tur- od číslovky catur (čtyři) + řadová přípona -īya dávají turīya, doslova „čtvrtý, čtvrtý díl“. V upanišadovém myšlení se tato řadová číslovka proměnila ve svrchovaný metafyzický pojem pro to, co přesahuje celou trojici proměnlivých stavů vědomí.",
+    "amarakosha": "Amarakośa neuvádí turīya v technickém védántském významu absolutního vědomí, zaznamenává však jeho původní lexikální význam „čtvrtý díl, čtvrtina“ v Dvitīya-kāṇḍa, Vaiśya-varga (2.9.89) ve verši पादस्तुरीयो भागः स्यादंशभागौ तु वण्टके (pādas turīyo bhāgaḥ syād aṃśabhāgau tu vaṇṭake — čtvrtina, čtvrtý díl celku). Advaita-védánta na tento význam „čtvrtého“ navazuje jako na ukazatel přesahující tři čtvrtiny projevujícího se vědomí v Máṇḍúkja-upanišadě.",
+    "refs": [
+      {
+        "label": "Máṇḍúkja-upanišad",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Advaita védánta",
+        "href": "/advaita-vedanta/"
+      },
+      {
+        "label": "Dṛg-dṛśya-vivéka",
+        "href": "/drg-drsya-viveka/"
+      }
+    ]
+  }
+]

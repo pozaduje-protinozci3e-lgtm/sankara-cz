@@ -1,0 +1,1283 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro';
+import batch01 from '../data/slovnik/01-skutecnost.json';
+import batch02 from '../data/slovnik/02-klam.json';
+import batch03 from '../data/slovnik/03-tela-stavy.json';
+import batch04 from '../data/slovnik/04-poznani.json';
+import batch05 from '../data/slovnik/05-sadhana.json';
+import batch06 from '../data/slovnik/06-karma-moksa.json';
+
+interface TermRef {
+  label: string;
+  href: string;
+}
+
+interface GlossaryTerm {
+  id: string;
+  sanskrit: string;
+  iast: string;
+  headword: string;
+  aliases: string[];
+  category: string;
+  czShort: string;
+  advaitaContext: string;
+  vyakarana: string;
+  etymology: string;
+  amarakosha: string;
+  refs: TermRef[];
+}
+
+const CATEGORIES: Record<string, { label: string; short: string }> = {
+  skutecnost: { label: 'Nejvyšší Skutečnost (Brahman & Ātman)', short: 'Skutečnost' },
+  klam: { label: 'Nevědomost, projekce a zdání (Māyā & Adhyāsa)', short: 'Māyā & Adhyāsa' },
+  'tela-stavy': { label: 'Těla, obaly, mysl a stavy vědomí', short: 'Těla & stavy' },
+  poznani: { label: 'Poznání, písma a metodika védánty', short: 'Poznání & písma' },
+  sadhana: { label: 'Cesta, příprava mysli a jóga (Sādhana)', short: 'Sādhana & jóga' },
+  'karma-moksa': { label: 'Karma, guny a osvobození (Mokṣa)', short: 'Karma & Mokṣa' },
+};
+
+function stripDiacritics(str: string): string {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const allTerms: GlossaryTerm[] = [
+  ...(batch01 as GlossaryTerm[]),
+  ...(batch02 as GlossaryTerm[]),
+  ...(batch03 as GlossaryTerm[]),
+  ...(batch04 as GlossaryTerm[]),
+  ...(batch05 as GlossaryTerm[]),
+  ...(batch06 as GlossaryTerm[]),
+].sort((a, b) => stripDiacritics(a.headword).localeCompare(stripDiacritics(b.headword), 'en'));
+
+const groupedMap = new Map<string, GlossaryTerm[]>();
+for (const term of allTerms) {
+  const letter = stripDiacritics(term.headword).charAt(0).toUpperCase();
+  if (!groupedMap.has(letter)) groupedMap.set(letter, []);
+  groupedMap.get(letter)!.push(term);
+}
+const letters = Array.from(groupedMap.keys()).sort();
+
+const categoryCounts = new Map<string, number>();
+for (const term of allTerms) {
+  categoryCounts.set(term.category, (categoryCounts.get(term.category) || 0) + 1);
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'DefinedTermSet',
+      '@id': 'https://sankara.cz/slovnik/#termset',
+      name: 'Slovník pojmů Šankarovy advaita-védánty',
+      description:
+        'Odborný sanskrtsko-český slovník 108 klíčových pojmů advaita-védánty: dévanágarí, IAST, český překlad v kontextu Ádi Šankaráčárji, vyākaraṇa (Pāṇiniho mluvnice), etymologie (√dhātu) a klasický tezaurus Amarakośa.',
+      url: 'https://sankara.cz/slovnik/',
+      inLanguage: 'cs',
+      hasDefinedTerm: allTerms.map((t) => ({
+        '@type': 'DefinedTerm',
+        name: `${t.headword} (${t.sanskrit})`,
+        alternateName: [t.iast, t.sanskrit, ...t.aliases.slice(0, 3)],
+        description: `${t.czShort}. ${t.advaitaContext}`,
+        url: `https://sankara.cz/slovnik/#${t.id}`,
+        inDefinedTermSet: 'https://sankara.cz/slovnik/#termset',
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Slovník pojmů advaita-védánty', item: 'https://sankara.cz/slovnik/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slovník pojmů advaita-védánty (108 sanskrtských hesel) | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/slovnik/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Odborný sanskrtsko-český slovník 108 klíčových pojmů Šankarovy advaita-védánty (Átman, Brahman, Májá, Adhjása, Karma, Džívanmukti, Mokša aj.) — dévanágarí, IAST, výklad v kontextu advaity, vyākaraṇa, etymologie a Amarakośa."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Slovník pojmů advaita-védánty (108 hesel) | sankara.cz" />
+    <meta
+      property="og:description"
+      content="108 klíčových sanskrtských pojmů Šankarovy advaita-védánty s dévanágarí, IAST, překladem, vyākaraṇou, etymologií a citacemi z Amarakośi."
+    />
+    <meta property="og:url" content="https://sankara.cz/slovnik/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t =
+            s === 'dark' || s === 'light'
+              ? s
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-wrap" href="/">
+          <span class="brand">Ádi Šankaráčárja</span>
+          <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
+        </a>
+        <div class="topbar-right">
+          <nav class="top-links" aria-label="Hlavní navigace">
+            <a href="/knihovna/">Knihovna</a>
+            <a href="/slovnik/" class="active" aria-current="page">Slovník</a>
+            <a href="/pdf-soubory/">PDF soubory</a>
+            <a href="/o-projektu/">O projektu</a>
+            <a href="/sdilejte/">Sdílejte</a>
+            <a href="/kontakty/">Kontakty</a>
+          </nav>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Úvodní hlavička slovníku -->
+      <section class="intro-panel" aria-labelledby="glossary-heading">
+        <p class="eyebrow">Sanskrtsko-český výkladový rejstřík · {allTerms.length} klíčových pojmů</p>
+        <h1 id="glossary-heading">Slovník pojmů Šankarovy advaita-védánty</h1>
+        <p class="intro-lead">
+          Přehledný studijní slovník základního terminologického aparátu <strong>advaita-védánty</strong> pro snadnou orientaci při četbě <em>Prasthānatrayi</em> i všech deseti <em>Prakaraṇa-grantha</em>. Každé heslo je zpracováno v jednotné šestibodové vědecké struktuře:
+        </p>
+
+        <div class="structure-strip" aria-label="Struktura každého hesla">
+          <span><strong>1.</strong> Sanskrt (dévanágarí)</span>
+          <span><strong>2.</strong> Přepis IAST</span>
+          <span><strong>3.</strong> Překlad v kontextu advaity</span>
+          <span><strong>4.</strong> Vyākaraṇa (mluvnice)</span>
+          <span><strong>5.</strong> Etymologie (√dhātu)</span>
+          <span><strong>6.</strong> Amarakośa (tezaurus)</span>
+        </div>
+      </section>
+
+      <!-- Vyhledávací a indexační panel -->
+      <section class="controls-panel" aria-label="Vyhledávání a indexace pojmů">
+        <div class="search-row">
+          <label for="glossary-search" class="sr-only">Vyhledat sanskrtský nebo český pojem</label>
+          <input
+            id="glossary-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Hledejte česky, v IAST, bez diakritiky, v dévanágarí či podle kořene (např. adhyasa, májá, आत्मा, √vid, Amarakośa)…"
+          />
+          <button type="button" id="glossary-reset" class="reset-btn" hidden>Zrušit filtry</button>
+        </div>
+
+        <!-- Tematické filtry -->
+        <div class="filter-group" role="group" aria-label="Filtrovat podle tematického okruhu">
+          <span class="filter-label">Okruh:</span>
+          <button type="button" class="cat-pill active" data-category="all">
+            Vše <span class="pill-count">{allTerms.length}</span>
+          </button>
+          {Object.entries(CATEGORIES).map(([key, meta]) => (
+            <button type="button" class="cat-pill" data-category={key}>
+              {meta.short} <span class="pill-count">{categoryCounts.get(key) || 0}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Abecední index A–Z -->
+        <div class="alpha-group" role="navigation" aria-label="Abecední index pojmů">
+          <span class="filter-label">Index A–Z:</span>
+          <div class="alpha-bar">
+            <button type="button" class="alpha-btn active" data-letter="all">Vše</button>
+            {letters.map((letter) => (
+              <button
+                type="button"
+                class="alpha-btn"
+                data-letter={letter}
+                title={`Písmeno ${letter} (${groupedMap.get(letter)?.length || 0} hesel)`}
+              >
+                {letter}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sbalitelný rychlý rejstřík všech 108 hesel -->
+        <details class="quick-index">
+          <summary>
+            <span>Rychlý abecední rejstřík všech {allTerms.length} hesel (kliknutím skočíte přímo na pojem)</span>
+          </summary>
+          <div class="quick-index-grid">
+            {allTerms.map((term) => (
+              <a
+                class="quick-chip"
+                href={`#${term.id}`}
+                data-term-link={term.id}
+                title={`${term.headword} (${term.sanskrit}) — ${term.czShort}`}
+              >
+                <span class="qc-iast">{term.headword}</span>
+                <span class="qc-deva">{term.sanskrit}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+
+        <div class="status-bar" id="glossary-status" aria-live="polite">
+          Zobrazeno <strong>{allTerms.length}</strong> ze {allTerms.length} pojmů
+        </div>
+      </section>
+
+      <!-- Prázdný stav při nenalezení -->
+      <div id="glossary-empty" class="empty-state" hidden>
+        <p>Žádný pojem neodpovídá zadanému filtru. Zkuste kratší výraz nebo zrušte aktivní filtry.</p>
+        <button type="button" id="glossary-empty-reset" class="btn-primary">Zobrazit všech {allTerms.length} pojmů</button>
+      </div>
+
+      <!-- Abecedně seskupené karty pojmů -->
+      <div id="glossary-list">
+        {letters.map((letter) => {
+          const groupTerms = groupedMap.get(letter) || [];
+          return (
+            <section class="letter-section" data-letter-section={letter} id={`pismeno-${letter}`}>
+              <div class="letter-header">
+                <h2>{letter}</h2>
+                <span class="letter-count">{groupTerms.length} {groupTerms.length === 1 ? 'heslo' : groupTerms.length < 5 ? 'hesla' : 'hesel'}</span>
+                <a class="back-top" href="#glossary-heading">↑ Nahoru</a>
+              </div>
+
+              <div class="terms-stack">
+                {groupTerms.map((term) => {
+                  const searchBlob = stripDiacritics(
+                    [
+                      term.headword,
+                      term.iast,
+                      term.sanskrit,
+                      term.czShort,
+                      term.advaitaContext,
+                      term.vyakarana,
+                      term.etymology,
+                      term.amarakosha,
+                      ...term.aliases,
+                    ].join(' ')
+                  );
+                  return (
+                    <article
+                      class="term-card"
+                      id={term.id}
+                      data-letter={letter}
+                      data-category={term.category}
+                      data-search={searchBlob}
+                      data-raw-deva={term.sanskrit}
+                    >
+                      <header class="term-header">
+                        <div class="term-titles">
+                          <div class="term-title-line">
+                            <h3>{term.headword}</h3>
+                            <span class="term-iast">{term.iast}</span>
+                            <span class="term-cat-badge">{CATEGORIES[term.category]?.short || term.category}</span>
+                          </div>
+                          <p class="term-cz-short">{term.czShort}</p>
+                        </div>
+                        <div class="term-sanskrit-wrap">
+                          <span class="term-deva" lang="sa">{term.sanskrit}</span>
+                          <button
+                            type="button"
+                            class="copy-link-btn"
+                            data-copy-id={term.id}
+                            title={`Zkopírovat přímý odkaz na heslo ${term.headword}`}
+                            aria-label={`Zkopírovat odkaz na heslo ${term.headword}`}
+                          >
+                            #
+                          </button>
+                        </div>
+                      </header>
+
+                      <div class="advaita-box">
+                        <span class="block-label block-label-green">Český výklad v kontextu Šankarovy advaita-védánty</span>
+                        <p>{term.advaitaContext}</p>
+                      </div>
+
+                      <div class="scholarly-grid">
+                        <div class="scholarly-cell cell-vyakarana">
+                          <span class="block-label">Vyākaraṇa (mluvnice)</span>
+                          <p>{term.vyakarana}</p>
+                        </div>
+                        <div class="scholarly-cell cell-etymology">
+                          <span class="block-label">Etymologie (Nirukti · √dhātu)</span>
+                          <p>{term.etymology}</p>
+                        </div>
+                        <div class="scholarly-cell cell-amarakosha">
+                          <span class="block-label">Amarakośa (tezaurus)</span>
+                          <p>{term.amarakosha}</p>
+                        </div>
+                      </div>
+
+                      {term.refs && term.refs.length > 0 && (
+                        <footer class="term-refs">
+                          <span class="refs-label">Studovat v knihovně:</span>
+                          <div class="refs-pills">
+                            {term.refs.map((r) => (
+                              <a class="ref-pill" href={r.href}>{r.label} →</a>
+                            ))}
+                          </div>
+                        </footer>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
+        <nav class="footer-links" aria-label="Odkazy v patičce">
+          <a href="/">Úvod</a>
+          <a href="/knihovna/">Knihovna</a>
+          <a href="/slovnik/">Slovník pojmů</a>
+          <a href="/pdf-soubory/">PDF soubory</a>
+          <a href="/o-projektu/">O projektu</a>
+          <a href="/sdilejte/">Sdílejte</a>
+          <a href="/kontakty/">Kontakty</a>
+          <a href="/ochrana-soukromi/">Ochrana soukromí</a>
+        </nav>
+        <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena.</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const searchInput = document.getElementById('glossary-search');
+        const resetBtn = document.getElementById('glossary-reset');
+        const emptyResetBtn = document.getElementById('glossary-empty-reset');
+        const statusEl = document.getElementById('glossary-status');
+        const emptyEl = document.getElementById('glossary-empty');
+        const catBtns = Array.from(document.querySelectorAll('.cat-pill'));
+        const alphaBtns = Array.from(document.querySelectorAll('.alpha-btn'));
+        const cards = Array.from(document.querySelectorAll('.term-card'));
+        const sections = Array.from(document.querySelectorAll('.letter-section'));
+        const quickLinks = Array.from(document.querySelectorAll('.quick-chip'));
+        const total = cards.length;
+
+        let activeCategory = 'all';
+        let activeLetter = 'all';
+        let query = '';
+
+        function normalize(str) {
+          return str
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+        }
+
+        function applyFilters() {
+          const qNorm = normalize(query);
+          const qRaw = query.trim();
+          let visibleCount = 0;
+
+          const visibleBySection = new Map();
+
+          cards.forEach((card) => {
+            const catOk = activeCategory === 'all' || card.dataset.category === activeCategory;
+            const letterOk = activeLetter === 'all' || card.dataset.letter === activeLetter;
+            let textOk = true;
+            if (qNorm || qRaw) {
+              const hay = card.dataset.search || '';
+              const deva = card.dataset.rawDeva || '';
+              const tokens = qNorm.split(/\s+/).filter(Boolean);
+              textOk =
+                (tokens.length > 0 && tokens.every((t) => hay.includes(t))) ||
+                (qRaw.length > 0 && deva.includes(qRaw));
+            }
+            const show = catOk && letterOk && textOk;
+            card.hidden = !show;
+            if (show) {
+              visibleCount++;
+              const secLetter = card.dataset.letter;
+              visibleBySection.set(secLetter, (visibleBySection.get(secLetter) || 0) + 1);
+            }
+          });
+
+          sections.forEach((sec) => {
+            const secLetter = sec.dataset.letterSection;
+            const count = visibleBySection.get(secLetter) || 0;
+            sec.hidden = count === 0;
+          });
+
+          const isFiltered = activeCategory !== 'all' || activeLetter !== 'all' || qRaw.length > 0;
+          if (resetBtn) resetBtn.hidden = !isFiltered;
+          if (emptyEl) emptyEl.hidden = visibleCount > 0;
+          if (statusEl) {
+            statusEl.innerHTML = `Zobrazeno <strong>${visibleCount}</strong> ze ${total} pojmů`;
+          }
+        }
+
+        function resetAll() {
+          activeCategory = 'all';
+          activeLetter = 'all';
+          query = '';
+          if (searchInput) searchInput.value = '';
+          catBtns.forEach((b) => b.classList.toggle('active', b.dataset.category === 'all'));
+          alphaBtns.forEach((b) => b.classList.toggle('active', b.dataset.letter === 'all'));
+          applyFilters();
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            query = e.target.value || '';
+            applyFilters();
+          });
+        }
+
+        catBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.category || 'all';
+            catBtns.forEach((b) => b.classList.toggle('active', b === btn));
+            applyFilters();
+          });
+        });
+
+        alphaBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const clicked = btn.dataset.letter || 'all';
+            activeLetter = activeLetter === clicked && clicked !== 'all' ? 'all' : clicked;
+            alphaBtns.forEach((b) => b.classList.toggle('active', b.dataset.letter === activeLetter));
+            applyFilters();
+          });
+        });
+
+        quickLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            // Pokud je aktivní filtr, který cílovou kartu skrývá, nejprve filtry zrušíme
+            const targetId = link.dataset.termLink;
+            const targetCard = targetId ? document.getElementById(targetId) : null;
+            if (targetCard && targetCard.hidden) {
+              resetAll();
+            }
+          });
+        });
+
+        if (resetBtn) resetBtn.addEventListener('click', resetAll);
+        if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+        // Kopírování přímého odkazu na heslo
+        document.querySelectorAll('.copy-link-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.copyId;
+            if (!id) return;
+            const url = `${window.location.origin}/slovnik/#${id}`;
+            try {
+              await navigator.clipboard.writeText(url);
+              const orig = btn.textContent;
+              btn.textContent = '✓';
+              btn.classList.add('copied');
+              setTimeout(() => {
+                btn.textContent = orig;
+                btn.classList.remove('copied');
+              }, 1400);
+            } catch {
+              window.location.hash = id;
+            }
+          });
+        });
+
+        // Podpora ?q=... v URL (např. sdílené vyhledávání)
+        const params = new URLSearchParams(window.location.search);
+        const urlQ = params.get('q');
+        if (urlQ && searchInput) {
+          searchInput.value = urlQ;
+          query = urlQ;
+          applyFilters();
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f2f7f4;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    background: var(--paper-warm);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand-wrap {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--title);
+    line-height: 1.2;
+  }
+
+  .domain {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+  }
+
+  .top-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: var(--font-ui);
+    font-size: 0.87rem;
+    font-weight: 600;
+  }
+
+  .top-links a {
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .top-links a:hover,
+  .top-links a.active {
+    color: var(--title);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 26px 32px 68px;
+  }
+
+  .intro-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 26px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 22px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+
+  .intro-panel h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    line-height: 1.22;
+    color: var(--title);
+    scroll-margin-top: 90px;
+  }
+
+  .intro-lead {
+    margin: 0 0 16px;
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+
+  .structure-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+  }
+
+  .structure-strip span {
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--title);
+    border-radius: 5px;
+    padding: 4px 10px;
+  }
+
+  .structure-strip strong {
+    color: var(--accent);
+  }
+
+  /* Controls & Indexation Panel */
+  .controls-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px 16px;
+    margin-bottom: 26px;
+    box-shadow: 0 4px 16px rgba(74, 37, 17, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  #glossary-search {
+    flex: 1;
+    padding: 11px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #glossary-search:focus {
+    border-color: var(--heading);
+    box-shadow: 0 0 0 3px rgba(124, 63, 29, 0.14);
+  }
+
+  .reset-btn {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--mula-bg);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .reset-btn:hover {
+    background: #efe0c7;
+  }
+
+  .filter-group,
+  .alpha-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-label {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .cat-pill:hover {
+    background: var(--mula-bg);
+  }
+
+  .cat-pill.active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #ffffff;
+  }
+
+  .pill-count {
+    font-size: 0.72rem;
+    opacity: 0.82;
+  }
+
+  .alpha-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .alpha-btn {
+    min-width: 32px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .alpha-btn:hover {
+    background: var(--mula-bg);
+  }
+
+  .alpha-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+  }
+
+  .quick-index {
+    border-top: 1px solid var(--border-soft);
+    padding-top: 10px;
+  }
+
+  .quick-index summary {
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--heading);
+    user-select: none;
+  }
+
+  .quick-index-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .quick-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    text-decoration: none;
+    color: var(--title);
+    font-size: 0.79rem;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .quick-chip:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+  }
+
+  .qc-iast {
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+
+  .qc-deva {
+    font-family: var(--font-deva);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .status-bar {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border-soft);
+    padding-top: 10px;
+  }
+
+  .empty-state {
+    background: var(--paper);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 36px 24px;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 5px;
+    background: var(--heading);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Letter Groups & Cards */
+  .letter-section {
+    margin-bottom: 34px;
+    scroll-margin-top: 86px;
+  }
+
+  .letter-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+
+  .letter-header h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    color: var(--title);
+    font-weight: 700;
+  }
+
+  .letter-count {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .back-top {
+    margin-left: auto;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .back-top:hover {
+    text-decoration: underline;
+  }
+
+  .terms-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .term-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--heading);
+    border-radius: 7px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 14px rgba(74, 37, 17, 0.04);
+    scroll-margin-top: 90px;
+  }
+
+  .term-card:target {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(27, 94, 67, 0.16);
+  }
+
+  .term-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .term-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+  }
+
+  .term-header h3 {
+    margin: 0;
+    font-size: 1.38rem;
+    line-height: 1.25;
+    color: var(--title);
+  }
+
+  .term-iast {
+    font-style: italic;
+    font-size: 0.96rem;
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .term-cat-badge {
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+
+  .term-cz-short {
+    margin: 5px 0 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .term-sanskrit-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .term-deva {
+    font-family: var(--font-deva);
+    font-size: 1.48rem;
+    font-weight: 600;
+    color: var(--title);
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 5px;
+    line-height: 1.4;
+  }
+
+  .copy-link-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .copy-link-btn:hover {
+    color: var(--title);
+    background: var(--mula-bg);
+  }
+
+  .copy-link-btn.copied {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+  }
+
+  .block-label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .block-label-green {
+    color: var(--green);
+  }
+
+  .advaita-box {
+    background: var(--phil-bg);
+    border-left: 3px solid var(--green);
+    border-radius: 5px;
+    padding: 11px 15px;
+    margin-bottom: 14px;
+  }
+
+  .advaita-box p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.66;
+    color: #1f2d25;
+  }
+
+  .scholarly-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .scholarly-cell {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-top: 2px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 13px;
+  }
+
+  .cell-vyakarana { border-top-color: #9c6638; }
+  .cell-etymology { border-top-color: var(--accent); }
+  .cell-amarakosha { border-top-color: #6b4428; }
+
+  .scholarly-cell p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+
+  .term-refs {
+    margin-top: 13px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .refs-label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .refs-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ref-pill {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 9px;
+    text-decoration: none;
+  }
+
+  .ref-pill:hover {
+    background: #efe0c7;
+    color: var(--title);
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    background: var(--paper-warm);
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .footer-quote {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin: 0 0 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .footer-links a {
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-copy {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .scholarly-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar-inner {
+      padding: 12px 18px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .top-links { gap: 14px; }
+    .container { padding: 20px 16px 48px; }
+    .intro-panel { padding: 20px 18px; }
+    .intro-panel h1 { font-size: 1.55rem; }
+    .controls-panel { padding: 16px; }
+    .term-card { padding: 16px 16px; }
+    .term-header { flex-direction: column; gap: 10px; }
+    .term-deva { font-size: 1.28rem; }
+  }
+
+  /* Tmavý režim */
+  :root[data-theme='dark'] {
+    --bg: #16120e;
+    --paper: #1d1915;
+    --paper-warm: #241f19;
+    --mula-bg: #2a221a;
+    --phil-bg: #1c241f;
+    --ink: #e6e0d8;
+    --muted: #c2b4a4;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cd4ae;
+    --border: #3d3126;
+    --border-soft: #332920;
+  }
+
+  :root[data-theme='dark'] .advaita-box p {
+    color: #dce8e1;
+  }
+
+  :root[data-theme='dark'] #glossary-search {
+    background: #171310;
+    color: var(--ink);
+  }
+
+  :root[data-theme='dark'] .cat-pill.active {
+    background: #b56c2f;
+    border-color: #b56c2f;
+    color: #ffffff;
+  }
+
+  :root[data-theme='dark'] .alpha-btn.active {
+    background: #2b7a59;
+    border-color: #2b7a59;
+    color: #ffffff;
+  }
+
+  :root[data-theme='dark'] .reset-btn:hover,
+  :root[data-theme='dark'] .ref-pill:hover {
+    background: #3a2e22;
+  }
+
+  @media print {
+    .topbar, .controls-panel, .copy-link-btn, .back-top, .footer {
+      display: none !important;
+    }
+    .term-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>

@@ -1,0 +1,614 @@
+[
+  {
+    "id": "abhyasa",
+    "sanskrit": "अभ्यासः",
+    "iast": "abhyāsa",
+    "headword": "abhjása",
+    "aliases": [
+      "abhyasa",
+      "abhjasa",
+      "cviceni",
+      "duchovni praxe",
+      "vytrvalé opakování",
+      "soustavná praxe"
+    ],
+    "category": "sadhana",
+    "czShort": "vytrvalé duchovní cvičení a opakovaná praxe",
+    "advaitaContext": "V Šankarově advaita-védántě označuje abhjása soustavné a vytrvalé opakování téže myšlenky zaměřené na nejvyšší skutečnost (brahman), jak jej vykládá v komentáři k Bhagavadgítě (6.35 a 12.9). Společně s odpoutaností (vairágja) tvoří základní prostředek ke zklidnění neklidné mysli a upevnění v poznání (nididhjásana). Samotné cvičení však poznání nevyrábí jako nový předmět, nýbrž rozpouští návykové tendence (vásaná), jež brání přímému rozpoznání již přítomného átmanu.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát tvořený předponou abhi- (upasarga), slovesným kořenem √as- (4. třída, divādi-gaṇa, vrhat, klást) a kṛtovou příponou -ghañ ve významu děje (Pāṇini 3.3.18 bhāve, s prodloužením kořenového a → ā: abhi + as + ghañ → abhyāsa).",
+    "etymology": "Z předpony abhi- (k, zblízka, opakovaně) + kořene √as- (asyati, vrhat, přikládat) + přípony -ghañ (-a). Původní význam opakovaného vrhání či těsného přikládání se přenesl na soustavné cvičení, opakování učiva a vytrvalou duchovní praxi směřující ke stálosti mysli.",
+    "amarakosha": "Amarakośa uvádí अभ्यासः (abhyāsaḥ) ve 3. kāṇḍě ve Viśeṣyanighnavargu (3.1) v řadě výrazů pro blízkost vedle अन्तिकम् (antikam, blízkost), निकटम् (nikaṭam, těsná blízkost), आसन्नम् (āsannam, blízký) a समीपम् (samīpam, nablízku). V Nānārthavargu (3.3, oddíl slov na -sa) pak výslovně spojuje jeho dvojí význam: blízkost (समीपम्, samīpam) a vytrvalé opakované cvičení (ve smyslu soustavného pěstování činnosti, srov. आसेवा, āsevā).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Upadéšasáhasrí",
+        "href": "/upadesasahasri/"
+      },
+      {
+        "label": "Džívanmuktivivéka",
+        "href": "/jivanmukti-viveka/"
+      }
+    ]
+  },
+  {
+    "id": "adhikara",
+    "sanskrit": "अधिकारः",
+    "iast": "adhikāra",
+    "headword": "adhikára",
+    "aliases": [
+      "adhikara",
+      "adhikarin",
+      "zpusobilost",
+      "duchovni zralost",
+      "oprávnění ke studiu",
+      "předpoklady žáka"
+    ],
+    "category": "sadhana",
+    "czShort": "duchovní způsobilost a oprávnění ke studiu písem",
+    "advaitaContext": "V Šankarově advaita-védántě je adhikára jedním ze čtyř úvodních předpokladů (anubandha-čatuštaja) studia védánty a vymezuje duchovní zralost žáka (adhikárin) způsobilého ke zkoumání brahman. V komentáři k první Brahmasútře (1.1.1) Šankara dokazuje, že oprávnění k poznání brahman nezávisí na předchozím studiu obětních předpisů púrva-mímámsy, nýbrž na čtveřici vnitřních prostředků (sádhana-čatuštaja). Zásada rozdílné způsobilosti (adhikára-bhéda) zároveň vysvětluje, proč písma nabízejí různé stupně praxe od nezištné činnosti a uctívání až po přímé poznání nedvojnosti.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát z předpony adhi- (upasarga), slovesného kořene √kṛ- (8. třída, tanādi-gaṇa, činit, ustanovit) a kṛtové přípony -ghañ (Pāṇini 3.3.18 bhāve, s vṛddhi kořenového ṛ → ār: adhi + kṛ + ghañ → adhikāra).",
+    "etymology": "Z předpony adhi- (nad, na, s pravomocí) + kořene √kṛ- (činit, konat, pověřit) + přípony -ghañ (-a). Význam se vyvinul od úředního pověření a pravomoci spravovat určitou oblast přes mímámsovské oprávnění k obětnímu úkonu až k védántské vnitřní způsobilosti a zralosti k poznání pravdy.",
+    "amarakosha": "Amarakośa nezaznamenává odborný védántský význam výrazu अधिकारः (adhikāraḥ) v samostatné heslové řadě, nýbrž ve 2. kāṇḍě v Kṣatriyavargu (2.8) zachycuje příbuzné označení pověřeného správce अधिकृतः (adhikṛtaḥ) a související pojmy úředního pověření a pravomoci: नियोगः (niyogaḥ, pověření, úkol), शासनम् (śāsanam, příkaz, správa) a प्रभुत्वम् (prabhutvam, svrchovanost, pravomoc). Védánta tento správně-právní pojem přenesla do oblasti vnitřní mravní a duchovní zralosti.",
+    "refs": [
+      {
+        "label": "Brahmasútry",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "bhakti",
+    "sanskrit": "भक्तिः",
+    "iast": "bhakti",
+    "headword": "bhakti",
+    "aliases": [
+      "bhakti",
+      "oddanost",
+      "laska k bohu",
+      "zbožnost",
+      "oddaná služba",
+      "uctívání"
+    ],
+    "category": "sadhana",
+    "czShort": "oddanost, láska a věrná služba Bohu",
+    "advaitaContext": "V Šankarově advaita-védántě nestojí bhakti v protikladu k cestě poznání (džňána), nýbrž tvoří její nezbytnou oporu i vyvrcholení. Na přípravném stupni očišťuje láskyplná oddanost Íšvarovi lidské srdce (čitta-šuddhi) a rozpouští sobectví, takže mysl dozrává pro poznání nedvojnosti. Ve své nejvyšší podobě (pará bhakti), jak ji Šankara vykládá v komentáři k Bhagavadgítě (18.54–55) a tradiční Vivékačúdámani (verš 31), splývá oddanost se samotným zkoumáním a neochvějným spočíváním ve vlastní nejvyšší podstatě (svasvarúpánusandhána).",
+    "vyakarana": "Podstatné jméno rodu ženského (strīliṅga), kmen na -i (ikārānta). Deverbativní dějové jméno tvořené ze slovesného kořene √bhaj- (1. třída, bhvādi-gaṇa, dělit, mít podíl, uctívat) a ženské kṛtové přípony -ktin (Pāṇini 3.3.94 striyāṃ ktin; palatální j se před t mění v k podle 8.2.30 coḥ kuḥ: bhaj + ti → bhakti).",
+    "etymology": "Z kořene √bhaj- (rozdělovat, mít účast, přilnout, oddaně sloužit) + abstraktní přípony -ktin (-ti). Původní význam podíl či věrná přináležitost se plynule proměnil v hlubokou osobní oddanost, vděčnou lásku a vědomou účast na božské skutečnosti.",
+    "amarakosha": "Amarakośa neuvádí भक्तिः (bhaktiḥ) jako samostatný náboženský blok synonym, avšak pokrývá všechna její klíčová významová pole: oddanou službu a uctívání ve 2. kāṇḍě v Brahmavargu (2.7) výrazy शुश्रूषा (śuśrūṣā, oddaná služba, naslouchání), परिचर्या (paricaryā, uctivá obsluha), उपासनम् (upāsanam, uctívání) a सेवा (sevā, služba), citovou lásku v 1. kāṇḍě v Nāṭyavargu (1.7) výrazy प्रीतिः (prītiḥ, vřelá náklonnost), प्रेम (prema, láska) a अनुरागः (anurāgaḥ, oddaná přízeň) a původní smysl podílu ve 3. kāṇḍě v Saṃkīrṇavargu (3.2) výrazy भागः (bhāgaḥ, podíl) a अंशः (aṃśaḥ, část).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  },
+  {
+    "id": "dama",
+    "sanskrit": "दमः",
+    "iast": "dama",
+    "headword": "dama",
+    "aliases": [
+      "dama",
+      "sebeovladani",
+      "ovladani smyslu",
+      "sebevláda",
+      "zkrocení smyslů",
+      "kázeň smyslů"
+    ],
+    "category": "sadhana",
+    "czShort": "ovládání a ukáznění vnějších smyslů",
+    "advaitaContext": "V advaita-védántě je dama druhým ze šesti pokladů mysli (šamádi-šatka-sampatti), které náležejí ke čtveřici předpokladů (sádhana-čatuštaja). Zatímco šama představuje zklidnění vnitřního orgánu (antahkarana), dama znamená vědomé stažení a ukáznění vnějších smyslových a činných orgánů (báhjéndrija) od rozptylujících předmětů. Šankara v komentáři k Bṛhadāraṇjakópanišadě (4.4.23) i k Bhagavadgítě (10.4) zdůrazňuje, že bez této vlídné a uvědomělé sebevlády nemůže být poznání átmanu trvalé ani nerušené.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát ze slovesného kořene √dam- (4. třída, divādi-gaṇa, krotit, ovládat, mírnit) s kṛtovou příponou -ghañ bez prodloužení kořenové samohlásky (Pāṇini 3.3.18 bhāve a 7.3.34 nodāttopadeśasya māntasyānācameḥ: dam + ghañ → dama).",
+    "etymology": "Z kořene √dam- (dāmyati, zkrotit, ovládnout, zklidnit; indoevropsky příbuzné s latinským domāre) + přípony -ghañ (-a). Význam vyjadřuje vědomé zkrocení a usměrnění vnějších smyslů, aby nepodléhaly slepému táhnutí za smyslovými podněty.",
+    "amarakosha": "Amarakośa uvádí दमः (damaḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -ma) v dvojím významu — jako kázeň či trest a jako sebeovládání: दण्डः (daṇḍaḥ, trest, kázeň) a दान्तिः (dāntiḥ, sebeovládání, zkrocení smyslů). V duchovně-mravním kontextu stojí ve 2. kāṇḍě v Brahmavargu (2.7) v těsné blízkosti výrazu शमः (śamaḥ, klid mysli) a pravidel vnitřní kázně.",
+    "refs": [
+      {
+        "label": "Bṛhadāraṇjakópanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "dhyana",
+    "sanskrit": "ध्यानम्",
+    "iast": "dhyāna",
+    "headword": "dhjána",
+    "aliases": [
+      "dhyana",
+      "dhjana",
+      "meditace",
+      "rozjimani",
+      "hluboké rozjímání",
+      "kontemplace"
+    ],
+    "category": "sadhana",
+    "czShort": "soustředěná meditace a nepřetržité rozjímání",
+    "advaitaContext": "V Šankarově advaita-védántě označuje dhjána nepřetržitý, klidný proud stejnorodých myšlenek zaměřených na vybraný předmět rozjímání — podobně jako souvislý proud přelévaného oleje (taila-dhárá-vat), jak Šankara uvádí v komentáři k Bhagavadgítě (13.24) a k Brahmasútrám (4.1.7). Zatímco meditace na podmíněné brahman náleží do oblasti pobožného rozjímání (upásaná), kontemplace opřená o velké výroky Upanišad přechází v nididhjásanu, jež upevňuje poznanou pravdu. Šankara přitom důsledně odlišuje meditaci jako mentální úkon (mánasa-krijá) závislý na vůli člověka od samotného poznání (džňána), které je plně určeno povahou skutečnosti (vastu-tantra).",
+    "vyakarana": "Podstatné jméno rodu středního (napuṃsakaliṅga), kmen na -a (akārānta). Deverbativní dějové jméno tvořené ze slovesného kořene √dhyai- (1. třída, bhvādi-gaṇa, přemýšlet, rozjímat) a kṛtové přípony -lyuṭ (-ana podle Pāṇini 3.3.115 lyuṭ ca a 7.1.1 yuvor anākau: dhyai → dhyā + ana → dhyāna).",
+    "etymology": "Z kořene √dhyai- (dhyāyati, rozjímat, niterně nazírat, hláskově souvisejícího s védským √dhī-, zření, myšlenka) + přípony -lyuṭ (-ana). Označuje plynulý, ničím nerušený proud soustředěné pozornosti zaměřený na jediný předmět rozjímání.",
+    "amarakosha": "Amarakośa uvádí ध्यानम् (dhyānam) výslovně ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -ga) jako jeden ze základních významů slova योगः (yogaḥ, spojení, meditace) vedle výrazů उपायः (upāyaḥ, prostředek) a युक्तिः (yuktiḥ, vhodný postup). V 1. kāṇḍě v Dhīvargu (1.5) pak celý okruh niterného myšlení a rozjímání spojuje s výrazy चिन्ता (cintā, hluboké přemýšlení), स्मृतिः (smṛtiḥ, paměť, uvědomění) a आध्यानम् (ādhyānam, soustředěné rozjímání).",
+    "refs": [
+      {
+        "label": "Brahmasútry",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Čhándógjópanišad",
+        "href": "/upanisady/chandogya/"
+      }
+    ]
+  },
+  {
+    "id": "mumuksutva",
+    "sanskrit": "मुमुक्षुत्वम्",
+    "iast": "mumukṣutva",
+    "headword": "mumukšutva",
+    "aliases": [
+      "mumuksutva",
+      "mumuksutvam",
+      "touha po osvobozeni",
+      "touha po svobodě",
+      "touha po mókše",
+      "hledání vysvobození"
+    ],
+    "category": "sadhana",
+    "czShort": "vroucí touha po konečném osvobození",
+    "advaitaContext": "Mumukšutva je čtvrtým a završujícím předpokladem ze čtveřice vnitřní připravenosti (sádhana-čatuštaja) v Šankarově advaita-védántě, jak jej vykládá komentář k Brahmasútrám (1.1.1) i spisy Tattvabódha a Vivékačúdámani. Nejde o letmou zvědavost ani o únik před životní odpovědností, nýbrž o vyzrálou, soustředěnou touhu po konečné svobodě od nevědomosti a koloběhu znovuzrozování (samsára). Bez této živé vnitřní síly zůstávají rozlišování (vivéka) i odpoutanost (vairágja) neplodnou teorií a nevedou k vytrvalému dotazování po podstatě átmanu.",
+    "vyakarana": "Podstatné jméno rodu středního (napuṃsakaliṅga), kmen na -a (akārānta). Abstraktum tvořené taddhitovou příponou -tva (Pāṇini 5.1.119 tasya bhāvas tvatalau) z desiderativního přídavného jména mumukṣu (toužící po vysvobození), které vzniká ze slovesného kořene √muc- (6. třída, tudādi-gaṇa, uvolnit, osvobodit) s desiderativní příponou -san (Pāṇini 3.1.7, reduplikací mu-muc-sa → mumukṣa) a činitelskou příponou -u (Pāṇini 3.2.168 sanāśaṃsabhikṣa uḥ → mumukṣu).",
+    "etymology": "Z desiderativního kmene mumukṣ- (od kořene √muc-, rozvázat pouta, vysvobodit) + přípony -u (ten, kdo touží po vysvobození) + abstraktní přípony -tva (stav, povaha). Doslovně tedy znamená stav člověka, jenž vroucně touží po osvobození (mokṣa).",
+    "amarakosha": "Odborná védántská složenina मुमुक्षुत्वम् (mumukṣutvam) se v Amarakoši doslovně nevyskytuje, neboť patří k systematické terminologii védánty. Její myšlenkové jádro však přímo navazuje na slovo मोक्षः (mokṣaḥ, osvobození), jež Amarakośa uvádí v 1. kāṇḍě v Dhīvargu (1.5) v proslulé řadě synonym: मुक्तिः (muktiḥ, vysvobození), कैवल्यम् (kaivalyam, svrchovaná jednota), निर्वाणम् (nirvāṇam, vyhasnutí klamu), श्रेयः (śreyaḥ, nejvyšší dobro), निःश्रेयसम् (niḥśreyasam, konečná blaženost), अमृतम् (amṛtam, nesmrtelnost) a अपवर्गः (apavargaḥ, dovršení a vysvobození).",
+    "refs": [
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Brahmasútry",
+        "href": "/brahmasutra/"
+      }
+    ]
+  },
+  {
+    "id": "nirvikalpa-samadhi",
+    "sanskrit": "निर्विकल्पसमाधिः",
+    "iast": "nirvikalpa-samādhi",
+    "headword": "nirvikalpa-samádhi",
+    "aliases": [
+      "nirvikalpa samadhi",
+      "nirvikalpa-samadhi",
+      "bezpojmove pohrouzeni",
+      "bezmyšlenkové pohroužení",
+      "nejvyšší samádhi",
+      "nedvojné pohroužení"
+    ],
+    "category": "sadhana",
+    "czShort": "nejvyšší bezpojmové pohroužení bez duality",
+    "advaitaContext": "V advaita-védántě, zejména ve spisech Védántasára, Dṛg-dṛšja-vivéka a Džívanmuktivivéka, označuje nirvikalpa-samádhi vrcholný stupeň pohroužení, v němž se mysl beze zbytku spojuje s nedvojným brahman a utichá trojice poznávajícího, poznání a poznávaného (triputí), která ještě přetrvává v savikalpa-samádhi. Poklasická védánta jej cení jako mocnou oporu pro vykořenění návykových sklonů (vásaná-kšaja) a ustálení v osvobození zaživa (džívanmukti). Klasická Šankarova linie zároveň připomíná, že samotným zdrojem osvobození není přechodný stav transu, nýbrž neotřesitelné poznání nedvojnosti (brahma-vidjá), jež platí v bdění stejně jako v tichu meditace.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), složenina typu karmadhāraya (nirvikalpaḥ samādhiḥ, pohroužení prosté pojmových rozlišení). První člen nirvikalpa je záporný bahuvrīhi (nirgatāḥ vikalpāḥ yasmin, bez rozlišení) z předpon nis- (→ nir-) a vi- + kořene √kḷp- (utvářet, představovat); druhý člen samādhi pochází ze sam- + ā- + √dhā- + kṛtové přípony -ki (Pāṇini 3.3.92 upasarge ghoḥ kiḥ).",
+    "etymology": "Z nis- (bez, prostý) + vi-kalpa (rozlišení, pojmová konstrukce, od √kḷp-, uspořádat, představit) + sam-ā-dhi (úplné složení a soustředění mysli, od √dhā-, klást). Označuje stav dokonalého sjednocení mysli, v němž ustávají veškeré pojmové a předmětové rozdíly.",
+    "amarakosha": "Technická védántsko-jógová složenina निर्विकल्पसमाधिः (nirvikalpa-samādhiḥ) se v Amarakoši jako celek nevyskytuje. Amarakośa však zaznamenává oba její základní prvky: slovo समाधिः (samādhiḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -dha) ve významech hluboké soustředění (प्रणिधानम्, praṇidhānam), pevná kázeň (नियमः, niyamaḥ) a urovnání mysli (समाधानम्, samādhānam) a slovo विकल्पः (vikalpaḥ) tamtéž (3.3, oddíl slov na -pa) ve významu pochybnosti či mylné pojmové představy vedle संशयः (saṃśayaḥ, pochybnost) a भ्रान्तिः (bhrāntiḥ, klam).",
+    "refs": [
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Dṛg-dṛšja-vivéka",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Džívanmuktivivéka",
+        "href": "/jivanmukti-viveka/"
+      }
+    ]
+  },
+  {
+    "id": "sadhana-catustaya",
+    "sanskrit": "साधनचतुष्टयम्",
+    "iast": "sādhana-catuṣṭaya",
+    "headword": "sádhana-čatuštaja",
+    "aliases": [
+      "sadhana catustaya",
+      "sadhana-catustaya",
+      "sadhana catustajam",
+      "ctverice prostredku",
+      "čtyři předpoklady",
+      "čtveřice duchovních prostředků"
+    ],
+    "category": "sadhana",
+    "czShort": "čtveřice vnitřních předpokladů k poznání brahman",
+    "advaitaContext": "Sádhana-čatuštaja tvoří v Šankarově komentáři k první Brahmasútře (1.1.1) ucelený soubor čtyř vnitřních předpokladů nezbytných pro zkoumání brahman. Skládá se z rozlišování mezi věčným a pomíjivým (vivéka), odpoutanosti od plodů činů v tomto i onom světě (vairágja), šestice vnitřních ctností počínajících klidem mysli (šamádi-šatka-sampatti) a upřímné touhy po osvobození (mumukšutva). Tyto čtyři postoje nevytvářejí samotné brahman, avšak očišťují a zjasňují lidskou mysl natolik, aby mohla bez zkreslení přijmout svědectví Upanišad.",
+    "vyakarana": "Podstatné jméno rodu středního (napuṃsakaliṅga), složenina typu ṣaṣṭhī-tatpuruṣa (sādhanānāṃ catuṣṭayam, čtveřice prostředků). První člen sādhana pochází ze slovesného kořene √sādh- (5. třída, svādi-gaṇa, dovršit, uskutečnit) + kṛtové přípony -lyuṭ (Pāṇini 3.3.117 karaṇādhikaraṇayoś ca); druhý člen catuṣṭaya je odvozen z číslovky catur (čtyři) + taddhitové přípony -tayap (Pāṇini 5.2.42 saṅkhyāyā avayave tayap: catur + taya → catuṣṭaya).",
+    "etymology": "Z sādhana (prostředek k dosažení cíle, duchovní nástroj, od √sādh-, dovést k cíli) + catuṣṭaya (čtveřice, ucelený soubor čtyř částí). Označuje čtyřdílný základ duchovní přípravy, jenž činí hledajícího zralým pro přímé poznání nedvojnosti.",
+    "amarakosha": "Technická védántská složenina साधनचतुष्टयम् (sādhana-catuṣṭayam) není v Amarakoši uvedena jako samostatné heslo. Amarakośa však podrobně zaznamenává její ústřední složku साधनम् (sādhanam) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -na) i ve 2. kāṇḍě v Kṣatriyavargu (2.8) ve významech prostředek, nástroj a dovršení vedle výrazů उपायः (upāyaḥ, prostředek, způsob), उपकरणम् (upakaraṇam, nástroj, pomůcka) a निर्वर्तनम् (nirvartanam, uskutečnění).",
+    "refs": [
+      {
+        "label": "Brahmasútry",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "sama",
+    "sanskrit": "शमः",
+    "iast": "śama",
+    "headword": "šama",
+    "aliases": [
+      "sama",
+      "shama",
+      "klid mysli",
+      "vnitrni klid",
+      "ztišení mysli",
+      "ovládání mysli"
+    ],
+    "category": "sadhana",
+    "czShort": "hluboký vnitřní klid a ztišení mysli",
+    "advaitaContext": "V Šankarově advaita-védántě stojí šama na prvním místě šestice pokladů mysli (šamádi-šatka-sampatti) a označuje klidné ovládnutí a ztišení vnitřního orgánu (antahkarana-nigraha). Nejde o citovou strnulost ani násilné potlačování, nýbrž o průzračné spočinutí mysli, jež přestala těkat za rozptylujícími žádostmi a dokáže setrvat při zkoumání pravdy. V komentáři k Bṛhadāraṇjakópanišadě (4.4.23) i k Bhagavadgítě (18.42) Šankara klade šamu jako základní kontemplativní předpoklad, bez něhož se slova písem nemohou usadit v srdci.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát ze slovesného kořene √śam- (4. třída, divādi-gaṇa, śāmyati, utichnout, zklidnit se) s kṛtovou příponou -ghañ bez prodloužení kořenové samohlásky (Pāṇini 3.3.18 bhāve a 7.3.34 nodāttopadeśasya māntasyānācameḥ: śam + ghañ → śama).",
+    "etymology": "Z kořene √śam- (uklidnit se, utišit, uhasit rozruch) + přípony -ghañ (-a). Původní význam utišení či uhasnutí neklidného žáru se v duchovní terminologii ustálil jako hluboký vnitřní mír a vláda nad myšlenkovými vlnami.",
+    "amarakosha": "Amarakośa uvádí शमः (śamaḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -ma) i v mravně-duchovním kontextu ve 2. kāṇḍě v Brahmavargu (2.7) vedle synonym vnitřního míru a sebeovládání: शान्तिः (śāntiḥ, mír, ztišení), दान्तिः (dāntiḥ, sebevláda, mírnost) a प्रशमः (praśamaḥ, dokonalé utišení). Významově se doplňuje s vnější kázní smyslů (दमः, damaḥ).",
+    "refs": [
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Bṛhadāraṇjakópanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "samadhi",
+    "sanskrit": "समाधिः",
+    "iast": "samādhi",
+    "headword": "samádhi",
+    "aliases": [
+      "samadhi",
+      "pohrouzeni",
+      "soustredeni",
+      "hluboké soustředění",
+      "sjednocení mysli",
+      "meditativní pohroužení"
+    ],
+    "category": "sadhana",
+    "czShort": "hluboké meditativní pohroužení a sjednocení mysli",
+    "advaitaContext": "V advaita-védántě označuje samádhi zralý stav hlubokého soustředění a sjednocení mysli s nejvyšší skutečností, v němž se rozlišuje pohroužení s pojmovým rozlišením (savikalpa-samádhi) a bezpojmové pohroužení (nirvikalpa-samádhi). Podle Šankarova výkladu Bhagavadgíty (2.54) je samádhi též samo neproměnné brahman, v němž je mysl mudrce trvale ustálena (sthita-pradžňa). Ve spisech Védántasára, Dṛg-dṛšja-vivéka a Aparókšánubhúti představuje samádhi vrcholnou oporu pro přeměnu nepřímého pochopení v bezprostřední, neotřesitelnou jistotu poznání.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -i (ikārānta). Deverbativní derivát z předpon sam- a ā- (upasarga), slovesného kořene √dhā- (3. třída, juhotyādi-gaṇa, klást, držet) a kṛtové přípony -ki (Pāṇini 3.3.92 upasarge ghoḥ kiḥ; koncové ā kořene √dhā- mizí před -ki podle 6.4.64 āto lopa iṭi ca: sam + ā + dhā + ki → samādhi).",
+    "etymology": "Z předpon sam- (spolu, úplně, dokonale) + ā- (k sobě, směrem dovnitř) + kořene √dhā- (položit, ustavit) + přípony -ki (-i). Doslovně znamená úplné složení dohromady či dokonalé soustředění mysli do jediného bodu, z čehož vyrůstá význam hlubokého meditativního pohroužení.",
+    "amarakosha": "Amarakośa uvádí समाधिः (samādhiḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -dha) s více příbuznými významy: hluboké duchovní pohroužení (प्रणिधानम्, praṇidhānam), pevný závazek či kázeň (नियमः, niyamaḥ) a urovnání či ustálení mysli (समाधानम्, samādhānam). V širším lexikálním okruhu soustředění se pojí s výrazem ध्यानम् (dhyānam, meditace).",
+    "refs": [
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Dṛg-dṛšja-vivéka",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Aparókšánubhúti",
+        "href": "/aparoksanubhuti/"
+      }
+    ]
+  },
+  {
+    "id": "samnyasa",
+    "sanskrit": "संन्यासः",
+    "iast": "saṃnyāsa",
+    "headword": "samnjása",
+    "aliases": [
+      "samnyasa",
+      "sannyasa",
+      "samnjasa",
+      "odrikani",
+      "zřeknutí se",
+      "čtvrtý ášram"
+    ],
+    "category": "sadhana",
+    "czShort": "úplné odříkání a zřeknutí se světských vazeb",
+    "advaitaContext": "V Šankarově advaita-védántě má samnjása výjimečně vysoké postavení, přičemž Šankara rozlišuje odříkání hledajícího (vividišá-samnjása), které vytváří prostor pro nerušené studium a rozjímání, a odříkání moudrého (vidvat-samnjása), jež přirozeně vyplývá z poznání nedvojnosti. V komentáři k Bhagavadgítě (3.3, 5.2, 18.2) a k Bṛhadāraṇjakópanišadě (3.5.1, 4.4.22) Šankara vykládá pravou samnjásu jako opuštění pocitu osobního konatelství (kartṛtva) a žádostivých činů, nikoli jako pouhý vnější oděv. Protože poznání nedvojnosti je neslučitelné s vědomím dvojnosti obětního činu, vrcholí cesta ve vnitřním zřeknutí se všech představ konatelství.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát z předpon sam- a ni- (upasarga), slovesného kořene √as- (4. třída, divādi-gaṇa, vrhat, klást, odkládat) a kṛtové přípony -ghañ (Pāṇini 3.3.18 bhāve, s prodloužením a → ā a změnou i → y před samohláskou: sam + ni + as + ghañ → saṃnyāsa).",
+    "etymology": "Z předpon sam- (zcela, dokonale, správně) + ni- (dolů, stranou) + kořene √as- (odložit, položit, vzdát se) + přípony -ghañ (-a). Doslovně znamená úplné a správné odložení — jednak opuštění žádostivých činů a lpění, jednak vstup do čtvrtého životního stadia odříkavce (saṃnyāsin).",
+    "amarakosha": "Amarakośa zachycuje okruh výrazu संन्यासः (saṃnyāsaḥ) především ve 2. kāṇḍě v Brahmavargu (2.7) v proslulé řadě synonym pro odříkavce čtvrtého ášramu: भिक्षुः (bhikṣuḥ, žebravý mnich), परिव्राट् (parivrāṭ, putující asketa), यतिः (yatiḥ, ten, kdo ovládá smysly a mysl), पाराशरी (pārāśarī, řeholní odříkavec) a मस्करी (maskarī, asketa s holí). Pro samotný akt zřeknutí a odevzdání uvádí Amarakośa (2.7 / 3.2) pojmy त्यागः (tyāgaḥ, zřeknutí se), उत्सर्गः (utsargaḥ, odložení, opuštění) a न्यासः (nyāsaḥ, uložení, svěření).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Bṛhadāraṇjakópanišad",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Naiškarmjasiddhi",
+        "href": "/naiskarmyasiddhi/"
+      }
+    ]
+  },
+  {
+    "id": "sraddha",
+    "sanskrit": "श्रद्धा",
+    "iast": "śraddhā",
+    "headword": "šraddhá",
+    "aliases": [
+      "sraddha",
+      "shraddha",
+      "duvera",
+      "vira",
+      "důvěra v učení",
+      "otevřená víra"
+    ],
+    "category": "sadhana",
+    "czShort": "jasná a otevřená důvěra v pravdivost učení",
+    "advaitaContext": "V Šankarově advaita-védántě je šraddhá pátou ze šesti vnitřních ctností (šamádi-šatka-sampatti) a označuje jasnou, inteligentní důvěru v pravdivost slov Upanišad (védánta-vákja) a poučení kvalifikovaného učitele (guru), jak ji vymezuje Védántasára i Vivékačúdámani. Nejde o slepou víru vylučující rozum, nýbrž o nezbytnou vnitřní otevřenost (ástikja-buddhi), bez níž by hledající učení nezačal zkoumat (manana) a ověřovat vlastní zkušeností. V komentáři k Bhagavadgítě (4.39, 17.3) i ke Kathópanišadě (1.1.2) Šankara ukazuje, že právě šraddhá propůjčuje mysli vytrvalost potřebnou k dosažení bezprostředního poznání.",
+    "vyakarana": "Podstatné jméno rodu ženského (strīliṅga), kmen na -ā (ākārānta). Deverbativní derivát z védského prefixálního prvku śrat- (řazeného ke skupině gati podle Pāṇini 1.4.60), slovesného kořene √dhā- (3. třída, juhotyādi-gaṇa, klást, vkládat) a přípon -aṅ a ženského -ṭāp (Pāṇini 3.3.106 ātaś copasarge: śrat + dhā + aṅ + ṭāp → śraddhā se znělou asimilací t → d před dh).",
+    "etymology": "Z prastarého indoevropského rekonstruovaného spojení kred-dhē- (sanskrtské śrat-, srdce, víra + √dhā-, vložit; příbuzné s latinským crēdere, věřit). Doslovně tedy znamená vložit své srdce — živou, poctivou důvěru v pravdu a jejího zprostředkovatele.",
+    "amarakosha": "Amarakośa uvádí श्रद्धा (śraddhā) v 1. kāṇḍě v Dhīvargu (1.5) a ve 3. kāṇḍě v Nānārthavargu (3.3) v těsné souvislosti s vnitřním přesvědčením, úctou a toužebným zájmem — vedle příbuzných výrazů प्रत्ययः (pratyayaḥ, pevné přesvědčení, důvěra), आदरः (ādaraḥ, hluboká úcta, pozornost) a स्पृहा (spṛhā, živé přání, touha), což klasické komentáře vykládají jako neotřesitelnou důvěru v pravdivost písem.",
+    "refs": [
+      {
+        "label": "Kathópanišad",
+        "href": "/upanisady/katha/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Védántasára",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "tapas",
+    "sanskrit": "तपः",
+    "iast": "tapas",
+    "headword": "tapas",
+    "aliases": [
+      "tapas",
+      "tapah",
+      "askeze",
+      "vnitrni zar",
+      "duchovní kázeň",
+      "sebekázeň"
+    ],
+    "category": "sadhana",
+    "czShort": "očistný žár duchovní kázně a soustředění",
+    "advaitaContext": "V Šankarově advaita-védántě neznamená tapas násilné sebetrýznění těla, nýbrž harmonické sjednocení a ukáznění mysli i smyslů (manasaś čéndrijánáṃ ča aikágrjam), jak Šankara zdůrazňuje v komentáři k Taittiríjópanišadě (3.2) a k Bhagavadgítě (17.14–16), kde rozlišuje kázeň těla, řeči a mysli. Při výkladu proslulého verše Muṇḍakópanišady (1.1.9) o nejvyšším brahman, jehož tapas sestává z poznání (džňánamajam tapah), Šankara ztotožňuje nejvyšší tapas se samotným jasným věděním. Jako přípravná praxe spaluje tapas sobecké sklony a dává hledajícímu vnitřní odolnost potřebnou pro zkoumání pravdy.",
+    "vyakarana": "Podstatné jméno rodu středního (napuṃsakaliṅga), souhláskový kmen na -as (sakārānta, nominativ jednotného čísla tapaḥ). Deverbativní derivát ze slovesného kořene √tap- (1. třída, bhvādi-gaṇa, hřát, žhnout, pálit) a uṇādiové přípony -asun (Uṇādisūtra 4.188 sarvadhātubhyo'sun: tap + as → tapas).",
+    "etymology": "Z kořene √tap- (hřát, rozžhavovat, očišťovat žárem; indoevropsky příbuzné s latinským tepēre a českým teplo) + přípony -as. Původní význam tělesného či přírodního žáru se v upanišadické tradici povznesl na vnitřní žár duchovní kázně, jenž očišťuje mysl, i na soustředěnou tvořivou sílu poznání.",
+    "amarakosha": "Amarakośa uvádí तपः (tapaḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -sa) v několika významech: jako duchovní kázeň a askezi vedle कृच्छ्रम् (kṛcchram, přísná askeze, pokání) a नियमः (niyamaḥ, řehole, kázeň), jako mravní řád धर्मः (dharmaḥ), a rovněž ve významu letního žáru ग्रीष्मः (grīṣmaḥ) a zimního měsíce माघः (māghaḥ, uváděného též v 1.4 Kālavargu).",
+    "refs": [
+      {
+        "label": "Taittiríjópanišad",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Muṇḍakópanišad",
+        "href": "/upanisady/mundaka/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      }
+    ]
+  },
+  {
+    "id": "titiksa",
+    "sanskrit": "तितिक्षा",
+    "iast": "titikṣā",
+    "headword": "titikšá",
+    "aliases": [
+      "titiksa",
+      "titiksha",
+      "snasenlivost",
+      "vytrvalost",
+      "trpělivost",
+      "snášení protikladů"
+    ],
+    "category": "sadhana",
+    "czShort": "klidné snášení životních protikladů bez nářku",
+    "advaitaContext": "Titikšá je čtvrtým ze šesti pokladů mysli (šamádi-šatka-sampatti) a představuje vyrovnané snášení protikladů (dvandva-sahišnutá) — horka a chladu, radosti a bolesti, chvály i hany — bez úzkosti, stěžování si a touhy po odvetě. Šankara v komentáři k Bhagavadgítě (2.14) i v tradičním Vivékačúdámani (verš 24) ukazuje, že titikšá nepramení ze slabosti ani z pasivní lhostejnosti, nýbrž z jasného vhledu do pomíjivosti smyslových vjemů. Díky této vnitřní pevnosti zůstává mysl hledajícího klidná a schopná soustavného zkoumání pravdy i uprostřed nepřízně.",
+    "vyakarana": "Podstatné jméno rodu ženského (strīliṅga), kmen na -ā (ākārānta). Deverbativní derivát z desiderativního kmene slovesného kořene √tij- (1. třída, bhvādi-gaṇa, ostřit; s obligatorní příponou -san ve významu trpělivě snášet podle Pāṇini 3.1.5 gup-tij-kidbhyaḥ san: reduplikace ti-tij-sa → titikṣa) + ženské přípony -a (Pāṇini 3.3.102 a pratyayāt) a -ṭāp (-ā → titikṣā).",
+    "etymology": "Z kořene √tij- (být ostrý, zakalený, vydržet) v desiderativním tvaru titikṣ- (trpělivě snášet, vytrvat) + ženské přípony -ā. Obraz vnitřního zakalení a odolnosti se rozvinul ve význam důstojné, klidné snášenlivosti vůči všem proměnám osudu.",
+    "amarakosha": "Amarakośa uvádí तितिक्षा (titikṣā) výslovně v 1. kāṇḍě v Nāṭyavargu (1.7, oddíl citových stavů a vnitřních postojů) v přímé řadě synonym trpělivosti a snášenlivosti vedle क्षान्तिः (kṣāntiḥ, trpělivost, shovívavost) a क्षमा (kṣamā, snášenlivost, schopnost odpustit), v komentářích dále objasňovaných výrazem सहिष्णुता (sahiṣṇutā, vytrvalá snášenlivost).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "upasana",
+    "sanskrit": "उपासना",
+    "iast": "upāsanā",
+    "headword": "upásaná",
+    "aliases": [
+      "upasana",
+      "upasanam",
+      "uctivani",
+      "rozjimani",
+      "pobožné rozjímání",
+      "kontemplace"
+    ],
+    "category": "sadhana",
+    "czShort": "pobožné rozjímání a uctivé setrvávání u posvátného",
+    "advaitaContext": "V Šankarově advaita-védántě, zejména v komentáři k Čhándógjópanišadě (úvod k 1. kapitole) a k Brahmasútrám (1.1.4, 3.3 a 4.1), označuje upásaná písmem předepsané soustředěné rozjímání o podmíněném brahman (saguna-brahman) nebo o posvátném symbolu (pratíka), při němž mysl nerušeně setrvává u jediného proudu představ. Šankara pečlivě rozlišuje upásanu od poznání nedvojného brahman (džňána): upásaná je mentální činnost (mánasa-krijá) podléhající příkazu písem (vidhi), jež přináší očistu a jednobodovost mysli (čittaikágrja) či postupné osvobození (krama-mukti). Konečné osvobození zde a nyní však pramení jedině z přímého poznání bezpřívlastkového brahman (nirguna-brahman).",
+    "vyakarana": "Podstatné jméno rodu ženského (strīliṅga, běžně užívané též ve středním rodě jako upāsanam), kmen na -ā (ākārānta). Deverbativní dějové jméno z předpony upa- (upasarga), slovesného kořene √ās- (2. třída, adādi-gaṇa, sedět, setrvávat) a kṛtové přípony -yuc + ženského -ṭāp (Pāṇini 3.3.107 ṇyāsaśrantho yuc: upa + ās + ana + ā → upāsanā).",
+    "etymology": "Z předpony upa- (blízko, u, vedle) + kořene √ās- (sedět, spočívat) + přípony -anā. Doslovný význam sedět v blízkosti učitele či božského předmětu se rozvinul v uctivé přebývání mysli u zvoleného posvátného předmětu rozjímání.",
+    "amarakosha": "Amarakośa uvádí příbuznou formu उपासनम् (upāsanam) ve 2. kāṇḍě v Brahmavargu (2.7) v okruhu uctivé služby a pobožnosti vedle synonym शुश्रूषा (śuśrūṣā, oddaná služba, naslouchání), परिचर्या (paricaryā, uctivá obsluha), सेवा (sevā, uctívání, služba) a आराधनम् (ārādhanam, pobožné uctívání), a ve 3. kāṇḍě v Nānārthavargu (3.3) zaznamenává rovněž související významy pilného cvičení a služby.",
+    "refs": [
+      {
+        "label": "Čhándógjópanišad",
+        "href": "/upanisady/chandogya/"
+      },
+      {
+        "label": "Brahmasútry",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Pančadaší",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "vairagya",
+    "sanskrit": "वैराग्यम्",
+    "iast": "vairāgya",
+    "headword": "vairágja",
+    "aliases": [
+      "vairagya",
+      "vairagja",
+      "odpoutanost",
+      "nelpeni",
+      "vnitřní svoboda",
+      "neulpívání"
+    ],
+    "category": "sadhana",
+    "czShort": "vnitřní odpoutanost a svoboda od lpění",
+    "advaitaContext": "V Šankarově advaita-védántě tvoří vairágja druhý pilíř čtveřice předpokladů (sádhana-čatuštaja) a vyjadřuje neulpívání na užívání plodů činů v tomto životě ani v nebeských světech (ihámutrártha-phala-bhóga-virága). Nevzniká z potlačování života ani z hořkého zklamání, nýbrž přirozeně vyrůstá z jasného rozlišování (vivéka), které nahlíží pomíjivost a omezenost všech stvořených věcí. V komentáři k Bhagavadgítě (6.35) Šankara spojuje vairágju se soustavným cvičením (abhjása) jako dvojici prostředků, díky nimž se mysl ztiší a spočine v plnosti átmanu.",
+    "vyakarana": "Podstatné jméno rodu středního (napuṃsakaliṅga), kmen na -a (akārānta). Abstraktum tvořené taddhitovou příponou -ṣyañ (-ya s počátečním vṛddhi vi → vai podle Pāṇini 5.1.124 guṇavacanabrāhmaṇādibhyaḥ karmaṇi ca) z přídavného jména virāga (prostý vášně, odpoutaný, od předpony vi- + rāga z kořene √rañj-, barvit, poutat: virāga + ṣyañ → vairāgya).",
+    "etymology": "Z předpony vi- (bez, zbavený, oddělený) + rāga (barva, zabarvení, vášeň, lpění, od kořene √rañj-, barvit, vábit) + abstraktní přípony -ya. Doslovně znamená nezabarvenost mysli vášní a žádostivým lpěním, tedy jasnou a klidnou vnitřní odpoutanost.",
+    "amarakosha": "Výraz वैराग्यम् (vairāgyam) není v Amarakoši uveden jako samostatná heslová řada, avšak Amarakośa podrobně zachycuje jeho protikladný základ रागः (rāgaḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -ga) ve významech vášeň či náklonnost (अनुरागः, anurāgaḥ), zabarvení či červeň (लोहितम्, lohitam) a hudební tónina. V širším lexikálním poli vnitřního ztišení v Amarakoši pak odpoutanost navazuje na pojmy शमः (śamaḥ, klid mysli, 3.3) a सन्तोषः (santoṣaḥ, spokojenost, 1.7).",
+    "refs": [
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "viveka",
+    "sanskrit": "विवेकः",
+    "iast": "viveka",
+    "headword": "vivéka",
+    "aliases": [
+      "viveka",
+      "rozlisovani",
+      "rozliseni",
+      "soudnost",
+      "rozlišovací moudrost",
+      "vhled"
+    ],
+    "category": "sadhana",
+    "czShort": "jasné rozlišování mezi věčným a pomíjivým",
+    "advaitaContext": "V Šankarově advaita-védántě stojí vivéka na samém začátku čtveřice předpokladů (sádhana-čatuštaja) jako rozlišování mezi věčným a pomíjivým (nitjánitja-vastu-vivéka) — tedy jasný vhled, že jedině brahman je neproměnnou skutečností, zatímco svět jmen a tvarů je závislý a pomíjivý. V bezprostřední lidské zkušenosti se rozvíjí jako rozlišování mezi čistým pozorovatelem a vnímaným předmětem (dṛg-dṛšja-vivéka) i mezi átmanem a pěti obaly bytosti (panča-kóša-vivéka). Šankara zdůrazňuje, že právě tato střízlivá rozlišovací jasnost odstraňuje základní mylné ztotožnění (adhjása) mezi vědomím a tělem či myslí.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát z předpony vi- (upasarga), slovesného kořene √vic- (7. třída, rudhādi-gaṇa, vinakti, oddělovat, prosévat, rozlišovat) a kṛtové přípony -ghañ (Pāṇini 3.3.18 bhāve; guṇa i → e podle 7.3.86 pugantalaghūpadhasya ca a změna c → k podle 7.3.52 cajoḥ ku ghiṇṇyatoḥ: vi + vic + ghañ → viveka).",
+    "etymology": "Z předpony vi- (od sebe, důkladně roz-) + kořene √vic- (prosévat zrno od plev, oddělovat, rozlišovat) + přípony -ghañ (-a). Původní konkrétní obraz oddělení čistého zrna od plev se stal filosofickým pojmem pro bystrou rozlišovací schopnost, jež odděluje skutečné od zdánlivého.",
+    "amarakosha": "Amarakośa uvádí celou základní rodinu výrazů pro poznávací a rozlišovací schopnost rozumu v 1. kāṇḍě v Dhīvargu (1.5): बुद्धिः (buddhiḥ, soudnost, intelekt), मनीषा (manīṣā, hluboký vhled), धिषणा (dhiṣaṇā, důvtip), धीः (dhīḥ, poznávací schopnost), प्रज्ञा (prajñā, pronikavá moudrost), शेमुषी (śemuṣī, rozlišovací moudrost) a मतिः (matiḥ, úsudek). Samotný pojem विवेकः (vivekaḥ) pak v klasické lexikální tradici stojí po boku výrazů पृथक्त्वम् (pṛthaktvam, oddělenost, rozlišení) a विचारः (vicāraḥ, rozvážné zkoumání).",
+    "refs": [
+      {
+        "label": "Dṛg-dṛšja-vivéka",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Tattvabódha",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Vivékačúdámani",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "yoga",
+    "sanskrit": "योगः",
+    "iast": "yoga",
+    "headword": "jóga",
+    "aliases": [
+      "yoga",
+      "joga",
+      "spojeni",
+      "duchovni cesta",
+      "kázeň mysli",
+      "vyrovnanost"
+    ],
+    "category": "sadhana",
+    "czShort": "duchovní kázeň, spojení a vyrovnanost mysli",
+    "advaitaContext": "V Šankarově advaita-védántě má jóga význam promyšleného duchovního prostředku k očistě a ustálení mysli — především jako karma-jóga (nezištné jednání s vyrovnaností mysli), bhakti-jóga (oddanost) a dhjána-jóga (meditativní kázeň). Zatímco v komentáři k Brahmasútrám (2.1.3) Šankara odmítá dualistickou metafyziku Pataňdžaliho jógy jako samostatnou cestu konečného osvobození, plně oceňuje praktické prostředky ztišení mysli jako účinnou přípravu k poznání (džňána-ništhá). V komentáři k Bhagavadgítě (2.48 a 6.23) pak Šankara vyzdvihuje jógu jako neotřesitelnou vyrovnanost mysli (samatva) a rozvázání pout utrpení, jež vyúsťuje v poznání nedvojného átmanu.",
+    "vyakarana": "Podstatné jméno rodu mužského (puṃliṅga), kmen na -a (akārānta). Deverbativní derivát ze slovesného kořene √yuj- (7. třída, rudhādi-gaṇa, yunakti, zapřahat, spojovat; též 4. třída, divādi-gaṇa, yujyate, soustředit mysl) a kṛtové přípony -ghañ (Pāṇini 3.3.18 bhāve; guṇa u → o podle 7.3.86 a palatální j → g podle 7.3.52 cajoḥ ku ghiṇṇyatoḥ: yuj + ghañ → yoga).",
+    "etymology": "Z kořene √yuj- (zapřáhnout do jha, spojit, soustředit; indoevropsky příbuzné s latinským iugum a českým jho) + přípony -ghañ (-a). Význam se vyvinul od konkrétního zapřažení a spojení přes účelný prostředek a vnitřní kázeň až k duchovní cestě sjednocení a ztišení mysli.",
+    "amarakosha": "Amarakośa uvádí योगः (yogaḥ) ve 3. kāṇḍě v Nānārthavargu (3.3, oddíl slov na -ga) v proslulém výčtu jeho základních významů: सन्नहनम् (sannahanam, výzbroj, příprava), उपायः (upāyaḥ, prostředek, způsob), ध्यानम् (dhyānam, meditace, soustředění), सङ्गतिः (saṅgatiḥ, spojení, styk) a युक्तिः (yuktiḥ, důmyslný postup, spojitost). Tato významová šíře dokládá, že jóga v klasickém sanskrtu spojuje představu účelného prostředku, spojení i soustředěného rozjímání.",
+    "refs": [
+      {
+        "label": "Bhagavadgítá",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brahmasútry",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Advaita-védánta",
+        "href": "/advaita-vedanta/"
+      }
+    ]
+  }
+]

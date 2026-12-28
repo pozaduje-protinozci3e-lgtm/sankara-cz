@@ -8,10 +8,54 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta
       name="description"
-      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty — kompletní Prasthānatrayī (Bhagavadgítá 700 veršů, Brahmasútra 555 súter, všech 10 hlavních Upanišad) a všech 10 pomocných textů Prakaraṇa-granthas v dévanágarí a IAST, český překlad a 76 PDF edic."
+      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty česky — kompletní Bhagavadgítá (700 veršů), Brahmasútra (555 súter), 10 hlavních Upanišad, 10 traktátů Prakaraṇa-granthas, Slovník 108 sanskrtských pojmů a 76 knižních PDF zdarma."
     />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
+    <meta property="og:description" content="Kompletní česká studijní knihovna advaita-védánty: Bhagavadgítá, Brahmasútra, 10 hlavních Upanišad, 10 Prakaraṇa-grantha, Slovník 108 pojmů a 76 PDF ke stažení." />
+    <meta property="og:url" content="https://sankara.cz/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
+    <meta name="twitter:description" content="Kompletní česká studijní knihovna advaita-védánty: Prasthānatrayī, 10 Prakaraṇa-grantha, Slovník 108 pojmů a 76 PDF zdarma." />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': 'https://sankara.cz/#website',
+          url: 'https://sankara.cz/',
+          name: 'Ádi Šankaráčárja · sankara.cz',
+          alternateName: ['sankara.cz', 'Studijní knihovna advaita-védánty'],
+          inLanguage: 'cs',
+          description: 'Kompletní sanskrtsko-česká studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty.',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: 'https://sankara.cz/?q={search_term_string}#vyhledavani',
+            'query-input': 'required name=search_term_string',
+          },
+        },
+        {
+          '@type': 'Organization',
+          '@id': 'https://sankara.cz/#organization',
+          name: 'sankara.cz — Studijní knihovna advaita-védánty',
+          url: 'https://sankara.cz/',
+          logo: 'https://sankara.cz/favicon.svg',
+          email: 'info@eshaman.cz',
+        },
+      ],
+    })} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,6 +85,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
         <div class="topbar-right">
           <nav class="top-links" aria-label="Hlavní navigace">
             <a href="/knihovna/">Knihovna</a>
+            <a href="/slovnik/">Slovník</a>
             <a href="/pdf-soubory/">PDF soubory</a>
             <a href="/o-projektu/">O projektu</a>
             <a href="/sdilejte/">Sdílejte</a>
@@ -55,7 +100,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 548 stran</span>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 549 stran</span>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -253,6 +298,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
         <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
         <nav class="footer-links" aria-label="Odkazy v patičce">
           <a href="/knihovna/">Knihovna</a>
+          <a href="/slovnik/">Slovník pojmů</a>
           <a href="/pdf-soubory/">PDF soubory</a>
           <a href="/o-projektu/">O projektu</a>
           <a href="/sdilejte/">Sdílejte</a>
@@ -364,6 +410,12 @@ import ThemeToggle from '../components/ThemeToggle.astro';
             runSearch(q);
           });
         });
+
+        const urlQ = new URLSearchParams(window.location.search).get('q');
+        if (urlQ) {
+          input.value = urlQ;
+          runSearch(urlQ);
+        }
       })();
     </script>
   </body>

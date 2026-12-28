@@ -1,0 +1,614 @@
+[
+  {
+    "id": "advaita",
+    "sanskrit": "अद्वैतम्",
+    "iast": "advaitam",
+    "headword": "Advaita",
+    "aliases": [
+      "advaita",
+      "advaitam",
+      "nedvojnost",
+      "nedualita",
+      "monismus",
+      "advaita vedanta"
+    ],
+    "category": "skutecnost",
+    "czShort": "nedvojnost, jednota bez druhého",
+    "advaitaContext": "V učení Ádi Šankaráčárji označuje advaita naprostou absenci jakékoli druhé skutečnosti vedle jediného brahman (ekam eva advitīyam). Nejde o početní jedničku ani o pouhý filozofický monismus, který by spojoval dvě věci v jednu, nýbrž o radikální popření reality veškeré zdánlivé mnohosti, jež vzniká nevědomostí (avidyā). Plně se odhaluje ve čtvrtém stavu (turīya) v Mándúkja-upanišadě jako míruplné, nedvojné vědomí prosté veškerých vztahů mezi subjektem a objektem.",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), kmen na -a (akārānta); v přívlastkovém užití trojrodé přídavné jméno (viśeṣaṇa). Záporná určovací složenina (nañ-tatpuruṣa-samāsa: na dvaitam = advaitam), v přívlastkovém významu též bahuvrīhi (na vidyate dvaitaṃ yasmin tat). 1. pád j. č. (prathamā ekavacana): advaitam.",
+    "etymology": "Záporná částice a- (nañ) + podstatné jméno dvaita (dvojnost), odvozené sekundární příponou (taddhita-pratyaya) -a (aṇ s vṛddhi zesílením dvi → dvai) ze základu dvi (dva) či dvitā (stav dvojího, související s kořenem √i ve významu dělení). Doslova znamená „nedvojnost“ — nikoli kladný pojem číselné jednoty, ale negaci dualismu.",
+    "amarakosha": "Samotná védántská složenina advaita se v Amarakoši jako samostatné heslo nevyskytuje. Amarakoša však uvádí jádrové pojmy jejího významového pole: v Prathama-kāṇḍa, Śabdādi-varga synonyma pravé skutečnosti सत्यम् (satyam, pravda), तथ्यम् (tathyam, skutečnost), ऋतम् (ṛtam, řád/pravda) a सम्यक् (samyak, pravé), a v Tṛtīya-kāṇḍa, Viśeṣyanighna-varga výrazy výlučnosti a jedinosti केवल (kevala, jediný/čistý) a एकाकिन् (ekākin, samotný).",
+    "refs": [
+      {
+        "label": "Mándúkja-upanišada (7. verš — turīya a advaita)",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Úvod do Advaita Védánty",
+        "href": "/advaita-vedanta/"
+      },
+      {
+        "label": "Čhándógja-upanišada (6. kapitola — ekam eva advitīyam)",
+        "href": "/upanisady/chandogya/"
+      }
+    ]
+  },
+  {
+    "id": "aksara",
+    "sanskrit": "अक्षरम्",
+    "iast": "akṣaram",
+    "headword": "Akṣara",
+    "aliases": [
+      "aksara",
+      "akšara",
+      "aksaram",
+      "nepomijive",
+      "neznicitelne",
+      "slabika"
+    ],
+    "category": "skutecnost",
+    "czShort": "nepomíjivé, nezničitelné; posvátná slabika",
+    "advaitaContext": "Akṣara označuje v upanišadách a Šankaráčárjových komentářích nezměnné, nezničitelné brahman, které nepodléhá zrodu, stárnutí, úbytku ani zániku (na kṣarati). V Bṛhadāraṇyaka-upanišadě (3.8) je popsáno čistě záporným vymezením jako to, jež není hrubé ani jemné, krátké ani dlouhé, a přesto v jeho řádu drží celý vesmír. Vedle absolutní skutečnosti (para-brahman) označuje tento termín i nepomíjivou slabiku Oṃ, jež je jejím nejvyšším zvukovým symbolem.",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), kmen na -a (akārānta); rovněž trojrodé přídavné jméno (viśeṣaṇa). Záporná určovací složenina (nañ-tatpuruṣa-samāsa: na kṣarati iti akṣaram). 1. pád j. č. (prathamā ekavacana): akṣaram.",
+    "etymology": "Záporná předpona a- (nañ) + slovesný kořen √kṣar (plynout, rozplývat se, ubývat, hynout) + primární přípona (kṛt-pratyaya) -a (ac). Doslova znamená „to, co neplyne a nezaniká“, tedy nepomíjivé a nezničitelné, a v jazykové rovině nejmenší nedělitelnou zvukovou jednotku (hlásku či slabiku).",
+    "amarakosha": "V Tṛtīya-kāṇḍa, Nānārtha-varga (vícevýznamová slova) uvádí Amarakoša heslo अक्षरम् (akṣaram) ve významech मोक्षः (mokṣaḥ, osvobození) a वर्णः (varṇaḥ, hláska/slabika), přičemž komentátorská tradice připojuje i význam ब्रह्म (brahma, absolutno). Ve Viśeṣyanighna-varga (Tṛtīya-kāṇḍa) uvádí synonyma nepomíjivosti नित्य (nitya, věčný), शाश्वत (śāśvata, trvalý), ध्रुव (dhruva, pevný) a सनातन (sanātana, odvěký).",
+    "refs": [
+      {
+        "label": "Bṛhadáraṇjaka-upanišada (3.8 — rozmluva s Gárgí o akṣara)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Mundaka-upanišada (nauka o akṣara-brahman)",
+        "href": "/upanisady/mundaka/"
+      },
+      {
+        "label": "Bhagavadgítá (8. kapitola — Akṣarabrahmayoga)",
+        "href": "/bhagavadgita/"
+      }
+    ]
+  },
+  {
+    "id": "ananda",
+    "sanskrit": "आनन्दः",
+    "iast": "ānandaḥ",
+    "headword": "Ānanda",
+    "aliases": [
+      "ananda",
+      "ánanda",
+      "blazenost",
+      "blaho",
+      "radost",
+      "svarupananda"
+    ],
+    "category": "skutecnost",
+    "czShort": "absolutní blaženost, bezpříčinná plnost",
+    "advaitaContext": "V Advaita Védántě není ānanda pomíjivým citovým prožitkem ani smyslovým potěšením, nýbrž samou podstatou (svarūpa) nedvojného brahman, zbavenou jakéhokoli nedostatku a touhy. Šankaráčárja v komentáři k Taittirīya-upanišadě (2.8) vysvětluje, že veškerá světská radost je pouhým omezeným odrazem tohoto jediného, nekonečného ānandy v ztišené mysli (sāttvika-vṛtti). Od nejnižšího lidského štěstí až po nejvyšší blaženost brahman existuje jen jediná blaženost bez druhého, která se v plnosti projevuje bez rozdělení na zakoušejícího a zakoušené.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta); dějové substantivum (kṛdanta) odvozené primární příponou ghañ (bez délkového zesílení kořenového -a-, protože následuje skupina souhlásek -nd-). 1. pád j. č. (prathamā ekavacana): ānandaḥ.",
+    "etymology": "Předpona (upasarga) ā- (úplně, ze všech stran, v plné míře) + slovesný kořen √nand (radovat se, těšit se, být spokojený) + kṛt-pratyaya -a (ghañ). Doslova znamená „všeprostupující, dokonalá blaženost“, která nemá počátek ani konec.",
+    "amarakosha": "V Prathama-kāṇḍa, Kāla-varga (závěrečný oddíl o štěstí a radosti) uvádí Amarakoša आनन्दः (ānandaḥ) přímo mezi synonymy blaženosti a radosti: मुद् (mud, radost), प्रीतिः (prītiḥ, potěšení), प्रमदः (pramadaḥ, veselí), हर्षः (harṣaḥ, jásot), प्रमोदः (pramodaḥ, hluboká radost), आमोदः (āmodaḥ, potěcha), आनन्दथुः (ānandathuḥ, blaženost), शर्मन् (śarman, blaho), शातम् (śātam, pohoda) a सुखम् (sukham, štěstí).",
+    "refs": [
+      {
+        "label": "Taittiríja-upanišada (Ānandavallī a Bhṛguvallī)",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Pañčadaší (kapitoly o Brahmānandě)",
+        "href": "/pancadasi/"
+      },
+      {
+        "label": "Bṛhadáraṇjaka-upanišada (4.3.32 — oceán blaženosti)",
+        "href": "/upanisady/brihadaranyaka/"
+      }
+    ]
+  },
+  {
+    "id": "antaryamin",
+    "sanskrit": "अन्तर्यामी",
+    "iast": "antaryāmī",
+    "headword": "Antaryāmin",
+    "aliases": [
+      "antaryamin",
+      "antarjamin",
+      "antaryami",
+      "vnitrni vladce",
+      "vnitrni ridici",
+      "vladce nitra"
+    ],
+    "category": "skutecnost",
+    "czShort": "vnitřní vládce, niterný usměrňovatel",
+    "advaitaContext": "Antaryāmin je klasické označení Pána (Īśvary) z Antaryāmi-brāhmaṇy (Bṛhadāraṇyaka-upaniṣada 3.7), který přebývá uvnitř živlů, kosmických sil i individuálního intelektu, a přesto jimi není poznán ani omezen. Šankaráčárja v komentáři k Brahmasútrám (1.2.18–20) prokazuje, že tento vnitřní vládce není nevědomou prahmotou (pradhāna) ani konečnou individuální duší (jīva), nýbrž samým nejvyšším ātmanem ve své kosmické roli vládce. V nejhlubší perspektivě paramārtha pak mizí i rozlišení mezi vládcem a ovládaným, neboť antaryāmin je totožný s nedvojným brahman.",
+    "vyakarana": "Podstatné jméno a přídavné jméno (nāman / viśeṣaṇa), mužský rod (puṃliṅga), souhláskový kmen na -in (nakārānta: antaryāmin-); složenina typu upapada-tatpuruṣa tvořená příponou ṇini s vṛddhi zesílením kořenové samohlásky (a → ā). 1. pád j. č. (prathamā ekavacana): antaryāmī.",
+    "etymology": "Nesklonné příslovce (avyaya) antar (uvnitř, v nitru) + slovesný kořen √yam (držet, usměrňovat, krotit, řídit) + kṛt-pratyaya -in (ṇini ve významu trvalého činitele podle Pāṇiniho 3.2.78). Doslova znamená „ten, jehož přirozeností je řídit a usměrňovat zevnitř“.",
+    "amarakosha": "Upanišadový složený termín antaryāmin se v Amarakoši jako samostatné heslo doslovně nevyskytuje. Amarakoša však uvádí jeho jádrové složky a blízká synonyma: v Tṛtīya-kāṇḍa, Avyaya-varga příslovce अन्तर् (antar, uvnitř, uprostřed), v Prathama-kāṇḍa, Dhī-varga pojmy vnitřního vědomého principu क्षेत्रज्ञः (kṣetrajñaḥ, znalec pole), आत्मा (ātmā, Já) a पुरुषः (puruṣaḥ, duch), a v Tṛtīya-kāṇḍa, Viśeṣyanighna-varga synonyma vládce प्रभुः (prabhuḥ, pán), ईश्वरः (īśvaraḥ, vládce) a नियन्तृ (niyantṛ, usměrňovatel).",
+    "refs": [
+      {
+        "label": "Bṛhadáraṇjaka-upanišada (3.7 — Antaryāmi-brāhmaṇa)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Brahmasútry (1.2.18–20 — výklad o vnitřním vládci)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Tattvabódha (vztah Īśvary a jīvy)",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "atman",
+    "sanskrit": "आत्मा",
+    "iast": "ātmā",
+    "headword": "Ātman",
+    "aliases": [
+      "atman",
+      "átman",
+      "atma",
+      "ja",
+      "vlastni ja",
+      "duse"
+    ],
+    "category": "skutecnost",
+    "czShort": "vlastní Já, nejvnitřnější vědomí",
+    "advaitaContext": "Ātman je nejvnitřnější, věčné a samoosvětlující vědomí (svayamprakāśa-caitanya), které tvoří pravou totožnost každé bytosti a je odlišné od těla, smyslů, prány i mysli (pañcakośa). Podle Ádi Šankaráčárji nelze ātman nikdy popřít, neboť sám popírající je oním ātmanem (ya eva hi nirākartā tad eva tasya svarūpam). Ústředním poselstvím Advaita Védánty (mahāvākya) je absolutní totožnost individuálního Já s nekonečným absolutnem — ayam ātmā brahma.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), souhláskový kmen na -an (nakārānta: ātman-); v sanskrtu funguje rovněž jako zvratné zájmeno („sám, vlastní“). 1. pád j. č. (prathamā ekavacana): ātmā (s prodloužením kmenového -a- a odsunutím koncového -n).",
+    "etymology": "Tradiční védántská etymologie, kterou Šankara uvádí v komentáři ke Kaṭha-upaniṣadě (2.1.1), spojuje slovo s kořeny √āp (pronikat, prostupovat vše), ā- + √dā (přijímat do sebe), √ad (zakoušet předměty) a √at (neustále trvat) + přípona (uṇādi-pratyaya) -man (manin). Srovnávací indoevropeistika uvažuje též o souvislosti s kořenem √an (dýchat, životní dech).",
+    "amarakosha": "V Prathama-kāṇḍa, Dhī-varga uvádí Amarakoša přímo synonyma vědomého Já: क्षेत्रज्ञः (kṣetrajñaḥ, znalec pole), आत्मा (ātmā, Já) a पुरुषः (puruṣaḥ, duch/osoba). V Tṛtīya-kāṇḍa, Nānārtha-varga navíc vyjmenovává sedm významů slova आत्मा (ātmā): यत्नः (yatnaḥ, úsilí), धृतिः (dhṛtiḥ, pevnost), बुद्धिः (buddhiḥ, intelekt), स्वभावः (svabhāvaḥ, vlastní přirozenost), ब्रह्म (brahma, absolutno), वर्ष्मन् (varṣman, tělo) a samotné Já.",
+    "refs": [
+      {
+        "label": "Átmabódha (Poznání vlastního Já)",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja (Úvod o Já a ne-Já)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Kaṭha-upanišada (nauka o nesmrtelném ātmanu)",
+        "href": "/upanisady/katha/"
+      }
+    ]
+  },
+  {
+    "id": "brahman",
+    "sanskrit": "ब्रह्म",
+    "iast": "brahma",
+    "headword": "Brahman",
+    "aliases": [
+      "brahman",
+      "brahma",
+      "absolutno",
+      "nejvyssi skutecnost",
+      "bytostno",
+      "parabrahman"
+    ],
+    "category": "skutecnost",
+    "czShort": "absolutní, bezmezná skutečnost",
+    "advaitaContext": "Brahman je v Advaita Védántě jediná, nepodmíněná, nekonečná a nedvojná skutečnost, z níž se zdánlivě rozvíjí, v níž trvá a do níž se rozpouští celý vesmír (Brahmasútry 1.1.2). Ve své vlastní podstatě (svarūpa-lakṣaṇa) je vymezeno jako pravda, vědomí a nekonečnost (satyaṃ jñānam anantaṃ brahma — Taittirīya-upaniṣada 2.1). Šankaráčárja důsledně zdůrazňuje, že brahman není vzdáleným předmětem poznání, nýbrž je zcela totožné s bezprostředním vnitřním Já (pratyagātman) každého poznávajícího.",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), souhláskový kmen na -an (nakārānta: brahman-). 1. pád j. č. (prathamā ekavacana): brahma. V gramatice i filozofii je nutné přísně rozlišovat od tvaru mužského rodu (puṃliṅga) brahmā, jenž označuje osobního stvořitele (Hiraṇyagarbhu) či kněze.",
+    "etymology": "Slovesný kořen √bṛh (růst, mohutnět, rozpínat se, být nezměrně veliký) + přípona (uṇādi-pratyaya) -man (manin). Šankara v komentáři k Brahmasútrám (1.1.1) vykládá, že slovo vyjadřuje věčnost, čistotu, vědomost a neomezenou velikost (bṛhattvāt brahma) — skutečnost, která není ohraničena prostorem, časem ani žádným jiným jsoucnem.",
+    "amarakosha": "V Tṛtīya-kāṇḍa, Nānārtha-varga uvádí Amarakoša střední rod ब्रह्म (brahma) ve významech वेदः (vedaḥ, védské zjevení), तत्त्वम् (tattvam, pravá skutečnost / nejvyšší princip) a तपः (tapaḥ, askeze), a v mužském rodě ब्रह्मा (brahmā) jako bráhmana či stvořitele. Stvořitele ब्रह्मा (brahmā) v Prathama-kāṇḍa, Svarga-varga spojuje se synonymy आत्मभूः (ātmabhūḥ, samobytný), पितामहः (pitāmahaḥ, praotec), हिरण्यगर्भः (hiraṇyagarbhaḥ, zlaté lůno) a स्वयम्भूः (svayambhūḥ, sám ze sebe vzniklý).",
+    "refs": [
+      {
+        "label": "Brahmasútry (1.1.1–2 — zkoumání brahman)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Taittiríja-upanišada (2.1 — satyaṃ jñānam anantaṃ brahma)",
+        "href": "/upanisady/taittiriya/"
+      },
+      {
+        "label": "Vivékačúḍámaṇi (povaha nedvojného brahman)",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "caitanya",
+    "sanskrit": "चैतन्यम्",
+    "iast": "caitanyam",
+    "headword": "Caitanya",
+    "aliases": [
+      "caitanya",
+      "caitanjam",
+      "caitanja",
+      "cire vedomi",
+      "vedomi",
+      "princip vedomi"
+    ],
+    "category": "skutecnost",
+    "czShort": "čiré vědomí, princip uvědomování",
+    "advaitaContext": "Caitanya označuje v Advaita Védántě nedělitelné, neosobní a stálé vědomí, které je podstatou ātmanu a osvětluje veškeré nevědomé (jaḍa) jevy včetně mysli a těla. Na rozdíl od školy njája, která chápe vědomí jako pouhou nahodilou vlastnost duše, učí Šankaráčárja, že caitanya není atributem Já, nýbrž Já samo (jñānasvarūpa). V poklasické védántě se caitanya rozlišuje pouze podle zdánlivých omezujících podmínek (upādhi) na vědomí poznávajícího (pramātṛ-caitanya), poznávacího procesu (pramāṇa-caitanya) a poznávaného předmětu (viṣaya-caitanya), ačkoliv samo zůstává stále jediné.",
+    "vyakarana": "Podstatné jméno (nāman), střední rod (napuṃsakaliṅga), kmen na -a (akārānta); abstraktní substantivum (bhāvavācaka) utvořené sekundární příponou (taddhita-pratyaya) -ya (ṣyañ) z přídavného jména cetana (vědomý) s vṛddhi zesílením první slabiky (ce → cai). 1. pád j. č. (prathamā ekavacana): caitanyam.",
+    "etymology": "Slovesný kořen √cit (vnímat, uvědomovat si, poznávat, zářit) + primární přípona -ana (lyu) → cetana (vědomý, živý) + abstraktní přípona -ya (ṣyañ). Doslova vyjadřuje „podstatu vědomosti, stav čirého vědomí“, jež oživuje a zjevuje vše hmotné.",
+    "amarakosha": "Samotný abstraktní derivát caitanya se v Amarakoši jako samostatné heslo nevyskytuje. Amarakoša však v Prathama-kāṇḍa, Dhī-varga uvádí jeho přímý základ a synonyma vědomí: चेतना (cetanā, vědomí/živost), चित् (cit, vědomí), संवित् (saṃvit, poznání/vědomí), ज्ञप्तिः (jñaptiḥ, pochopení), उपलब्धिः (upalabdhiḥ, vnímání) a बुद्धिः (buddhiḥ, intelekt).",
+    "refs": [
+      {
+        "label": "Dṛg-dṛśja-vivéka (rozlišení vědomého pozorovatele a pozorovaného)",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Védántasára (výklad o caitanya a jeho upādhi)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Upadéšasáhasrí (povaha věčného vědomí)",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "cit",
+    "sanskrit": "चित्",
+    "iast": "cit",
+    "headword": "Cit",
+    "aliases": [
+      "cit",
+      "cid",
+      "vedomi",
+      "ciste vedomi",
+      "poznani",
+      "svetlo vedomi"
+    ],
+    "category": "skutecnost",
+    "czShort": "čisté vědomí, samoosvětlující poznání",
+    "advaitaContext": "Cit představuje čisté, bezpředmětné a nestvořitelné vědomí, které je druhým ukazatelem trojčlenné definice brahman (saccidānanda) a protikladem všeho netečného, nevědomého (jaḍa či acit). Podle Šankaráčárji nepotřebuje cit žádné jiné světlo, aby bylo poznáno, protože je samoosvětlující (svayamprakāśa) — podobně jako slunce nevyžaduje další pochodeň, aby bylo viděno. Myšlenkové vlny mysli (antaḥkaraṇa-vṛtti) pouze odstraňují závoj nevědomosti nad objektem, zatímco samotné uvědomění náleží výhradně věčnému cit.",
+    "vyakarana": "Podstatné jméno (nāman), ženský rod (strīliṅga), souhláskový kmen na -t (takārānta: cit-); kořenové substantivum utvořené nulovou příponou kvip přímo ze slovesného kořene. 1. pád j. č. (prathamā ekavacana): cit (před znělou hláskou ve složeninách v podobě cid-).",
+    "etymology": "Přímo ze slovesného kořene √cit (uvědomovat si, vnímat, poznávat, zářit) + primární nulová přípona (kṛt-pratyaya) kvip. Označuje čiré vědomí bez rozlišení na činnost a nositele, tedy samu zářící podstatu uvědomění.",
+    "amarakosha": "V Prathama-kāṇḍa, Dhī-varga uvádí Amarakoša heslo चित् (cit) přímo v řadě synonym vědomí a poznání spolu s výrazy संवित् (saṃvit, vědomí), चेतना (cetanā, vědomí), ज्ञप्तिः (jñaptiḥ, poznání), उपलब्धिः (upalabdhiḥ, vnímání), प्रज्ञा (prajñā, moudrost), धीः (dhīḥ, vhled), मतिः (matiḥ, mysl) a बुद्धिः (buddhiḥ, intelekt).",
+    "refs": [
+      {
+        "label": "Kéna-upanišada (to, co osvětluje mysl a smysly)",
+        "href": "/upanisady/kena/"
+      },
+      {
+        "label": "Aitaréja-upanišada (3.1.3 — prajñānaṃ brahma)",
+        "href": "/upanisady/aitareya/"
+      },
+      {
+        "label": "Átmabódha (samoosvětlující povaha vědomí)",
+        "href": "/atmabodha/"
+      }
+    ]
+  },
+  {
+    "id": "isvara",
+    "sanskrit": "ईश्वरः",
+    "iast": "īśvaraḥ",
+    "headword": "Īśvara",
+    "aliases": [
+      "isvara",
+      "íšvara",
+      "ishvara",
+      "pan",
+      "buh",
+      "stvoritel"
+    ],
+    "category": "skutecnost",
+    "czShort": "Pán vesmíru, osobní Bůh (saguṇa-brahman)",
+    "advaitaContext": "Īśvara je v Šankaráčárjově Advaita Védántě samo absolutní brahman nahlížené v souvislosti se světem skrze svou tvůrčí sílu māyā — vševědoucí, všemohoucí Pán, který je zároveň účinnou i látkovou příčinou vesmíru (abhinna-nimitta-upādāna-kāraṇa). Na rozdíl od individuální bytosti (jīva), která je nevědomostí spoutána, Īśvara svou māyu svrchovaně ovládá a udílí plody činů (karmaphaladātā) v souladu s kosmickým řádem. Z hlediska relativní skutečnosti (vyāvahārika) je Īśvara nejvyšším předmětem uctívání a milosti, avšak v absolutním poznání (pāramārthika) odhaluje svou úplnou totožnost s nirguṇa-brahman.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta); rovněž přídavné jméno (viśeṣaṇa) ve významu „mocný, schopný“. Odvozenina pomocí kṛt-pratyayi -vara (varac podle Pāṇiniho Aṣṭādhyāyī 3.2.175). 1. pád j. č. (prathamā ekavacana): īśvaraḥ.",
+    "etymology": "Slovesný kořen √īś (vládnout, mít svrchovanou moc, disponovat) + primární přípona činitele -vara (varac), jež vyjadřuje trvalou přirozenou schopnost. Doslova znamená „ten, jehož samou přirozeností je svrchovaně vládnout“.",
+    "amarakosha": "V Prathama-kāṇḍa, Svarga-varga uvádí Amarakoša slovo ईश्वरः (īśvaraḥ) mezi jmény svrchovaného Pána Śivy vedle synonym शम्भुः (śambhuḥ, dárce blaha), ईशः (īśaḥ, vládce), महेश्वरः (maheśvaraḥ, velký Pán), शिवः (śivaḥ, milostivý) a ईशानः (īśānaḥ, vládnoucí). V Tṛtīya-kāṇḍa, Viśeṣyanighna-varga pak ve významu pána a vládce uvádí synonyma प्रभुः (prabhuḥ, pán), स्वामी (svāmī, majitel), अधिपतिः (adhipatiḥ, vládce) a नेता (netā, vůdce).",
+    "refs": [
+      {
+        "label": "Íšávásja-upanišada (1. verš — vše je prostoupeno Pánem)",
+        "href": "/upanisady/isavasya/"
+      },
+      {
+        "label": "Brahmasútry (2.1 — Īśvara jako příčina světa)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Bhagavadgítá (18.61 — Pán v srdci všech bytostí)",
+        "href": "/bhagavadgita/"
+      }
+    ]
+  },
+  {
+    "id": "kutastha",
+    "sanskrit": "कूटस्थः",
+    "iast": "kūṭasthaḥ",
+    "headword": "Kūṭastha",
+    "aliases": [
+      "kutastha",
+      "kútastha",
+      "kutasthah",
+      "nezmenny",
+      "nehybny jako kovadlina",
+      "vecny podklad"
+    ],
+    "category": "skutecnost",
+    "czShort": "neměnný, pevný jako kovadlina",
+    "advaitaContext": "Kūṭastha označuje v Advaita Védántě absolutně neproměnné vědomí ātmanu, které je zcela nedotčeno šesti proměnami bytí (zrodem, trváním, růstem, změnou, úpadkem a zánikem) a zůstává pevným podkladem všech tělesných a duševních dějů. Šankaráčárja v komentáři k Bhagavadgítě (6.8, 12.3, 15.16) rozlišuje mezi proměnlivou stálostí hmotného běhu (pariṇāmi-nityatā) a absolutní neměnností brahman (kūṭastha-nityatā). V Pañčadaší (Kūṭastha-dīpa) je pak kūṭastha vyloženo jako nehybné vědomí podkládající hrubé i jemné tělo, na němž se klamně promítá individuální ego (jīva).",
+    "vyakarana": "Přídavné jméno i zpodstatnělé substantivum (viśeṣaṇa / nāman), v Advaitě obvykle v mužském rodě (puṃliṅga, ve vztahu k ātman/puruṣa), kmen na -a (akārānta); složenina typu upapada-tatpuruṣa (kūṭe tiṣṭhati iti kūṭasthaḥ). 1. pád j. č. (prathamā ekavacana): kūṭasthaḥ (ve středním rodě kūṭastham).",
+    "etymology": "Podstatné jméno kūṭa (kovadlina, vrchol hory, ale též klam/māyā) + slovesný kořen √sthā (stát, přebývat, trvat) + primární přípona -a (ka). Védántští komentátoři vysvětlují oba obrazy: stojí nezměněn jako kovadlina pod údery kladiva (nebo jako nehybný vrchol hory), a zároveň zůstává nezasaženým podkladem uprostřed klamu (kūṭa = māyā).",
+    "amarakosha": "Složenina kūṭastha nestojí v Amarakoši jako samostatné filozofické heslo, avšak Amarakoša zachycuje oba její prvky i sémantické paralely: v Tṛtīya-kāṇḍa, Nānārtha-varga vykládá heslo कूटः / कूटम् (kūṭaḥ / kūṭam) ve významech शिखरम् (śikharam, vrchol hory), अयोघनः (ayoghanaḥ, železná kovadlina), राशिः (rāśiḥ, hromada) a माया (māyā, klam/přetvářka), a ve Viśeṣyanighna-varga uvádí synonyma neměnnosti a pevnosti स्थिर (sthira, stálý), ध्रुव (dhruva, pevný), अचल (acala, nehybný), निश्चल (niścala, nepohnutý) a नित्य (nitya, věčný).",
+    "refs": [
+      {
+        "label": "Pañčadaší (6. kapitola — Kūṭastha-dīpa)",
+        "href": "/pancadasi/"
+      },
+      {
+        "label": "Bhagavadgítá (15.16 — kṣara a akṣara kūṭastha)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brahmasútry (1.1.4 — kūṭastha-nityatā brahman)",
+        "href": "/brahmasutra/"
+      }
+    ]
+  },
+  {
+    "id": "nirguna",
+    "sanskrit": "निर्गुणम्",
+    "iast": "nirguṇam",
+    "headword": "Nirguṇa",
+    "aliases": [
+      "nirguna",
+      "nirgunam",
+      "bez vlastnosti",
+      "bez privlastku",
+      "nirguna brahman",
+      "nepodminene"
+    ],
+    "category": "skutecnost",
+    "czShort": "prosté vlastností a určení",
+    "advaitaContext": "Nirguṇa (zvláště ve spojení nirguṇa-brahman) označuje nejvyšší, ničím nepodmíněnou skutečnost, která přesahuje všechny tři guny hmotné přírody (sattva, rajas, tamas) i jakákoli pojmová, prostorová či časová určení. Podle Ádi Šankaráčárji nelze nirguṇa-brahman popsat kladnými přívlastky, neboť každá vlastnost vymezuje a omezuje, a proto jej upanišady ukazují cestou popření neti neti (ani toto, ani toto). Neznamená však prázdnotu či nicotu, nýbrž naprostou plnost čirého bytí a vědomí, které je bezpodmínečným základem všeho.",
+    "vyakarana": "Přídavné jméno (viśeṣaṇa), trojrodé, v Advaita Védántě nejčastěji ve středním rodě (napuṃsakaliṅga, v shodě s brahman), kmen na -a (akārānta); přivlastňovací složenina s předponou (prādi-bahuvrīhi-samāsa: nirgatāḥ guṇāḥ yasmāt tat = nirguṇam). 1. pád j. č. stř. rodu (prathamā ekavacana): nirguṇam.",
+    "etymology": "Předpona (upasarga) nis-/nir- (ven, pryč, bez) + podstatné jméno guṇa (vlastnost, jakost, pramen lana, složka prakṛti; tradičně spojováno s kořenem √guṇ — zvát, násobit, splétat). Doslova znamená „to, z něhož odešly (v němž chybějí) veškeré vlastnosti a omezující kvality“.",
+    "amarakosha": "Védántská složenina nirguṇa není v Amarakoši samostatným heslem. Amarakoša však v Tṛtīya-kāṇḍa, Nānārtha-varga podrobně vykládá jádrové heslo गुणः (guṇaḥ) ve významech सत्त्वादयः (sattvādayaḥ, tři guny přírody), शुक्लादयः (śuklādayaḥ, vlastnosti jako bělost), रज्जुः (rajjuḥ, provaz/tětiva), शीलम् (śīlam, ctnost) a अप्रधानम् (apradhānam, vedlejší složka); pro představu nepodmíněné čistoty uvádí ve Viśeṣyanighna-varga výrazy शुद्ध (śuddha, čistý), अमल (amala, neposkvrněný) a केवल (kevala, výlučný/čistý).",
+    "refs": [
+      {
+        "label": "Bṛhadáraṇjaka-upanišada (2.3.6 — neti neti)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Brahmasútry (3.2.11–21 — rozlišení nirguṇa a saguṇa brahman)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Vivékačúḍámaṇi (poznání bezpřívlastkového brahman)",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "om",
+    "sanskrit": "ॐ / प्रणवः",
+    "iast": "oṃ / praṇavaḥ",
+    "headword": "Oṃ (Praṇava)",
+    "aliases": [
+      "om",
+      "aum",
+      "omkara",
+      "pranava",
+      "prapuvodni slabika",
+      "posvatna slabika"
+    ],
+    "category": "skutecnost",
+    "czShort": "posvátná prvotní slabika, symbol brahman",
+    "advaitaContext": "Oṃ (praṇava) je v Advaita Védántě nejvyšším zvukovým i meditačním symbolem (pratīka) jak podmíněného (apara), tak bezpřívlastkového (para) brahman. Mándúkja-upanišada a Šankaráčárjův komentář rozkládají Oṃ na tři hlásky a, u, m, které odpovídají bdění (vaiśvānara), snění (taijasa) a hlubokému spánku (prājña), zatímco ticho za zvukem (amātra) poukazuje na nedvojné, nepostižené čtvrté (turīya). Je zároveň nejbližším jménem absolutna a mostem k přímému poznání jednoty ātmanu s brahman.",
+    "vyakarana": "ॐ (oṃ) je nesklonná posvátná částice (avyaya / nipāta) s protaženou nosovou samohláskou (pluta-svara), jejíž samohláska o vzniká sandhi splynutím a + u. प्रणवः (praṇavaḥ) je podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta), 1. pád j. č.: praṇavaḥ.",
+    "etymology": "Slabiku oṃ odvozuje tradiční gramatika (Uṇādi-sūtra) z kořene √av (chránit, naplňovat, prostupovat) + přípona -man (av + man → oṃ). Výraz praṇava pochází z předpony pra- (dokonale, silně) + slovesného kořene √nu (chválit, opěvovat, zvučet) + kṛt-pratyaya -a (ap), tedy „dokonalá chvála“ či zvuk, kterým se nejdokonaleji uctívá brahman.",
+    "amarakosha": "V Prathama-kāṇḍa, Śabdādi-varga klade Amarakoša přímo na roveň oba termíny výrokem ओङ्कारप्रणवौ समौ (oṅkāra-praṇavau samau — slova ओङ्कारः oṅkāraḥ a प्रणवः praṇavaḥ jsou totožná). V Tṛtīya-kāṇḍa, Avyaya-varga (nesklonná slova) pak uvádí částici ओम् (om) ve významech प्रणवः (praṇavaḥ, posvátná slabika), आरम्भः (ārambhaḥ, počátek), स्वीकारः (svīkāraḥ, souhlas/přijetí), अनुमतिः (anumatiḥ, svolení) a मङ्गलम् (maṅgalam, požehnání).",
+    "refs": [
+      {
+        "label": "Mándúkja-upanišada (celý rozbor slabiky Oṃ)",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Prašna-upanišada (5. otázka — meditace na Oṃ)",
+        "href": "/upanisady/prasna/"
+      },
+      {
+        "label": "Kaṭha-upanišada (1.2.15–17 — Oṃ jako cíl všech Véd)",
+        "href": "/upanisady/katha/"
+      }
+    ]
+  },
+  {
+    "id": "paramatman",
+    "sanskrit": "परमात्मा",
+    "iast": "paramātmā",
+    "headword": "Paramātman",
+    "aliases": [
+      "paramatman",
+      "paramátman",
+      "paramatma",
+      "nejvyssi ja",
+      "svrchovane ja",
+      "nejvyssi duch"
+    ],
+    "category": "skutecnost",
+    "czShort": "Nejvyšší Já, absolutní duch",
+    "advaitaContext": "Paramātman označuje nejvyšší, bezmezné a věčně svobodné Já, které stojí nad všemi omezeními těla, mysli i karmy, na rozdíl od zdánlivě ohraničeného individuálního já (jīvātman). Ádi Šankaráčárja v komentářích k Brahmasútrám i Bhagavadgítě (13.22, 15.17) ukazuje, že rozdíl mezi jīvātmanem a paramātmanem není skutečný, ale vzniká pouze působením klamných omezujících podmínek (upādhi), podobně jako rozdíl mezi prostorem ve džbánu a nekonečným prostorem oblohy. Jakmile poznání rozptýlí nevědomost, odhalí se, že samo vnitřní Já poznávajícího je od věků paramātman.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), souhláskový kmen na -an (nakārānta: paramātman-); určovací složenina přívlastková (karmadhāraya-samāsa: paramaḥ ca asau ātmā ca = paramātmā). 1. pád j. č. (prathamā ekavacana): paramātmā.",
+    "etymology": "Přídavné jméno parama (nejvyšší, nejzazší, svrchovaný — třetí stupeň utvořený příponou -ma od para, nejvyšší/jiný) + ātman (Já, od kořenů √āp / √at / √an + -man). Doslova znamená „Nejvyšší Já“, jež nepřipouští nic vyššího nad sebou.",
+    "amarakosha": "Složenina paramātman není v Amarakoši zařazena jako samostatné heslo v Dhī-varga, avšak oba její členy jsou plně zastoupeny: v Prathama-kāṇḍa, Dhī-varga stojí आत्मा (ātmā, Já) spolu se synonymy क्षेत्रज्ञः (kṣetrajñaḥ, znalec pole) a पुरुषः (puruṣaḥ, duch), zatímco v Tṛtīya-kāṇḍa, Viśeṣyanighna-varga a Nānārtha-varga jsou zachycena synonyma svrchovanosti परम (parama, nejvyšší), उत्तम (uttama, nejlepší), अनुत्तम (anuttama, nepřekonatelný) a प्रधान (pradhāna, přední).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá (13. a 15. kapitola — Paramātman a Puruṣottama)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brahmasútry (1.3 — totožnost individuálního já a Paramātmanu)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Aparókšánubhúti (přímá zkušenost Nejvyššího Já)",
+        "href": "/aparoksanubhuti/"
+      }
+    ]
+  },
+  {
+    "id": "pratyagatman",
+    "sanskrit": "प्रत्यगात्मा",
+    "iast": "pratyagātmā",
+    "headword": "Pratyagātman",
+    "aliases": [
+      "pratyagatman",
+      "pratjagatman",
+      "pratjagátman",
+      "vnitrni ja",
+      "niterny subjekt",
+      "vnitrni vedomi"
+    ],
+    "category": "skutecnost",
+    "czShort": "vnitřní, dovnitř obrácené Já",
+    "advaitaContext": "Pratyagātman je klíčový pojem Šankaráčárjovy epistemologie (zejména v Adhjása-bhášje a v komentáři ke Kaṭha-upaniṣadě 2.1.1), označující bezprostřední, vnitřní Já jakožto čistý subjekt vědomí, který nikdy nemůže být vnímán jako vnější objekt (parāk). Zatímco smysly jsou přirozeně obráceny ven k předmětům, moudrý hledající odvrací pohled dovnitř (āvṛttacakṣuḥ) a rozpoznává pratyagātman jako nepochybný základ prožitku „já“. Protože se toto vnitřní Já nikdy neztrácí ani v hlubokém spánku, je bezprostředně přístupné (aparokṣa) a totožné s brahman.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), souhláskový kmen na -an (nakārānta: pratyagātman-); určovací složenina přívlastková (karmadhāraya-samāsa: pratyaṅ ca asau ātmā ca = pratyagātmā, kde koncové -k tvaru pratyak podléhá před samohláskou ā znělostnímu jaśtva-sandhi → -g-). 1. pád j. č. (prathamā ekavacana): pratyagātmā.",
+    "etymology": "Předpona prati- (proti, zpět, směrem dovnitř) + slovesný kořen √añc (pohybovat se, směřovat, stáčet se) + nulová přípona kvip → pratyañc / pratyak (obrácený dovnitř, vnitřní) + ātman (Já). Doslova „dovnitř obrácené Já“, jež leží za všemi vnějšími i duševními předměty.",
+    "amarakosha": "Technický védántský termín pratyagātman se v Amarakoši jako samostatné heslo nevyskytuje. Amarakoša však uvádí obě jeho složky: v Prathama-kāṇḍa, Dhī-varga heslo आत्मा (ātmā, Já) se synonymy क्षेत्रज्ञः (kṣetrajñaḥ, znalec pole) a पुरुषः (puruṣaḥ, duch), v Dig-varga (Prathama-kāṇḍa) a Nānārtha-varga (Tṛtīya-kāṇḍa) základ प्रतीची / प्रत्यक् (pratīcī / pratyak, obrácený zpět či k západu) a v Avyaya-varga příslovce अन्तर् (antar, uvnitř).",
+    "refs": [
+      {
+        "label": "Brahmasútra-bhášja — Adhjása-bhášja (pratyagātman jako předmět pojmu „já“)",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Kaṭha-upanišada (2.1.1 — pohled obrácený k pratyagātmanu)",
+        "href": "/upanisady/katha/"
+      },
+      {
+        "label": "Naiškarmjasiddhi (rozlišení vnitřního Já a mysli)",
+        "href": "/naiskarmyasiddhi/"
+      }
+    ]
+  },
+  {
+    "id": "purusa",
+    "sanskrit": "पुरुषः",
+    "iast": "puruṣaḥ",
+    "headword": "Puruṣa",
+    "aliases": [
+      "purusa",
+      "puruša",
+      "purusah",
+      "duch",
+      "kosmicky clovek",
+      "vedomy princip"
+    ],
+    "category": "skutecnost",
+    "czShort": "duch, vědomý princip, kosmická Bytost",
+    "advaitaContext": "V upanišadách a v Advaita Védántě označuje puruṣa nejvyšší vědomý princip — ātman či brahman, které prostupuje celý vesmír a zároveň přebývá v těle jako jeho tichý obyvatel. Na rozdíl od dualistické školy sánkhja, která předpokládá nekonečné množství oddělených purušů proti reálné hmotné přírodě (prakṛti), učí Ádi Šankaráčárja (např. v komentáři ke Kaṭha-upaniṣadě 1.3.11 a Bhagavadgítě 15.17), že puruṣa je jediný, nedvojný a nadřazený veškerým projevům. Mnohost živých bytostí je pouze zdánlivým zrcadlením tohoto jediného puruši v různých tělesně-duševních soustavách.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga), kmen na -a (akārānta); ve védském sanskrtu se vyskytuje i s dlouhou první samohláskou (pūruṣaḥ). 1. pád j. č. (prathamā ekavacana): puruṣaḥ.",
+    "etymology": "Klasická védántská nirukti (Yāskova Nirukta a Šankarův komentář k Bṛhadāraṇyaka-upaniṣadě 2.5.18) vykládá slovo dvěma způsoby: buď ze spojení purī (v městě těla) + kořen √śī (spát, přebývat) jako „ten, jenž přebývá v pevnosti těla“ (puri-śayaḥ), anebo z kořene √pṝ (naplňovat, být plný) jako „ten, jenž vším prostupuje a vše naplňuje“ (pūrṇam anena sarvam).",
+    "amarakosha": "V Prathama-kāṇḍa, Dhī-varga zařazuje Amarakoša पुरुषः (puruṣaḥ) přímo jako synonymum nejvyššího vědomého principu vedle क्षेत्रज्ञः (kṣetrajñaḥ, znalec pole) a आत्मा (ātmā, Já). V běžném smyslu člověka a muže uvádí v Dvitīya-kāṇḍa, Manuṣya-varga synonyma मनुष्यः (manuṣyaḥ, člověk), मानुषः (mānuṣaḥ), मर्त्यः (martyaḥ, smrtelník), नरः (naraḥ, muž/člověk) a पुमान् (pumān, muž), a v Prathama-kāṇḍa, Svarga-varga titul पुरुषोत्तमः (puruṣottamaḥ, Nejvyšší Puruša).",
+    "refs": [
+      {
+        "label": "Kaṭha-upanišada (1.3.11 — nad Purušou není již nic)",
+        "href": "/upanisady/katha/"
+      },
+      {
+        "label": "Mundaka-upanišada (2.1 — zářící, beztvarý Puruša)",
+        "href": "/upanisady/mundaka/"
+      },
+      {
+        "label": "Bhagavadgítá (15. kapitola — Puruṣottamayoga)",
+        "href": "/bhagavadgita/"
+      }
+    ]
+  },
+  {
+    "id": "saccidananda",
+    "sanskrit": "सच्चिदानन्दः",
+    "iast": "saccidānandaḥ",
+    "headword": "Saccidānanda",
+    "aliases": [
+      "saccidananda",
+      "satcidananda",
+      "sat-cit-ananda",
+      "saccidanandah",
+      "byti vedomi blazenost",
+      "bytí vědomí blaženost"
+    ],
+    "category": "skutecnost",
+    "czShort": "bytí, vědomí a blaženost",
+    "advaitaContext": "Saccidānanda shrnuje vlastní povahu (svarūpa-lakṣaṇa) nedvojného brahman: je čirým, nezničitelným bytím (sat), samoosvětlujícím vědomím (cit) a bezbřehou blažeností (ānanda). V Advaita Védántě nejde o tři oddělené vlastnosti ani o tři části jedné bytosti, nýbrž o jedinou nedělitelnou skutečnost, u níž každé slovo nepřímo vylučuje svůj protiklad — nebytí (asat), nevědomost (jaḍatva) a utrpení či omezenost (duḥkha). Ačkoli se trojčlenná složenina rozšířila v poklasických spisech Advaita Védánty, všechny tři její prvky vycházejí přímo z klasických upanišad (satyaṃ jñānam anantam; vijñānam ānandaṃ brahma) a Šankaráčárjových komentářů.",
+    "vyakarana": "Podstatné jméno (nāman), mužský rod (puṃliṅga — přejímá rod posledního členu ānandaḥ; v přívlastkovém užití k brahman též střední rod saccidānandam), kmen na -a (akārānta); složenina typu karmadhāraya či dvandva (sat ca cit ca ānandaḥ ca). Sandhi: sat + cit → saccit (ścutva-sandhi: t → c); saccit + ānandaḥ → saccidānandaḥ (jaśtva-sandhi: t → d). 1. pád j. č.: saccidānandaḥ.",
+    "etymology": "Složeno ze tří výrazů: sat (příčestí přítomné činné od kořene √as — být: „jsoucí, pravé bytí“), cit (kořenové jméno s nulovou příponou kvip od √cit — „čisté vědomí“) a ānanda (předpona ā- + kořen √nand + ghañ — „všeprostupující blaženost“). Společně ukazuje na nedvojnou plnost absolutna.",
+    "amarakosha": "Tato trojčlenná védántská složenina se v Amarakoši jako jedno heslo nevyskytuje, avšak všechny tři její součásti jsou v Amarakoši doloženy samostatně: v Tṛtīya-kāṇḍa, Nānārtha-varga heslo सत् (sat, jsoucí, pravé, dobré — vedle विद्यमान vidyamāna a साधु sādhu), v Prathama-kāṇḍa, Dhī-varga heslo चित् (cit, vědomí — se synonymy संवित् saṃvit a चेतना cetanā) a v Prathama-kāṇḍa, Kāla-varga heslo आनन्दः (ānandaḥ, blaženost — se synonymy सुखम् sukham, शर्मन् śarman a प्रमोदः pramodaḥ).",
+    "refs": [
+      {
+        "label": "Tattvabódha (výklad trojice sat-cit-ānanda)",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Védántasára (povaha brahman jako saccidānanda)",
+        "href": "/vedantasara/"
+      },
+      {
+        "label": "Pañčadaší (rozbor bytí, vědomí a blaženosti)",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "saguna",
+    "sanskrit": "सगुणम्",
+    "iast": "saguṇam",
+    "headword": "Saguṇa",
+    "aliases": [
+      "saguna",
+      "sagunam",
+      "s vlastnostmi",
+      "s privlastky",
+      "saguna brahman",
+      "osobni buh"
+    ],
+    "category": "skutecnost",
+    "czShort": "obdařené vlastnostmi, podmíněné brahman",
+    "advaitaContext": "Saguṇa (především ve spojení saguṇa-brahman či apara-brahman) označuje totéž jediné brahman nahlížené ve spojení s omezujícími podmínkami (upādhi) māyi jako vševědoucí, všemohoucí a milostivý osobní Pán (Īśvara). Ádi Šankaráčárja vysvětluje (např. v komentáři k Brahmasútrám 1.1.11 a 3.2.11), že saguṇa-brahman není jinou, nižší bytostí vedle nirguṇa-brahman, nýbrž týmž absolutnem představeným pro účely uctívání a meditace (upāsanā). Oddaná meditace na saguṇa-brahman očišťuje mysl (cittaśuddhi), vede buď k postupnému osvobození (kramamukti), nebo připravuje hledajícího na přímé poznání bezpřívlastkového absolutna.",
+    "vyakarana": "Přídavné jméno (viśeṣaṇa), trojrodé, v Advaita Védántě nejčastěji ve středním rodě (napuṃsakaliṅga, v shodě s brahman), kmen na -a (akārānta); přivlastňovací složenina s doprovodnou předponou (saha-bahuvrīhi-samāsa: guṇaiḥ saha vartate iti saguṇam, kde se saha krátí na sa-). 1. pád j. č. stř. rodu (prathamā ekavacana): saguṇam.",
+    "etymology": "Předpona sa- (zkrácený tvar z příslovce saha — „spolu s“) + podstatné jméno guṇa (vlastnost, jakost, příznivý atribut; tradičně od √guṇ). Doslova znamená „spojené s vlastnostmi a přívlastky“, tedy absolutno pojaté s příznivými božskými atributy.",
+    "amarakosha": "Védántská složenina saguṇa není v Amarakoši samostatným heslem. Amarakoša však v Tṛtīya-kāṇḍa, Nānārtha-varga vykládá její jádro गुणः (guṇaḥ) ve významech सत्त्वादयः (sattvādayaḥ, tři guny přírody), शुक्लादयः (śuklādayaḥ, vnímatelné vlastnosti), शीलम् (śīlam, ctnost/vznešená vlastnost) a रज्जुः (rajjuḥ, provaz), a v Avyaya-varga (Tṛtīya-kāṇḍa) uvádí doprovodnou předložku सह (saha, spolu s) ve významu spojení.",
+    "refs": [
+      {
+        "label": "Brahmasútry (1.1.11–12 a 3.2 — dvojí aspekt brahman)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Čhándógja-upanišada (3.14 — Šáṇḍiljova meditace na saguṇa-brahman)",
+        "href": "/upanisady/chandogya/"
+      },
+      {
+        "label": "Džívanmuktivivéka (očista mysli skrze upāsanu)",
+        "href": "/jivanmukti-viveka/"
+      }
+    ]
+  },
+  {
+    "id": "saksin",
+    "sanskrit": "साक्षी",
+    "iast": "sākṣī",
+    "headword": "Sākṣin",
+    "aliases": [
+      "saksin",
+      "sákšin",
+      "sakshi",
+      "saksi",
+      "svedek",
+      "tichy svedek"
+    ],
+    "category": "skutecnost",
+    "czShort": "tichý svědek, nezaujatý pozorovatel",
+    "advaitaContext": "Sākṣin označuje v Advaita Védántě čisté, nezúčastněné vědomí ātmanu, které bezprostředně osvětluje a pozoruje veškeré stavy mysli, myšlenky, pocity, činy i samotný stav nevědomosti v hlubokém spánku, aniž by jimi bylo jakkoli zasaženo či proměněno. Ádi Šankaráčárja v komentářích k Brahmasútrám, Bṛhadāraṇyaka-upaniṣadě a Upadéšasáhasrí rozlišuje mezi proměnlivým činitelem a zakoušejícím (kartṛ-bhoktṛ = ego v mysli) a nehybným svědkem (sākṣin), který samotnou přítomnost i nepřítomnost myšlenek vnímá bez jakýchkoli nástrojů poznání. Rozpoznání sebe sama jako tichého svědka (sākṣi-caitanya) je bezprostřední branou k odložení ztotožnění s tělem a myslí.",
+    "vyakarana": "Podstatné jméno a přídavné jméno (nāman / viśeṣaṇa), mužský rod (puṃliṅga), souhláskový kmen na -in (nakārānta: sākṣin-); sekundární odvozenina (taddhitānta) tvořená příponou -in (ini) přímo z příslovce sākṣāt podle Pāṇiniho Aṣṭādhyāyī 5.2.91 (sākṣād draṣṭari saṃjñāyām). 1. pád j. č. (prathamā ekavacana): sākṣī.",
+    "etymology": "Příslovce sākṣāt (před očima, osobně, bezprostředně — ze spojení sa- + akṣa, oko, od kořene √akṣ, dosahovat/vidět) + sekundární přípona činitele -in (ini). Podle Pāṇiniho znamená doslova „ten, kdo vidí bezprostředně, na vlastní oči, bez jakéhokoli prostředníka“.",
+    "amarakosha": "V Tṛtīya-kāṇḍa, Viśeṣyanighna-varga uvádí Amarakoša heslo साक्षी (sākṣī, očitý svědek) spolu s výrazy přímého pozorování उपद्रष्टा (upadraṣṭā, přihlížející pozorovatel) a प्रत्यक्षदर्शी (pratyakṣadarśī, bezprostředně vidoucí). Advaita Védánta tento původně právní a běžný pojem povyšuje na označení nejvnitřnějšího, nezaujatého vědomí.",
+    "refs": [
+      {
+        "label": "Dṛg-dṛśja-vivéka (vědomí jako jediný neměnný svědek)",
+        "href": "/drg-drsya-viveka/"
+      },
+      {
+        "label": "Upadéšasáhasrí (rozlišení svědka a proměn mysli)",
+        "href": "/upadesasahasri/"
+      },
+      {
+        "label": "Tattvabódha (ātman jako svědek tří stavů vědomí)",
+        "href": "/tattvabodha/"
+      }
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import scriptureLinksIntegration from './src/plugins/scripture-links.mjs';
+import seoJsonLdIntegration from './src/plugins/seo-jsonld.mjs';
 
 export default defineConfig({
   site: 'https://sankara.cz',
@@ -16,6 +17,30 @@ export default defineConfig({
         },
       },
       head: [
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: 'https://sankara.cz/images/og-sankara.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:width', content: '1200' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:height', content: '630' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:alt', content: 'Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:image', content: 'https://sankara.cz/images/og-sankara.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'theme-color', content: '#7c3f1d' },
+        },
         {
           tag: 'link',
           attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -74,6 +99,10 @@ export default defineConfig({
         {
           label: 'Knihovna',
           link: '/knihovna/',
+        },
+        {
+          label: 'Slovník pojmů (108 hesel)',
+          link: '/slovnik/',
         },
         {
           label: 'Bhagavadgítá',
@@ -1154,5 +1183,6 @@ export default defineConfig({
       ],
     }),
     scriptureLinksIntegration(),
+    seoJsonLdIntegration(),
   ],
 });

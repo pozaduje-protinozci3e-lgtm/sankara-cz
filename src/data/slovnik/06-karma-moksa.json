@@ -1,0 +1,595 @@
+[
+  {
+    "id": "agami-karma",
+    "sanskrit": "आगामिकर्म",
+    "iast": "āgāmikarma",
+    "headword": "Āgāmikarma",
+    "aliases": [
+      "agami-karma",
+      "agami karma",
+      "agamikarma",
+      "budouci karma",
+      "kriyamana karma"
+    ],
+    "category": "karma-moksa",
+    "czShort": "budoucí karma; činy vytvářené v přítomném životě s plodem v budoucnu",
+    "advaitaContext": "V advaitavédántě označuje ágámikarma (též krijamánakarma) tu ze tří složek karmy, kterou jednotlivec nově hromadí svými činy v přítomném životě a jejíž plody mají dozrát v budoucnosti. Podle Šankarova výkladu Brahmasúter (4.1.13–14) se poznáním brahman a zánikem klamného ztotožnění s činitelem (kartrtva) budoucí karma k mudrci přestává přichytávat, stejně jako voda neulpívá na lotosovém listu (Čhándógjópanišad 4.14.3). Tím se přetrhává řetězec příštích zrození, i když tělo poznalého dále dožívá již započatou karmu (prárabdha).",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), n-kmen āgāmikarman- (nom. sg. āgāmikarma). Složenina karmadhāraya: āgāmin- (přídavné jméno, „přicházející, budoucí“) + karman- (stř. rod, „čin“). Kmen āgāmin- vzniká z předpony ā- + √gam + kṛt-sufixu -ṇini (-in) v budoucím významu podle Pāṇiniho 3.3.3 (bhaviṣyati gamyādayaḥ).",
+    "etymology": "Předpona ā- („sem, vstříc“) + kořen √gam („jít, přicházet“) + sufix -ṇini (-in) dávají āgāmin- („přicházející, nastávající“); druhá složka pochází z √kṛ („činit, tvořit“) + sufix -manin (-man) → karman- („čin, skutek“). Doslovný význam „přicházející čin“ se ve védántové nauce ustálil pro nově tvořenou karmu s budoucím následkem.",
+    "amarakosha": "Technická védántová složenina āgāmikarma se v Amarakośi doslovně nevyskytuje; obě její složky však Amarakośa dokládá. Časovou dimenzi budoucnosti zastupují v kāṇḍa 3, viśeṣyanighnavarga výrazy भविष्यत् (bhaviṣyat, „budoucí“) a वर्तिष्यमाण (vartiṣyamāṇa, „nastávající“), a složku कर्म (karma) vykládá kāṇḍa 3, nānārthavarga významy क्रिया (kriyā, „čin, činnost“) a विहित (vihita, „předepsaný obřad“).",
+    "refs": [
+      {
+        "label": "Tattvabodha — trojí karma (sañčita, prárabdha, ágámi)",
+        "href": "/tattvabodha/"
+      },
+      {
+        "label": "Brahmasútry — neulpívání budoucí karmy (4.1.13–14)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Čhándógjópanišad — podobenství o lotosovém listu",
+        "href": "/upanisady/chandogya/"
+      }
+    ]
+  },
+  {
+    "id": "dharma",
+    "sanskrit": "धर्मः",
+    "iast": "dharmaḥ",
+    "headword": "Dharma",
+    "aliases": [
+      "dharma",
+      "rad",
+      "povinnost",
+      "mravni zakon",
+      "zasluha"
+    ],
+    "category": "karma-moksa",
+    "czShort": "řád, mravní a kosmický zákon, povinnost, náboženská zásluha",
+    "advaitaContext": "V Šankarově advaitavédántě plní dharma dvojí úlohu: udržuje řád světa (lókasaṅgraha) a prostřednictvím nesobeckého plnění povinností očišťuje mysl (čittaśuddhi) pro poznání. Šankara však v úvodu k Brahmasútrám (1.1.1) i v komentáři k Bhagavadgítě důsledně odlišuje zkoumání dharmy (dharmadžidžňásá), jehož plodem jsou pomíjivé světské či nebeské výsledky závislé na činu, od zkoumání brahman (brahmadžidžňásá), jež odhaluje věčnou svobodu. Konečná pravda átman přesahuje i dvojici zásluhy a viny, tedy dharmy a adharmy (Kathópanišad 1.2.14).",
+    "vyakarana": "Podstatné jméno mužského rodu (puṃliṅga; v řídkých případech i středního rodu, nikdy však ženského — odtud tradiční dharmo 'strī), a-kmen dharma- (nom. sg. dharmaḥ). Odvozeno z kořene √dhṛ pomocí uṇādi-sufixu -ma (starší védská vrstva má n-kmen dharman-). Často tvoří určovanou složku složenin tatpuruṣa a karmadhāraya, jako svadharma či sanātanadharma.",
+    "etymology": "Z kořene √dhṛ („držet, podpírat, zachovávat“) + uṇādi-sufix -ma → dharma („opora, nosný řád“). Tradiční výklad dhāraṇād dharma ity āhuḥ („dharma se nazývá podle toho, že udržuje svět“) vystihuje posun od „kosmická opora“ k významům mravního zákona, životní povinnosti, náboženské zásluhy (puṇya) i vnitřní podstaty jevu.",
+    "amarakosha": "Amarakośa uvádí धर्मः (dharmaḥ) v kāṇḍa 1, dhīvarga jako synonymum mravní zásluhy: पुण्यम् (puṇyam, „zásluha, ctnost“), श्रेयः (śreyaḥ, „nejvyšší dobro“), सुकृतम् (sukṛtam, „dobrý skutek“) a वृषः (vṛṣaḥ, „ctnost“). V kāṇḍa 3, nānārthavarga shrnuje víceznačnost pojmu धर्म (dharma): पुण्य (puṇya, „zásluha“), यम (yama, „bůh spravedlnosti“), न्याय (nyāya, „spravedlnost, pravidlo“), स्वभाव (svabhāva, „vlastní povaha“) a आचार (ācāra, „mrav, obyčej“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — svadharma a nesobecké plnění povinností",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brahmasútry — rozdíl mezi dharmou a brahman (1.1.1)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Kathópanišad — za dharmou i adharmou (1.2.14)",
+        "href": "/upanisady/katha/"
+      }
+    ]
+  },
+  {
+    "id": "guna",
+    "sanskrit": "गुणः",
+    "iast": "guṇaḥ",
+    "headword": "Guṇa",
+    "aliases": [
+      "guna",
+      "guny",
+      "kvalita",
+      "vlastnost",
+      "slozky prakrti"
+    ],
+    "category": "karma-moksa",
+    "czShort": "kvalita, složka prakrti (sattva, radžas, tamas); přeneseně pouto",
+    "advaitaContext": "V advaitavédántě jsou tři guny — sattva (jas, harmonie), radžas (vášeň, neklid) a tamas (temnota, netečnost) — základními složkami máji neboli prakrti, z nichž je utkán celý jevový svět i lidská mysl. Jako splétané prameny provazu poutají vtělenou duši (džíva) k tělu a ke střídání radosti, utrpení a zmatení, jak učí čtrnáctá kapitola Bhagavadgíty. Vysvobození nespočívá jen v převaze sattvy, ačkoli ta je k poznání nezbytná, nýbrž v překročení všech tří gun (trigunátíta) v neměnném svědkovi átman.",
+    "vyakarana": "Podstatné jméno mužského rodu (puṃliṅga), a-kmen guṇa- (nom. sg. guṇaḥ). Odvozeno z kořene √guṇ (10. třída curādi, „násobit, pobízet, radit“) pomocí kṛt-sufixu -ac (-a). V advaitové terminologii stojí v jádru klíčových složenin bahuvrīhi: triguṇa („mající tři guny“), saguṇa („s vlastnostmi“) a nirguṇa („bez vlastností“).",
+    "etymology": "Tradičně odvozováno z kořene √guṇ („násobit, splétat, podněcovat“). Konkrétní význam „pramen provazu, tětiva“ se přenesl na „vedlejší součást, vlastnost, ctnost“ a v sánkhji i védántě na tři základní mody prakrti, které jako provazy svazují jedince v koloběhu existence.",
+    "amarakosha": "Amarakośa vykládá širokou víceznačnost slova गुणः (guṇaḥ) v kāṇḍa 3, nānārthavarga těmito významy: मौर्वी (maurvī, „tětiva luku“), ज्या (jyā, „tětiva“), शुक्लादि (śuklādi, „smyslové vlastnosti jako bělost“), शीलम् (śīlam, „ctnost, charakter“), सत्त्वरजस्तमांसि (sattvarajastamāṃsi, „tři guny: sattva, radžas a tamas“), अप्रधानम् (apradhānam, „vedlejší, podřízený prvek“) a सूत्रम् (sūtram, „vlákno, nit“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — učení o třech gunách (kap. 14)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Vivékačúdámani — překročení tří gun máji",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Tattvabodha — trojnásobná májá a její guny",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "jivanmukti",
+    "sanskrit": "जीवन्मुक्तिः",
+    "iast": "jīvanmuktiḥ",
+    "headword": "Jīvanmukti",
+    "aliases": [
+      "jivanmukti",
+      "jivanmukta",
+      "dzivanmukti",
+      "osvobozeni za zivota",
+      "vysvobozeni za zivota"
+    ],
+    "category": "karma-moksa",
+    "czShort": "osvobození za života; realizace brahman ještě v tomto těle",
+    "advaitaContext": "Džívanmukti je korunním učením Šankarovy advaitavédánty: vysvobození není posmrtným stavem ani vzdáleným nebem, nýbrž přímým poznáním věčně přítomné totožnosti átman a brahman ještě během života v těle. Osvobozený mudrc (džívanmukta) dále působí, dokud nedoběhne jeho započatá karma (prárabdha), podobně jako se hrnčířův kruh ještě chvíli dotáčí setrvačností po dokončení nádoby. Protože v něm zanikla nevědomost a ztotožnění s tělem, je zcela prost utrpení, touhy i budoucího zrození, jak podrobně rozvíjí Vidjáranyova Džívanmuktivivéka.",
+    "vyakarana": "Podstatné jméno ženského rodu (strīliṅga), i-kmen jīvanmukti- (nom. sg. jīvanmuktiḥ). Složenina s uchovanou pádovou koncovkou prvního členu (aluk-samāsa): přítomné příčestí činné v nom. sg. muž. rodu jīvan („žijící“, z √jīv + śatṛ) + mukti- („osvobození“, z √muc + ktin podle Pāṇ. 3.3.94). Osobní označení osvobozeného za života zní jīvanmuktaḥ.",
+    "etymology": "První složka vychází z kořene √jīv („žít“) + příčestního sufixu -śatṛ (-at, nom. jīvan, „žijící“); druhá z kořene √muc („uvolnit, propustit, osvobodit“) + dějového sufixu -ktin (-ti) → mukti („uvolnění, spása“). Celý výraz znamená „vysvobození ještě za trvání života“ a zdůrazňuje bezprostřednost védántového poznání.",
+    "amarakosha": "Technický védántový pojem jīvanmukti se v Amarakośi doslovně nevyskytuje; Amarakośa však v kāṇḍa 1, dhīvarga dokládá jeho jádrovou složku मुक्तिः (muktiḥ) v řadě osmi synonym konečného vysvobození: कैवल्यम् (kaivalyam, „jedinost“), निर्वाणम् (nirvāṇam, „vyhasnutí“), श्रेयः (śreyaḥ, „nejvyšší dobro“), निःश्रेयसम् (niḥśreyasam, „svrchovaná blaženost“), अमृतम् (amṛtam, „nesmrtelnost“), मोक्षः (mokṣaḥ, „osvobození“) a अपवर्गः (apavargaḥ, „dovršení“).",
+    "refs": [
+      {
+        "label": "Džívanmuktivivéka — systematický výklad osvobození za života",
+        "href": "/jivanmukti-viveka/"
+      },
+      {
+        "label": "Vivékačúdámani — znaky džívanmukty",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Brahmasútry — trvání těla osvobozeného (4.1.15)",
+        "href": "/brahmasutra/"
+      }
+    ]
+  },
+  {
+    "id": "kaivalya",
+    "sanskrit": "कैवल्यम्",
+    "iast": "kaivalyam",
+    "headword": "Kaivalya",
+    "aliases": [
+      "kaivalya",
+      "kajvalja",
+      "jedinost",
+      "osamocenost",
+      "absolutni svoboda"
+    ],
+    "category": "karma-moksa",
+    "czShort": "naprostá jedinost, absolutní osamostatnění a nedvojná svoboda",
+    "advaitaContext": "Zatímco v klasické sánkhji a józe označuje kaivalja oddělení vědomého puruši od hmotné prakrti a jejích gun, v advaitavédántě nabývá radikálního nedvojného významu: je to absolutní jedinost átman, mimo něhož neexistuje nic druhého (ékam évádvitíjam). Nejde tedy o pouhou izolaci jednoho z mnoha purušů od reálné hmoty, nýbrž o poznání, že zdánlivá mnohost byla jen klamným připsáním (adhjása) v jediném vědomí. V tomto smyslu ztotožňuje Šankara kaivalju s nejvyšším vysvobozením (mókša) a čistou přirozeností brahman.",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), a-kmen kaivalya- (nom. sg. kaivalyam). Abstraktní odvozenina (bhāvapratyaya) tvořená taddhita-sufixem -ṣyañ (-ya s počáteční vṛddhi: e → ai) ze základu kevala- („jediný, čistý, ničím nepodmíněný“) podle Pāṇiniho 5.1.124 (guṇavacanabrāhmaṇādibhyaḥ karmaṇi ca).",
+    "etymology": "Z přídavného jména kevala- („samotný, výlučný, čistý, nesmíšený“) + abstraktního taddhita-sufixu -ṣyañ (-ya) → kaivalya („stav jedinosti, výlučné čistoty“). Význam se vyvinul od „osamocenost“ přes jogínské vyvázání vědomí z prakrti až k advaitovému označení nedvojné jedinosti absolutního Bytí.",
+    "amarakosha": "Amarakośa uvádí कैवल्यम् (kaivalyam) přímo v kāṇḍa 1, dhīvarga v klasické skupině osmi synonym nejvyššího vysvobození: मुक्तिः (muktiḥ, „vysvobození“), कैवल्यम् (kaivalyam, „jedinost“), निर्वाणम् (nirvāṇam, „vyhasnutí“), श्रेयः (śreyaḥ, „nejvyšší dobro“), निःश्रेयसम् (niḥśreyasam, „svrchovaná blaženost“), अमृतम् (amṛtam, „nesmrtelnost“), मोक्षः (mokṣaḥ, „osvobození“) a अपवर्गः (apavargaḥ, „konečné dovršení“).",
+    "refs": [
+      {
+        "label": "Advaita védánta — povaha nedvojného osvobození",
+        "href": "/advaita-vedanta/"
+      },
+      {
+        "label": "Átmabódha — poznání jediného átman",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Mándúkjópanišad — čtvrtý stav bez druhého",
+        "href": "/upanisady/mandukya/"
+      }
+    ]
+  },
+  {
+    "id": "karma",
+    "sanskrit": "कर्म",
+    "iast": "karma",
+    "headword": "Karma",
+    "aliases": [
+      "karma",
+      "karman",
+      "cin",
+      "skutek",
+      "zakon priciny a nasledku"
+    ],
+    "category": "karma-moksa",
+    "czShort": "čin, rituální či mravní skutek a zákon jeho následků",
+    "advaitaContext": "Karma označuje jak samotný vědomý čin (tělesný, slovní i mentální, včetně védského obřadu), tak zákon morální příčinnosti, jímž každý skutek plodí odpovídající následek. Šankara v komentářích k Brahmasútrám, Bhagavadgítě i Brhadáranjakópanišadě důrazně ukazuje, že čin může jen něco vyrobit, získat, proměnit nebo očistit, a proto nikdy nemůže být přímou příčinou věčné svobody (mókša). Pravý smysl karmy na duchovní cestě spočívá v očištění mysli (čittaśuddhi), které připravuje hledajícího k poznání (džňána), jež spaluje nevědomost u samého kořene.",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), souhláskový n-kmen karman- (nom./ak. sg. karma, gen. sg. karmaṇaḥ). Odvozeno z kořene √kṛ pomocí uṇādi-sufixu -manin (-man). V pāṇiniovské gramatice (kāraka) označuje karman též přímý předmět slovesného děje (Pāṇ. 1.4.49 kartur īpsitatamaṃ karma).",
+    "etymology": "Z kořene √kṛ (karoti, „činit, tvořit, konat“) + sufixu -man → karman („čin, dílo“). Z původního významu posvátného obětního úkonu se pojem rozšířil na veškeré záměrné lidské jednání i na neviditelnou zrající sílu skutků (adṛṣṭa, apūrva), která řídí koloběh znovuzrozování.",
+    "amarakosha": "Amarakośa uvádí heslo कर्म (karma) v kāṇḍa 3, nānārthavarga s hlavními významy क्रिया (kriyā, „činnost, děj“) a विहित (vihita, „předepsaný obřad či povinnost“), přičemž v kāṇḍa 2, brahmavarga užívá karma v okruhu rituálních úkonů jako यज्ञः (yajñaḥ, „oběť“) a इष्टिः (iṣṭiḥ, „obětní úkon“).",
+    "refs": [
+      {
+        "label": "Naiškarmjasiddhi — proč čin sám nevede k vysvobození",
+        "href": "/naiskarmyasiddhi/"
+      },
+      {
+        "label": "Bhagavadgítá — povaha činu a nečinnosti (kap. 3–4)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brhadáranjakópanišad — touha, čin a znovuzrození (4.4.5)",
+        "href": "/upanisady/brihadaranyaka/"
+      }
+    ]
+  },
+  {
+    "id": "karma-yoga",
+    "sanskrit": "कर्मयोगः",
+    "iast": "karmayogaḥ",
+    "headword": "Karmayoga",
+    "aliases": [
+      "karma-yoga",
+      "karmayoga",
+      "karmajoga",
+      "cesta cinu",
+      "nesobecka cinnost"
+    ],
+    "category": "karma-moksa",
+    "czShort": "jóga činu; nesobecké jednání s vyrovnaností a bez lpění na plodech",
+    "advaitaContext": "Karmajóga je v Bhagavadgítě ukázněním činu, při němž člověk plní své povinnosti jako oběť Nejvyššímu (Íšvarárpanabuddhi) bez sobeckého lpění na plodech a s klidným přijetím výsledku jako milosti (prasádabuddhi). V Šankarově výkladu (Bhagavadgítábhášja 2.39, 3.3, 5.10–12) není karmajóga samostatnou přímou cestou k vysvobození na roveň poznání, ale jejím nezbytným přípravným stupněm: očišťuje nitro (sattvaśuddhi), tlumí přitažlivost a odpor (rága-dvéša) a činí mysl zralou pro poznání nedvojného átman (džňánaništhá).",
+    "vyakarana": "Podstatné jméno mužského rodu (puṃliṅga), a-kmen karmayoga- (nom. sg. karmayogaḥ). Složenina karmadhāraya nebo ṣaṣṭhī-tatpuruṣa: karman- (stř. rod, „čin“; ve složenině ztrácí koncové -n podle Pāṇ. 8.2.7 nalopaḥ prātipadikāntasya) + yoga- (muž. rod, „spojení, ukázněná metoda“), tedy „jóga spočívající v činu“ (karma eva yogaḥ).",
+    "etymology": "První složka pochází z √kṛ + -man → karman („čin“); druhá z kořene √yuj („zapřahat, spojovat, soustředit“) + kṛt-sufixu -ghañ (-a s guṇou a palatalizací j → g podle Pāṇ. 7.3.52) → yoga („ukáznění, spojení, prostředek“). Doslovné „kázeň jednání“ označuje přeměnu všední činnosti v duchovní cvičení.",
+    "amarakosha": "Složenina karmayoga je specifický pojem Bhagavadgíty a védánty a v Amarakośi se doslovně nevyskytuje. Amarakośa však v kāṇḍa 3, nānārthavarga dokládá obě její složky: कर्म (karma) ve významu क्रिया (kriyā, „čin“) a योगः (yogaḥ) v pěti klasických významech सन्नहनम् (sannahanam, „připravenost, vyzbrojení“), उपायः (upāyaḥ, „prostředek, metoda“), ध्यानम् (dhyānam, „rozjímání“), सङ्गतिः (saṅgatiḥ, „spojení“) a युक्तिः (yuktiḥ, „vhodné užití“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — klasický výklad karmajógy (kap. 2–3)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Íšávásjópanišad — jednání bez poskvrny (verš 2)",
+        "href": "/upanisady/isavasya/"
+      },
+      {
+        "label": "Naiškarmjasiddhi — úloha činu při očištění mysli",
+        "href": "/naiskarmyasiddhi/"
+      }
+    ]
+  },
+  {
+    "id": "mano-nasa",
+    "sanskrit": "मनोनाशः",
+    "iast": "manonāśaḥ",
+    "headword": "Manonāśa",
+    "aliases": [
+      "mano-nasa",
+      "manonasa",
+      "manonasha",
+      "zanik mysli",
+      "utiseni mysli"
+    ],
+    "category": "karma-moksa",
+    "czShort": "zánik či rozpuštění neklidné mysli v čistém vědomí",
+    "advaitaContext": "Manónáša („zánik mysli“) je spolu s poznáním skutečnosti (tattvadžňána) a vykořeněním skrytých sklonů (vásanákšaja) jedním ze tří pilířů upevnění v osvobození za života, jak je systematicky vykládá Vidjáranyova Džívanmuktivivéka v návaznosti na Jógavásišthu. Neznamená tupou bezvědomou prázdnotu ani zničení psychických schopností, nýbrž rozpuštění neklidného proudu myšlenek poháněného touhou a pocitem „já“ (ahankára), takže mysl se ztiší v průzračném stavu bez mentálních vln (amaníbháva, srov. Gaudapádovy Káriky 3.31–32).",
+    "vyakarana": "Podstatné jméno mužského rodu (puṃliṅga), a-kmen manonāśa- (nom. sg. manonāśaḥ). Složenina ṣaṣṭhī-tatpuruṣa: manas- (stř. rod, s-kmen, „mysl“) + nāśa- (muž. rod, „zánik, vymizení“), se sandhi manas + nāśa → manonāśa podle Pāṇiniho 6.1.114 (haśi ca).",
+    "etymology": "První část pochází z kořene √man („myslet, vnímat“) + uṇādi-sufixu -asun (-as) → manas („mysl, vnitřní orgán“); druhá část z kořene √naś („zmizet, zaniknout“) + kṛt-sufixu -ghañ (-a s vṛddhi) → nāśa („zánik, rozpuštění“). Doslovné „vymizení mysli“ vyjadřuje utišení neklidné mentální modifikace (vṛtti) v tichu átman.",
+    "amarakosha": "Technická složenina manonāśa se v Amarakośi doslovně nevyskytuje; Amarakośa však v kāṇḍa 1, dhīvarga uvádí synonyma složky मनः (manaḥ): चित्तम् (cittam, „mysl, vědomí“), चेतः (cetaḥ, „smýšlení“), हृदयम् (hṛdayam, „srdce, nitro“), स्वान्तम् (svāntam, „vnitřní prostor“), हृत् (hṛt, „srdce“) a मानसम् (mānasam, „mysl“), a složku नाशः (nāśaḥ) spojuje v kāṇḍa 3 s významy अदर्शनम् (adarśanam, „vymizení“) a विनाशः (vināśaḥ, „zánik“).",
+    "refs": [
+      {
+        "label": "Džívanmuktivivéka — manónáša a vásanákšaja",
+        "href": "/jivanmukti-viveka/"
+      },
+      {
+        "label": "Mándúkjópanišad — amaníbháva v Gaudapádových Kárikách",
+        "href": "/upanisady/mandukya/"
+      },
+      {
+        "label": "Vivékačúdámani — utišení mysli a poznání átman",
+        "href": "/vivekacudamani/"
+      }
+    ]
+  },
+  {
+    "id": "moksa",
+    "sanskrit": "मोक्षः",
+    "iast": "mokṣaḥ",
+    "headword": "Mokṣa",
+    "aliases": [
+      "moksa",
+      "moksha",
+      "osvobozeni",
+      "vysvobozeni",
+      "spasa"
+    ],
+    "category": "karma-moksa",
+    "czShort": "vysvobození z koloběhu sansáry; poznání věčné svobody átman",
+    "advaitaContext": "Mókša je nejvyšším životním cílem člověka (paramapurušártha) a ústředním tématem celé advaitavédánty. Podle Šankary (Brahmasútrabhášja 1.1.4) není mókša novým stavem vyrobeným činem, dosaženým přemístěním do jiného světa ani výsledkem proměny či očištění; je totožná se samotnou věčně svobodnou přirozeností brahman (nityaśuddhabuddhamuktasvabhāva). Proto k ní vede výhradně poznání (džňána), které rozptyluje klam nevědomosti — podobně jako si člověk uvědomí, že domněle ztracený náhrdelník má po celou dobu na vlastním krku.",
+    "vyakarana": "Podstatné jméno mužského rodu (puṃliṅga), a-kmen mokṣa- (nom. sg. mokṣaḥ). Odvozeno ze sekundárního kořene √mokṣ (10. třída curādi či 1. třída bhvādi, „uvolnit, osvobodit“; historicky desiderativní rozšíření kořene √muc) + kṛt-sufixu -ghañ/-ac (-a). Příbuzným ženským abstraktem je muktiḥ (√muc + ktin).",
+    "etymology": "Z kořene √muc („rozvázat, pustit, vysvobodit“) přes rozšířený kmen √mokṣ („osvobodit, uvolnit“) + sufix -a → mokṣa („rozvázání pout, propuštění na svobodu“). Ze zcela konkrétního významu rozvázání provazu se pojem stal vrcholným termínem indické soteriologie pro úplnou svobodu od znovuzrozování a utrpení.",
+    "amarakosha": "Amarakośa uvádí मोक्षः (mokṣaḥ) v kāṇḍa 1, dhīvarga v proslulé řadě osmi synonym konečného vysvobození: मुक्तिः (muktiḥ, „uvolnění“), कैवल्यम् (kaivalyam, „jedinost“), निर्वाणम् (nirvāṇam, „vyhasnutí“), श्रेयः (śreyaḥ, „nejvyšší dobro“), निःश्रेयसम् (niḥśreyasam, „svrchovaná blaženost“), अमृतम् (amṛtam, „nesmrtelnost“), मोक्षः (mokṣaḥ, „osvobození“) a अपवर्गः (apavargaḥ, „dovršení“).",
+    "refs": [
+      {
+        "label": "Brahmasútry — věčná a neprodukovaná povaha mókši (1.1.4)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Átmabódha — cesta poznání k vysvobození",
+        "href": "/atmabodha/"
+      },
+      {
+        "label": "Mundakópanišad — rozetnutí uzlu srdce",
+        "href": "/upanisady/mundaka/"
+      }
+    ]
+  },
+  {
+    "id": "prarabdha",
+    "sanskrit": "प्रारब्धम्",
+    "iast": "prārabdham",
+    "headword": "Prārabdha",
+    "aliases": [
+      "prarabdha",
+      "prarabdha karma",
+      "zapocata karma",
+      "osud",
+      "zrajici karma"
+    ],
+    "category": "karma-moksa",
+    "czShort": "započatá karma; část minulých činů, která již nese plod v tomto životě",
+    "advaitaContext": "Prárabdha (plně prárabdhakarma) je ta část dříve nahromaděné karmy, která již začala přinášet svůj plod a vymezila podobu, délku i vnější události přítomného života. Na rozdíl od spící zásoby (sañčita) a budoucí karmy (ágámi), které poznání brahman ihned ruší, prárabdha u mudrce dále dobíhá skrze prožívání (bhóga), jako šíp už vypuštěný z tětivy. Šankara však v komentáři k Brahmasútrám (4.1.15) i v Aparókšánubhúti (90–98) ukazuje, že pro džívanmuktu je prárabdha jen vysvětlením z pohledu vnějšího pozorovatele, zatímco z nejvyššího hlediska (páramárthika) neexistuje ani tělo, ani jeho karma.",
+    "vyakarana": "Zpodstatnělé trpné příčestí minulé středního rodu (napuṃsakaliṅga, a-kmen prārabdha-, nom. sg. prārabdham; v plném výrazu prārabdhakarma tvoří složeninu karmadhāraya). Utvořeno z předpon pra- + ā- + kořene √rabh („uchopit, započít“) + kṛt-sufixu -kta (-ta; s progresivní znělostní asimilací bh + t → bdh podle Pāṇiniho 8.2.40 jhaṣas tathor dho 'dhaḥ).",
+    "etymology": "Předpona pra- („vpřed, silně“) + ā- („zcela, k sobě“) + kořen √rabh („uchopit, započít“) + trpný sufix -kta → prārabdha („započatý, uvedený v chod“). Význam „to, co již započalo“ se ve védántě ustálil pro karmu, jejíž účinek se nezvratně rozvinul do přítomného vtělení.",
+    "amarakosha": "Védántový technický význam slova prārabdha („započatá karma“) není v Amarakośi vyčleněn jako samostatné heslo; Amarakośa však dokládá příbuzný okruh pojmů započetí v kāṇḍa 3, nānārthavarga — आरम्भः (ārambhaḥ, „počátek, započetí“) a उपक्रमः (upakramaḥ, „zahájení“) — a samotnou složku कर्म (karma) vykládá tamtéž jako क्रिया (kriyā, „čin“).",
+    "refs": [
+      {
+        "label": "Brahmasútry — dobíhání prárabdhy u poznalého (4.1.15)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Aparókšánubhúti — nejvyšší pohled na prárabdhu",
+        "href": "/aparoksanubhuti/"
+      },
+      {
+        "label": "Tattvabodha — rozlišení tří druhů karmy",
+        "href": "/tattvabodha/"
+      }
+    ]
+  },
+  {
+    "id": "rajas",
+    "sanskrit": "रजः",
+    "iast": "rajaḥ",
+    "headword": "Rajas",
+    "aliases": [
+      "rajas",
+      "radzas",
+      "vasen",
+      "neklid",
+      "aktivita"
+    ],
+    "category": "karma-moksa",
+    "czShort": "vášeň, neklidná aktivita, touha; dynamická guna prakrti",
+    "advaitaContext": "Radžas je druhou ze tří gun prakrti a projevuje se vášní, dychtivostí, připoutaností a neklidnou činorodostí (Bhagavadgítá 14.7). V advaitavédántě souvisí s kosmickou mocí promítání (vikšépaśakti) máji, která rozptyluje mysl do mnohosti jevů a žene jedince k sobeckému jednání s touhou po plodech. K překonání radžasu vede především karmajóga a odevzdanost Íšvarovi, jimiž se neklidná energie zklidňuje a proměňuje v průzračnou sattvu způsobilou k rozlišování (vivéka).",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), souhláskový s-kmen rajas- (nom./ak. sg. rajaḥ, gen. sg. rajasaḥ). Odvozeno z kořene √rañj („barvit, přitahovat, budit vášeň“) + uṇādi-sufixu -asun (-as) s vypuštěním nosovky (Pāṇ. 6.4.24).",
+    "etymology": "Z kořene √rañj („barvit, pociťovat vášeň“, srov. rāga „barva, žádost“) + sufixu -as → rajas („prach, mlha, zbarvení, neklid, vášeň“). Od fyzického významu zvířeného prachu a zkaleného vzduchu se slovo přeneslo na citový rozruch, žádostivost a dynamickou tvořivou sílu prakrti.",
+    "amarakosha": "Amarakośa uvádí heslo रजः (rajaḥ) v kāṇḍa 3, nānārthavarga se čtyřmi základními významy: गुणः (guṇaḥ, „guna radžas“), परागः (parāgaḥ, „květový pyl“), आर्तवम् (ārtavam, „menstruační krev“) a पांसुः (pāṃsuḥ, „prach“); jako složku trojice gun je uvádí také pod heslem गुणः (guṇaḥ) v kāṇḍa 3, nānārthavarga.",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — povaha radžasu a jeho pouta (kap. 14)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Vivékačúdámani — radžas a moc promítání (vikšépa)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Védántasára — vznik světa ze tří gun",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "samsara",
+    "sanskrit": "संसारः",
+    "iast": "saṃsāraḥ",
+    "headword": "Saṃsāra",
+    "aliases": [
+      "samsara",
+      "sansara",
+      "kolobeh zrozeni",
+      "pretelovani",
+      "svetska existence"
+    ],
+    "category": "karma-moksa",
+    "czShort": "koloběh zrození, smrti a znovuzrozování; poutování ve světě jevů",
+    "advaitaContext": "Sansára označuje bezpočáteční koloběh převtělování, proměn, touhy a utrpení, v němž je jednotlivec (džíva) svázán s plody svých činů. Podle Šankarovy advaitavédánty není sansára absolutně reálným vězením, z něhož by bylo třeba utéci prostorem či časem, nýbrž přeludným stavem vyvěrajícím z nevědomosti (avidjá) a vzájemného připisování vlastností já a nejá (adhjása). Jakmile poznání vyvrátí klamné ztotožnění s tělem a myslí, ukazuje se, že sansára nikdy skutečně nepostihla věčně svobodný átman — podobně jako noční sen mizí při probuzení.",
+    "vyakarana": "Podstatné jméno mužského rodu (puṃliṅga), a-kmen saṃsāra- (nom. sg. saṃsāraḥ). Odvozeno z předpony sam- + kořene √sṛ („plynout, běžet, putovat“) + kṛt-sufixu -ghañ (-a s vṛddhi: ṛ → ār podle Pāṇiniho 3.3.18 bhāve a 7.2.115).",
+    "etymology": "Předpona sam- („spolu, souvisle, dokola“) + kořen √sṛ („plynout, pohybovat se“) + sufix -ghañ (-a) → saṃsāra („souvislé plynutí, ustavičné putování“). Obraz nepřetržitého proudu vyjadřuje neklidné přecházení z jednoho těla, života a stavu vědomí do druhého.",
+    "amarakosha": "Amarakośa dokládá pojem संसारः (saṃsāraḥ) v kāṇḍa 3, nānārthavarga při výkladu víceznačného hesla भवः (bhavaḥ), jemuž vedle významů सत्ता (sattā, „bytí“), प्राप्तिः (prāptiḥ, „dosažení“) a शङ्करः (śaṅkaraḥ, „Šiva“) přiřazuje právě význam संसारः (saṃsāraḥ, „koloběh bytí“); pro jevový svět uvádí v kāṇḍa 2, bhūmivarga synonyma लोकः (lokaḥ, „svět“), जगत् (jagat, „pohyblivý svět“) a भुवनम् (bhuvanam, „svět bytostí“).",
+    "refs": [
+      {
+        "label": "Adhjásabhášja — kořen sansáry v klamném připisování",
+        "href": "/brahmasutra/00-adhyasa-bhasya/"
+      },
+      {
+        "label": "Kathópanišad — překročení sansáry ovládnutím mysli",
+        "href": "/upanisady/katha/"
+      },
+      {
+        "label": "Upadéšasáhasrí — átman nedotčený sansárou",
+        "href": "/upadesasahasri/"
+      }
+    ]
+  },
+  {
+    "id": "sancita-karma",
+    "sanskrit": "सञ्चितकर्म",
+    "iast": "sañcitakarma",
+    "headword": "Sañcitakarma",
+    "aliases": [
+      "sancita-karma",
+      "sancita karma",
+      "sancitakarma",
+      "nahromadena karma",
+      "zasoba karmy"
+    ],
+    "category": "karma-moksa",
+    "czShort": "nahromaděná karma; zásoba minulých skutků dosud neuzrálých v plod",
+    "advaitaContext": "Sañčitakarma představuje celou bezpočáteční zásobu minulých činů nashromážděných v nesčetných dřívějších životech, která dosud nezačala nést své plody — tradičně přirovnávanou k šípům dosud uloženým v toulci. Podle advaitavédánty (Brahmasútrabhášja 4.1.13, Bhagavadgítá 4.37, Mundakópanišad 2.2.8) se tato zásoba dobrých i zlých zárodků jedním rázem spaluje v ohni pravého poznání brahman (džňánágni), protože s poznáním, že átman nikdy nebyl činitelem, zaniká podklad, na němž by tyto zárodky mohly vyklíčit.",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), n-kmen sañcitakarman- (nom. sg. sañcitakarma). Složenina karmadhāraya: sañcita- (trpné příčestí minulé, „nahromaděný“) + karman- (stř. rod, „čin“). Tvar sañcita- vzniká z předpony sam- + √ci („sbírat, vršit“) + kṛt-sufixu -kta (-ta; se změnou m → ñ před palatální souhláskou c podle Pāṇiniho 8.4.58 anusvārasya yayi parasavarṇaḥ).",
+    "etymology": "Předpona sam- („dohromady“) + kořen √ci („hromadit, vršit, skládat“) + trpný sufix -kta → sañcita („nahromaděný, uložený v zásobě“); druhá část z √kṛ + -man → karman („čin“). Doslovně označuje „nahromaděné činy“, tedy skrytou zásobárnu karmických otisků čekajících na budoucí dozrání.",
+    "amarakosha": "Technická védántová složenina sañcitakarma není v Amarakośi uvedena jako celek; Amarakośa však dokládá příbuzný význam hromadění v kāṇḍa 2, siṃhādivarga (oddíl hromadných jmen), kde uvádí राशिः (rāśiḥ, „hromada, množství“), पुञ्जः (puñjaḥ, „shluk, zásoba“) a समुदयः (samudayaḥ, „nahromadění“), a složku कर्म (karma) vykládá v kāṇḍa 3, nānārthavarga jako क्रिया (kriyā, „čin“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — oheň poznání spalující všechnu karmu (4.37)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Brahmasútry — zánik minulých činů při poznání (4.1.13)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Mundakópanišad — zánik činů spatřením Nejvyššího (2.2.8)",
+        "href": "/upanisady/mundaka/"
+      }
+    ]
+  },
+  {
+    "id": "sattva",
+    "sanskrit": "सत्त्वम्",
+    "iast": "sattvam",
+    "headword": "Sattva",
+    "aliases": [
+      "sattva",
+      "satva",
+      "cistota",
+      "jas",
+      "harmonie"
+    ],
+    "category": "karma-moksa",
+    "czShort": "čistota, jas, vyrovnanost a světlost; nejvyšší ze tří gun prakrti",
+    "advaitaContext": "Sattva je nejjemnější a nejsvětlejší ze tří gun prakrti, vyznačující se čistotou, klidem, jasným chápáním a vyrovnanou radostí (Bhagavadgítá 14.6). V advaitavédántě má nezastupitelnou úlohu: očištěná sattva umožňuje mysli věrně odrážet světlo vědomí (átman) a provádět rozlišování mezi věčným a pomíjivým (vivéka), a v kosmologii tvoří čistá sattva (šuddhasattva) pomocný přívlastek (upádhi) vševědoucího Íšvary. Přesto i sattva náleží do oblasti máji a poutá jemným lpěním na štěstí a vědění, takže konečná svoboda vyžaduje její překročení v bezpřívlastkovém brahman.",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga; ve významu „živá bytost“ ojediněle též mužského rodu), a-kmen sattva- (nom. sg. sattvam). Abstraktní odvozenina tvořená taddhita-sufixem -tva podle Pāṇiniho 5.1.119 (tasya bhāvas tvatalau) z přítomného příčestí sat- („jsoucí, pravý, dobrý“, z √as + śatṛ).",
+    "etymology": "Z kořene √as („být“) + příčestního sufixu -śatṛ → sat („jsoucí, skutečný, dobrý“) + abstraktního sufixu -tva → sattva („bytí, pravá podstata, dobrota, průzračnost“). Od významu „skutečnost, bytnost“ se slovo rozvinulo k pojetí duševní ušlechtilosti, odvahy a světlé guny prakrti umožňující poznání.",
+    "amarakosha": "Amarakośa zaznamenává bohatou víceznačnost slova सत्त्वम् (sattvam) v kāṇḍa 3, nānārthavarga těmito významy: गुणः (guṇaḥ, „guna sattva“), बलम् (balam, „síla, odvaha“), चित्तम् (cittam, „mysl, povaha“), प्राणी (prāṇī, „živá bytost“), द्रव्यम् (dravyam, „podstata, věc“) a व्यवसायः (vyavasāyaḥ, „pevné odhodlání“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — povaha sattvy a cesta za guny (kap. 14)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Pañčadaší — čistá sattva jako upádhi Íšvary",
+        "href": "/pancadasi/"
+      },
+      {
+        "label": "Védántasára — úloha sattvy v poznání",
+        "href": "/vedantasara/"
+      }
+    ]
+  },
+  {
+    "id": "sthitaprajna",
+    "sanskrit": "स्थितप्रज्ञः",
+    "iast": "sthitaprajñaḥ",
+    "headword": "Sthitaprajña",
+    "aliases": [
+      "sthitaprajna",
+      "sthitapradzna",
+      "mudrc pevne moudrosti",
+      "pevny v poznani",
+      "vyrovnany mudrc"
+    ],
+    "category": "karma-moksa",
+    "czShort": "ten, jehož moudrost je pevná a neotřesitelná; ideál osvobozeného mudrce",
+    "advaitaContext": "Sthitapradžňa je proslulým obrazem osvobozeného mudrce z druhé kapitoly Bhagavadgíty (2.54–72), který se v advaitavédántě stal klasickým popisem džívanmukty. Šankara ve svém komentáři k těmto veršům zdůrazňuje, že znaky sthitapradžni — opuštění všech tužeb mysli, spokojenost v samém átman, neotřesitelnost v radosti i žalu a stažení smyslů jako želva stahuje své údy — jsou pro realizovaného mudrce přirozeným projevem poznání, zatímco pro hledajícího (sádhaka) představují praktické měřítko a prostředek duchovní kázně.",
+    "vyakarana": "Přídavné jméno užívané substantivně v mužském rodě (puṃliṅga), a-kmen sthitaprajña- (nom. sg. sthitaprajñaḥ). Složenina bahuvrīhi: sthita- („ustálený, pevný“, z √sthā + kta) + prajñā- („moudrost, poznání“, ž. rod, z pra- + √jñā + aṅ + ṭāp; na konci bahuvrīhi se koncové -ā zkracuje na -a podle Pāṇiniho 1.2.48 gostriyor upasarjanasya), tedy „ten, jehož moudrost je pevná“ (sthitā prajñā yasya saḥ).",
+    "etymology": "První člen z kořene √sthā („stát, setrvávat“) + trpný sufix -kta → sthita („pevně stojící, ustálený“); druhý z předpony pra- („hluboce, dokonale“) + kořene √jñā („znát“) → prajñā („hluboké poznání, moudrost“). Slovo vyjadřuje nezvratnou ukotvenost vědomí v pravdě „já jsem brahman“.",
+    "amarakosha": "Složenina sthitaprajña je charakteristickým pojmem Bhagavadgíty a v Amarakośi se doslovně nevyskytuje; Amarakośa však v kāṇḍa 1, dhīvarga dokládá její jádrovou složku प्रज्ञा (prajñā) v řadě synonym moudrosti: बुद्धिः (buddhiḥ, „intelekt“), मनीषा (manīṣā, „bystrý duch“), धिषणा (dhiṣaṇā, „rozvaha“), धीः (dhīḥ, „chápavost“), शेमुषी (śemuṣī, „soudnost“) a मतिः (matiḥ, „úsudek“), a v kāṇḍa 3, viśeṣyanighnavarga uvádí pro pevnost synonyma स्थिरः (sthiraḥ, „pevný“) a निश्चलः (niścalaḥ, „neotřesitelný“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — popis sthitapradžni (2.54–72)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Džívanmuktivivéka — sthitapradžňa jako džívanmukta",
+        "href": "/jivanmukti-viveka/"
+      },
+      {
+        "label": "Drg-dršja-vivéka — neotřesitelné spočinutí ve svědkovi",
+        "href": "/drg-drsya-viveka/"
+      }
+    ]
+  },
+  {
+    "id": "tamas",
+    "sanskrit": "तमः",
+    "iast": "tamaḥ",
+    "headword": "Tamas",
+    "aliases": [
+      "tamas",
+      "temnota",
+      "netecnost",
+      "lenost",
+      "zastreni"
+    ],
+    "category": "karma-moksa",
+    "czShort": "temnota, netečnost, zmatení a zastření; nejtěžší ze tří gun prakrti",
+    "advaitaContext": "Tamas je třetí a nejhutnější ze tří gun prakrti, charakterizovaná temnotou, těžkopádností, nedbalostí, otupělostí a spánkem (Bhagavadgítá 14.8). V advaitavédántě odpovídá kosmické moci zastírání (ávaranaśakti) máji, která zakrývá zářivou přirozenost átman a způsobuje, že člověk zaměňuje tělo za své pravé Já. Na duchovní cestě se tamas nejprve překonává ukázněnou činností (karmajóga) směrem k radžasu a sattvě, a teprve nakonec se všechny tři guny společně rozpouštějí v bezprostředním poznání.",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), souhláskový s-kmen tamas- (nom./ak. sg. tamaḥ, gen. sg. tamasaḥ). Odvozeno z kořene √tam (4. třída divādi, „slábnout, dusit se, temnět“) + uṇādi-sufixu -asun (-as). Ve složeninách tvoří tvary jako tamoguṇa („guna temnoty“).",
+    "etymology": "Z indoevropského kořene √tam („temnět, chřadnout, umdlévat“; příbuzného českému „tma“ a latinskému tenebrae) + sufixu -as → tamas („tma, šero“). Od smyslového významu fyzické tmy přešlo slovo k označení duševního zatemnění, nevědomosti, netečnosti a temné guny prakrti.",
+    "amarakosha": "Amarakośa uvádí तमः (tamaḥ) v kāṇḍa 1, pātālabhogivarga mezi synonymy temnoty: ध्वान्तम् (dhvāntam, „hustá tma“), तमिस्रा (tamisrā, „temná noc“), तिमिरम् (timiram, „temnota, zákal“) a अन्धतमसम् (andhatamasam, „neproniknutelná tma“); v kāṇḍa 3, nānārthavarga pak shrnuje jeho víceznačnost: ध्वान्तम् (dhvāntam, „tma“), गुणः (guṇaḥ, „guna tamas“), राहुः (rāhuḥ, „uzel Ráhu“) a शोकः (śokaḥ, „zármutek“).",
+    "refs": [
+      {
+        "label": "Bhagavadgítá — tamas a připoutanost netečností (kap. 14)",
+        "href": "/bhagavadgita/"
+      },
+      {
+        "label": "Vivékačúdámani — tamas a moc zastírání (ávarana)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Brhadáranjakópanišad — z temnoty ke světlu (1.3.28)",
+        "href": "/upanisady/brihadaranyaka/"
+      }
+    ]
+  },
+  {
+    "id": "vasana",
+    "sanskrit": "वासना",
+    "iast": "vāsanā",
+    "headword": "Vāsanā",
+    "aliases": [
+      "vasana",
+      "vasany",
+      "skryty sklon",
+      "otisk",
+      "podvedome tendence"
+    ],
+    "category": "karma-moksa",
+    "czShort": "skrytý mentální sklon, jemný otisk minulých zkušeností a tužeb",
+    "advaitaContext": "Vásaná označuje hluboko zakořeněný, jemný podvědomý sklon či „vůni“ zanechanou minulými prožitky, činy a myšlenkami v jemné mysli (súkšmaśaríra), která bezděčně podněcuje nové touhy a zvyky. Advaitová literatura (Vivékačúdámani, Džívanmuktivivéka) rozlišuje nečisté vásany (malina-vásaná) — zejména lpění na světě (lóka), na těle (déha) a na pouhé učenosti (šástra) — od čistých sklonů podporujících rozlišování a klid. Dokud nejsou nečisté vásany oslabeny a rozpuštěny (vásanákšaja), mohou kalit jasnost mysli a bránit stabilnímu spočinutí v džívanmukti.",
+    "vyakarana": "Podstatné jméno ženského rodu (strīliṅga), ā-kmen vāsanā- (nom. sg. vāsanā). Odvozeno z kauzativního kmene vāsay- od kořene √vas („přebývat, sídlit“ či homonymního √vās „provonět“) + kṛt-sufixu -yuc (-ana) + ženského sufixu -ṭāp (-ā) podle Pāṇiniho 3.3.107 (nyās śrantho yuc).",
+    "etymology": "Z kauzativní podoby kořene √vas („usadit, nechat přebývat“) a významově spřízněného √vās („provonět, napustit vůní“) + -anā → vāsanā („to, co zůstává usazeno v mysli“, „přetrvávající vůně“). Metafora látky či nádoby, v níž dlouhodobě ulpívá vůně dříve uložených vonných látek, názorně vyjadřuje působení minulých otisků na přítomné vědomí.",
+    "amarakosha": "Samotný psychologicko-védántový termín vāsanā není v Amarakośi zařazen jako samostatné hlavní heslo; Amarakośa však v kāṇḍa 1, dhīvarga uvádí nejbližší pojmy mentálního otisku भावना (bhāvanā, „vtisknutí do mysli, představivost“) a संस्कारः (saṃskāraḥ, „hluboký dojem, utváření“), které komentátoři Amarakośi vykládají právě slovem वासना (vāsanā), a v kāṇḍa 2, manuṣyavarga dokládá významově příbuzné अधिवासनम् (adhivāsanam, „provonění“).",
+    "refs": [
+      {
+        "label": "Džívanmuktivivéka — rozbor a vykořenění vásan",
+        "href": "/jivanmukti-viveka/"
+      },
+      {
+        "label": "Vivékačúdámani — trojí vásana (svět, tělo, písma)",
+        "href": "/vivekacudamani/"
+      },
+      {
+        "label": "Pañčadaší — čisté a nečisté mentální sklony",
+        "href": "/pancadasi/"
+      }
+    ]
+  },
+  {
+    "id": "videhamukti",
+    "sanskrit": "विदेहमुक्तिः",
+    "iast": "videhamuktiḥ",
+    "headword": "Videhamukti",
+    "aliases": [
+      "videhamukti",
+      "videhakaivalya",
+      "beztelesne osvobozeni",
+      "osvobozeni po smrti tela"
+    ],
+    "category": "karma-moksa",
+    "czShort": "beztělesné vysvobození; konečné odpadnutí těla po vyčerpání prárabdhy",
+    "advaitaContext": "Vidéhamukti (též vidéhakaivalja) označuje konečné odložení fyzického těla u osvobozeného mudrce (džívanmukta) ve chvíli, kdy se vyčerpá jeho započatá karma (prárabdha). Podle Šankary (Brahmasútrabhášja 4.1.15, 4.2.12–14, Brhadáranjakópanišadbhášja 4.4.6) však vidéhamukti nepřináší žádný vyšší stupeň svobody než džívanmukti: pro poznalého, který odložil ztotožnění s tělem, je beztělesnost (aśaríratva) pravdou již za života a odchod těla je jen rozplynutím vnějšího přívlastku (upádhi), podobně jako když praskne džbán a prostor uvnitř už není zdánlivě ohraničen.",
+    "vyakarana": "Podstatné jméno ženského rodu (strīliṅga), i-kmen videhamukti- (nom. sg. videhamuktiḥ). Složenina karmadhāraya nebo saptamī-tatpuruṣa: videha- („beztělesný“, samo složenina bahuvrīhi z předpony vi- „bez, odloučený“ + deha- „tělo“, tedy vigataḥ dehaḥ yasmāt) + mukti- („osvobození“, z √muc + ktin).",
+    "etymology": "Předpona vi- („odděleně, bez“) + deha- (z kořene √dih „hníst, formovat, obalovat“ → „utvořené tělo“) → videha („beztělesný“); druhá složka z √muc („uvolnit“) + -ktin → mukti („osvobození“). Výraz znamená doslova „osvobození bez těla“ a v advaitě tvoří protějšek k pojmu jīvanmukti.",
+    "amarakosha": "Technická védántová složenina videhamukti se v Amarakośi doslovně nevyskytuje; Amarakośa však dokládá obě její základní složky: pro देहः (dehaḥ, „tělo“) uvádí kāṇḍa 2, manuṣyavarga synonyma शरीरम् (śarīram, „tělo“), कायः (kāyaḥ, „tělesná schránka“), वपुः (vapuḥ, „postava“), तनुः (tanuḥ, „tělo“) a गात्रम् (gātram, „údy“), a pro मुक्तिः (muktiḥ) uvádí kāṇḍa 1, dhīvarga řadu synonym vysvobození: कैवल्यम् (kaivalyam, „jedinost“), निर्वाणम् (nirvāṇam, „vyhasnutí“), मोक्षः (mokṣaḥ, „osvobození“) a अपवर्गः (apavargaḥ, „dovršení“).",
+    "refs": [
+      {
+        "label": "Brhadáranjakópanišad — životní síly mudrce neodcházejí (4.4.6)",
+        "href": "/upanisady/brihadaranyaka/"
+      },
+      {
+        "label": "Brahmasútry — odložení těla a konečná jednota (4.1.15–19)",
+        "href": "/brahmasutra/"
+      },
+      {
+        "label": "Džívanmuktivivéka — vztah džívanmukti a vidéhamukti",
+        "href": "/jivanmukti-viveka/"
+      }
+    ]
+  }
+]
