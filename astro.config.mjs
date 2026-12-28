@@ -1035,6 +1035,39 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Vedāntasāra (Esence védánty)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (227 oddílů)', slug: 'vedantasara' },
+                {
+                  label: '1. část: Anubandha & Adhyāropa (§§ 1–115)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (1. část)', slug: 'vedantasara/cast-01' },
+                    { label: 'Oddíly 1–19 (Anubandha-catuṣṭaya)', slug: 'vedantasara/cast-01/01-oddily-001-019' },
+                    { label: 'Oddíly 20–38 (Sādhana & Adhyāropa)', slug: 'vedantasara/cast-01/02-oddily-020-038' },
+                    { label: 'Oddíly 39–57 (Īśvara, Prājña & śakti)', slug: 'vedantasara/cast-01/03-oddily-039-057' },
+                    { label: 'Oddíly 58–76 (Jemné tělo)', slug: 'vedantasara/cast-01/04-oddily-058-076' },
+                    { label: 'Oddíly 77–96 (Taijasa & pañcīkaraṇa)', slug: 'vedantasara/cast-01/05-oddily-077-096' },
+                    { label: 'Oddíly 97–115 (Virāṭ & Viśva)', slug: 'vedantasara/cast-01/06-oddily-097-115' },
+                  ],
+                },
+                {
+                  label: '2. část: Apavāda, Mahāvākya & Mukti (§§ 116–227)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (2. část)', slug: 'vedantasara/cast-02' },
+                    { label: 'Oddíly 116–135 (Mylná pojetí Já)', slug: 'vedantasara/cast-02/01-oddily-116-135' },
+                    { label: 'Oddíly 136–154 (Apavāda & Tat tvam asi)', slug: 'vedantasara/cast-02/02-oddily-136-154' },
+                    { label: 'Oddíly 155–173 (Bhāgatyāga-lakṣaṇā)', slug: 'vedantasara/cast-02/03-oddily-155-173' },
+                    { label: 'Oddíly 174–192 (Śravaṇa & 6 znaků)', slug: 'vedantasara/cast-02/04-oddily-174-192' },
+                    { label: 'Oddíly 193–210 (Samādhi & překážky)', slug: 'vedantasara/cast-02/05-oddily-193-210' },
+                    { label: 'Oddíly 211–227 (Jīvanmukti & závěr)', slug: 'vedantasara/cast-02/06-oddily-211-227' },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

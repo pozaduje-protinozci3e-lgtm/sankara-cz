@@ -92,6 +92,21 @@ const SCRIPTURE_PATTERNS = [
     devaRe: /(?:पञ्चदशी|प\.\s*द\.)/u,
   },
   {
+    id: 'vedantasara',
+    latinRe: /(?:Ved[āáa]ntas[āáa]r(?:a|y|u|ou|ě)?|VS)/iu,
+    devaRe: /(?:वेदान्तसारः?|वे\.\s*सा\.)/u,
+  },
+  {
+    id: 'naiskarmyasiddhi',
+    latinRe: /(?:Nai[ṣšs]karmya[-\s]*siddh[ií](?:m|y)?|NS)/iu,
+    devaRe: /(?:नैष्कर्म्यसिद्धिः?|नै\.\s*सि\.)/u,
+  },
+  {
+    id: 'jivanmuktiviveka',
+    latinRe: /(?:J[īíi]vanmukti[-\s]*vivek(?:a|y|u|ou|ě)?|JMV)/iu,
+    devaRe: /(?:जीवन्मुक्तिविवेकः?|जी\.\s*वि\.)/u,
+  },
+  {
     id: 'isavasya',
     latinRe: /(?:[ĪÍI][śšs][āáa]v[āáa]sy(?:a|o|i|e)?(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?)?|[ĪÍI][śšs]a[-\s]+upani[ṣšs]ad(?:[aěyu]|ou)?|[ĪÍI][śšs]a\s+Up\.?)/iu,
     devaRe: /(?:ई\.\s*उ\.|ईशा\.\s*उ\.|ईशा\.|ईश\.?)/u,
@@ -209,6 +224,9 @@ function detectPageContext(fileURL) {
   if (/\/upadesasahasri(?:\/|\.)/.test(norm)) return 'upadesasahasri';
   if (/\/drg-drsya-viveka(?:\/|\.)/.test(norm)) return 'drgdrsyaviveka';
   if (/\/pancadasi(?:\/|\.)/.test(norm)) return 'pancadasi';
+  if (/\/vedantasara(?:\/|\.)/.test(norm)) return 'vedantasara';
+  if (/\/naiskarmyasiddhi(?:\/|\.)/.test(norm)) return 'naiskarmyasiddhi';
+  if (/\/jivanmukti-viveka(?:\/|\.)/.test(norm)) return 'jivanmuktiviveka';
   const um = /\/upanisady\/([a-z]+)(?:\/|\.)/.exec(norm);
   if (um) return um[1];
   return null;

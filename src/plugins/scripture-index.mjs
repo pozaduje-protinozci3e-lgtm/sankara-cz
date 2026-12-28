@@ -306,6 +306,63 @@ export function buildPancadasiIndex() {
 }
 
 /**
+ * 3i. Vedāntasāra (227 oddílů: n)
+ */
+export function buildVedantasaraIndex() {
+  const store = createStore('vedantasara', 'Vedāntasāra', 1);
+  const vsRoot = path.join(DOCS_ROOT, 'vedantasara');
+  if (!fs.existsSync(vsRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(vsRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^Ved[āáa]ntas[āáa]ra\s+(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
+ * 3j. Naiṣkarmyasiddhi (4 kapitoly · 423 veršů: ch.v)
+ */
+export function buildNaiskarmyasiddhiIndex() {
+  const store = createStore('naiskarmyasiddhi', 'Naiṣkarmyasiddhi', 2);
+  const nsRoot = path.join(DOCS_ROOT, 'naiskarmyasiddhi');
+  if (!fs.existsSync(nsRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(nsRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^Nai[ṣšs]karmya[-\s]*siddhi\s+(\d+)\.(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}.${Number(vm[2])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
+ * 3k. Jīvanmuktiviveka (5 prakaraṇ: ch.sec)
+ */
+export function buildJivanmuktivivekaIndex() {
+  const store = createStore('jivanmuktiviveka', 'Jīvanmuktiviveka', 2);
+  const jmvRoot = path.join(DOCS_ROOT, 'jivanmukti-viveka');
+  if (!fs.existsSync(jmvRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(jmvRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^J[īíi]vanmukti[-\s]*viveka\s+(\d+)\.(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}.${Number(vm[2])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -428,6 +485,9 @@ export function getScriptureRegistry() {
       upadesasahasriGadya: buildUpadesasahasriGadyaIndex(),
       drgdrsyaviveka: buildDrgDrsyaVivekaIndex(),
       pancadasi: buildPancadasiIndex(),
+      vedantasara: buildVedantasaraIndex(),
+      naiskarmyasiddhi: buildNaiskarmyasiddhiIndex(),
+      jivanmuktiviveka: buildJivanmuktivivekaIndex(),
       ...upanishads,
     };
   }

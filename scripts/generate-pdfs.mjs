@@ -1269,6 +1269,42 @@ const CHAPTERS = [
       { slug: 'pancadasi/kapitoly-13-15/08-kapitola-15-01-35', sectionTitle: '15. kapitola: Viṣayānanda — Odlesk Brahmānandy a závěr Pañcadaśī (Verše 15.1–15.35)' },
     ],
   },
+  {
+    id: 'vedantasara-01',
+    pdf: 'vedantasara-01.pdf',
+    eyebrow: 'Sadānanda Yogīndra · Vedāntasāra · 1. část (Oddíly 1–115)',
+    title: 'वेदान्तसारः (भाग १) · Vedāntasāra — 1. část (§§ 1–115)',
+    subtitle: 'Kompletní studijní edice 1. části (Anubandha-catuṣṭaya, Sādhana-catuṣṭaya a Adhyāropa · 115 oddílů ve FORMÁTU 4)',
+    footerLeft: 'Vedāntasāra · 1. část (§§ 1–115) — sankara.cz',
+    intro:
+      'První část klasické učebnice Vedāntasāra („Esence védánty“) Sadānandy Yogīndry (oddíly 1–115) systematicky představuje čtyři předběžné náležitosti studia (anubandha-catuṣṭaya), čtverou průpravu žáka (sādhana-catuṣṭaya) a metodiku přenesení (adhyāropa): nevědomost ajñāna se silami āvaraṇa a vikṣepa, Īśvaru a Prājñu, jemné tělo s pěti prāṇami (Hiraṇyagarbha a Taijasa), zpěternění živlů (pañcīkaraṇa) a hrubý vesmír (Virāṭ a Viśva).',
+    parts: [
+      { slug: 'vedantasara/cast-01/01-oddily-001-019', sectionTitle: 'I. Úvod a Anubandha-catuṣṭaya (Oddíly 1–19)' },
+      { slug: 'vedantasara/cast-01/02-oddily-020-038', sectionTitle: 'II. Sādhana-catuṣṭaya a úvod k Adhyāropě (Oddíly 20–38)' },
+      { slug: 'vedantasara/cast-01/03-oddily-039-057', sectionTitle: 'III. Īśvara, Prājña, Turīya a dvě síly nevědomosti (Oddíly 39–57)' },
+      { slug: 'vedantasara/cast-01/04-oddily-058-076', sectionTitle: 'IV. Jemné živly a sedmnáctičlenné jemné tělo (Oddíly 58–76)' },
+      { slug: 'vedantasara/cast-01/05-oddily-077-096', sectionTitle: 'V. Hiraṇyagarbha, Taijasa a pañcīkaraṇa (Oddíly 77–96)' },
+      { slug: 'vedantasara/cast-01/06-oddily-097-115', sectionTitle: 'VI. Hrubý vesmír, Vaiśvānara a Viśva (Oddíly 97–115)' },
+    ],
+  },
+  {
+    id: 'vedantasara-02',
+    pdf: 'vedantasara-02.pdf',
+    eyebrow: 'Sadānanda Yogīndra · Vedāntasāra · 2. část (Oddíly 116–227)',
+    title: 'वेदान्तसारः (भाग २) · Vedāntasāra — 2. část (§§ 116–227)',
+    subtitle: 'Kompletní studijní edice 2. části (Apavāda, Mahāvākya Tat tvam asi, Samādhi a Jīvanmukti · 112 oddílů ve FORMÁTU 4)',
+    footerLeft: 'Vedāntasāra · 2. část (§§ 116–227) — sankara.cz',
+    intro:
+      'Druhá část uzavírá klasický traktát Vedāntasāra (oddíly 116–227): po vyvrácení mylných pojetí Já rozvíjí zrušení přenesení (apavāda), podrobný rozbor velkých výroků Tat tvam asi (bhāgatyāga-lakṣaṇā) a Ahaṃ brahmāsmi, šest znaků správného výkladu (ṣaḍvidha-liṅga), osmidílnou praxi savikalpa a nirvikalpa-samādhi, překonání čtyř překážek meditace i vrcholný obraz osvobození zaživa (jīvanmukti) a konečné svobody (videhamukti).',
+    parts: [
+      { slug: 'vedantasara/cast-02/01-oddily-116-135', sectionTitle: 'VII. Přehled a vyvrácení mylných pojetí Já (Oddíly 116–135)' },
+      { slug: 'vedantasara/cast-02/02-oddily-136-154', sectionTitle: 'VIII. Apavāda a úvod k výroku Tat tvam asi (Oddíly 136–154)' },
+      { slug: 'vedantasara/cast-02/03-oddily-155-173', sectionTitle: 'IX. Bhāgatyāga-lakṣaṇā a Ahaṃ brahmāsmi (Oddíly 155–173)' },
+      { slug: 'vedantasara/cast-02/04-oddily-174-192', sectionTitle: 'X. Brahmākāra-vṛtti, śravaṇa a šest znaků (Oddíly 174–192)' },
+      { slug: 'vedantasara/cast-02/05-oddily-193-210', sectionTitle: 'XI. Savikalpa a nirvikalpa-samādhi a překážky (Oddíly 193–210)' },
+      { slug: 'vedantasara/cast-02/06-oddily-211-227', sectionTitle: 'XII. Jīvanmukti, videhamukti a závěr spisu (Oddíly 211–227)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
