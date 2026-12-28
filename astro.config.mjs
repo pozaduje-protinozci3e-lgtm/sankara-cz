@@ -147,7 +147,14 @@ export default defineConfig({
                   return wrap;
                 };
 
-                const EN_NATIVE_MAP = { '/': '/en/' };
+                const EN_NATIVE_MAP = {
+                  '/': '/en/',
+                  '/advaita-vedanta/': '/en/advaita-vedanta/',
+                  '/adi-sankaracarja/': '/en/adi-sankaracarja/',
+                  '/klenoty-vedanty/': '/en/jewels-of-vedanta/',
+                  '/mapa-vedomi/': '/en/map-of-consciousness/',
+                  '/tattvabodha/': '/en/tattvabodha/',
+                };
                 const isTranslatedHost = window.location.hostname.endsWith('.translate.goog');
 
                 const createLangPill = (extraClass) => {

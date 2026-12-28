@@ -1,0 +1,568 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  enPath: string;
+  csPath: string;
+  active: 'overview' | 'advaita' | 'shankara' | 'jewels' | 'map' | 'tattvabodha';
+  ogType?: 'website' | 'article';
+  breadcrumbLabel?: string;
+}
+
+const {
+  title,
+  description,
+  enPath,
+  csPath,
+  active,
+  ogType = 'article',
+  breadcrumbLabel = title,
+} = Astro.props;
+
+const SITE = 'https://sankara.cz';
+const enUrl = `${SITE}${enPath}`;
+const csUrl = `${SITE}${csPath}`;
+
+const breadcrumbItems =
+  enPath === '/en/'
+    ? [
+        { '@type': 'ListItem', position: 1, name: 'sankara.cz', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'English Overview', item: enUrl },
+      ]
+    : [
+        { '@type': 'ListItem', position: 1, name: 'English Overview', item: `${SITE}/en/` },
+        { '@type': 'ListItem', position: 2, name: breadcrumbLabel, item: enUrl },
+      ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ogType === 'website' ? 'AboutPage' : 'ScholarlyArticle',
+      '@id': `${enUrl}#page`,
+      url: enUrl,
+      headline: title,
+      name: title,
+      description,
+      inLanguage: 'en',
+      image: `${SITE}/images/og-sankara.png`,
+      author: {
+        '@type': 'Organization',
+        name: 'sankara.cz — Advaita Vedānta Digital Study Library',
+        url: `${SITE}/`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'sankara.cz — Advaita Vedānta Digital Study Library',
+        url: `${SITE}/`,
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        url: `${SITE}/`,
+        name: 'Ādi Śaṅkarācārya · sankara.cz',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
+    },
+  ],
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | sankara.cz</title>
+    <link rel="canonical" href={enUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="cs" href={csUrl} />
+    <link rel="alternate" hreflang="x-default" href={csUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:site_name" content="Ādi Śaṅkarācārya · sankara.cz" />
+    <meta property="og:title" content={`${title} | sankara.cz`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={enUrl} />
+    <meta property="og:image" content={`${SITE}/images/og-sankara.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | sankara.cz`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE}/images/og-sankara.png`} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="en-page">
+    <header class="en-topbar">
+      <div class="en-topbar-inner">
+        <a class="en-brand-wrap" href="/en/">
+          <span class="en-brand">Ādi Śaṅkarācārya</span>
+          <span class="en-domain">sankara.cz · Advaita Vedānta Digital Study Library</span>
+        </a>
+        <div class="en-topbar-right">
+          <nav class="en-nav" aria-label="English navigation">
+            <a href="/en/" class={active === 'overview' ? 'active' : undefined}>Overview</a>
+            <a href="/en/advaita-vedanta/" class={active === 'advaita' ? 'active' : undefined}>Advaita</a>
+            <a href="/en/adi-sankaracarja/" class={active === 'shankara' ? 'active' : undefined}>Ādi Śaṅkara</a>
+            <a href="/en/jewels-of-vedanta/" class={active === 'jewels' ? 'active' : undefined}>Jewels</a>
+            <a href="/en/map-of-consciousness/" class={active === 'map' ? 'active' : undefined}>Consciousness Map</a>
+            <a href="/en/tattvabodha/" class={active === 'tattvabodha' ? 'active' : undefined}>Tattvabodha</a>
+          </nav>
+          <a class="en-cz-pill" href={csPath} hreflang="cs" lang="cs" title="Switch to Czech original of this page">CZ</a>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+
+    <main class="en-container">
+      <slot />
+    </main>
+
+    <footer class="en-footer">
+      <div class="en-footer-inner">
+        <p class="en-footer-quote">“sankara.cz — Dedicated to the timeless teaching of Ādi Śaṅkarācārya and the Advaita Vedānta tradition.”</p>
+        <nav class="en-footer-links" aria-label="Footer links">
+          <a href="/en/">English Overview</a>
+          <a href="/en/advaita-vedanta/">What is Advaita</a>
+          <a href="/en/adi-sankaracarja/">Life of Ādi Śaṅkara</a>
+          <a href="/en/jewels-of-vedanta/">Jewels of Vedānta</a>
+          <a href="/en/map-of-consciousness/">Map of Consciousness</a>
+          <a href="/en/tattvabodha/">Tattvabodha (Format 4)</a>
+          <a href="/knihovna/">Full 22-Work Library (CZ + SA)</a>
+          <a href="/pdf-soubory/">PDF &amp; EPUB</a>
+          <a href="/kontakty/">Contact</a>
+          <a href={csPath} hreflang="cs" lang="cs">Česká verze</a>
+        </nav>
+        <p class="en-footer-copy">© sankara.cz · Non-commercial open educational project.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fdfbf7;
+    --paper-warm: #f8f2e6;
+    --paper-card: #ffffff;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #eef6f1;
+    --border: #dfd0b8;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --ink: #2b2118;
+    --muted: #5c4b3b;
+    --accent: #7c3f1d;
+    --accent-soft: #f4e8d4;
+    --green-bg: #eaf4ee;
+    --green-border: #c0dacb;
+    --green-ink: #1b5e43;
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #14110f;
+    --paper: #171412;
+    --paper-warm: #1f1b17;
+    --paper-card: #241f1a;
+    --mula-bg: #26201a;
+    --phil-bg: #18231d;
+    --border: #3d332a;
+    --title: #f1dfbf;
+    --heading: #e4b77d;
+    --ink: #e8dfd2;
+    --muted: #b6a693;
+    --accent: #d9a05b;
+    --accent-soft: #2e261e;
+    --green-bg: #18231d;
+    --green-border: #2c4337;
+    --green-ink: #8ad1ad;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body.en-page {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.7;
+  }
+
+  body.en-page a {
+    color: var(--heading);
+  }
+
+  .en-topbar {
+    border-bottom: 1px solid var(--border);
+    background: var(--paper-warm);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .en-topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 13px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .en-brand-wrap {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .en-brand {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.16rem;
+    color: var(--title);
+    line-height: 1.2;
+  }
+
+  .en-domain {
+    font-family: var(--font-ui);
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+
+  .en-topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+  }
+
+  .en-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-ui);
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .en-nav a {
+    text-decoration: none;
+    color: var(--heading);
+    white-space: nowrap;
+  }
+
+  .en-nav a:hover,
+  .en-nav a.active {
+    color: var(--title);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .en-cz-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--title) !important;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .en-cz-pill:hover {
+    border-color: var(--accent);
+    background: var(--paper);
+  }
+
+  .en-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 30px 28px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .en-eyebrow {
+    margin: 0 0 8px;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--heading);
+  }
+
+  .en-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px 34px;
+  }
+
+  .en-article {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+  }
+
+  .en-article h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    line-height: 1.2;
+    color: var(--title);
+  }
+
+  .en-article h2 {
+    margin: 2rem 0 0.8rem;
+    font-size: 1.42rem;
+    color: var(--title);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .en-article h2:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .en-article p {
+    margin: 0 0 1.05rem;
+    font-size: 1.02rem;
+  }
+
+  .en-lead {
+    font-size: 1.06rem;
+    color: var(--muted);
+    margin: 0 0 1.4rem;
+  }
+
+  .en-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    padding: 14px 18px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+  }
+
+  .en-banner-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .en-banner-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--heading);
+  }
+
+  .en-btn-primary,
+  .en-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+
+  .en-btn-primary {
+    background: var(--accent);
+    color: #ffffff !important;
+    border: 1px solid var(--accent);
+  }
+
+  :root[data-theme='dark'] .en-btn-primary {
+    color: #1b1510 !important;
+  }
+
+  .en-btn-secondary {
+    background: var(--paper-warm);
+    color: var(--title) !important;
+    border: 1px solid var(--border);
+  }
+
+  .en-btn-secondary:hover {
+    background: var(--accent-soft);
+  }
+
+  .story-figure {
+    margin: 1.8rem auto;
+    max-width: 720px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .story-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .story-figure figcaption {
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .en-table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .en-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+  }
+
+  .en-table th,
+  .en-table td {
+    padding: 10px 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .en-table th {
+    background: var(--paper-warm);
+    color: var(--title);
+    font-weight: 700;
+  }
+
+  .en-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .en-footer {
+    border-top: 1px solid var(--border);
+    background: var(--paper-warm);
+    padding: 26px 28px 34px;
+  }
+
+  .en-footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .en-footer-quote {
+    margin: 0 0 12px;
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--title);
+  }
+
+  .en-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    margin-bottom: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .en-footer-links a {
+    text-decoration: none;
+  }
+
+  .en-footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .en-footer-copy {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .en-topbar-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 20px;
+    }
+    .en-article {
+      padding: 24px 22px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .en-container {
+      padding: 20px 14px 40px;
+    }
+    .en-card,
+    .en-article {
+      padding: 20px 16px;
+    }
+  }
+</style>

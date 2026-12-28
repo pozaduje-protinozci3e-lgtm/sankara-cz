@@ -1,0 +1,583 @@
+---
+import EnLayout from '../../components/EnLayout.astro';
+import { resolveGlossaryRef } from '../../plugins/glossary-links.mjs';
+
+interface LayerInfo {
+  id: string;
+  order: string;
+  sanskrit: string;
+  iast: string;
+  english: string;
+  body: string;
+  state: string;
+  summary: string;
+  neti: string;
+  refs: { label: string; href: string }[];
+}
+
+const layers: LayerInfo[] = [
+  {
+    id: 'annamaya',
+    order: '1st Outer Sheath · Gross Body',
+    sanskrit: 'अन्नमयकोशः',
+    iast: 'Annamaya-kośa',
+    english: 'Sheath Made of Food (Physical Body)',
+    body: 'Gross Body (Sthūla-śarīra)',
+    state: 'Waking State (Jāgrat · Viśva)',
+    summary:
+      'The visible material body born of food and composed of the five grossified elements (pañcīkaraṇa). It undergoes six modifications — birth, existence, growth, change, decay, and death (Tattvabodha, Taittirīya Upaniṣad 2.1.1).',
+    neti: 'The body changes continually from infancy to old age and is an object of our perception — whatever is seen and subject to decay cannot be the unchanging Witnessing Self (Dṛg-dṛśya-viveka 1, Vivekacūḍāmaṇi 154).',
+    refs: [
+      { label: 'Taittirīya Upaniṣad 2.1.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekacūḍāmaṇi 154', href: '/vivekacudamani/' },
+      { label: 'Tattvabodha (EN)', href: '/en/tattvabodha/' },
+    ],
+  },
+  {
+    id: 'pranamaya',
+    order: '2nd Sheath · Subtle Body',
+    sanskrit: 'प्राणमयकोशः',
+    iast: 'Prāṇamaya-kośa',
+    english: 'Sheath of Vital Energy & Breath',
+    body: 'Subtle Body (Sūkṣma-śarīra)',
+    state: 'Waking & Dreaming (Jāgrat & Svapna)',
+    summary:
+      'The five vital airs (prāṇa, apāna, vyāna, udāna, samāna) together with the five organs of action. It animates the physical body and governs breathing, circulation, digestion, hunger, and thirst (Taittirīya Upaniṣad 2.2.1, Vivekacūḍāmaṇi 165).',
+    neti: 'Prāṇa by itself is inert energy (jaḍa) — breathing continues even in deep sleep without conscious intent, so vital breath is not the conscious Witness.',
+    refs: [
+      { label: 'Taittirīya Upaniṣad 2.2.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekacūḍāmaṇi 165', href: '/vivekacudamani/' },
+      { label: 'Praśna Upaniṣad 2.1', href: '/upanisady/prasna/' },
+    ],
+  },
+  {
+    id: 'manomaya',
+    order: '3rd Sheath · Subtle Body',
+    sanskrit: 'मनोमयकोशः',
+    iast: 'Manomaya-kośa',
+    english: 'Sheath of Mind, Emotion & Doubt',
+    body: 'Subtle Body (Sūkṣma-śarīra)',
+    state: 'Waking & Dreaming (Jāgrat & Svapna)',
+    summary:
+      'The emotive mind (manas) together with the five senses of perception. Here arise desires, fears, grief, anger, attachment, and the sense of “mine.” Vivekacūḍāmaṇi 169 calls the mind the chief instrument of both bondage and liberation.',
+    neti: 'Thoughts and emotions arrive and depart like passing clouds; the quiet awareness noting “now anger is present, now peace is present” is distinct from the mind.',
+    refs: [
+      { label: 'Taittirīya Upaniṣad 2.3.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekacūḍāmaṇi 169', href: '/vivekacudamani/' },
+      { label: 'Pañcadaśī 3.1', href: '/pancadasi/' },
+    ],
+  },
+  {
+    id: 'vijnanamaya',
+    order: '4th Sheath · Subtle Body',
+    sanskrit: 'विज्ञानमयकोशः',
+    iast: 'Vijñānamaya-kośa',
+    english: 'Sheath of Intellect, Judgment & Doership',
+    body: 'Subtle Body (Sūkṣma-śarīra)',
+    state: 'Waking & Dreaming (Jāgrat & Svapna)',
+    summary:
+      'The discerning intellect (buddhi) joined with reflected consciousness (cidābhāsa) and the sense of “I am the doer” (ahaṅkāra). It decides, evaluates, and claims merit or blame (Taittirīya Upaniṣad 2.4.1, Vivekacūḍāmaṇi 184).',
+    neti: 'Even the keenest intellect fluctuates, grows tired, and subsides in deep sleep — it is merely a mirror shining with borrowed light from the Witness (Kena Upaniṣad 1.2).',
+    refs: [
+      { label: 'Taittirīya Upaniṣad 2.4.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekacūḍāmaṇi 184', href: '/vivekacudamani/' },
+      { label: 'Kena Upaniṣad 1.2', href: '/upanisady/kena/' },
+    ],
+  },
+  {
+    id: 'anandamaya',
+    order: '5th Innermost Sheath · Causal Body',
+    sanskrit: 'आनन्दमयकोशः',
+    iast: 'Ānandamaya-kośa',
+    english: 'Sheath of Bliss & Seed-Ignorance',
+    body: 'Causal Body (Kāraṇa-śarīra)',
+    state: 'Deep Sleep (Suṣupti · Prājña)',
+    summary:
+      'The subtlest veil composed of tranquil clarity (sattva) blended with root ignorance (avidyā). It manifests fully in dreamless sleep, when ego and worries subside into quiet contentment (Taittirīya Upaniṣad 2.5.1, Vivekacūḍāmaṇi 207).',
+    neti: 'Śaṅkara explains in Brahmasūtra 1.1.19 that even this sheath has gradations (priya, moda, pramoda) and remains a changing veil — beyond it abides the unchanging support (Brahman pucchaṃ pratiṣṭhā).',
+    refs: [
+      { label: 'Taittirīya Upaniṣad 2.5.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekacūḍāmaṇi 207', href: '/vivekacudamani/' },
+      { label: 'Brahmasūtra 1.1.19', href: '/brahmasutra/' },
+    ],
+  },
+  {
+    id: 'atman',
+    order: 'Silent Center · Beyond All Three Bodies & Five Sheaths',
+    sanskrit: 'आत्मा · तुरीयम्',
+    iast: 'Ātman · Turīya (Sākṣī)',
+    english: 'Pure Unchanging Consciousness — The True Self',
+    body: 'Bodiless & Unbound (Aśarīra)',
+    state: 'The Fourth Ground (Turīya)',
+    summary:
+      'The unborn, indivisible, self-luminous Witness (sākṣī) that illuminates all five sheaths and all three states of consciousness without ever being touched by them (Māṇḍūkya Upaniṣad 7, Bṛhadāraṇyaka Upaniṣad 4.3.6). It is not a “fourth state” beside waking, dreaming, and sleep — it is their eternal underlying reality.',
+    neti: 'When all five sheaths are gently set aside through neti neti (“not this, not this”), what remains is not a void (śūnya), but full, luminous, blissful Consciousness: Ayam ātmā brahma.',
+    refs: [
+      { label: 'Māṇḍūkya Upaniṣad 7', href: '/upanisady/mandukya/' },
+      { label: 'Bṛhadāraṇyaka Upaniṣad 4.3.6', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 3.11', href: '/pancadasi/' },
+      { label: '4 Mahāvākyas (EN)', href: '/en/jewels-of-vedanta/#mahavakyas' },
+    ],
+  },
+];
+
+const states = [
+  {
+    name: 'Waking State (Jāgrat)',
+    skt: 'जाग्रत् · विश्वः',
+    individual: 'Viśva (experiences the outer world via the gross body and senses)',
+    cosmic: 'Virāṭ (the entire visible physical cosmos)',
+    body: 'Gross Body (Sthūla) · Annamaya',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya Upaniṣad 3', href: '/upanisady/mandukya/' }).href,
+  },
+  {
+    name: 'Dreaming State (Svapna)',
+    skt: 'स्वप्नः · तैजसः',
+    individual: 'Taijasa (experiences an inner world fashioned from impressions)',
+    cosmic: 'Hiraṇyagarbha (cosmic mind and vital force)',
+    body: 'Subtle Body (Sūkṣma) · Prāṇa, Manas, Vijñāna',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya Upaniṣad 4', href: '/upanisady/mandukya/' }).href,
+  },
+  {
+    name: 'Deep Sleep (Suṣupti)',
+    skt: 'सुषुप्तिः · प्राज्ञः',
+    individual: 'Prājña (undivided quiet bliss without dreams or ego)',
+    cosmic: 'Īśvara (causal ground and Lord of the cosmos)',
+    body: 'Causal Body (Kāraṇa) · Ānandamaya',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya Upaniṣad 5', href: '/upanisady/mandukya/' }).href,
+  },
+  {
+    name: 'The Fourth Ground (Turīya)',
+    skt: 'तुरीयम् · आत्मा',
+    individual: 'Unchanging Witness of all three states (Sākṣī)',
+    cosmic: 'Nirguṇa Brahman (non-dual Reality)',
+    body: 'Beyond all bodies and sheaths (Śāntam Śivam Advaitam)',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya Upaniṣad 7', href: '/upanisady/mandukya/' }).href,
+  },
+];
+
+const resolvedLayers = layers.map((l) => ({
+  ...l,
+  resolvedRefs: l.refs.map((r) => (r.href.startsWith('/en/') ? { ...r, title: r.label } : resolveGlossaryRef(r))),
+}));
+---
+
+<EnLayout
+  title="Interactive Map of Consciousness — Pañca-kośa, Three Bodies & Turīya"
+  description="Interactive concentric diagram of the five sheaths (pañca-kośa), three bodies (sthūla, sūkṣma, kāraṇa), three states of consciousness (jāgrat, svapna, suṣupti), and the pure Witness Ātman / Turīya in Advaita Vedānta."
+  enPath="/en/map-of-consciousness/"
+  csPath="/mapa-vedomi/"
+  active="map"
+  breadcrumbLabel="Map of Consciousness"
+>
+  <section class="en-card hero-panel">
+    <p class="en-eyebrow">Vedāntic Anatomy of the Human Being · <span class="notranslate" translate="no" lang="sa">पञ्चकोशविवेकः</span> (Pañca-kośa-viveka)</p>
+    <h1>Interactive Map of Consciousness: 3 Bodies, 5 Sheaths &amp; the Silent Witness</h1>
+    <p class="en-lead">
+      Advaita Vedānta compares human experience to five concentric veils (<em>pañca-kośa</em>) surrounding one unchanging center — <strong>Ātman</strong>. Click any ring of the diagram or tab below to trace the inquiry of discernment from the physical body to the quiet core of awareness.
+    </p>
+  </section>
+
+  <section class="en-card interactive-panel" aria-label="Interactive five sheaths diagram">
+    <div class="diagram-col">
+      <svg viewBox="0 0 460 460" class="kosha-svg" role="img" aria-label="Concentric rings of the five sheaths around Ātman">
+        <g class="ring-group" data-select="annamaya" tabindex="0" role="button" aria-label="1. Annamaya-kośa (Physical Body)">
+          <circle cx="230" cy="230" r="218" class="ring ring-1" />
+          <text x="230" y="34" text-anchor="middle" class="ring-label">1. Annamaya (Body)</text>
+        </g>
+        <g class="ring-group" data-select="pranamaya" tabindex="0" role="button" aria-label="2. Prāṇamaya-kośa (Vital Breath)">
+          <circle cx="230" cy="230" r="181" class="ring ring-2" />
+          <text x="230" y="71" text-anchor="middle" class="ring-label">2. Prāṇamaya (Breath)</text>
+        </g>
+        <g class="ring-group" data-select="manomaya" tabindex="0" role="button" aria-label="3. Manomaya-kośa (Mind)">
+          <circle cx="230" cy="230" r="144" class="ring ring-3" />
+          <text x="230" y="108" text-anchor="middle" class="ring-label">3. Manomaya (Mind)</text>
+        </g>
+        <g class="ring-group" data-select="vijnanamaya" tabindex="0" role="button" aria-label="4. Vijñānamaya-kośa (Intellect)">
+          <circle cx="230" cy="230" r="107" class="ring ring-4" />
+          <text x="230" y="145" text-anchor="middle" class="ring-label">4. Vijñānamaya</text>
+        </g>
+        <g class="ring-group" data-select="anandamaya" tabindex="0" role="button" aria-label="5. Ānandamaya-kośa (Bliss Sheath)">
+          <circle cx="230" cy="230" r="70" class="ring ring-5" />
+          <text x="230" y="182" text-anchor="middle" class="ring-label ring-label-sm">5. Ānandamaya</text>
+        </g>
+        <g class="ring-group is-active" data-select="atman" tabindex="0" role="button" aria-label="Ātman · Turīya (Center of Consciousness)">
+          <circle cx="230" cy="230" r="36" class="ring ring-center" />
+          <text x="230" y="226" text-anchor="middle" class="center-deva notranslate" translate="no" lang="sa">आत्मा</text>
+          <text x="230" y="244" text-anchor="middle" class="center-iast notranslate" translate="no">Ātman</text>
+        </g>
+      </svg>
+
+      <div class="layer-tabs" role="tablist" aria-label="Select sheath">
+        {resolvedLayers.map((l) => (
+          <button
+            type="button"
+            class={`layer-tab ${l.id === 'atman' ? 'is-active' : ''}`}
+            data-select={l.id}
+          >
+            {l.iast.split(' · ')[0]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="detail-col">
+      {resolvedLayers.map((l) => (
+        <article class="layer-detail" data-detail={l.id} hidden={l.id !== 'atman'}>
+          <span class="detail-order">{l.order}</span>
+          <h2>{l.english}</h2>
+          <div class="detail-skt notranslate" translate="no">
+            <span class="detail-deva" lang="sa">{l.sanskrit}</span>
+            <span class="detail-iast"> · {l.iast}</span>
+          </div>
+
+          <div class="detail-badges">
+            <span class="meta-chip"><strong>Body:</strong> {l.body}</span>
+            <span class="meta-chip"><strong>State:</strong> {l.state}</span>
+          </div>
+
+          <p class="detail-body">{l.summary}</p>
+
+          <div class="neti-box">
+            <strong>Discernment (<em>Neti neti · Viveka</em>):</strong>
+            <p>{l.neti}</p>
+          </div>
+
+          <div class="ref-pills">
+            <span class="ref-label">Explore in the library:</span>
+            {l.resolvedRefs.map((r) => (
+              <a class="ref-pill" href={r.href} title={r.title}>{r.label}</a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="en-card">
+    <p class="en-eyebrow">Microcosm &amp; Macrocosm · <span class="notranslate" translate="no" lang="sa">अवस्थात्रयम्</span> (Avasthā-traya)</p>
+    <h2>Three States of Consciousness, Three Bodies &amp; Turīya</h2>
+    <p class="section-intro">
+      The <em>Māṇḍūkya Upaniṣad</em> and <em>Tattvabodha</em> reveal a remarkable symmetry between individual experience (<em>vyaṣṭi</em>) and the cosmic totality (<em>samaṣṭi</em>).
+    </p>
+    <div class="states-grid">
+      {states.map((st, idx) => (
+        <article class={`state-card ${idx === 3 ? 'state-card-turiya' : ''}`}>
+          <div class="state-top">
+            <span class="state-num">{idx < 3 ? `State ${idx + 1}` : 'Ground of All'}</span>
+            <span class="state-skt notranslate" translate="no" lang="sa">{st.skt}</span>
+          </div>
+          <h3>{st.name}</h3>
+          <dl class="state-dl">
+            <dt>Individual (<em>vyaṣṭi</em>)</dt>
+            <dd>{st.individual}</dd>
+            <dt>Cosmic Totality (<em>samaṣṭi</em>)</dt>
+            <dd>{st.cosmic}</dd>
+            <dt>Body &amp; Sheaths</dt>
+            <dd>{st.body}</dd>
+          </dl>
+          <a class="state-link" href={st.link}>View in Māṇḍūkya Upaniṣad (Sanskrit + CZ) →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const selectors = Array.from(document.querySelectorAll('[data-select]'));
+      const details = Array.from(document.querySelectorAll('[data-detail]'));
+
+      function selectLayer(id) {
+        selectors.forEach((el) => {
+          el.classList.toggle('is-active', el.getAttribute('data-select') === id);
+        });
+        details.forEach((el) => {
+          el.hidden = el.getAttribute('data-detail') !== id;
+        });
+      }
+
+      selectors.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = el.getAttribute('data-select');
+          if (id) selectLayer(id);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const id = el.getAttribute('data-select');
+            if (id) selectLayer(id);
+          }
+        });
+      });
+    })();
+  </script>
+</EnLayout>
+
+<style>
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    color: var(--title);
+    line-height: 1.2;
+  }
+  .interactive-panel {
+    display: grid;
+    grid-template-columns: minmax(300px, 430px) 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .diagram-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .kosha-svg {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+  }
+  .ring-group {
+    cursor: pointer;
+    outline: none;
+  }
+  .ring {
+    stroke: #9c7a52;
+    stroke-width: 1.5;
+    transition: fill 0.18s ease, stroke-width 0.18s ease;
+  }
+  .ring-1 { fill: #f6ead6; }
+  .ring-2 { fill: #f1dfbf; }
+  .ring-3 { fill: #ebd3a8; }
+  .ring-4 { fill: #e3c48e; }
+  .ring-5 { fill: #d8b272; }
+  .ring-center { fill: #1b5e43; stroke: #0f3d2a; stroke-width: 2; }
+  .ring-group:hover .ring,
+  .ring-group.is-active .ring {
+    stroke: #7c3f1d;
+    stroke-width: 3;
+  }
+  .ring-group.is-active .ring-center {
+    stroke: #f3d28c;
+    stroke-width: 3;
+  }
+  .ring-label {
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    font-weight: 700;
+    fill: #4a2511;
+    pointer-events: none;
+  }
+  .ring-label-sm {
+    font-size: 10.5px;
+  }
+  .center-deva {
+    font-family: var(--font-deva);
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: #ffffff;
+    pointer-events: none;
+  }
+  .center-iast {
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: #e6f4ec;
+    pointer-events: none;
+  }
+  :global(:root[data-theme='dark']) .ring-1 { fill: #2a241d; }
+  :global(:root[data-theme='dark']) .ring-2 { fill: #332b21; }
+  :global(:root[data-theme='dark']) .ring-3 { fill: #3d3326; }
+  :global(:root[data-theme='dark']) .ring-4 { fill: #483b2b; }
+  :global(:root[data-theme='dark']) .ring-5 { fill: #554531; }
+  :global(:root[data-theme='dark']) .ring-label { fill: #f1dfbf; }
+  .layer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .layer-tab {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .layer-tab.is-active,
+  .layer-tab:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  :global(:root[data-theme='dark']) .layer-tab.is-active,
+  :global(:root[data-theme='dark']) .layer-tab:hover {
+    color: #1b1510;
+  }
+  .detail-order {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--heading);
+    margin-bottom: 6px;
+  }
+  .layer-detail h2 {
+    margin: 0 0 6px;
+    font-size: 1.42rem;
+    color: var(--title);
+  }
+  .detail-skt {
+    font-size: 0.96rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .detail-deva {
+    font-family: var(--font-deva);
+    font-weight: 600;
+    color: var(--title);
+  }
+  .detail-iast {
+    font-style: italic;
+  }
+  .detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .meta-chip {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+  }
+  .detail-body {
+    margin: 0 0 14px;
+    font-size: 0.98rem;
+  }
+  .neti-box {
+    background: var(--phil-bg);
+    border: 1px solid var(--green-border);
+    border-inline-start: 3px solid var(--green-ink);
+    border-radius: 9px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+  .neti-box p {
+    margin: 4px 0 0;
+  }
+  .ref-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+  }
+  .ref-label {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .ref-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--heading);
+    font-weight: 600;
+  }
+  .ref-pill:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .section-intro {
+    margin: 0 0 18px;
+    color: var(--muted);
+  }
+  .states-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .state-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .state-card-turiya {
+    background: var(--phil-bg);
+    border-color: var(--green-border);
+  }
+  .state-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 6px;
+  }
+  .state-skt {
+    font-family: var(--font-deva);
+    font-size: 0.8rem;
+  }
+  .state-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.02rem;
+    color: var(--title);
+  }
+  .state-dl {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+  }
+  .state-dl dt {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .state-dl dd {
+    margin: 2px 0 0;
+  }
+  .state-link {
+    margin-top: auto;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .state-link:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 960px) {
+    .interactive-panel {
+      grid-template-columns: 1fr;
+    }
+    .states-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .states-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

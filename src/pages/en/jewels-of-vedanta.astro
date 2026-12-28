@@ -1,0 +1,597 @@
+---
+import EnLayout from '../../components/EnLayout.astro';
+import { resolveGlossaryRef } from '../../plugins/glossary-links.mjs';
+
+interface Mahavakya {
+  id: string;
+  veda: string;
+  type: string;
+  sanskrit: string;
+  iast: string;
+  english: string;
+  explanation: string;
+  laksana: string;
+  refs: { label: string; href: string }[];
+}
+
+interface Drstanta {
+  id: string;
+  sanskrit: string;
+  iast: string;
+  title: string;
+  teaches: string;
+  explanation: string;
+  limit: string;
+  refs: { label: string; href: string }[];
+}
+
+const mahavakyas: Mahavakya[] = [
+  {
+    id: 'prajnanam-brahma',
+    veda: 'Ṛgveda · Aitareya Upaniṣad 3.1.3',
+    type: 'Lakṣaṇa-vākya (statement defining the essence)',
+    sanskrit: 'प्रज्ञानं ब्रह्म',
+    iast: 'prajñānaṃ brahma',
+    english: '“Pure Consciousness is Brahman.”',
+    explanation:
+      'The concluding declaration of the Aitareya Upaniṣad (3.1.3) defines the true nature of the Supreme: Brahman is not a remote, unknown object in a distant heaven, but the very immediate Consciousness (prajñāna) by which we see, hear, think, and feel. As Pañcadaśī 5.1–2 explains, this single awareness pervades all beings from Brahmā down to a blade of grass.',
+    laksana:
+      'Here prajñāna does not mean a passing thought or sensory impression, but unchanging, self-luminous Consciousness standing as the silent ground behind every thought.',
+    refs: [
+      { label: 'Aitareya Upaniṣad 3.1.3', href: '/upanisady/aitareya/' },
+      { label: 'Pañcadaśī 5.1', href: '/pancadasi/' },
+      { label: 'Glossary: Caitanya', href: '/slovnik/#caitanya' },
+    ],
+  },
+  {
+    id: 'aham-brahmasmi',
+    veda: 'Śukla Yajurveda · Bṛhadāraṇyaka Upaniṣad 1.4.10',
+    type: 'Anubhava-vākya (statement of direct realization)',
+    sanskrit: 'अहं ब्रह्मास्मि',
+    iast: 'ahaṃ brahmāsmi',
+    english: '“I am Brahman.”',
+    explanation:
+      'This celebrated statement from Bṛhadāraṇyaka Upaniṣad 1.4.10 expresses the student’s living awakening upon hearing and assimilating the teaching. Ādi Śaṅkarācārya emphasizes that “I” (aham) never refers to the limited ego (ahaṅkāra), body, or personality — such a claim would be mere pride. It points to the pure inner Witness (pratyag-ātman), identical with boundless Brahman.',
+    laksana:
+      'Crucial is the present tense “am” (asmi): liberation is not a future state produced by action, but the uncovering of an already-present Reality.',
+    refs: [
+      { label: 'Bṛhadāraṇyaka Upaniṣad 1.4.10', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 5.5', href: '/pancadasi/' },
+      { label: 'Vivekacūḍāmaṇi 383', href: '/vivekacudamani/' },
+      { label: 'Upadeśasāhasrī 18.197', href: '/upadesasahasri/' },
+    ],
+  },
+  {
+    id: 'tat-tvam-asi',
+    veda: 'Sāmaveda · Chāndogya Upaniṣad 6.8.7',
+    type: 'Upadeśa-vākya (statement of instruction from guru to student)',
+    sanskrit: 'तत्त्वमसि',
+    iast: 'tat tvam asi',
+    english: '“That thou art.”',
+    explanation:
+      'Repeated nine times by the sage Uddālaka Āruṇi to his son Śvetaketu in Chāndogya Upaniṣad 6.8.7, this is the most thoroughly analyzed sentence in Advaita literature — Śaṅkara devotes the entire 18th chapter of Upadeśasāhasrī to it, and it is unpacked in detail in Tattvabodha, Vivekacūḍāmaṇi 247, Vedāntasāra 155, Naiṣkarmyasiddhi 3.1, and Pañcadaśī 5.3.',
+    laksana:
+      'Through bhāga-tyāga-lakṣaṇā (dropping contradictory adjuncts): from Tat (“That,” omniscient Īśvara) we drop the cosmic adjunct māyā, retaining Pure Consciousness; from Tvam (“thou,” the limited jīva) we drop body, mind, and ignorance, retaining the same Pure Consciousness. Asi (“art”) reveals their contradiction-free identity.',
+    refs: [
+      { label: 'Chāndogya Upaniṣad 6.8.7', href: '/upanisady/chandogya/' },
+      { label: 'Upadeśasāhasrī 18.177', href: '/upadesasahasri/' },
+      { label: 'Vedāntasāra 155', href: '/vedantasara/' },
+      { label: 'Vivekacūḍāmaṇi 247', href: '/vivekacudamani/' },
+      { label: 'Pañcadaśī 5.3', href: '/pancadasi/' },
+    ],
+  },
+  {
+    id: 'ayam-atma-brahma',
+    veda: 'Atharvaveda · Māṇḍūkya Upaniṣad 2',
+    type: 'Anusandhāna-vākya (statement of immediate self-recognition)',
+    sanskrit: 'अयमात्मा ब्रह्म',
+    iast: 'ayam ātmā brahma',
+    english: '“This Self is Brahman.”',
+    explanation:
+      'Māṇḍūkya Upaniṣad 2 (and Bṛhadāraṇyaka Upaniṣad 2.5.19) uses the demonstrative pronoun “this” (ayam) to point to what is closest and utterly undeniable: one’s own self-evident being and awareness, which as the silent Fourth ground (Turīya) pervades waking, dreaming, and deep sleep.',
+    laksana:
+      'The word ayam (“this right here”) refutes the illusion that Brahman is hidden or foreign; that very presence immediately aware of every moment is infinite Brahman.',
+    refs: [
+      { label: 'Māṇḍūkya Upaniṣad 2', href: '/upanisady/mandukya/' },
+      { label: 'Bṛhadāraṇyaka Upaniṣad 2.5.19', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 5.7', href: '/pancadasi/' },
+    ],
+  },
+];
+
+const drstantas: Drstanta[] = [
+  {
+    id: 'rajju-sarpa',
+    sanskrit: 'रज्जुसर्पः',
+    iast: 'Rajju-sarpa-dṛṣṭānta',
+    title: 'The Rope and the Snake at Dusk',
+    teaches: 'Adhyāsa (superimposition) · Bādha (cancellation of error by knowledge)',
+    explanation:
+      'In twilight a traveler mistakes a coiled rope for a venomous snake and feels genuine terror. Once a lamp is brought, the snake disappears — not by fleeing or being slain, but because it was never there. Likewise, ignorance (avidyā) projects a seeming world of suffering onto the one Brahman; knowledge does not destroy it by force, but reveals that only the rope — Brahman — was ever present.',
+    limit: 'A rope is inert and material, whereas Brahman is self-luminous Consciousness needing no external lamp.',
+    refs: [
+      { label: 'Adhyāsa-bhāṣya', href: '/brahmasutra/00-adhyasa-bhasya/' },
+      { label: 'Ātmabodha 24', href: '/atmabodha/' },
+      { label: 'Vivekacūḍāmaṇi 112', href: '/vivekacudamani/' },
+      { label: 'Aparokṣānubhūti 45', href: '/aparoksanubhuti/' },
+    ],
+  },
+  {
+    id: 'mrd-ghata',
+    sanskrit: 'मृद्घटः · सुवर्णभूषणम्',
+    iast: 'Mṛd-ghaṭa / Suvarṇa-dṛṣṭānta',
+    title: 'Clay and Pots · Gold and Ornaments',
+    teaches: 'Vācārambhaṇa · Mithyā (dependent existence of forms)',
+    explanation:
+      'In Chāndogya Upaniṣad 6.1.4–6, Uddālaka teaches that by knowing one lump of clay, all earthen vessels are known — pitcher, bowl, and dish are merely names and forms (nāma-rūpa); clay alone is real. Likewise, necklace and bracelet have no existence apart from gold. In Brahmasūtra 2.1.14, Śaṅkara uses this analogy to demonstrate the non-difference of the world from Brahman.',
+    limit: 'Clay undergoes actual transformation (pariṇāma), whereas Brahman never changes — the world is an apparent appearance (vivarta).',
+    refs: [
+      { label: 'Chāndogya Upaniṣad 6.1.4', href: '/upanisady/chandogya/' },
+      { label: 'Brahmasūtra 2.1.14', href: '/brahmasutra/' },
+      { label: 'Vivekacūḍāmaṇi 367', href: '/vivekacudamani/' },
+    ],
+  },
+  {
+    id: 'samudra-taranga',
+    sanskrit: 'समुद्रतरङ्गः',
+    iast: 'Samudra-taraṅga-dṛṣṭānta',
+    title: 'The Ocean and Its Waves',
+    teaches: 'Unity of essence amidst multiplicity',
+    explanation:
+      'A wave rises, collides with another wave, and subsides — yet never for an instant ceases to be ocean water. The wave belongs to the ocean, though the ocean is not confined to the wave (Brahmasūtra 2.1.13). Similarly, the individual soul (jīva) is never separate from Brahman even while appearing distinct empirically.',
+    limit: 'An ocean has shores and moves in space; Brahman is limitless and motionless.',
+    refs: [
+      { label: 'Brahmasūtra 2.1.13', href: '/brahmasutra/' },
+      { label: 'Ātmabodha 8', href: '/atmabodha/' },
+    ],
+  },
+  {
+    id: 'ghatakasa',
+    sanskrit: 'घटाकाशः महाकाशश्च',
+    iast: 'Ghaṭākāśa-mahākāśa',
+    title: 'Pot-Space and Infinite Space',
+    teaches: 'Upādhi (limiting adjunct) · Indivisibility of Ātman',
+    explanation:
+      'An earthen pot seems to carve out a pocket of space that moves when the pot is carried and grows smoky when incense burns inside. In truth, space was never divided or stained — and when the pot breaks, pot-space travels nowhere, for it was always one undivided infinite space (Pañcadaśī 6.18, Ātmabodha 13).',
+    limit: 'Physical space (ākāśa) is an inert element, while Ātman is pure Consciousness.',
+    refs: [
+      { label: 'Ātmabodha 13', href: '/atmabodha/' },
+      { label: 'Pañcadaśī 6.18', href: '/pancadasi/' },
+      { label: 'Māṇḍūkya Upaniṣad 12', href: '/upanisady/mandukya/' },
+    ],
+  },
+  {
+    id: 'dasama-nyaya',
+    sanskrit: 'दशमस्त्वमसि',
+    iast: 'Daśama-nyāya',
+    title: 'The Tenth Man',
+    teaches: 'Prāptasya prāptiḥ (attaining the already attained) · Power of Tat tvam asi',
+    explanation:
+      'Ten travelers ford a swollen river. Each counts the others and reaches only nine — overlooking himself — and all weep that the tenth has drowned. A passerby points directly: “You are the tenth!” (daśamas tvam asi). Sorrow vanishes immediately without any action or ritual. In the exact same way operates Tat tvam asi (Upadeśasāhasrī 18.177, Pañcadaśī 7.22, Naiṣkarmyasiddhi 3.57).',
+    limit: 'The tenth man needed only a simple recount; realizing the Self requires a mind already quieted and prepared.',
+    refs: [
+      { label: 'Upadeśasāhasrī 18.177', href: '/upadesasahasri/' },
+      { label: 'Pañcadaśī 7.22', href: '/pancadasi/' },
+      { label: 'Naiṣkarmyasiddhi 3.57', href: '/naiskarmyasiddhi/' },
+    ],
+  },
+  {
+    id: 'pratibimba',
+    sanskrit: 'सूर्यप्रतिबिम्बः · दर्पणमुखम्',
+    iast: 'Pratibimba / Ābhāsa-dṛṣṭānta',
+    title: 'Sun Reflected in Water Vessels · Face in a Mirror',
+    teaches: 'Cidābhāsa (reflected consciousness) · Untouched Witness',
+    explanation:
+      'One sun is reflected in a thousand buckets of water. When the water in one bucket ripples or turns muddy, only the reflection trembles — the sun in the sky remains utterly calm and one (Brahmasūtra 2.3.50, Upadeśasāhasrī 18.31). So too, anxiety and sorrow belong solely to reflected consciousness in the mind, never to pure Ātman.',
+    limit: 'Sun and water are spatially separated, whereas Brahman is all-pervasive and non-separate from the mind.',
+    refs: [
+      { label: 'Brahmasūtra 2.3.50', href: '/brahmasutra/' },
+      { label: 'Upadeśasāhasrī 18.31', href: '/upadesasahasri/' },
+      { label: 'Dṛg-dṛśya-viveka 1', href: '/drg-drsya-viveka/' },
+    ],
+  },
+  {
+    id: 'sphatika',
+    sanskrit: 'स्फटिकजपाकुसुमम्',
+    iast: 'Sphaṭika-japākusuma',
+    title: 'Clear Crystal and Red Hibiscus Flower',
+    teaches: 'Apparent transfer of qualities (upādhi-adhyāsa)',
+    explanation:
+      'Place a crimson hibiscus flower beside a transparent crystal and the entire crystal appears red. Move the flower away and you see the crystal never lost its colorless purity for a single instant. In the same way, pure Ātman in proximity to body and emotions appears tinted by joy, fear, or age while remaining ever stainless.',
+    limit: 'Crystal and flower share the same physical plane; body and mind have only dependent existence compared to Ātman.',
+    refs: [
+      { label: 'Ātmabodha 16', href: '/atmabodha/' },
+      { label: 'Vivekacūḍāmaṇi 194', href: '/vivekacudamani/' },
+    ],
+  },
+  {
+    id: 'svapna',
+    sanskrit: 'स्वप्नव्यवहारः',
+    iast: 'Svapna-dṛṣṭānta',
+    title: 'Dream and Waking',
+    teaches: 'Three levels of reality (prātibhāsika, vyāvahārika, pāramārthika)',
+    explanation:
+      'While asleep, a dream tiger evokes real terror and dream water quenches dream thirst. The instant you wake, you recognize the entire dream world was a projection of one mind — without needing dream weapons to defeat it. Similarly, the waking world holds practical validity only until awakening to supreme Reality.',
+    limit: 'Unlike a private dream, waking reality possesses a shared moral and cosmic order (vyāvahārika-satya) where dharma remains binding until realization.',
+    refs: [
+      { label: 'Māṇḍūkya Upaniṣad 7', href: '/upanisady/mandukya/' },
+      { label: 'Upadeśasāhasrī 14.1', href: '/upadesasahasri/' },
+      { label: 'Brahmasūtra 3.2.3', href: '/brahmasutra/' },
+    ],
+  },
+  {
+    id: 'natakadipa',
+    sanskrit: 'नाटकदीपः',
+    iast: 'Nāṭakadīpa-dṛṣṭānta',
+    title: 'The Lamp on a Theater Stage',
+    teaches: 'Sākṣī — unmoving Witness of waking, dream, and deep sleep',
+    explanation:
+      'In the famous 10th chapter of Pañcadaśī (10.11), Swami Vidyāraṇya compares the inner Witness to a stage lamp: impartially and without moving, it illuminates the actors, the audience, and the empty hall after everyone departs. So too, the Witness illuminates ego, thoughts, and the quiet emptiness of deep sleep when all thoughts cease.',
+    limit: 'A stage lamp goes out when its oil is spent; the Witness is the eternal, self-shining light of the Self (Bṛhadāraṇyaka Upaniṣad 4.3.6).',
+    refs: [
+      { label: 'Pañcadaśī 10.11', href: '/pancadasi/' },
+      { label: 'Bṛhadāraṇyaka Upaniṣad 4.3.6', href: '/upanisady/brihadaranyaka/' },
+    ],
+  },
+  {
+    id: 'kulala-cakra',
+    sanskrit: 'कुलालचक्रम् · मुक्तबाणः',
+    iast: 'Kulāla-cakra / Mukta-bāṇa',
+    title: 'The Spinning Potter’s Wheel and Released Arrow',
+    teaches: 'Prārabdha-karma and living liberation (Jīvanmukti)',
+    explanation:
+      'When Self-knowledge burns up stored karma (sañcita) and prevents future binding karma (āgāmī), why does the sage’s body not drop dead immediately? Because the karma that already launched this lifetime (prārabdha) plays out its momentum — like a potter’s wheel continuing to spin after the potter stops pushing, or an arrow already loosed from the bow (Brahmasūtra 4.1.15, Chāndogya Upaniṣad 6.14.2).',
+    limit: 'From the sage’s own highest standpoint, no karma exists at all (Aparokṣānubhūti 91); the image serves to quiet the student’s doubts.',
+    refs: [
+      { label: 'Brahmasūtra 4.1.15', href: '/brahmasutra/' },
+      { label: 'Chāndogya Upaniṣad 6.14.2', href: '/upanisady/chandogya/' },
+      { label: 'Vivekacūḍāmaṇi 451', href: '/vivekacudamani/' },
+      { label: 'Aparokṣānubhūti 91', href: '/aparoksanubhuti/' },
+    ],
+  },
+];
+---
+
+<EnLayout
+  title="Jewels of Vedānta — 4 Mahāvākyas & 10 Classic Advaita Analogies (Dṛṣṭāntas)"
+  description="The four great Upaniṣadic statements (Prajñānaṃ brahma, Ahaṃ brahmāsmi, Tat tvam asi, Ayam ātmā brahma) with visual bhāga-tyāga-lakṣaṇā analysis and 10 classic Advaita Vedānta analogies (rope–snake, clay–pots, ocean–waves, tenth man)."
+  enPath="/en/jewels-of-vedanta/"
+  csPath="/klenoty-vedanty/"
+  active="jewels"
+  breadcrumbLabel="Jewels of Vedānta"
+>
+  <section class="en-card hero-panel">
+    <p class="en-eyebrow">Essence of the Teaching · <span class="notranslate" translate="no" lang="sa">महावाक्यानि दृष्टान्ताश्च</span></p>
+    <h1>Jewels of Vedānta: 4 Mahāvākyas &amp; 10 Classic Analogies</h1>
+    <p class="en-lead">
+      The entire vision of Śaṅkara's Advaita Vedānta rests on two wings: the <strong>four great utterances of the Upaniṣads</strong> (<em>Mahāvākyas</em>), which directly reveal the non-duality of <em>Ātman</em> and <em>Brahman</em>, and the <strong>classical analogies</strong> (<em>Dṛṣṭāntas</em>), through which teachers for centuries have helped the mind glimpse what transcends the senses.
+    </p>
+    <div class="hero-jump">
+      <a href="#mahavakyas" class="en-btn-primary">I. Four Mahāvākyas ↓</a>
+      <a href="#bhagatyaga" class="en-btn-secondary">Bhāga-tyāga-lakṣaṇā ↓</a>
+      <a href="#analogies" class="en-btn-secondary">II. Ten Classic Analogies ↓</a>
+    </div>
+  </section>
+
+  <section class="en-card" id="mahavakyas">
+    <p class="en-eyebrow">Part I · <span class="notranslate" translate="no" lang="sa">चत्वारि महावाक्यानि</span></p>
+    <h2>The Four Great Utterances of the Upaniṣads (Mahāvākyas)</h2>
+    <p class="section-intro">
+      Each of the four Vedas (<em>Ṛg</em>, <em>Yajur</em>, <em>Sāma</em>, and <em>Atharva</em>) enshrines one crowning statement of non-dual unity. Together they form the axis of Advaita Vedānta study.
+    </p>
+
+    <div class="mv-grid">
+      {mahavakyas.map((mv, idx) => (
+        <article class="mv-card" id={mv.id}>
+          <div class="mv-top">
+            <span class="mv-num">Mahāvākya {idx + 1}</span>
+            <span class="mv-veda">{mv.veda}</span>
+          </div>
+          <div class="mv-mula notranslate" translate="no">
+            <div class="mv-deva" lang="sa">{mv.sanskrit}</div>
+            <div class="mv-iast">{mv.iast}</div>
+            <div class="mv-en">{mv.english}</div>
+          </div>
+          <p class="mv-type">{mv.type}</p>
+          <p class="mv-body">{mv.explanation}</p>
+          <div class="mv-laksana">
+            <strong>Key insight:</strong> {mv.laksana}
+          </div>
+          <div class="ref-pills">
+            <span class="ref-label">Source texts (Sanskrit + CZ):</span>
+            {mv.refs.map((r) => {
+              const resolved = resolveGlossaryRef(r);
+              return (
+                <a class="ref-pill" href={resolved.href} title={resolved.title}>
+                  {resolved.label}
+                </a>
+              );
+            })}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="en-card laksana-panel" id="bhagatyaga">
+    <p class="en-eyebrow">Method of Interpretation · <span class="notranslate" translate="no" lang="sa">भागत्यागलक्षणा</span></p>
+    <h2>How to Understand “Tat Tvam Asi” (Bhāga-tyāga-lakṣaṇā)</h2>
+    <p class="section-intro">
+      At first glance, omniscient God (<em>Tat</em>) and a finite mortal (<em>Tvam</em>) seem irreconcilable. Advaita uses the natural linguistic method of <em>bhāga-tyāga-lakṣaṇā</em> — dropping contradictory limiting attributes while retaining the shared essence (just as in <em>“This man is that childhood friend”</em>, where differing times and appearances are dropped while the single person remains):
+    </p>
+    <div class="btl-grid">
+      <div class="btl-col">
+        <span class="btl-word notranslate" translate="no"><span lang="sa">तत्</span> · TAT (“That”)</span>
+        <p class="btl-direct"><strong>Direct meaning (<em>vācyārtha</em>):</strong> Pure Consciousness <em>+ cosmic adjunct māyā</em> (omniscience, creatorship — Īśvara).</p>
+        <p class="btl-drop">− Drop the variable adjunct (<em>māyā</em>)</p>
+        <p class="btl-core">= <strong>Pure, Boundless Consciousness</strong></p>
+      </div>
+      <div class="btl-eq notranslate" translate="no" aria-hidden="true"><span lang="sa">असि</span><br /><span>ASI</span><br /><strong>=</strong></div>
+      <div class="btl-col">
+        <span class="btl-word notranslate" translate="no"><span lang="sa">त्वम्</span> · TVAM (“thou”)</span>
+        <p class="btl-direct"><strong>Direct meaning (<em>vācyārtha</em>):</strong> Pure Consciousness <em>+ finite adjunct avidyā</em> (body, mind, limited knowledge — jīva).</p>
+        <p class="btl-drop">− Drop the variable adjunct (<em>body &amp; mind</em>)</p>
+        <p class="btl-core">= <strong>The Same Pure, Boundless Consciousness</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="en-card" id="analogies">
+    <p class="en-eyebrow">Part II · <span class="notranslate" translate="no" lang="sa">दश दृष्टान्ताः</span></p>
+    <h2>Ten Classic Analogies of Advaita Vedānta (Dṛṣṭāntas)</h2>
+    <p class="section-intro">
+      In classical Vedānta pedagogy, every analogy has an exact purpose — illuminating one key facet of non-duality while clearly noting where the comparison ends.
+    </p>
+    <div class="dr-grid">
+      {drstantas.map((d, idx) => (
+        <article class="dr-card" id={d.id}>
+          <div class="dr-top">
+            <span class="dr-num">{idx + 1}.</span>
+            <div>
+              <h3>{d.title}</h3>
+              <div class="dr-skt notranslate" translate="no">
+                <span class="dr-deva" lang="sa">{d.sanskrit}</span>
+                <span class="dr-iast"> · {d.iast}</span>
+              </div>
+            </div>
+          </div>
+          <p class="dr-teaches">{d.teaches}</p>
+          <p class="dr-body">{d.explanation}</p>
+          <p class="dr-limit"><strong>Where the analogy ends:</strong> {d.limit}</p>
+          <div class="ref-pills">
+            <span class="ref-label">Sources:</span>
+            {d.refs.map((r) => {
+              const resolved = resolveGlossaryRef(r);
+              return (
+                <a class="ref-pill" href={resolved.href} title={resolved.title}>
+                  {resolved.label}
+                </a>
+              );
+            })}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</EnLayout>
+
+<style>
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    color: var(--title);
+    line-height: 1.2;
+  }
+  .hero-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.45rem;
+    color: var(--title);
+  }
+  .section-intro {
+    margin: 0 0 20px;
+    color: var(--muted);
+    max-width: 80ch;
+  }
+  .mv-grid,
+  .dr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .mv-card,
+  .dr-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mv-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .mv-mula {
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .mv-deva {
+    font-family: var(--font-deva);
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+  .mv-iast {
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--heading);
+    margin-top: 2px;
+  }
+  .mv-en {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .mv-type {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .mv-body,
+  .dr-body {
+    margin: 0;
+    font-size: 0.93rem;
+  }
+  .mv-laksana {
+    background: var(--phil-bg);
+    border: 1px solid var(--green-border);
+    border-inline-start: 3px solid var(--green-ink);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 0.87rem;
+  }
+  .laksana-panel {
+    background: var(--paper-warm);
+  }
+  .btl-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .btl-col {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .btl-word {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 8px;
+  }
+  .btl-col p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+  }
+  .btl-drop {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .btl-core {
+    margin-bottom: 0 !important;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    color: var(--green-ink);
+  }
+  .btl-eq {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-deva);
+    font-weight: 700;
+    color: var(--heading);
+    padding: 0 6px;
+    text-align: center;
+  }
+  .dr-top {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .dr-num {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: var(--heading);
+    font-size: 0.95rem;
+    padding-top: 2px;
+  }
+  .dr-top h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    color: var(--title);
+  }
+  .dr-skt {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .dr-deva {
+    font-family: var(--font-deva);
+  }
+  .dr-iast {
+    font-style: italic;
+  }
+  .dr-teaches {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--green-ink);
+  }
+  .dr-limit {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 8px 11px;
+    background: var(--paper-card);
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+  .ref-pills {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+  }
+  .ref-label {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .ref-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--heading);
+    font-weight: 600;
+  }
+  .ref-pill:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  @media (max-width: 860px) {
+    .mv-grid,
+    .dr-grid,
+    .btl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

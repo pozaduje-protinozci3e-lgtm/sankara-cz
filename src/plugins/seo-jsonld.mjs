@@ -135,6 +135,34 @@ function protectSanskritFromTranslate(html) {
   return { html: updated, count };
 }
 
+const CS_TO_EN_HREFLANG = {
+  '/': '/en/',
+  '/advaita-vedanta/': '/en/advaita-vedanta/',
+  '/adi-sankaracarja/': '/en/adi-sankaracarja/',
+  '/klenoty-vedanty/': '/en/jewels-of-vedanta/',
+  '/mapa-vedomi/': '/en/map-of-consciousness/',
+  '/tattvabodha/': '/en/tattvabodha/',
+};
+
+function injectHreflangForPairedCs(html) {
+  if (html.includes('hreflang="en"')) return html;
+  const canonMatch = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
+  if (!canonMatch) return html;
+  let pathname = '/';
+  try {
+    pathname = new URL(canonMatch[1]).pathname;
+  } catch {
+    return html;
+  }
+  const enPath = CS_TO_EN_HREFLANG[pathname];
+  if (!enPath) return html;
+  const tags =
+    `<link rel="alternate" hreflang="cs" href="${SITE}${pathname}">` +
+    `<link rel="alternate" hreflang="en" href="${SITE}${enPath}">` +
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${pathname}">`;
+  return html.replace('</head>', `${tags}</head>`);
+}
+
 export default function seoJsonLdIntegration() {
   return {
     name: 'sankara-seo-jsonld',
@@ -152,7 +180,7 @@ export default function seoJsonLdIntegration() {
           const originalHtml = fs.readFileSync(file, 'utf8');
           const { html: protectedHtml, count } = protectSanskritFromTranslate(originalHtml);
           protectedElements += count;
-          let html = protectedHtml;
+          let html = injectHreflangForPairedCs(protectedHtml);
 
           if (!html.includes('application/ld+json')) {
             const titleMatch = /<title>([^<]+)<\/title>/i.exec(html);

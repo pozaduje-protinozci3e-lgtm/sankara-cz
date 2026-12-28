@@ -1,0 +1,388 @@
+---
+import EnLayout from '../../components/EnLayout.astro';
+
+interface Format4Section {
+  id: string;
+  num: string;
+  title: string;
+  deva: string;
+  iast: string;
+  translation: string;
+  etymology: { term: string; meaning: string }[];
+  insight: string;
+  fullLink: string;
+}
+
+const sections: Format4Section[] = [
+  {
+    id: 'mangala',
+    num: 'Section 1 · Maṅgalācaraṇa',
+    title: 'Invocation to the Guru & Purpose of the Treatise',
+    deva: 'वासुदेवेन्द्रयोगीन्द्रं नत्वा ज्ञानप्रदं गुरुम् ।\nमुमुक्षूणां हितार्थाय तत्त्वबोधोऽभिधीयते ॥',
+    iast: 'vāsudevendra-yogīndraṃ natvā jñānapradaṃ gurum |\nmumukṣūṇāṃ hitārthāya tattvabodho ’bhidhīyate ||',
+    translation:
+      'Having bowed to Guru Vāsudevendra, the sovereign among yogīs and bestower of liberating knowledge, this treatise Tattvabodha (“Awakening to Reality”) is expounded for the welfare of seekers of liberation.',
+    etymology: [
+      { term: 'natvā (नत्वा)', meaning: '“having bowed” — absolutive from √nam (to bend, bow in reverence), opening the inquiry in humility.' },
+      { term: 'jñāna-pradam (ज्ञानप्रदम्)', meaning: '“bestower of knowledge” — jñāna (√jñā, to know) + pra-da (pra + √dā, to give abundantly).' },
+      { term: 'mumukṣūṇām (मुमुक्षूणां)', meaning: '“of those longing for liberation” — desiderative noun from √muc (to free, release): intense inner longing for mokṣa.' },
+      { term: 'tattva-bodhaḥ (तत्त्वबोधः)', meaning: '“awakening to truth/reality” — tat-tva (“that-ness,” true essence) + bodha (√budh, to awaken, comprehend directly).' },
+    ],
+    insight:
+      'Classical Vedānta opens every treatise with reverence (namaskāra) and a clear statement of audience (adhikārī) and purpose (prayojana). Tattvabodha is not an academic curiosity — it is composed specifically for mumukṣus, earnest seekers ready to look directly at the nature of reality.',
+    fullLink: '/tattvabodha/01-uvod-a-sadhana-catustaya/',
+  },
+  {
+    id: 'sadhana',
+    num: 'Section 2 · Sādhana-catuṣṭaya',
+    title: 'The Fourfold Qualification for Vedānta Inquiry',
+    deva: 'साधनचतुष्टयसम्पन्नोऽधिकारी मोक्षस्य ।\nनित्यानित्यवस्तुविवेकः । इहामुत्रार्थफलभोगविरागः ।\nशमादिषट्कसम्पत्तिः । मुमुक्षुत्वं चेति ॥',
+    iast: 'sādhana-catuṣṭaya-sampanno ’dhikārī mokṣasya |\nnityānitya-vastu-vivekaḥ | ihāmutrārtha-phala-bhoga-virāgaḥ |\nśamādi-ṣaṭka-sampattiḥ | mumukṣutvaṃ ceti ||',
+    translation:
+      'One endowed with the fourfold qualification is a fit student for liberation: (1) discernment between the eternal and the transient; (2) dispassion toward enjoying the fruits of actions here and hereafter; (3) the sixfold inner wealth beginning with tranquility (śama, dama, uparama, titikṣā, śraddhā, samādhāna); and (4) earnest longing for liberation.',
+    etymology: [
+      { term: 'vivekaḥ (विवेकः)', meaning: '“discernment” — vi (apart) + √vic (to sift, separate): distinguishing enduring Brahman from passing phenomena.' },
+      { term: 'virāgaḥ (विरागः)', meaning: '“dispassion, inner freedom” — vi (free from) + rāga (√rañj, to color, dye with craving): uncolored serenity.' },
+      { term: 'śamaḥ (शमः)', meaning: '“tranquility of mind” — from √śam (to calm, appease): quiet mastery over inner mental waves.' },
+      { term: 'titikṣā (तितिक्षा)', meaning: '“forbearance” — desiderative from √tij (to endure calmly): bearing heat and cold, praise and blame without resentment.' },
+    ],
+    insight:
+      'Notice that Śaṅkara lists no prerequisite of birth, nationality, or external status — only inner maturity of heart and mind. Just as a shaky mirror cannot reflect a clear image, a restless mind cannot assimilate non-dual truth; these four natural dispositions gently steady the mirror.',
+    fullLink: '/tattvabodha/01-uvod-a-sadhana-catustaya/',
+  },
+  {
+    id: 'atman',
+    num: 'Section 3 · Ātma-nirūpaṇam',
+    title: 'Who Am I? — The Self Beyond Bodies, Sheaths & States',
+    deva: 'आत्मा कः ? स्थूलसूक्ष्मकारणशरीराद्व्यतिरिक्तः\nपञ्चकोशातीतः सन् अवस्थात्रयसाक्षी\nसच्चिदानन्दस्वरूपः सन् यस्तिष्ठति स आत्मा ॥',
+    iast: 'ātmā kaḥ? sthūla-sūkṣma-kāraṇa-śarīrād vyatiriktaḥ\npañca-kośātītaḥ san avasthā-traya-sākṣī\nsac-cid-ānanda-svarūpaḥ san yas tiṣṭhati sa ātmā ||',
+    translation:
+      'What is the Self (Ātman)? That which is distinct from the gross, subtle, and causal bodies, transcends the five sheaths, stands as the Witness of the three states (waking, dreaming, and deep sleep), and abides as the nature of Being–Consciousness–Bliss (Sat–Cit–Ānanda) — that is Ātman.',
+    etymology: [
+      { term: 'vyatiriktaḥ (व्यतिरिक्तः)', meaning: '“distinct from, untouched by” — vi + ati + √ric (to exceed, remain apart): never reducible to the three bodies.' },
+      { term: 'pañca-kośātītaḥ (पञ्चकोशातीतः)', meaning: '“beyond the five sheaths” — pañca (five) + kośa (sheath/scabbard) + atīta (ati + √i, gone beyond).' },
+      { term: 'sākṣī (साक्षी)', meaning: '“direct witness” — sa + akṣa (with direct eye): the uninvolved seer illuminating waking, dream, and deep sleep.' },
+      { term: 'sac-cid-ānanda (सच्चिदानन्द)', meaning: 'sat (√as, timeless Being) + cit (√cit, pure Consciousness) + ānanda (ā + √nand, boundless Fullness/Bliss).' },
+    ],
+    insight:
+      'This single sentence is the most compact definition of the Self in all of Vedānta. Every body changes, every sheath is perceived as an object, and every state comes and goes — yet the silent Witness that knows all three never departs. Explore our interactive Map of Consciousness to trace each of these five sheaths visually.',
+    fullLink: '/tattvabodha/02-tri-tela-a-tri-stavy/',
+  },
+  {
+    id: 'tattvamasi',
+    num: 'Section 4 · Mahāvākya-vicāra',
+    title: '“Tat Tvam Asi” — The Non-Dual Identity of Jīva and Īśvara',
+    deva: 'तत्त्वमसि इत्यादीनां वाक्यानां\nजीवेश्वरयोरैक्यं प्रतिपाद्यते ।\nवाच्यार्थं त्यक्त्वा लक्ष्यार्थं गृह्णीयात् ॥',
+    iast: 'tat tvam asi ity-ādīnāṃ vākyānāṃ\njīveśvarayor aikyaṃ pratipādyate |\nvācyārthaṃ tyaktvā lakṣyārthaṃ gṛhṇīyāt ||',
+    translation:
+      'Great statements such as “Tat tvam asi” (“That thou art”) reveal the essential unity of the individual soul (jīva) and the cosmic Lord (Īśvara). Setting aside the contradictory literal meaning (vācyārtha), one grasps the deeper implied essence (lakṣyārtha).',
+    etymology: [
+      { term: 'aikyam (ऐक्यम्)', meaning: '“oneness, non-difference” — abstract noun from eka (one): absence of essential separation between jīva and Brahman.' },
+      { term: 'vācyārthaḥ (वाच्यार्थः)', meaning: '“literal/direct meaning” — vācya (√vac, spoken directly) + artha (meaning): Consciousness associated with limiting adjuncts.' },
+      { term: 'lakṣyārthaḥ (लक्ष्यार्थः)', meaning: '“implied/essential meaning” — lakṣya (√lakṣ, indicated indirectly) + artha: pure, unconditioned Consciousness alone.' },
+      { term: 'tyaktvā (त्यक्त्वा)', meaning: '“having set aside” — absolutive from √tyaj (to relinquish): dropping the conflicting adjuncts māyā and avidyā.' },
+    ],
+    insight:
+      'Just as space enclosed in a clay pot and the infinite sky outside differ only because of the pot’s walls (upādhi), the seeming gulf between limited jīva and omniscient Īśvara rests solely on their limiting adjuncts. Strip away the adjuncts, and one indivisible Consciousness shines in both.',
+    fullLink: '/tattvabodha/05-jednota-jivy-a-isvary-tat-tvam-asi/',
+  },
+  {
+    id: 'jivanmukta',
+    num: 'Section 5 · Jīvanmukti & Karma-traya',
+    title: 'Liberation While Living & the Three Kinds of Karma',
+    deva: 'जीवन्मुक्तः कः ? यथा देहोऽहं पुरुषोऽहं ब्राह्मणोऽहमिति\nदृढनिश्चयः तथा नाहं ब्राह्मणः न शूद्रः न पुरुषः\nकिन्तु असङ्गः सच्चिदानन्दस्वरूपः प्रकाशरूपः\nसर्वान्तर्यामी चिदाकाशरूपोऽस्मीति दृढनिश्चयरूपो\nऽपरोक्षज्ञानवान् जीवन्मुक्तः ॥',
+    iast: 'jīvanmuktaḥ kaḥ? yathā deho ’haṃ puruṣo ’haṃ brāhmaṇo ’ham iti\ndṛḍha-niścayaḥ tathā nāhaṃ brāhmaṇaḥ na śūdraḥ na puruṣaḥ\nkintu asaṅgaḥ sac-cid-ānanda-svarūpaḥ prakāśa-rūpaḥ\nsarvāntaryāmī cidākāśa-rūpo ’smīti dṛḍha-niścaya-rūpo\n’parokṣa-jñānavān jīvanmuktaḥ ||',
+    translation:
+      'Who is one liberated while living (jīvanmukta)? Just as an ordinary person holds the firm conviction “I am this body, I am a man, I am a Brahmin,” so one who holds the unshakable direct realization “I am neither Brahmin nor Śūdra nor gender, but unattached, of the nature of Being–Consciousness–Bliss, self-luminous, the inner indweller of all, like the boundless sky of awareness” — such a knower is a jīvanmukta.',
+    etymology: [
+      { term: 'jīvan-muktaḥ (जीवन्मुक्तः)', meaning: '“liberated while alive” — jīvat (√jīv, living) + mukta (√muc, freed): freedom realized right here in this life.' },
+      { term: 'asaṅgaḥ (असङ्गः)', meaning: '“unattached, untouched” — a (not) + saṅga (√sañj, clinging/sticking): like sky untouched by passing clouds.' },
+      { term: 'aparokṣa-jñānam (अपरोक्षज्ञानम्)', meaning: '“immediate, direct knowledge” — a-parokṣa (not beyond the eye/indirect): intimate self-evident awareness.' },
+      { term: 'cid-ākāśaḥ (चिदाकाशः)', meaning: '“the sky of Consciousness” — cit (awareness) + ākāśa (all-pervading space): boundless, stainless, supporting all.' },
+    ],
+    insight:
+      'Tattvabodha then clarifies the three kinds of karma: accumulated past karma (sañcita) is consumed in the fire of knowledge; future binding karma (āgāmi) never clings to one free of doership; and the karma that initiated this body (prārabdha) plays out naturally like an arrow already loosed from the bow.',
+    fullLink: '/tattvabodha/06-jivanmukta-a-tri-druhy-karmy/',
+  },
+  {
+    id: 'kaivalyam',
+    num: 'Section 6 · Conclusion & Freedom Beyond Place',
+    title: 'Liberation Through Knowledge Alone',
+    deva: 'ज्ञानादेव तु कैवल्यम् ।\nकाशीक्षेत्रे वा श्वपचगृहे वा देहत्यागे\nज्ञानिनो मोक्षो भवत्येव ॥',
+    iast: 'jñānād eva tu kaivalyam |\nkāśī-kṣetre vā śvapaca-gṛhe vā deha-tyāge\njñānino mokṣo bhavaty eva ||',
+    translation:
+      'Absolute freedom (kaivalya) arises through direct knowledge alone. Whether the knower of truth drops the body in the sacred city of Kāśī or in the humble hut of an outcaste, liberation is equally assured.',
+    etymology: [
+      { term: 'jñānād eva (ज्ञानादेव)', meaning: '“solely through knowledge” — ablative of jñāna + emphatic particle eva (“alone, exclusively”).' },
+      { term: 'kaivalyam (कैवल्यम्)', meaning: '“non-dual wholeness, absolute freedom” — from kevala (alone, undivided, unmixed with duality).' },
+      { term: 'deha-tyāge (देहत्यागे)', meaning: '“upon laying down the body” — deha (body, √dih) + tyāga (√tyaj, letting go): physical death neither creates nor alters freedom.' },
+    ],
+    insight:
+      'Tattvabodha ends on a remarkably universal note: liberation depends on no sacred geography, external ritual, or social station. Where Self-knowledge has dawned, freedom is already complete here and now.',
+    fullLink: '/tattvabodha/07-vyvrcholeni-poznani-a-phala-sruti/',
+  },
+];
+
+const allParts = [
+  { label: 'Part 1 (Sections 1–6): Invocation & Fourfold Qualification', href: '/tattvabodha/01-uvod-a-sadhana-catustaya/' },
+  { label: 'Part 2 (Sections 7–12): Ātman, Three Bodies & Three States', href: '/tattvabodha/02-tri-tela-a-tri-stavy/' },
+  { label: 'Part 3 (Sections 13–18): Five Sheaths (Pañca-kośa) & Sat-Cit-Ānanda', href: '/tattvabodha/03-pet-obalu-a-sat-cit-ananda/' },
+  { label: 'Part 4 (Sections 19–25): Cosmology & Pañcīkaraṇa', href: '/tattvabodha/04-stvoreni-vesmiru-a-pancikarana/' },
+  { label: 'Part 5 (Sections 26–30): Unity of Jīva & Īśvara — Tat Tvam Asi', href: '/tattvabodha/05-jednota-jivy-a-isvary-tat-tvam-asi/' },
+  { label: 'Part 6 (Sections 31–36): Jīvanmukta & Three Kinds of Karma', href: '/tattvabodha/06-jivanmukta-a-tri-druhy-karmy/' },
+  { label: 'Part 7 (Sections 37–40): Videhamukti, Kāśī & Closing Phala-śruti', href: '/tattvabodha/07-vyvrcholeni-poznani-a-phala-sruti/' },
+];
+---
+
+<EnLayout
+  title="Tattvabodha of Ādi Śaṅkarācārya — Format 4 Study Edition (Sanskrit, Etymology & Commentary)"
+  description="Study edition of Ādi Śaṅkarācārya's Tattvabodha in Format 4: Devanāgarī, IAST transliteration, clear English translation, word-by-word Sanskrit etymology (dhātu roots), and Advaita Vedānta philosophical insight."
+  enPath="/en/tattvabodha/"
+  csPath="/tattvabodha/"
+  active="tattvabodha"
+  breadcrumbLabel="Tattvabodha (Format 4)"
+>
+  <section class="en-card hero-panel">
+    <div class="en-banner">
+      <div class="en-banner-meta">
+        <span class="en-banner-eyebrow">Ādi Śaṅkarācārya · Prakaraṇa-grantha · Format 4 Study Edition</span>
+        <span><span class="notranslate" translate="no" lang="sa">तत्त्वबोधः</span> · Tattvabodha — Essential Primer of Advaita Vedānta</span>
+      </div>
+      <a class="en-btn-secondary" href="/pdf/tattvabodha.pdf" target="_blank" rel="noopener">↓ Complete 73-Page PDF (SA + CZ)</a>
+    </div>
+
+    <h1>Tattvabodha — Awakening to Reality</h1>
+    <p class="en-lead">
+      <strong>Tattvabodha</strong> (“Knowledge of Truth”) is the most beloved introductory manual (<em>prakaraṇa-grantha</em>) of classical Advaita Vedānta, traditionally attributed to <strong>Ādi Śaṅkarācārya</strong>. Below we present its core teachings directly from the Sanskrit in our signature <strong>Format 4</strong>: Devanāgarī &amp; IAST, direct English translation, word-by-word Sanskrit etymology, and Advaita philosophical insight.
+    </p>
+  </section>
+
+  {sections.map((s) => (
+    <article class="en-card f4-card" id={s.id}>
+      <div class="f4-head">
+        <span class="en-eyebrow">{s.num}</span>
+        <h2>{s.title}</h2>
+      </div>
+
+      <div class="f4-step">
+        <h3>1. Sanskrit Original (Devanāgarī &amp; IAST)</h3>
+        <div class="mula-box notranslate" translate="no">
+          <div class="mula-devanagari" lang="sa">{s.deva}</div>
+          <div class="mula-iast">{s.iast}</div>
+        </div>
+      </div>
+
+      <div class="f4-step">
+        <h3>2. Direct English Translation</h3>
+        <p class="f4-translation">“{s.translation}”</p>
+      </div>
+
+      <div class="f4-step">
+        <h3>3. Word Meanings &amp; Sanskrit Etymology</h3>
+        <div class="etym-box">
+          <ul>
+            {s.etymology.map((e) => (
+              <li>
+                <strong class="notranslate" translate="no">{e.term}</strong> — {e.meaning}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="f4-step">
+        <h3>4. Philosophical Insight (Advaita Vedānta)</h3>
+        <div class="insight-box">
+          <p>{s.insight}</p>
+        </div>
+      </div>
+
+      <div class="f4-footer">
+        <a
+          class="f4-link"
+          href={`https://sankara-cz.translate.goog${s.fullLink}?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en`}
+          rel="nofollow noopener"
+        >
+          Read complete unabridged section in English (Translate · Sanskrit protected) →
+        </a>
+        <a class="f4-link-muted" href={s.fullLink}>View Czech + Sanskrit original</a>
+      </div>
+    </article>
+  ))}
+
+  <section class="en-card">
+    <p class="en-eyebrow">Complete 40-Section Unabridged Edition</p>
+    <h2>Browse All 7 Parts of Tattvabodha</h2>
+    <p class="section-intro">
+      All 40 unabridged sections of <em>Tattvabodha</em> are available online in Format 4 (with every Devanāgarī and IAST block protected via <code>translate="no"</code>):
+    </p>
+    <div class="parts-list">
+      {allParts.map((p) => (
+        <div class="part-row">
+          <span class="part-name">{p.label}</span>
+          <div class="part-actions">
+            <a
+              class="tl-en"
+              href={`https://sankara-cz.translate.goog${p.href}?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en`}
+              rel="nofollow noopener"
+            >
+              Read in English →
+            </a>
+            <a class="tl-cz" href={p.href}>CZ + Sanskrit</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</EnLayout>
+
+<style>
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    color: var(--title);
+  }
+  .f4-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .f4-head h2 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--title);
+  }
+  .f4-step h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--heading);
+  }
+  .mula-box {
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: 9px;
+    padding: 16px 20px;
+  }
+  .mula-devanagari {
+    font-family: var(--font-deva);
+    font-size: 1.24rem;
+    line-height: 1.75;
+    color: var(--title);
+    white-space: pre-line;
+    margin-bottom: 10px;
+  }
+  .mula-iast {
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--muted);
+    white-space: pre-line;
+  }
+  .f4-translation {
+    margin: 0;
+    font-size: 1.03rem;
+    color: var(--ink);
+  }
+  .etym-box {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid #9a7b4f;
+    border-radius: 9px;
+    padding: 13px 18px;
+  }
+  .etym-box ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 7px;
+    font-size: 0.93rem;
+  }
+  .insight-box {
+    background: var(--phil-bg);
+    border: 1px solid var(--green-border);
+    border-inline-start: 4px solid var(--green-ink);
+    border-radius: 9px;
+    padding: 13px 18px;
+  }
+  .insight-box p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .f4-footer {
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .f4-link {
+    text-decoration: none;
+  }
+  .f4-link:hover {
+    text-decoration: underline;
+  }
+  .f4-link-muted {
+    color: var(--muted) !important;
+    text-decoration: none;
+  }
+  .f4-link-muted:hover {
+    text-decoration: underline;
+  }
+  .section-intro {
+    margin: 0 0 16px;
+    color: var(--muted);
+  }
+  .parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .part-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 16px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .part-name {
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--title);
+  }
+  .part-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .tl-en {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--title) !important;
+    text-decoration: none;
+  }
+  .tl-cz {
+    color: var(--muted) !important;
+    text-decoration: none;
+  }
+  .tl-cz:hover {
+    text-decoration: underline;
+  }
+</style>
