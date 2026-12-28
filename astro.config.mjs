@@ -131,6 +131,55 @@ export default defineConfig({
                   try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
                 };
 
+                // Ovládání velikosti písma vždy po ruce v horní pevné liště (vedle přepínače motivu i na mobilu)
+                const createFontGroup = (extraClass) => {
+                  const wrap = document.createElement('div');
+                  wrap.className = 'header-font-controls ' + extraClass;
+                  wrap.setAttribute('data-pagefind-ignore', '');
+                  wrap.setAttribute('aria-label', 'Velikost písma pro čtení');
+                  wrap.innerHTML =
+                    '<button type="button" class="rcb-btn" data-font-step="-1" title="Zmenšit písmo">A−</button>' +
+                    '<button type="button" class="rcb-btn rcb-pct" data-font-reset="1" title="Výchozí velikost písma (100 %)">100 %</button>' +
+                    '<button type="button" class="rcb-btn" data-font-step="1" title="Zvětšit písmo">A+</button>';
+                  return wrap;
+                };
+
+                const rightGroup = document.querySelector('header.header .right-group');
+                if (rightGroup) {
+                  rightGroup.insertBefore(createFontGroup('hfc-desktop'), rightGroup.firstChild);
+                }
+                const searchWrap = document.querySelector('header.header site-search')?.parentElement;
+                if (searchWrap) {
+                  searchWrap.appendChild(createFontGroup('hfc-mobile'));
+                }
+
+                const syncFontUI = () => {
+                  document.documentElement.style.setProperty('--sankara-font-scale', String(currentScale));
+                  document.querySelectorAll('.header-font-controls .rcb-pct').forEach((btn) => {
+                    btn.textContent = Math.round(currentScale * 100) + ' %';
+                    btn.classList.toggle('is-active', currentScale !== 1);
+                  });
+                };
+                syncFontUI();
+
+                document.querySelectorAll('.header-font-controls [data-font-step]').forEach((b) => {
+                  b.addEventListener('click', () => {
+                    const delta = Number(b.getAttribute('data-font-step'));
+                    const idx = Math.max(0, Math.min(SCALES.length - 1, SCALES.indexOf(currentScale) + delta));
+                    currentScale = SCALES[idx];
+                    syncFontUI();
+                    try { localStorage.setItem(SCALE_KEY, String(currentScale)); } catch {}
+                  });
+                });
+
+                document.querySelectorAll('.header-font-controls [data-font-reset]').forEach((b) => {
+                  b.addEventListener('click', () => {
+                    currentScale = 1;
+                    syncFontUI();
+                    try { localStorage.setItem(SCALE_KEY, '1'); } catch {}
+                  });
+                });
+
                 if (contentEl && !skipBar.some((p) => path.startsWith(p))) {
                   const activeLink = topList ? topList.querySelector('a[aria-current="page"]') : null;
                   const topDetails = activeLink ? activeLink.closest('ul.top-level > li')?.querySelector(':scope > details > summary') : null;
@@ -142,11 +191,8 @@ export default defineConfig({
                   bar.className = 'reading-comfort-bar';
                   bar.setAttribute('data-pagefind-ignore', '');
                   bar.innerHTML =
-                    '<div class="rcb-group" aria-label="Velikost písma pro čtení">' +
-                      '<span class="rcb-label">Písmo:</span>' +
-                      '<button type="button" class="rcb-btn" data-font-step="-1" title="Zmenšit písmo">A−</button>' +
-                      '<button type="button" class="rcb-btn" data-font-reset="1" id="rcb-font-label" title="Výchozí velikost písma (100 %)">100 %</button>' +
-                      '<button type="button" class="rcb-btn" data-font-step="1" title="Zvětšit písmo">A+</button>' +
+                    '<div class="rcb-hint">' +
+                      '<strong>Osobní záložky:</strong> Kliknutím na <strong>☆</strong> u libovolného verše (nebo vpravo na celou stranu) si místo uložíte do soukromého sešitu <em>Oblíbených</em> — čistě ve vašem prohlížeči.' +
                     '</div>' +
                     '<div class="rcb-group">' +
                       '<button type="button" class="rcb-btn" id="rcb-save-page" title="Uložit tuto stránku do oblíbených">☆ Uložit stránku</button>' +
@@ -159,16 +205,6 @@ export default defineConfig({
                   } else {
                     contentEl.insertAdjacentElement('afterbegin', bar);
                   }
-
-                  const fontLabelBtn = bar.querySelector('#rcb-font-label');
-                  const syncFontUI = () => {
-                    document.documentElement.style.setProperty('--sankara-font-scale', String(currentScale));
-                    if (fontLabelBtn) {
-                      fontLabelBtn.textContent = Math.round(currentScale * 100) + ' %';
-                      fontLabelBtn.classList.toggle('is-active', currentScale !== 1);
-                    }
-                  };
-                  syncFontUI();
 
                   const countSpan = bar.querySelector('#rcb-fav-count');
                   const savePageBtn = bar.querySelector('#rcb-save-page');
@@ -198,22 +234,6 @@ export default defineConfig({
                     saveFavs(favs);
                     syncFavUI();
                   };
-
-                  bar.querySelectorAll('[data-font-step]').forEach((b) => {
-                    b.addEventListener('click', () => {
-                      const delta = Number(b.getAttribute('data-font-step'));
-                      const idx = Math.max(0, Math.min(SCALES.length - 1, SCALES.indexOf(currentScale) + delta));
-                      currentScale = SCALES[idx];
-                      syncFontUI();
-                      try { localStorage.setItem(SCALE_KEY, String(currentScale)); } catch {}
-                    });
-                  });
-
-                  bar.querySelector('[data-font-reset]')?.addEventListener('click', () => {
-                    currentScale = 1;
-                    syncFontUI();
-                    try { localStorage.setItem(SCALE_KEY, '1'); } catch {}
-                  });
 
                   savePageBtn?.addEventListener('click', () => {
                     toggleFav(path, pageTitle, '');
