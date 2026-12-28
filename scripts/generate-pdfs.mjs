@@ -319,7 +319,7 @@ const CHAPTERS = [
     pdf: 'atmabodha.pdf',
     eyebrow: 'Ádi Šankaráčárja · Prakaraṇa-grantha advaita-védánty',
     title: 'आत्मबोधः · Átmabódha (Probuzení k Já)',
-    subtitle: 'Kompletní studijní edice všech 68 veršů — Mūla (dévanágarí a IAST), doslovný český překlad, gramatický rozbor samās a filosofický popis',
+    subtitle: 'Kompletní studijní edice všech 68 veršů — Mūla (dévanágarí a IAST), doslovný český překlad, význam slov s etymologií a filosofický popis',
     footerLeft: 'Átmabódha (Probuzení k Já) — sankara.cz',
     intro:
       'Spis Ātmabodha („Probuzení k Já“) patří mezi nejvýznamnější úvodní pojednání (prakaraṇa-grantha) klasické advaita-védánty připisovaná Ádi Šankaráčárjovi. V šedesáti osmi verších v metru anuṣṭubh systematicky provádí hledajícího od duchovní zralosti (adhikāra) a poznání (jñāna) přes analýzu tří těl, pěti obalů (pañcakośa) a mylného přenosu (adhyāsa) až k meditaci Ahaṃ brahmāsmi, osvobození zaživa (jīvanmukti) a rozpoznání všudypřítomného nedvojného Brahman.',
