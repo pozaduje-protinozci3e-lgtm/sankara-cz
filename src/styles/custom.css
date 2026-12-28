@@ -1698,9 +1698,39 @@ a.format4-pill:focus-visible {
 .gab-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px 16px;
+}
+
+.gab-guide {
+  list-style: none;
+  margin: 0.65rem 0 0 !important;
+  padding: 0.6rem 0 0 !important;
+  border-top: 1px solid rgba(27, 94, 67, 0.18);
+  display: grid;
+  gap: 4px;
+}
+
+.gab-guide li {
+  margin: 0 !important;
+  padding-left: 0.9rem;
+  position: relative;
+  font-size: 0.77rem !important;
+  line-height: 1.48;
+  color: #2f4639;
+}
+
+.gab-guide li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #1b5e43;
+  font-weight: 700;
+}
+
+.gab-guide strong {
+  color: #1b4332;
 }
 
 .gab-info {
@@ -1923,8 +1953,18 @@ a.format4-pill:focus-visible {
 }
 
 :root[data-theme='dark'] .gab-dur,
-:root[data-theme='dark'] .gab-voice {
+:root[data-theme='dark'] .gab-voice,
+:root[data-theme='dark'] .gab-guide li {
   color: #b4cabe;
+}
+
+:root[data-theme='dark'] .gab-guide {
+  border-top-color: rgba(124, 196, 159, 0.2);
+}
+
+:root[data-theme='dark'] .gab-guide li::before,
+:root[data-theme='dark'] .gab-guide strong {
+  color: #8ad1ad;
 }
 
 :root[data-theme='dark'] .gab-play-btn {
