@@ -1305,6 +1305,45 @@ const CHAPTERS = [
       { slug: 'vedantasara/cast-02/06-oddily-211-227', sectionTitle: 'XII. Jīvanmukti, videhamukti a závěr spisu (Oddíly 211–227)' },
     ],
   },
+  {
+    id: 'naiskarmyasiddhi-01',
+    pdf: 'naiskarmyasiddhi-01.pdf',
+    eyebrow: 'Suréšvaráčárja · Naiṣkarmyasiddhi · 1. část (Kapitoly 1–2)',
+    title: 'नैष्कर्म्यसिद्धिः (भाग १) · Naiṣkarmyasiddhi — 1. a 2. kapitola',
+    subtitle: 'Kompletní studijní edice 1. kapitoly (100 veršů) a 2. kapitoly (119 veršů) — 219 veršů ve FORMÁTU 4',
+    footerLeft: 'Naiṣkarmyasiddhi · 1. část (1. a 2. kapitola) — sankara.cz',
+    intro:
+      'První svazek proslulého traktátu Naiṣkarmyasiddhi Suréšvaráčárji, přímého žáka Ádi Šankaráčárji (219 veršů): v 1. kapitole (100 veršů) autor vyvrací možnost dosáhnout osvobození obřadním činem nebo kombinací poznání a karmy (jñāna-karma-samuccaya) a vymezuje karmu jako očistu mysli; ve 2. kapitole (119 veršů) pak metodou anvaya-vyatireka odlišuje sebezářivého Svědka (Pratyagātman) od těla, smyslů i ahaṅkāry a vyvrací námitky sāṅkhyi, nyāyi a buddhismu.',
+    parts: [
+      { slug: 'naiskarmyasiddhi/cast-01/01-kapitola-01a-01-25', sectionTitle: '1. kapitola I: Úvod, cesta činu a poznání (Verše 1.1–1.25)' },
+      { slug: 'naiskarmyasiddhi/cast-01/02-kapitola-01b-26-50', sectionTitle: '1. kapitola II: Očista mysli a jñāna-karma-samuccaya (Verše 1.26–1.50)' },
+      { slug: 'naiskarmyasiddhi/cast-01/03-kapitola-01c-51-75', sectionTitle: '1. kapitola III: Světlo poznání a temnota karmy (Verše 1.51–1.75)' },
+      { slug: 'naiskarmyasiddhi/cast-01/04-kapitola-01d-76-100', sectionTitle: '1. kapitola IV: Vyvrácení niyogy a závěr 1. kapitoly (Verše 1.76–1.100)' },
+      { slug: 'naiskarmyasiddhi/cast-01/05-kapitola-02a-01-30', sectionTitle: '2. kapitola I: Zkoumání významu slova Tvam (Verše 2.1–2.30)' },
+      { slug: 'naiskarmyasiddhi/cast-01/06-kapitola-02b-31-60', sectionTitle: '2. kapitola II: Svědek a sebezářivost Vědomí (Verše 2.31–2.60)' },
+      { slug: 'naiskarmyasiddhi/cast-01/07-kapitola-02c-61-90', sectionTitle: '2. kapitola III: Polemika se sāṅkhyou a nyāyou (Verše 2.61–2.90)' },
+      { slug: 'naiskarmyasiddhi/cast-01/08-kapitola-02d-91-119', sectionTitle: '2. kapitola IV: Vyvrácení buddhismu a závěr 2. kapitoly (Verše 2.91–2.119)' },
+    ],
+  },
+  {
+    id: 'naiskarmyasiddhi-02',
+    pdf: 'naiskarmyasiddhi-02.pdf',
+    eyebrow: 'Suréšvaráčárja · Naiṣkarmyasiddhi · 2. část (Kapitoly 3–4)',
+    title: 'नैष्कर्म्यसिद्धिः (भाग २) · Naiṣkarmyasiddhi — 3. a 4. kapitola',
+    subtitle: 'Kompletní studijní edice 3. kapitoly (126 veršů) a 4. kapitoly (78 veršů) — 204 veršů ve FORMÁTU 4',
+    footerLeft: 'Naiṣkarmyasiddhi · 2. část (3. a 4. kapitola) — sankara.cz',
+    intro:
+      'Druhý svazek dovršuje celý traktát Naiṣkarmyasiddhi Suréšvaráčárji (204 veršů): ve 3. kapitole (126 veršů) rozebírá velký výrok Tat tvam asi trojím sémantickým vztahem, povahu avidyā a slavné podobenství desátého muže (daśama-dṛṣṭānta), a ve 4. kapitole (78 veršů) shrnuje celé dílo, cituje Ádi Šankaráčárju a Gauḍapádu a oslavuje přirozené ctnosti i svobodu jīvanmukty.',
+    parts: [
+      { slug: 'naiskarmyasiddhi/cast-02/01-kapitola-03a-01-32', sectionTitle: '3. kapitola I: Velký výrok Tat tvam asi (Verše 3.1–3.32)' },
+      { slug: 'naiskarmyasiddhi/cast-02/02-kapitola-03b-33-64', sectionTitle: '3. kapitola II: Povaha avidyā a desátý muž (Verše 3.33–3.64)' },
+      { slug: 'naiskarmyasiddhi/cast-02/03-kapitola-03c-65-95', sectionTitle: '3. kapitola III: Zrcadlo, světlo a vyvrácení prasaṅkhyāny (Verše 3.65–3.95)' },
+      { slug: 'naiskarmyasiddhi/cast-02/04-kapitola-03d-96-126', sectionTitle: '3. kapitola IV: Rozpuštění nevědomosti a závěr 3. kapitoly (Verše 3.96–3.126)' },
+      { slug: 'naiskarmyasiddhi/cast-02/05-kapitola-04a-01-26', sectionTitle: '4. kapitola I: Shrnutí 1. a 2. kapitoly (Verše 4.1–4.26)' },
+      { slug: 'naiskarmyasiddhi/cast-02/06-kapitola-04b-27-52', sectionTitle: '4. kapitola II: Svědectví Šankary a Gauḍapády (Verše 4.27–4.52)' },
+      { slug: 'naiskarmyasiddhi/cast-02/07-kapitola-04c-53-78', sectionTitle: '4. kapitola III: Znaky jīvanmukty a závěr díla (Verše 4.53–4.78)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

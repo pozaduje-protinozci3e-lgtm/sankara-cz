@@ -1068,6 +1068,42 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Naiṣkarmyasiddhi (Stav bez činnosti)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (4 kapitoly · 423 veršů)', slug: 'naiskarmyasiddhi' },
+                {
+                  label: '1. část: 1. a 2. kapitola (219 veršů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (1. část)', slug: 'naiskarmyasiddhi/cast-01' },
+                    { label: '1. kap. I: Cesta činu a poznání (1.1–1.25)', slug: 'naiskarmyasiddhi/cast-01/01-kapitola-01a-01-25' },
+                    { label: '1. kap. II: Očista mysli a samuccaya (1.26–1.50)', slug: 'naiskarmyasiddhi/cast-01/02-kapitola-01b-26-50' },
+                    { label: '1. kap. III: Světlo poznání a karma (1.51–1.75)', slug: 'naiskarmyasiddhi/cast-01/03-kapitola-01c-51-75' },
+                    { label: '1. kap. IV: Vyvrácení niyogy (1.76–1.100)', slug: 'naiskarmyasiddhi/cast-01/04-kapitola-01d-76-100' },
+                    { label: '2. kap. I: Význam slova Tvam (2.1–2.30)', slug: 'naiskarmyasiddhi/cast-01/05-kapitola-02a-01-30' },
+                    { label: '2. kap. II: Svědek a svaprakāśa (2.31–2.60)', slug: 'naiskarmyasiddhi/cast-01/06-kapitola-02b-31-60' },
+                    { label: '2. kap. III: Sāṅkhya a nyāya (2.61–2.90)', slug: 'naiskarmyasiddhi/cast-01/07-kapitola-02c-61-90' },
+                    { label: '2. kap. IV: Buddhismus a závěr (2.91–2.119)', slug: 'naiskarmyasiddhi/cast-01/08-kapitola-02d-91-119' },
+                  ],
+                },
+                {
+                  label: '2. část: 3. a 4. kapitola (204 veršů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (2. část)', slug: 'naiskarmyasiddhi/cast-02' },
+                    { label: '3. kap. I: Výrok Tat tvam asi (3.1–3.32)', slug: 'naiskarmyasiddhi/cast-02/01-kapitola-03a-01-32' },
+                    { label: '3. kap. II: Avidyā a desátý muž (3.33–3.64)', slug: 'naiskarmyasiddhi/cast-02/02-kapitola-03b-33-64' },
+                    { label: '3. kap. III: Zrcadlo a prasaṅkhyāna (3.65–3.95)', slug: 'naiskarmyasiddhi/cast-02/03-kapitola-03c-65-95' },
+                    { label: '3. kap. IV: Zánik nevědomosti (3.96–3.126)', slug: 'naiskarmyasiddhi/cast-02/04-kapitola-03d-96-126' },
+                    { label: '4. kap. I: Shrnutí 1. a 2. kap. (4.1–4.26)', slug: 'naiskarmyasiddhi/cast-02/05-kapitola-04a-01-26' },
+                    { label: '4. kap. II: Šankara a Gauḍapāda (4.27–4.52)', slug: 'naiskarmyasiddhi/cast-02/06-kapitola-04b-27-52' },
+                    { label: '4. kap. III: Jīvanmukta a závěr (4.53–4.78)', slug: 'naiskarmyasiddhi/cast-02/07-kapitola-04c-53-78' },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {
