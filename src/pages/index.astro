@@ -108,14 +108,29 @@ import ThemeToggle from '../components/ThemeToggle.astro';
             Věnováno všem upřímným hledajícím Pravdy (<em>mumukṣu</em>), kteří touží po přímém poznání svého pravého Já (<em>Ātman</em>), a s hlubokou úctou k linii učitelů (<em>guru-paramparā</em>) v čele s Ádi Šankaráčárjou.
           </p>
 
-          <div class="hero-stats" aria-label="Rozsah knihovny sankara.cz">
-            <span><strong>18</strong> kapitol Gíty</span>
-            <span class="stat-dot" aria-hidden="true">·</span>
-            <span><strong>555</strong> súter Brahmasútry</span>
-            <span class="stat-dot" aria-hidden="true">·</span>
-            <span><strong>10</strong> hlavních Upanišad</span>
-            <span class="stat-dot" aria-hidden="true">·</span>
-            <span><strong>76</strong> knižních PDF</span>
+          <div class="hero-mangala-wrap" aria-label="Maṅgalācaraṇa — požehnání projektu a probouzení vědomí">
+            <div class="mangala-box">
+              <div class="mangala-grid">
+                <div class="mangala-devanagari">
+                  ॐ असतो मा सद्गमय ।<br />
+                  तमसो मा ज्योतिर्गमय ।<br />
+                  मृत्योर्मामृतं गमय ।<br />
+                  ॐ शान्तिः शान्तिः शान्तिः ॥
+                </div>
+                <div class="mangala-iast">
+                  oṃ asato mā sad gamaya |<br />
+                  tamaso mā jyotir gamaya |<br />
+                  mṛtyor māmṛtaṃ gamaya |<br />
+                  oṃ śāntiḥ śāntiḥ śāntiḥ ||
+                </div>
+              </div>
+              <p class="mangala-meaning">
+                „Veď nás od klamu k Pravdě, z temnoty ke Světlu, ze smrti k Nesmrtelnosti. Óm, mír, mír, mír.“
+                <span class="mangala-src">
+                  — <em>Maṅgalācaraṇa</em> · <a href="/upanisady/brihadaranyaka/adhyaya-01/03-brahmana-3b/#bṛhadāraṇyaka-upaniṣad-1328--vzestupná-modlitba-pavamāna-asato-mā-sad-gamaya">Bṛhadāraṇyaka-upaniṣad 1.3.28</a>
+                </span>
+              </p>
+            </div>
           </div>
         </div>
 
@@ -555,25 +570,67 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     margin: 0 0 16px;
   }
 
-  .hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    padding-top: 12px;
+  .hero-mangala-wrap {
+    padding-top: 14px;
     border-top: 1px solid var(--border-soft);
+  }
+
+  .mangala-box {
+    background: var(--phil-bg);
+    border-left: 4px solid var(--green);
+    border-radius: 4px;
+    padding: 0.85rem 1.15rem;
+    color: #1f2923;
+  }
+
+  .mangala-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .mangala-devanagari {
+    font-family: var(--font-deva);
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: #1b2e24;
+  }
+
+  .mangala-iast {
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #2f4d3d;
+    border-left: 1px solid rgba(45, 106, 79, 0.28);
+    padding-left: 1rem;
+  }
+
+  .mangala-meaning {
+    margin: 0.65rem 0 0;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(45, 106, 79, 0.2);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #264033;
+  }
+
+  .mangala-src {
+    display: inline-block;
+    margin-left: 4px;
     font-family: var(--font-ui);
-    font-size: 0.8rem;
-    color: var(--muted);
+    font-size: 0.74rem;
+    color: #3b5e4c;
   }
 
-  .hero-stats strong {
-    color: var(--title);
-    font-weight: 700;
+  .mangala-src a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 600;
   }
 
-  .stat-dot {
-    color: #c2a07a;
+  .mangala-src a:hover {
+    text-decoration: underline;
   }
 
   .btn-primary {
@@ -1072,15 +1129,20 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     h1.hero-title {
       font-size: 1.7rem;
     }
-    .mula-box {
+    .mula-box,
+    .mangala-grid {
       grid-template-columns: 1fr;
       gap: 0.75rem;
     }
-    .mula-iast {
+    .mula-iast,
+    .mangala-iast {
       border-left: none;
       border-top: 1px solid var(--border);
       padding-left: 0;
       padding-top: 0.75rem;
+    }
+    .mangala-iast {
+      border-top-color: rgba(45, 106, 79, 0.25);
     }
     .search-form {
       flex-direction: column;
@@ -1125,8 +1187,27 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     color: #d6c2ac;
   }
 
-  :root[data-theme='dark'] .phil-quote {
+  :root[data-theme='dark'] .phil-quote,
+  :root[data-theme='dark'] .mangala-box {
     color: #dce8e1;
+  }
+
+  :root[data-theme='dark'] .mangala-devanagari {
+    color: #e6f2eb;
+  }
+
+  :root[data-theme='dark'] .mangala-iast {
+    color: #b9d4c5;
+    border-left-color: rgba(124, 212, 174, 0.28);
+  }
+
+  :root[data-theme='dark'] .mangala-meaning {
+    color: #cde2d6;
+    border-top-color: rgba(124, 212, 174, 0.22);
+  }
+
+  :root[data-theme='dark'] .mangala-src {
+    color: #9ec0ae;
   }
 
   :root[data-theme='dark'] .search-form input {
