@@ -328,7 +328,7 @@ export default defineConfig({
                     box.innerHTML =
                       '<div class="gab-top">' +
                         '<div class="gab-info">' +
-                          '<span class="gab-eyebrow">Sanskrtská recitace · metrum anuṣṭubh</span>' +
+                          '<span class="gab-eyebrow">Sanskrtská recitace · metra anuṣṭubh a triṣṭubh</span>' +
                           '<div class="gab-title">' + track.label + ' <span class="gab-dur">(' + track.dur + ')</span></div>' +
                           '<div class="gab-voice">Hlas: <strong>Svámí Dajánanda Sarasvatí</strong> · nácvik tradičního sanskrtského rytmu</div>' +
                         '</div>' +
@@ -337,11 +337,14 @@ export default defineConfig({
                           '<a class="gab-yt-link" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer" title="Otevřít nahrávku na YouTube">YouTube ↗</a>' +
                         '</div>' +
                       '</div>' +
-                      '<ul class="gab-guide">' +
-                        '<li><strong>Plovoucí přehrávač:</strong> Po kliknutí na <em>Přehrát recitaci</em> se otevře v pravém dolním rohu — kdykoli jej můžete pozastavit (<strong>⏸</strong>), zmenšit (<strong>−</strong>) či zavřít (<strong>✕</strong>).</li>' +
-                        '<li><strong>Plynulé čtení kapitoly:</strong> Při přechodu na další sadu veršů téže kapitoly zůstane přehrávač v rohu pozastavený na přesné vteřině — stačí kliknout na <em>▶ Pokračovat</em>.</li>' +
-                        '<li><strong>Automatické ukončení:</strong> Jakmile přejdete do jiné kapitoly nebo mimo Bhagavadgítu, přehrávač se sám zavře.</li>' +
-                      '</ul>';
+                      '<div class="gab-guide-box">' +
+                        '<div class="gab-guide-head">Jak přehrávač funguje</div>' +
+                        '<ul class="gab-guide">' +
+                          '<li><strong>Plovoucí přehrávač:</strong> Po kliknutí na <em>Přehrát recitaci</em> se otevře v pravém dolním rohu — kdykoli jej můžete pozastavit, zmenšit či zavřít.</li>' +
+                          '<li><strong>Plynulé čtení kapitoly:</strong> Při přechodu na další sadu veršů téže kapitoly zůstane přehrávač v rohu pozastavený na přesné vteřině — stačí kliknout na <em>Pokračovat</em>.</li>' +
+                          '<li><strong>Automatické ukončení:</strong> Jakmile přejdete do jiné kapitoly nebo mimo Bhagavadgítu, přehrávač se sám zavře.</li>' +
+                        '</ul>' +
+                      '</div>';
 
                     const comfortBar = contentEl.querySelector('.reading-comfort-bar');
                     const banner = contentEl.querySelector('.pdf-edition-banner');
