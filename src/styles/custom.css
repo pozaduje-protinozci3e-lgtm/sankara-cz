@@ -1477,7 +1477,47 @@ a.format4-pill:focus-visible {
    Čtenářský komfort: změna velikosti písma (A− / A / A+) a oblíbené verše
    ========================================================================== */
 .sl-markdown-content {
-  font-size: calc(var(--sl-text-base, 1.03rem) * var(--sankara-font-scale, 1));
+  font-size: calc(1.03rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li,
+.sl-markdown-content blockquote,
+.sl-markdown-content td {
+  font-size: calc(1.03rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content h2 {
+  font-size: calc(1.42rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content .mula-devanagari {
+  font-size: calc(1.12rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content .mula-iast {
+  font-size: calc(0.98rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content .bhashya-box,
+.sl-markdown-content .bhashya-box p {
+  font-size: calc(1.04rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content .samasa-box,
+.sl-markdown-content .samasa-box li,
+.sl-markdown-content .samasa-box .samasa-detail {
+  font-size: calc(0.96rem * var(--sankara-font-scale, 1));
+}
+
+.sl-markdown-content .starlight-aside--tip .starlight-aside__content,
+.sl-markdown-content .starlight-aside--tip .starlight-aside__content p {
+  font-size: calc(1rem * var(--sankara-font-scale, 1));
+}
+
+.reading-comfort-bar,
+.reading-comfort-bar * {
+  font-size: 0.78rem;
 }
 
 .reading-comfort-bar {

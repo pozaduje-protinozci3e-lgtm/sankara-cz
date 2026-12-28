@@ -112,7 +112,7 @@ export default defineConfig({
               try {
                 const SCALE_KEY = 'sankara-font-scale-v1';
                 const FAV_KEY = 'sankara-favorites-v1';
-                const SCALES = [0.92, 1, 1.12, 1.24];
+                const SCALES = [0.88, 1, 1.14, 1.28, 1.42];
                 const contentEl = document.querySelector('.sl-markdown-content');
                 const path = window.location.pathname;
                 const skipBar = ['/pdf-soubory/', '/sdilejte/', '/kontakty/', '/ochrana-soukromi/', '/404/'];
@@ -145,7 +145,7 @@ export default defineConfig({
                     '<div class="rcb-group" aria-label="Velikost písma pro čtení">' +
                       '<span class="rcb-label">Písmo:</span>' +
                       '<button type="button" class="rcb-btn" data-font-step="-1" title="Zmenšit písmo">A−</button>' +
-                      '<button type="button" class="rcb-btn" data-font-reset="1" title="Výchozí velikost písma">A</button>' +
+                      '<button type="button" class="rcb-btn" data-font-reset="1" id="rcb-font-label" title="Výchozí velikost písma (100 %)">100 %</button>' +
                       '<button type="button" class="rcb-btn" data-font-step="1" title="Zvětšit písmo">A+</button>' +
                     '</div>' +
                     '<div class="rcb-group">' +
@@ -159,6 +159,16 @@ export default defineConfig({
                   } else {
                     contentEl.insertAdjacentElement('afterbegin', bar);
                   }
+
+                  const fontLabelBtn = bar.querySelector('#rcb-font-label');
+                  const syncFontUI = () => {
+                    document.documentElement.style.setProperty('--sankara-font-scale', String(currentScale));
+                    if (fontLabelBtn) {
+                      fontLabelBtn.textContent = Math.round(currentScale * 100) + ' %';
+                      fontLabelBtn.classList.toggle('is-active', currentScale !== 1);
+                    }
+                  };
+                  syncFontUI();
 
                   const countSpan = bar.querySelector('#rcb-fav-count');
                   const savePageBtn = bar.querySelector('#rcb-save-page');
@@ -194,14 +204,14 @@ export default defineConfig({
                       const delta = Number(b.getAttribute('data-font-step'));
                       const idx = Math.max(0, Math.min(SCALES.length - 1, SCALES.indexOf(currentScale) + delta));
                       currentScale = SCALES[idx];
-                      document.documentElement.style.setProperty('--sankara-font-scale', String(currentScale));
+                      syncFontUI();
                       try { localStorage.setItem(SCALE_KEY, String(currentScale)); } catch {}
                     });
                   });
 
                   bar.querySelector('[data-font-reset]')?.addEventListener('click', () => {
                     currentScale = 1;
-                    document.documentElement.style.setProperty('--sankara-font-scale', '1');
+                    syncFontUI();
                     try { localStorage.setItem(SCALE_KEY, '1'); } catch {}
                   });
 
