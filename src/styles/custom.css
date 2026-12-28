@@ -1554,15 +1554,15 @@ a.format4-pill:focus-visible {
   align-items: center;
   justify-content: center;
   margin-left: 0.45rem;
-  padding: 0.12rem 0.36rem;
-  border: 1px solid transparent;
+  padding: 0.14rem 0.4rem;
+  border: 1px solid var(--sl-color-hairline-light, #eadcc8);
   border-radius: 0.28rem;
-  background: transparent;
-  color: var(--sl-color-gray-3, #8c7660);
-  font-size: 0.92rem;
+  background: var(--sl-color-bg-sidebar, #faf6ee);
+  color: var(--sl-color-text-accent, #7c3f1d);
+  font-size: 0.94rem;
   line-height: 1;
   vertical-align: middle;
-  opacity: 0.5;
+  opacity: 0.78;
   cursor: pointer;
   transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }

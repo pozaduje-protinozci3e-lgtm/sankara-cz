@@ -65,27 +65,27 @@ export default defineConfig({
           content: `
             document.addEventListener('DOMContentLoaded', () => {
               const topList = document.querySelector('#starlight__sidebar ul.top-level');
-              if (!topList) return;
-
-              // 1. Po načtení stránky ponechat rozbalenou pouze větev aktuálně otevřeného díla / kapitoly
-              const allDetails = topList.querySelectorAll('details');
-              allDetails.forEach((d) => {
-                d.open = Boolean(d.querySelector('a[aria-current="page"]'));
-              });
-
-              // 2. Harmonika: rozbalení jednoho díla (nebo kapitoly) na stejné úrovni zavře ostatní sourozence
-              topList.addEventListener('toggle', (event) => {
-                const target = event.target;
-                if (!(target instanceof HTMLDetailsElement) || !target.open) return;
-                const parentList = target.closest('ul');
-                if (!parentList) return;
-                Array.from(parentList.children).forEach((li) => {
-                  const sib = li.querySelector(':scope > details');
-                  if (sib && sib !== target && sib.open) {
-                    sib.open = false;
-                  }
+              if (topList) {
+                // 1. Po načtení stránky ponechat rozbalenou pouze větev aktuálně otevřeného díla / kapitoly
+                const allDetails = topList.querySelectorAll('details');
+                allDetails.forEach((d) => {
+                  d.open = Boolean(d.querySelector('a[aria-current="page"]'));
                 });
-              }, true);
+
+                // 2. Harmonika: rozbalení jednoho díla (nebo kapitoly) na stejné úrovni zavře ostatní sourozence
+                topList.addEventListener('toggle', (event) => {
+                  const target = event.target;
+                  if (!(target instanceof HTMLDetailsElement) || !target.open) return;
+                  const parentList = target.closest('ul');
+                  if (!parentList) return;
+                  Array.from(parentList.children).forEach((li) => {
+                    const sib = li.querySelector(':scope > details');
+                    if (sib && sib !== target && sib.open) {
+                      sib.open = false;
+                    }
+                  });
+                }, true);
+              }
 
               // 3. Tichá lokální záložka „Pokračovat ve čtení“ (uloženo výhradně v prohlížeči čtenáře)
               try {
@@ -94,7 +94,7 @@ export default defineConfig({
                 if (path && path !== '/' && !skip.some((p) => path.startsWith(p))) {
                   const h1 = document.querySelector('h1#_top');
                   const title = h1 ? h1.textContent.trim() : document.title.replace(/\\s*\\|\\s*Ádi Šankaráčárja.*$/, '').trim();
-                  const activeLink = topList.querySelector('a[aria-current="page"]');
+                  const activeLink = topList ? topList.querySelector('a[aria-current="page"]') : null;
                   const topDetails = activeLink ? activeLink.closest('ul.top-level > li')?.querySelector(':scope > details > summary') : null;
                   const section = topDetails ? topDetails.textContent.trim() : '';
                   if (title) {
@@ -106,6 +106,8 @@ export default defineConfig({
                     }));
                   }
                 }
+              } catch {}
+
               // 4. Čtenářský komfort: velikost písma (A− / A / A+) a soukromé oblíbené verše (localStorage)
               try {
                 const SCALE_KEY = 'sankara-font-scale-v1';
@@ -130,7 +132,7 @@ export default defineConfig({
                 };
 
                 if (contentEl && !skipBar.some((p) => path.startsWith(p))) {
-                  const activeLink = topList.querySelector('a[aria-current="page"]');
+                  const activeLink = topList ? topList.querySelector('a[aria-current="page"]') : null;
                   const topDetails = activeLink ? activeLink.closest('ul.top-level > li')?.querySelector(':scope > details > summary') : null;
                   const sectionName = topDetails ? topDetails.textContent.trim() : 'Knihovna sankara.cz';
                   const h1El = document.querySelector('h1#_top');
