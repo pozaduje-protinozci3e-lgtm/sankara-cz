@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from '../components/ThemeToggle.astro';
+import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
 import batch01 from '../data/slovnik/01-skutecnost.json';
 import batch02 from '../data/slovnik/02-klam.json';
 import batch03 from '../data/slovnik/03-tela-stavy.json';
@@ -321,7 +322,7 @@ const jsonLd = {
 
                       <div class="advaita-box">
                         <span class="block-label block-label-green">Český výklad v kontextu Šankarovy advaita-védánty</span>
-                        <p>{term.advaitaContext}</p>
+                        <p set:html={linkGlossaryContext(term.advaitaContext)} />
                       </div>
 
                       <div class="scholarly-grid">
@@ -343,9 +344,10 @@ const jsonLd = {
                         <footer class="term-refs">
                           <span class="refs-label">Studovat v knihovně:</span>
                           <div class="refs-pills">
-                            {term.refs.map((r) => (
-                              <a class="ref-pill" href={r.href}>{r.label} →</a>
-                            ))}
+                            {term.refs.map((r) => {
+                              const resolved = resolveGlossaryRef(r);
+                              return <a class="ref-pill" href={resolved.href}>{resolved.label} →</a>;
+                            })}
                           </div>
                         </footer>
                       )}
@@ -1098,6 +1100,29 @@ const jsonLd = {
     color: #1f2d25;
   }
 
+  .advaita-box :global(a.scripture-ref) {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: rgba(27, 94, 67, 0.55);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.25px;
+    padding: 0.02em 0.18em;
+    margin: 0 -0.06em;
+    border-radius: 0.24rem;
+    transition: background-color 0.15s ease, color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+
+  .advaita-box :global(a.scripture-ref:hover),
+  .advaita-box :global(a.scripture-ref:focus-visible) {
+    color: #0e3a28;
+    background-color: #dceee4;
+    text-decoration-style: solid;
+    text-decoration-color: var(--green);
+    outline: none;
+  }
+
   .scholarly-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1250,6 +1275,18 @@ const jsonLd = {
 
   :root[data-theme='dark'] .advaita-box p {
     color: #dce8e1;
+  }
+
+  :root[data-theme='dark'] .advaita-box :global(a.scripture-ref) {
+    color: #8ee0bc;
+    text-decoration-color: rgba(142, 224, 188, 0.5);
+  }
+
+  :root[data-theme='dark'] .advaita-box :global(a.scripture-ref:hover),
+  :root[data-theme='dark'] .advaita-box :global(a.scripture-ref:focus-visible) {
+    color: #c8f5df;
+    background-color: rgba(124, 212, 174, 0.16);
+    text-decoration-color: #8ee0bc;
   }
 
   :root[data-theme='dark'] #glossary-search {
