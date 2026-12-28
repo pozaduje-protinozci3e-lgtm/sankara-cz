@@ -4,17 +4,9 @@ import StudySubnav from '../components/StudySubnav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import verses from '../data/vers-dne.json';
 
-function pillarOf(book: string): 'gita' | 'upanisady' | 'brahmasutra' | 'prakarana' {
-  if (book === 'Bhagavadgítá') return 'gita';
-  if (book === 'Brahmasútra') return 'brahmasutra';
-  if (book.includes('upaniṣad')) return 'upanisady';
-  return 'prakarana';
-}
-
 const enriched = verses.map((v, idx) => ({
   ...v,
   index: idx,
-  pillar: pillarOf(v.book),
 }));
 
 const now = new Date();
@@ -123,39 +115,6 @@ const jsonLd = {
         </div>
         <p class="vd-counter" id="vd-counter">Rozjímání {initial.index + 1} z {enriched.length}</p>
       </section>
-
-      <section class="archive-section" aria-labelledby="archive-heading">
-        <div class="archive-head">
-          <div>
-            <p class="archive-eyebrow">Pokladnice všech 22 knih · {enriched.length} klenotů</p>
-            <h2 id="archive-heading">Všech 60 vybraných veršů ke kontemplaci</h2>
-          </div>
-          <div class="pillar-filters" role="tablist" aria-label="Filtrovat podle pilíře knihovny">
-            <button type="button" class="filter-pill is-active" data-filter="all">Vše ({enriched.length})</button>
-            <button type="button" class="filter-pill" data-filter="gita">Bhagavadgítá (15)</button>
-            <button type="button" class="filter-pill" data-filter="upanisady">Upanišady (20)</button>
-            <button type="button" class="filter-pill" data-filter="brahmasutra">Brahmasútra (5)</button>
-            <button type="button" class="filter-pill" data-filter="prakarana">Prakaraṇy (20)</button>
-          </div>
-        </div>
-
-        <div class="archive-grid" id="archive-grid">
-          {enriched.map((v) => (
-            <article class="mini-card" data-pillar={v.pillar} data-idx={v.index}>
-              <div class="mini-top">
-                <span class="mini-num">#{v.index + 1}</span>
-                <span class="mini-source">{v.source}</span>
-              </div>
-              <p class="mini-theme">{v.theme}</p>
-              <p class="mini-deva">{v.devanagari.split('\n')[0]}</p>
-              <div class="mini-actions">
-                <button type="button" class="mini-show-btn" data-show-idx={v.index}>Zobrazit nahoře</button>
-                <a class="mini-link" href={v.url}>Formát 4 →</a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
     </main>
 
     <SiteFooter />
@@ -203,9 +162,6 @@ const jsonLd = {
           if (counterEl) {
             counterEl.textContent = `Rozjímání ${currentIdx + 1} z ${list.length}`;
           }
-          document.querySelectorAll('.mini-card').forEach((card) => {
-            card.classList.toggle('is-selected', Number(card.getAttribute('data-idx')) === currentIdx);
-          });
         }
 
         render(todayIdx);
@@ -217,25 +173,6 @@ const jsonLd = {
           let next = Math.floor(Math.random() * list.length);
           if (next === currentIdx) next = (next + 1) % list.length;
           render(next);
-        });
-
-        document.querySelectorAll('[data-show-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-show-idx'));
-            render(idx);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        });
-
-        document.querySelectorAll('[data-filter]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const filter = btn.getAttribute('data-filter');
-            document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
-            document.querySelectorAll('.mini-card').forEach((card) => {
-              const show = filter === 'all' || card.getAttribute('data-pillar') === filter;
-              card.hidden = !show;
-            });
-          });
         });
       })();
     </script>
@@ -267,6 +204,9 @@ const jsonLd = {
 
   body.page {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-serif);
@@ -274,9 +214,11 @@ const jsonLd = {
   }
 
   .container {
+    width: 100%;
     max-width: 1180px;
     margin: 0 auto;
-    padding: 24px 32px 72px;
+    padding: 24px 32px 64px;
+    flex: 1;
   }
 
   .featured-card {
@@ -285,7 +227,6 @@ const jsonLd = {
     border-top: 4px solid var(--green);
     border-radius: 10px;
     padding: 30px 36px;
-    margin-bottom: 34px;
     box-shadow: 0 10px 30px rgba(74, 37, 17, 0.06);
   }
 
@@ -299,8 +240,7 @@ const jsonLd = {
     margin-bottom: 10px;
   }
 
-  .vd-eyebrow,
-  .archive-eyebrow {
+  .vd-eyebrow {
     font-family: var(--font-ui);
     font-size: 0.74rem;
     font-weight: 700;
@@ -435,140 +375,6 @@ const jsonLd = {
     color: var(--muted);
   }
 
-  /* Archiv 60 veršů */
-  .archive-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-
-  .archive-head h2 {
-    margin: 4px 0 0;
-    font-size: 1.48rem;
-    color: var(--title);
-  }
-
-  .pillar-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .filter-pill {
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    color: var(--heading);
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .filter-pill.is-active {
-    background: var(--heading);
-    border-color: var(--heading);
-    color: #ffffff;
-  }
-
-  .archive-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .mini-card[hidden] { display: none !important; }
-
-  .mini-card {
-    background: var(--paper);
-    border: 1px solid var(--border-soft);
-    border-radius: 7px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: border-color 0.15s ease;
-  }
-
-  .mini-card.is-selected {
-    border-color: var(--green);
-    background: var(--phil-bg);
-  }
-
-  .mini-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    font-family: var(--font-ui);
-  }
-
-  .mini-num {
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-weight: 700;
-  }
-
-  .mini-source {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--title);
-    text-align: right;
-  }
-
-  .mini-theme {
-    margin: 0;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--heading);
-  }
-
-  .mini-deva {
-    margin: 0;
-    font-family: var(--font-deva);
-    font-size: 0.86rem;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .mini-actions {
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px solid var(--border-soft);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--font-ui);
-  }
-
-  .mini-show-btn {
-    background: transparent;
-    border: none;
-    padding: 0;
-    color: var(--green);
-    font-family: var(--font-ui);
-    font-size: 0.76rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .mini-show-btn:hover { text-decoration: underline; }
-
-  .mini-link {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--heading);
-    text-decoration: none;
-  }
-
-  .mini-link:hover { text-decoration: underline; }
-
   :root[data-theme='dark'] {
     --bg: #14110e;
     --paper: #1d1915;
@@ -585,15 +391,10 @@ const jsonLd = {
     --border-soft: #2e261f;
   }
 
-  :root[data-theme='dark'] .btn-primary,
-  :root[data-theme='dark'] .filter-pill.is-active {
+  :root[data-theme='dark'] .btn-primary {
     background: #b56c2f;
     border-color: #c98242;
     color: #ffffff;
-  }
-
-  @media (max-width: 960px) {
-    .archive-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 720px) {
@@ -606,6 +407,5 @@ const jsonLd = {
       padding-left: 0;
       padding-top: 12px;
     }
-    .archive-grid { grid-template-columns: 1fr; }
   }
 </style>
