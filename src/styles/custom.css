@@ -1687,8 +1687,8 @@ a.format4-pill:focus-visible {
 .gita-audio-bar {
   margin: 0 0 1.4rem;
   padding: 0.72rem 1rem;
-  background: #f3f8f5;
-  border: 1px solid #cce0d5;
+  background: #eaf4ee;
+  border: 1px solid #c0dacb;
   border-inline-start: 4px solid #1b5e43;
   border-radius: 0.4rem;
   font-family: var(--sl-font-ui);
@@ -1706,9 +1706,9 @@ a.format4-pill:focus-visible {
 .gab-guide-box {
   margin-top: 0.72rem;
   padding: 0.58rem 0.85rem;
-  background: #fbf7ee;
-  border: 1px solid #dfd3bc;
-  border-inline-start: 3px solid #9a7b4f;
+  background: #f8fcf9;
+  border: 1px solid #cfe3d8;
+  border-inline-start: 3px solid #5d997b;
   border-radius: 0.34rem;
 }
 
@@ -1718,7 +1718,7 @@ a.format4-pill:focus-visible {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7c5e35;
+  color: #2c6e50;
   margin-bottom: 0.32rem;
 }
 
@@ -1736,19 +1736,19 @@ a.format4-pill:focus-visible {
   position: relative;
   font-size: 0.77rem !important;
   line-height: 1.48;
-  color: #463a2a;
+  color: #2f473a;
 }
 
 .gab-guide li::before {
   content: '•';
   position: absolute;
   left: 0;
-  color: #9a7b4f;
+  color: #3d8262;
   font-weight: 700;
 }
 
 .gab-guide strong {
-  color: #2f2519;
+  color: #1b4332;
 }
 
 .gab-info {
@@ -1976,25 +1976,25 @@ a.format4-pill:focus-visible {
 }
 
 :root[data-theme='dark'] .gab-guide-box {
-  background: #221f1a;
-  border-color: #473e30;
-  border-inline-start-color: #c4a168;
+  background: #1f2e26;
+  border-color: #324e40;
+  border-inline-start-color: #74b996;
 }
 
 :root[data-theme='dark'] .gab-guide-head {
-  color: #d7b780;
+  color: #8ad1ad;
 }
 
 :root[data-theme='dark'] .gab-guide li {
-  color: #d6cec0;
+  color: #c5dcd0;
 }
 
 :root[data-theme='dark'] .gab-guide li::before {
-  color: #c4a168;
+  color: #74b996;
 }
 
 :root[data-theme='dark'] .gab-guide strong {
-  color: #f0e7d8;
+  color: #e7f4ed;
 }
 
 :root[data-theme='dark'] .gab-play-btn {
