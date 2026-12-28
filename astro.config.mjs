@@ -106,6 +106,130 @@ export default defineConfig({
                     }));
                   }
                 }
+              // 4. Čtenářský komfort: velikost písma (A− / A / A+) a soukromé oblíbené verše (localStorage)
+              try {
+                const SCALE_KEY = 'sankara-font-scale-v1';
+                const FAV_KEY = 'sankara-favorites-v1';
+                const SCALES = [0.92, 1, 1.12, 1.24];
+                const contentEl = document.querySelector('.sl-markdown-content');
+                const path = window.location.pathname;
+                const skipBar = ['/pdf-soubory/', '/sdilejte/', '/kontakty/', '/ochrana-soukromi/', '/404/'];
+
+                let currentScale = Number(localStorage.getItem(SCALE_KEY) || '1');
+                if (!SCALES.includes(currentScale)) currentScale = 1;
+                document.documentElement.style.setProperty('--sankara-font-scale', String(currentScale));
+
+                const loadFavs = () => {
+                  try {
+                    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+                    return Array.isArray(arr) ? arr : [];
+                  } catch { return []; }
+                };
+                const saveFavs = (arr) => {
+                  try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
+                };
+
+                if (contentEl && !skipBar.some((p) => path.startsWith(p))) {
+                  const activeLink = topList.querySelector('a[aria-current="page"]');
+                  const topDetails = activeLink ? activeLink.closest('ul.top-level > li')?.querySelector(':scope > details > summary') : null;
+                  const sectionName = topDetails ? topDetails.textContent.trim() : 'Knihovna sankara.cz';
+                  const h1El = document.querySelector('h1#_top');
+                  const pageTitle = h1El ? h1El.textContent.trim() : document.title.replace(/\\s*\\|\\s*Ádi Šankaráčárja.*$/, '').trim();
+
+                  const bar = document.createElement('div');
+                  bar.className = 'reading-comfort-bar';
+                  bar.setAttribute('data-pagefind-ignore', '');
+                  bar.innerHTML =
+                    '<div class="rcb-group" aria-label="Velikost písma pro čtení">' +
+                      '<span class="rcb-label">Písmo:</span>' +
+                      '<button type="button" class="rcb-btn" data-font-step="-1" title="Zmenšit písmo">A−</button>' +
+                      '<button type="button" class="rcb-btn" data-font-reset="1" title="Výchozí velikost písma">A</button>' +
+                      '<button type="button" class="rcb-btn" data-font-step="1" title="Zvětšit písmo">A+</button>' +
+                    '</div>' +
+                    '<div class="rcb-group">' +
+                      '<button type="button" class="rcb-btn" id="rcb-save-page" title="Uložit tuto stránku do oblíbených">☆ Uložit stránku</button>' +
+                      '<a class="rcb-fav-link" href="/oblibene/">★ Oblíbené (<span id="rcb-fav-count">0</span>)</a>' +
+                    '</div>';
+
+                  const banner = contentEl.querySelector('.pdf-edition-banner');
+                  if (banner && banner.parentNode === contentEl) {
+                    banner.insertAdjacentElement('afterend', bar);
+                  } else {
+                    contentEl.insertAdjacentElement('afterbegin', bar);
+                  }
+
+                  const countSpan = bar.querySelector('#rcb-fav-count');
+                  const savePageBtn = bar.querySelector('#rcb-save-page');
+
+                  const syncFavUI = () => {
+                    const favs = loadFavs();
+                    if (countSpan) countSpan.textContent = String(favs.length);
+                    if (savePageBtn) {
+                      const saved = favs.some((f) => f.url === path);
+                      savePageBtn.textContent = saved ? '★ Uloženo' : '☆ Uložit stránku';
+                      savePageBtn.classList.toggle('is-active', saved);
+                    }
+                    contentEl.querySelectorAll('.verse-fav-btn').forEach((btn) => {
+                      const u = btn.getAttribute('data-fav-url');
+                      const saved = favs.some((f) => f.url === u);
+                      btn.textContent = saved ? '★' : '☆';
+                      btn.classList.toggle('is-saved', saved);
+                      btn.setAttribute('title', saved ? 'Odebrat z oblíbených veršů' : 'Uložit tento verš do oblíbených');
+                    });
+                  };
+
+                  const toggleFav = (url, title, excerpt) => {
+                    const favs = loadFavs();
+                    const idx = favs.findIndex((f) => f.url === url);
+                    if (idx >= 0) favs.splice(idx, 1);
+                    else favs.unshift({ url, title, section: sectionName, excerpt: excerpt || '', note: '', ts: Date.now() });
+                    saveFavs(favs);
+                    syncFavUI();
+                  };
+
+                  bar.querySelectorAll('[data-font-step]').forEach((b) => {
+                    b.addEventListener('click', () => {
+                      const delta = Number(b.getAttribute('data-font-step'));
+                      const idx = Math.max(0, Math.min(SCALES.length - 1, SCALES.indexOf(currentScale) + delta));
+                      currentScale = SCALES[idx];
+                      document.documentElement.style.setProperty('--sankara-font-scale', String(currentScale));
+                      try { localStorage.setItem(SCALE_KEY, String(currentScale)); } catch {}
+                    });
+                  });
+
+                  bar.querySelector('[data-font-reset]')?.addEventListener('click', () => {
+                    currentScale = 1;
+                    document.documentElement.style.setProperty('--sankara-font-scale', '1');
+                    try { localStorage.setItem(SCALE_KEY, '1'); } catch {}
+                  });
+
+                  savePageBtn?.addEventListener('click', () => {
+                    toggleFav(path, pageTitle, '');
+                  });
+
+                  // Jemná hvězdička u nadpisů veršů (h2 s id)
+                  contentEl.querySelectorAll('h2[id]').forEach((h2) => {
+                    const id = h2.getAttribute('id');
+                    if (!id) return;
+                    const headingText = h2.textContent.trim();
+                    const favUrl = path + '#' + id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'verse-fav-btn';
+                    btn.setAttribute('data-fav-url', favUrl);
+                    btn.setAttribute('data-pagefind-ignore', '');
+                    btn.setAttribute('aria-label', 'Uložit do oblíbených: ' + headingText);
+                    btn.textContent = '☆';
+                    btn.addEventListener('click', (ev) => {
+                      ev.preventDefault();
+                      ev.stopPropagation();
+                      toggleFav(favUrl, headingText, '');
+                    });
+                    h2.appendChild(btn);
+                  });
+
+                  syncFavUI();
+                }
               } catch {}
             });
           `,
@@ -127,9 +251,12 @@ export default defineConfig({
           items: [
             { label: 'Studijní cesty (3 stupně)', link: '/studijni-cesty/' },
             { label: 'Klenoty védánty (Mahāvākyas)', link: '/klenoty-vedanty/' },
+            { label: 'Mapa vědomí (5 obalů)', link: '/mapa-vedomi/' },
+            { label: 'Tematický kompas', link: '/temata/' },
             { label: 'Verš dne (60 rozjímání)', link: '/vers-dne/' },
             { label: 'Otázky hledajících (16 FAQ)', link: '/otazky/' },
             { label: 'Slovník pojmů (108 hesel)', link: '/slovnik/' },
+            { label: 'Moje oblíbené verše', link: '/oblibene/' },
           ],
         },
         {

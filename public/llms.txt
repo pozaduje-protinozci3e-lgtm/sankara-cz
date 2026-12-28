@@ -7,6 +7,8 @@
 - [Knihovna (stromový přehled)](https://sankara.cz/knihovna/): Kompletní stromová struktura kánonu Prasthānatrayī a 10 traktátů Prakaraṇa-grantha.
 - [Studijní cesty](https://sankara.cz/studijni-cesty/): Tři stupňovité cesty knihovnou (První kroky 30 dní → Bhagavadgítá a krátké Upanišady → Velké Upanišady a Brahmasútra) s osobním checklistem.
 - [Klenoty védánty](https://sankara.cz/klenoty-vedanty/): Čtyři velké výroky Upanišad (Mahāvākyas) s rozborem bhāga-tyāga-lakṣaṇā a deset klasických podobenství advaita-védánty (Dṛṣṭāntas).
+- [Mapa vědomí](https://sankara.cz/mapa-vedomi/): Interaktivní vizuální mapa tří těl, pěti obalů (Pañca-kośa), tří stavů vědomí a neproměnného Svědka (Turīya / Ātman).
+- [Tematický kompas](https://sankara.cz/temata/): Srovnávací rozcestník 8 životních a filosofických témat prolinkovaných napříč celou knihovnou.
 - [Verš dne](https://sankara.cz/vers-dne/): 60 vybraných veršů, manter a súter ze všech 22 knih pro každodenní tiché rozjímání (nididhyāsana).
 - [Otázky hledajících](https://sankara.cz/otazky/): 16 poctivých odpovědí na nejčastější otázky o advaita-védántě, karmě, životě po smrti a meditaci, prolinkovaných přímo do písem.
 - [Slovník pojmů advaita-védánty](https://sankara.cz/slovnik/): 108 klíčových sanskrtských pojmů (dévanágarí, IAST, český překlad v kontextu Šankarovy advaity, vyākaraṇa, etymologie a Amarakośa) s hlubokým prolinkováním do knihovny.

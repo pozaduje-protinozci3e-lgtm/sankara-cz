@@ -1,16 +1,19 @@
 ---
 interface Props {
-  active: 'studijni-cesty' | 'klenoty' | 'vers-dne' | 'otazky' | 'slovnik';
+  active: 'studijni-cesty' | 'klenoty' | 'mapa' | 'temata' | 'vers-dne' | 'otazky' | 'slovnik' | 'oblibene';
 }
 
 const { active } = Astro.props;
 
 const items = [
-  { id: 'studijni-cesty', label: 'Studijní cesty', sub: '3 stupně studia', href: '/studijni-cesty/' },
-  { id: 'klenoty', label: 'Klenoty védánty', sub: 'Mahāvākyas & podobenství', href: '/klenoty-vedanty/' },
-  { id: 'vers-dne', label: 'Verš dne', sub: '60 denních rozjímání', href: '/vers-dne/' },
-  { id: 'otazky', label: 'Otázky hledajících', sub: '16 odpovědí z písem', href: '/otazky/' },
-  { id: 'slovnik', label: 'Slovník pojmů', sub: '108 sanskrtských hesel', href: '/slovnik/' },
+  { id: 'studijni-cesty', label: 'Studijní cesty', sub: '3 stupně', href: '/studijni-cesty/' },
+  { id: 'klenoty', label: 'Klenoty védánty', sub: 'Mahāvākyas', href: '/klenoty-vedanty/' },
+  { id: 'mapa', label: 'Mapa vědomí', sub: '5 obalů', href: '/mapa-vedomi/' },
+  { id: 'temata', label: 'Tematický kompas', sub: '8 témat', href: '/temata/' },
+  { id: 'vers-dne', label: 'Verš dne', sub: 'Rozjímání', href: '/vers-dne/' },
+  { id: 'otazky', label: 'Otázky', sub: '16 FAQ', href: '/otazky/' },
+  { id: 'slovnik', label: 'Slovník', sub: '108 pojmů', href: '/slovnik/' },
+  { id: 'oblibene', label: '★ Oblíbené', sub: 'Můj sešit', href: '/oblibene/' },
 ] as const;
 ---
 

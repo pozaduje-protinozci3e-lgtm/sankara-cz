@@ -1,0 +1,484 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moje oblíbené verše — Soukromý studijní sešit | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/oblibene/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Váš soukromý studijní sešit oblíbených veršů, súter a manter z knihovny sankara.cz. Vše se ukládá výhradně lokálně ve vašem prohlížeči bez přihlašování a bez sledování."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="oblibene" />
+
+    <main class="container">
+      <StudySubnav active="oblibene" />
+
+      <section class="hero-panel">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Soukromý studijní sešit · uloženo jen ve vašem prohlížeči</p>
+            <h1>Moje oblíbené verše a pasáže</h1>
+          </div>
+          <div class="hero-tools">
+            <button type="button" class="tool-btn" id="fav-export" hidden>↓ Stáhnout jako poznámky (.txt)</button>
+            <button type="button" class="tool-btn tool-btn-danger" id="fav-clear" hidden>Vymazat vše</button>
+          </div>
+        </div>
+        <p class="lead">
+          Při čtení jakékoli knihy v knihovně klikněte na nenápadnou hvězdičku <strong>☆</strong> vedle nadpisu verše nebo v čtenářské liště nahoře. Uložená místa zůstanou čistě ve vašem zařízení — bez účtu, bez cookies a bez odesílání dat.
+        </p>
+      </section>
+
+      <section id="fav-empty" class="empty-box" hidden>
+        <div class="empty-star" aria-hidden="true">☆</div>
+        <h2>Zatím zde nemáte uložený žádný verš</h2>
+        <p>
+          Otevřete libovolnou knihu — třeba <a href="/atmabodha/01-verse-01-10/">Átmabódhu</a>, <a href="/kapitola-02/06-verse-41-50/">Bhagavadgítu</a> nebo <a href="/upanisady/isavasya/01-mantry-01-08/">Īśāvāsya-upaniṣadu</a> — a kliknutím na jemnou hvězdičku <strong>☆</strong> u nadpisu verše si jej uložte sem pro pozdější tiché rozjímání.
+        </p>
+        <div class="empty-actions">
+          <a class="btn-primary" href="/knihovna/">Otevřít knihovnu →</a>
+          <a class="btn-secondary" href="/studijni-cesty/">Studijní cesty</a>
+        </div>
+      </section>
+
+      <ul id="fav-list" class="fav-list" hidden></ul>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        const KEY = 'sankara-favorites-v1';
+        const listEl = document.getElementById('fav-list');
+        const emptyEl = document.getElementById('fav-empty');
+        const exportBtn = document.getElementById('fav-export');
+        const clearBtn = document.getElementById('fav-clear');
+        if (!listEl || !emptyEl) return;
+
+        function load() {
+          try {
+            const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+          } catch {
+            return [];
+          }
+        }
+
+        function save(items) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(items));
+          } catch {}
+        }
+
+        function escapeHtml(s) {
+          return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function render() {
+          const items = load();
+          if (!items.length) {
+            listEl.hidden = true;
+            emptyEl.hidden = false;
+            if (exportBtn) exportBtn.hidden = true;
+            if (clearBtn) clearBtn.hidden = true;
+            return;
+          }
+
+          emptyEl.hidden = true;
+          listEl.hidden = false;
+          if (exportBtn) exportBtn.hidden = false;
+          if (clearBtn) clearBtn.hidden = false;
+
+          listEl.innerHTML = items
+            .map((it, idx) => {
+              const date = it.ts ? new Date(it.ts).toLocaleDateString('cs-CZ') : '';
+              return `<li class="fav-item" data-idx="${idx}">
+                <div class="fav-item-top">
+                  <span class="fav-section">${escapeHtml(it.section || 'Knihovna sankara.cz')}</span>
+                  <span class="fav-date">${escapeHtml(date)}</span>
+                </div>
+                <a class="fav-title" href="${escapeHtml(it.url)}">${escapeHtml(it.title)} →</a>
+                ${it.excerpt ? `<p class="fav-excerpt">${escapeHtml(it.excerpt)}</p>` : ''}
+                <div class="fav-item-bottom">
+                  <input
+                    type="text"
+                    class="fav-note-input"
+                    data-note-idx="${idx}"
+                    value="${escapeHtml(it.note || '')}"
+                    placeholder="Přidat vlastní tichou poznámku..."
+                    aria-label="Osobní poznámka k verši"
+                  />
+                  <button type="button" class="fav-remove" data-remove-idx="${idx}" title="Odebrat ze seznamu">Odebrat</button>
+                </div>
+              </li>`;
+            })
+            .join('');
+
+          listEl.querySelectorAll('[data-remove-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-remove-idx'));
+              const next = load();
+              next.splice(idx, 1);
+              save(next);
+              render();
+            });
+          });
+
+          listEl.querySelectorAll('[data-note-idx]').forEach((inp) => {
+            inp.addEventListener('change', () => {
+              const idx = Number(inp.getAttribute('data-note-idx'));
+              const next = load();
+              if (next[idx]) {
+                next[idx].note = inp.value.trim();
+                save(next);
+              }
+            });
+          });
+        }
+
+        exportBtn?.addEventListener('click', () => {
+          const items = load();
+          if (!items.length) return;
+          const lines = [
+            'MOJE OBLÍBENÉ VERŠE — sankara.cz',
+            '====================================',
+            '',
+            ...items.flatMap((it, i) => [
+              `${i + 1}. ${it.title}`,
+              `   Odkaz: https://sankara.cz${it.url}`,
+              ...(it.excerpt ? [`   Ukázka: ${it.excerpt}`] : []),
+              ...(it.note ? [`   Poznámka: ${it.note}`] : []),
+              '',
+            ]),
+          ];
+          const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'sankara-oblibene-verse.txt';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        clearBtn?.addEventListener('click', () => {
+          if (!window.confirm('Opravdu chcete vymazat všechny uložené oblíbené verše z tohoto prohlížeče?')) return;
+          save([]);
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body.page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+    flex: 1;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 24px 30px;
+    margin-bottom: 24px;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 6px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 10px;
+    font-size: 1.9rem;
+    color: var(--title);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 820px;
+  }
+
+  .hero-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tool-btn {
+    padding: 7px 13px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tool-btn:hover { background: var(--mula-bg); }
+  .tool-btn-danger { color: #8b2e1b; }
+
+  .empty-box[hidden],
+  .fav-list[hidden] { display: none !important; }
+
+  .empty-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px 28px;
+    text-align: center;
+  }
+
+  .empty-star {
+    font-size: 2.3rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .empty-box h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    color: var(--title);
+  }
+
+  .empty-box p {
+    margin: 0 auto 20px;
+    max-width: 600px;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .empty-box a:not(.btn-primary):not(.btn-secondary) {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .empty-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 5px;
+    background: var(--heading);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 5px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--title);
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .fav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .fav-list :global(.fav-item) {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--heading);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fav-list :global(.fav-item-top) {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .fav-list :global(.fav-section) {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+  }
+
+  .fav-list :global(.fav-title) {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--title);
+    text-decoration: none;
+  }
+
+  .fav-list :global(.fav-title:hover) { text-decoration: underline; }
+
+  .fav-list :global(.fav-excerpt) {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .fav-list :global(.fav-item-bottom) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .fav-list :global(.fav-note-input) {
+    flex: 1;
+    min-width: 200px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-soft);
+    border-radius: 5px;
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+  }
+
+  .fav-list :global(.fav-remove) {
+    padding: 6px 11px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .fav-list :global(.fav-remove:hover) {
+    color: #8b2e1b;
+    border-color: #c26a52;
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .btn-primary { background: #b56c2f; color: #ffffff; }
+
+  @media (max-width: 720px) {
+    .container { padding: 18px 18px 56px; }
+    .hero-panel { padding: 18px; }
+  }
+</style>

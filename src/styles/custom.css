@@ -1457,6 +1457,11 @@ a.format4-pill:focus-visible {
     page-break-inside: avoid !important;
   }
 
+  .reading-comfort-bar,
+  .verse-fav-btn {
+    display: none !important;
+  }
+
   .sl-markdown-content a.scripture-ref {
     color: inherit !important;
     font-weight: inherit !important;
@@ -1466,4 +1471,118 @@ a.format4-pill:focus-visible {
     padding: 0 !important;
     margin: 0 !important;
   }
+}
+
+/* ==========================================================================
+   Čtenářský komfort: změna velikosti písma (A− / A / A+) a oblíbené verše
+   ========================================================================== */
+.sl-markdown-content {
+  font-size: calc(var(--sl-text-base, 1.03rem) * var(--sankara-font-scale, 1));
+}
+
+.reading-comfort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 0.45rem 0.85rem;
+  margin: 0 0 1.25rem;
+  background: var(--sl-color-bg-sidebar, #faf6ee);
+  border: 1px solid var(--sl-color-hairline-light, #eadcc8);
+  border-radius: 0.35rem;
+  font-family: var(--sl-font-ui);
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-2, #4a3c30);
+}
+
+.rcb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rcb-label {
+  font-weight: 600;
+  color: var(--sl-color-gray-3, #6e5c4c);
+  margin-right: 2px;
+}
+
+.rcb-btn {
+  padding: 0.22rem 0.55rem;
+  border-radius: 0.28rem;
+  border: 1px solid var(--sl-color-hairline-shade, #e2d1b8);
+  background: var(--sl-color-bg, #ffffff);
+  color: var(--sl-color-accent-high, #4a2511);
+  font-family: var(--sl-font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.rcb-btn:hover {
+  background: var(--sl-color-accent-low, #fbf4ea);
+  border-color: var(--sl-color-accent, #8b4513);
+}
+
+.rcb-btn.is-active {
+  background: var(--sl-color-accent, #8b4513);
+  border-color: var(--sl-color-accent, #8b4513);
+  color: #ffffff;
+}
+
+.rcb-fav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--sl-color-text-accent, #7c3f1d);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.22rem 0.55rem;
+  border-radius: 0.28rem;
+}
+
+.rcb-fav-link:hover {
+  background: var(--sl-color-accent-low, #fbf4ea);
+  text-decoration: underline;
+}
+
+.sl-markdown-content h2 .verse-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.45rem;
+  padding: 0.12rem 0.36rem;
+  border: 1px solid transparent;
+  border-radius: 0.28rem;
+  background: transparent;
+  color: var(--sl-color-gray-3, #8c7660);
+  font-size: 0.92rem;
+  line-height: 1;
+  vertical-align: middle;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sl-markdown-content h2:hover .verse-fav-btn,
+.sl-markdown-content h2 .verse-fav-btn:hover,
+.sl-markdown-content h2 .verse-fav-btn.is-saved {
+  opacity: 1;
+}
+
+.sl-markdown-content h2 .verse-fav-btn:hover {
+  background: var(--sl-color-accent-low, #fbf4ea);
+  border-color: var(--sl-color-hairline-shade, #e2d1b8);
+  color: var(--sl-color-accent, #8b4513);
+}
+
+.sl-markdown-content h2 .verse-fav-btn.is-saved {
+  color: #b87414;
+}
+
+:root[data-theme='dark'] .sl-markdown-content h2 .verse-fav-btn.is-saved {
+  color: #f0b95b;
 }

@@ -1,0 +1,496 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
+
+interface Passage {
+  pillar: string;
+  label: string;
+  href: string;
+  note: string;
+}
+
+interface ThemeTopic {
+  id: string;
+  sanskrit: string;
+  iast: string;
+  title: string;
+  intro: string;
+  passages: Passage[];
+}
+
+const topics: ThemeTopic[] = [
+  {
+    id: 'strach-a-smrt',
+    sanskrit: 'अभयम् · अमृतत्वम्',
+    iast: 'Abhaya & Amṛtatva',
+    title: 'Strach, utrpení a smrt',
+    intro:
+      'V Bṛhadāraṇyaka-upaniṣadě 1.4.2 zaznívá hluboký postřeh: „Strach vzniká jedině ze druhého“ (dvitīyād vai bhayaṃ bhavati). Jakmile člověk prohlédne, že jeho pravé Já není zrozené ani smrtelné, strach ze zániku ztrácí kořen.',
+    passages: [
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 2.20', href: '/bhagavadgita/', note: 'Já se nikdy nerodí ani neumírá — neubývá ani při zániku těla.' },
+      { pillar: 'Upanišady', label: 'Kaṭha-upaniṣad 1.2.18', href: '/upanisady/katha/', note: 'Rozhovor mladého Načikéty se samotným bohem Smrti (Jamou).' },
+      { pillar: 'Upanišady', label: 'Bṛhadāraṇyaka-upaniṣad 4.2.4', href: '/upanisady/brihadaranyaka/', note: '„Věru, králi Džanako, dosáhl jsi beze strachu (abhayam)!“' },
+      { pillar: 'Brahmasútra', label: 'Brahmasútra 4.2.12', href: '/brahmasutra/', note: 'Proč životní síly znalce Nirguṇa Brahman při smrti nikam neodcházejí.' },
+      { pillar: 'Prakaraṇy', label: 'Vivekačúdámani 429', href: '/vivekacudamani/', note: 'Svoboda mudrce, jenž překonal strach i pouta těla již zaživa.' },
+    ],
+  },
+  {
+    id: 'klid-mysli',
+    sanskrit: 'शमः · मनोनियमनम्',
+    iast: 'Śama & Sthitaprajña',
+    title: 'Klid mysli, emoce a vnitřní rovnováha',
+    intro:
+      'Mysl může být člověku nejlepším přítelem i největším nepřítelem (Bhagavadgítá 6.5). Advaita neučí potlačovat emoce násilím, nýbrž pozorovat je z ticha Svědka a krotit mysl trpělivou praxí a odpoutaností (abhyāsa a vairāgya).',
+    passages: [
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 2.55', href: '/bhagavadgita/', note: 'Portrét mudrce upevněného v poznání (sthitaprajña) uprostřed radosti i žalu.' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 6.19', href: '/bhagavadgita/', note: 'Ztišená mysl jako nehybný plamen lampy v bezvětří.' },
+      { pillar: 'Upanišady', label: 'Kaṭha-upaniṣad 1.3.3', href: '/upanisady/katha/', note: 'Slavný obraz vozu: tělo je vůz, smysly koně, mysl opratě a intelekt vozataj.' },
+      { pillar: 'Prakaraṇy', label: 'Dṛg-dṛśya-viveka 1', href: '/drg-drsya-viveka/', note: 'Rozlišení mezi proměnlivými stavy mysli a neproměnným Svědkem.' },
+      { pillar: 'Prakaraṇy', label: 'Jīvanmuktiviveka 3.1', href: '/jivanmukti-viveka/', note: 'Jak dochází ke ztišení a rozpuštění neklidné mysli (mano-nāśa).' },
+    ],
+  },
+  {
+    id: 'laska-a-bhakti',
+    sanskrit: 'भक्तिः · प्रेमास्पदम्',
+    iast: 'Bhakti & Prema',
+    title: 'Láska, oddanost (Bhakti) a nejvyšší přitažlivost',
+    intro:
+      'Šankarova advaita není chladná abstrakce. Jádžňavalkja učí svou ženu Maitréjí, že všechno na světě — partner, děti, přátelé i krása — je nám milé jedině proto, že v tom září totéž nejdražší Já (Bṛhadāraṇyaka-upaniṣad 2.4.5).',
+    passages: [
+      { pillar: 'Upanišady', label: 'Bṛhadāraṇyaka-upaniṣad 2.4.5', href: '/upanisady/brihadaranyaka/', note: 'Rozhovor s Maitréjí: jedině pro Já je vše drahé.' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 12.13', href: '/bhagavadgita/', note: 'Kdo je Bohu nejdražší: ten, kdo nikoho nenenávidí, je přátelský a soucitný.' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 18.66', href: '/bhagavadgita/', note: 'Závěrečné odevzdání srdce a mysli Nejvyššímu.' },
+      { pillar: 'Prakaraṇy', label: 'Vivekačúdámani 31', href: '/vivekacudamani/', note: 'Vrcholná definice bhakti jako vytrvalého zkoumání vlastní pravé podstaty.' },
+      { pillar: 'Prakaraṇy', label: 'Pañcadaśī 12.1', href: '/pancadasi/', note: 'Ātmānanda: proč je láska k Já nejhlubší a bezpodmínečnou láskou.' },
+    ],
+  },
+  {
+    id: 'prace-a-cin',
+    sanskrit: 'कर्मयोगः · लोकसङ्ग्रहः',
+    iast: 'Karma-yoga & Lokasaṅgraha',
+    title: 'Práce, každodenní čin a služba světu',
+    intro:
+      'Advaita nevybízí k nečinnosti. Čin konaný poctivě, bez úzkostného lpění na odměně a s vědomím sounáležitosti se světem očisťuje srdce a proměňuje obyčejnou práci v tichou oběť.',
+    passages: [
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 2.47', href: '/bhagavadgita/', note: 'Čtyři zásady karma-jógy: plné nasazení v činu bez úzkosti z plodů.' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 3.20', href: '/bhagavadgita/', note: 'Jednání mudrců pro blaho a soudržnost světa (lokasaṅgraha).' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 5.10', href: '/bhagavadgita/', note: 'Nedotčenost uprostřed práce jako lotosový list na hladině vody.' },
+      { pillar: 'Upanišady', label: 'Īśāvāsya-upaniṣad 1', href: '/upanisady/isavasya/', note: '„Vše je zahaleno Pánem — užívej se zřeknutím a nebaž po ničem.“' },
+      { pillar: 'Prakaraṇy', label: 'Naiṣkarmyasiddhi 1.52', href: '/naiskarmyasiddhi/', note: 'Přesné místo činu (očista mysli) a poznání (osvobození).' },
+    ],
+  },
+  {
+    id: 'spanek-a-sen',
+    sanskrit: 'स्वप्नः · सुषुप्तिः',
+    iast: 'Svapna & Suṣupti',
+    title: 'Sen, hluboký spánek a tajemství vědomí',
+    intro:
+      'Každých dvacet čtyři hodin sami na sobě zakoušíme tři zcela odlišné světy — bdění, sen a hluboký spánek. Pro Šankaru je právě toto každodenní střídání nejpřímějším důkazem, že čisté Vědomí nikdy nezhasíná.',
+    passages: [
+      { pillar: 'Upanišady', label: 'Māṇḍūkya-upaniṣad 5', href: '/upanisady/mandukya/', note: 'Hluboký spánek jako sjednocený klid a brána k pochopení Turīyi.' },
+      { pillar: 'Upanišady', label: 'Bṛhadāraṇyaka-upaniṣad 4.3.9', href: '/upanisady/brihadaranyaka/', note: 'Světelné Já putující mezi břehy bdění a snu jako velká ryba v řece.' },
+      { pillar: 'Upanišady', label: 'Chāndogya-upaniṣad 6.8.1', href: '/upanisady/chandogya/', note: 'V hlubokém spánku se bytost navrací k Bytí samému (svam apīto bhavati).' },
+      { pillar: 'Brahmasútra', label: 'Brahmasútra 3.2.7', href: '/brahmasutra/', note: 'Kde spočívá duše v hlubokém spánku — jedině v samotném Brahman.' },
+      { pillar: 'Prakaraṇy', label: 'Upadéšasáhasrí 14.1', href: '/upadesasahasri/', note: 'Šankarova brilantní analýza snu, paměti a nepřetržitého Svědka.' },
+    ],
+  },
+  {
+    id: 'stesti-ananda',
+    sanskrit: 'आनन्दः · भूमा',
+    iast: 'Ānanda & Bhūman',
+    title: 'Pravé štěstí a svoboda od nedostatku (Ānanda)',
+    intro:
+      'Chāndogya-upaniṣad 7.23.1 vyslovuje zákon lidské touhy: „Jedině Nekonečno je štěstí; v malém a omezeném štěstí není.“ Smyslová radost je jen kratičkým odleskem našeho vlastního nerušeného klidu.',
+    passages: [
+      { pillar: 'Upanišady', label: 'Chāndogya-upaniṣad 7.23.1', href: '/upanisady/chandogya/', note: 'Sanatkumárova řeč Nāradovi: štěstí sídlí jedině v Nekonečnu (Bhūman).' },
+      { pillar: 'Upanišady', label: 'Taittirīya-upaniṣad 2.7.1', href: '/upanisady/taittiriya/', note: '„Vskutku ono je čirá esence blaženosti (raso vai saḥ).“' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 6.21', href: '/bhagavadgita/', note: 'Nekonečné štěstí přesahující smysly, z něhož neotřese ani těžký žal.' },
+      { pillar: 'Prakaraṇy', label: 'Pañcadaśī 15.1', href: '/pancadasi/', note: 'Viṣayānanda: proč i krátké světské potěšení pramení z jediného Ātmanu.' },
+      { pillar: 'Prakaraṇy', label: 'Átmabódha 68', href: '/atmabodha/', note: 'Tichý poutník spočívající v bezbřehém oceánu vlastního Já.' },
+    ],
+  },
+  {
+    id: 'rovnost-a-soucit',
+    sanskrit: 'समदर्शनम् · अद्वेषः',
+    iast: 'Samadarśana & Maitrī',
+    title: 'Rovnost pohledu, jednota a soucit se všemi bytostmi',
+    intro:
+      'Kdo vidí jediné Já ve všech tvorech a všechny tvory v Já, od nikoho se již neodvrací s odporem či strachem (Īśāvāsya-upaniṣad 6). Nedvojnost je nejhlubším základem etiky a lidskosti.',
+    passages: [
+      { pillar: 'Upanišady', label: 'Īśāvāsya-upaniṣad 6', href: '/upanisady/isavasya/', note: 'Konec odporu, pohrdání a odloučenosti v jednotě pohledu.' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 5.18', href: '/bhagavadgita/', note: 'Mudrci vidí totéž v učeném bráhmanovi, v krávě, slonu i v opovrhovaném.' },
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 6.29', href: '/bhagavadgita/', note: 'Zření jediného Já ve všech bytostech a všech bytostí v Já.' },
+      { pillar: 'Upanišady', label: 'Bṛhadāraṇyaka-upaniṣad 5.2.3', href: '/upanisady/brihadaranyaka/', note: 'Trojí hlas hromu „Da-Da-Da“: sebeovládání, štědrost a soucit.' },
+      { pillar: 'Prakaraṇy', label: 'Jīvanmuktiviveka 2.21', href: '/jivanmukti-viveka/', note: 'Pěstování čistých sklonů srdce: přátelskost, soucit a radostnost.' },
+    ],
+  },
+  {
+    id: 'zkoumání-a-ucitel',
+    sanskrit: 'विवेकः · विचारः',
+    iast: 'Viveka & Vicāra',
+    title: 'Rozlišování, sebepoznání a role učitele',
+    intro:
+      'Kudy se pravda odhaluje? Ne úmorným hromaděním rituálů, ale jasným zkoumáním „Kdo jsem já?“ (Aparokṣānubhūti 12), poctivým nasloucháním zjevenému písmu a pokorou před pravdou.',
+    passages: [
+      { pillar: 'Bhagavadgítá', label: 'Bhagavadgítá 4.34', href: '/bhagavadgita/', note: 'Poznej tuto pravdu poklonou, poctivým tázáním a službou znalcům skutečnosti.' },
+      { pillar: 'Upanišady', label: 'Muṇḍaka-upaniṣad 1.2.12', href: '/upanisady/mundaka/', note: 'S palivem v rukou přistup k učiteli, jenž zná písma i živé Brahman.' },
+      { pillar: 'Brahmasútra', label: 'Brahmasútra 1.1.1', href: '/brahmasutra/', note: 'Čtyři předpoklady duchovní zralosti před zkoumáním Brahman.' },
+      { pillar: 'Prakaraṇy', label: 'Aparokṣānubhūti 12', href: '/aparoksanubhuti/', note: '„Kdo jsem já? Jak vzniklo toto všechno?“ — královská otázka vicāry.' },
+      { pillar: 'Prakaraṇy', label: 'Upadéšasáhasrí 18.177', href: '/upadesasahasri/', note: 'Jak slovo učitele rozpouští nevědomost tak jako příběh desátého muže.' },
+    ],
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Tematický kompas: Co učí Ádi Šankaráčárja o životě, mysli a svobodě',
+      description: 'Osm životních a filosofických témat (strach a smrt, klid mysli, láska a bhakti, práce, spánek a sny, štěstí, soucit, rozlišování) prolinkovaných napříč Bhagavadgítou, Upanišadami, Brahmasútrami i Prakaraṇami.',
+      url: 'https://sankara.cz/temata/',
+      inLanguage: 'cs',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Tematický kompas', item: 'https://sankara.cz/temata/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tematický kompas — Co učí Šankara o životě, mysli a svobodě | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/temata/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Srovnávací rozcestník napříč celou knihovnou sankara.cz: co učí Ádi Šankaráčárja o strachu a smrti, klidu mysli, lásce a oddanosti, práci, spánku, štěstí a soucitu."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Tematický kompas — Co učí Šankara o… | sankara.cz" />
+    <meta property="og:description" content="8 klíčových životních a filosofických témat propojených napříč Bhagavadgítou, Upanišadami, Brahmasútrami i Prakaraṇami." />
+    <meta property="og:url" content="https://sankara.cz/temata/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="temata" />
+
+    <main class="container">
+      <StudySubnav active="temata" />
+
+      <section class="hero-panel">
+        <p class="eyebrow">Srovnávací rozcestník · समन्वयः (Samanvaya)</p>
+        <h1>Tematický kompas: Co učí Šankara o…</h1>
+        <p class="lead">
+          Jedním z největších darů <em>Prasthānatrayi</em> je její vnitřní soulad: tatáž pravda zní v <em>Bhagavadgítě</em>, v <em>Upanišadách</em>, v <em>Brahmasútrách</em> i v pomocných traktátech. Vyberte si téma, které je pro vás dnes živé, a sledujte jeho hlas napříč celou knihovnou.
+        </p>
+
+        <nav class="topic-pills" aria-label="Rychlý skok na téma">
+          {topics.map((t) => (
+            <a class="topic-pill" href={`#${t.id}`}>{t.title}</a>
+          ))}
+        </nav>
+      </section>
+
+      <div class="topics-grid">
+        {topics.map((topic) => (
+          <section class="topic-card" id={topic.id} aria-labelledby={`${topic.id}-h`}>
+            <header class="topic-head">
+              <span class="topic-skt">{topic.sanskrit}</span>
+              <span class="topic-iast">{topic.iast}</span>
+            </header>
+            <h2 id={`${topic.id}-h`}>{topic.title}</h2>
+            <p class="topic-intro" set:html={linkGlossaryContext(topic.intro)} />
+
+            <ul class="passage-list">
+              {topic.passages.map((p) => {
+                const resolved = resolveGlossaryRef({ label: p.label, href: p.href });
+                return (
+                  <li class="passage-item">
+                    <div class="passage-top">
+                      <span class="passage-pillar">{p.pillar}</span>
+                      <a class="passage-link" href={resolved.href} title={resolved.title}>
+                        {resolved.label} →
+                      </a>
+                    </div>
+                    <p class="passage-note">{p.note}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 72px;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 26px 32px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 10px;
+    font-size: 1.98rem;
+    color: var(--title);
+    line-height: 1.24;
+  }
+
+  .lead {
+    margin: 0 0 18px;
+    font-size: 0.97rem;
+    color: var(--muted);
+    max-width: 880px;
+  }
+
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topic-pill {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    text-decoration: none;
+  }
+
+  .topic-pill:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+    color: var(--title);
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .topic-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-margin-top: 84px;
+    box-shadow: 0 5px 16px rgba(74, 37, 17, 0.04);
+  }
+
+  .topic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .topic-skt {
+    font-family: var(--font-deva);
+    font-size: 0.94rem;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .topic-iast {
+    font-family: var(--font-ui);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .topic-card h2 {
+    margin: 0;
+    font-size: 1.28rem;
+    color: var(--title);
+    line-height: 1.3;
+  }
+
+  .topic-intro {
+    margin: 0 0 6px;
+    font-size: 0.91rem;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+
+  .topic-intro :global(a.scripture-ref) {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  .passage-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .passage-item {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 9px 12px;
+  }
+
+  .passage-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-family: var(--font-ui);
+  }
+
+  .passage-pillar {
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+  }
+
+  .passage-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .passage-link:hover {
+    color: var(--title);
+    text-decoration: underline;
+  }
+
+  .passage-note {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  @media (max-width: 900px) {
+    .topics-grid { grid-template-columns: 1fr; }
+    .container { padding: 18px 18px 56px; }
+    .hero-panel { padding: 20px; }
+  }
+</style>

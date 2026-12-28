@@ -1,0 +1,830 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
+
+interface LayerInfo {
+  id: string;
+  order: string;
+  sanskrit: string;
+  iast: string;
+  czech: string;
+  body: string;
+  state: string;
+  summary: string;
+  neti: string;
+  refs: { label: string; href: string }[];
+}
+
+const layers: LayerInfo[] = [
+  {
+    id: 'annamaya',
+    order: '1. vnější obal · Hrubé tělo',
+    sanskrit: 'अन्नमयकोशः',
+    iast: 'Annamaya-kośa',
+    czech: 'Obal tvořený potravou (fyzické tělo)',
+    body: 'Hrubé tělo (Sthūla-śarīra)',
+    state: 'Bdělý stav (Jāgrat · Viśva)',
+    summary:
+      'Viditelné hmotné tělo zrozené z potravy, složené z pěti zhrublých živlů (pañcīkaraṇa). Prochází šesti proměnami — zrozením, trváním, růstem, proměnou, chřadnutím a zánikem (Tattvabódha 9, Taittirīya-upaniṣad 2.1.1).',
+    neti: 'Tělo se neustále mění od dětství po stáří a je předmětem našeho vnímání — a to, co je viděno a podléhá zániku, nemůže být neproměnným Vidoucím Já (Dṛg-dṛśya-viveka 1, Vivekačúdámani 154).',
+    refs: [
+      { label: 'Taittirīya-upaniṣad 2.1.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekačúdámani 154', href: '/vivekacudamani/' },
+      { label: 'Tattvabódha 9', href: '/tattvabodha/' },
+    ],
+  },
+  {
+    id: 'pranamaya',
+    order: '2. obal · Jemné tělo',
+    sanskrit: 'प्राणमयकोशः',
+    iast: 'Prāṇamaya-kośa',
+    czech: 'Obal životní síly a dechu',
+    body: 'Jemné tělo (Sūkṣma-śarīra)',
+    state: 'Bdění i sen (Jāgrat & Svapna)',
+    summary:
+      'Pět životních proudů (prāṇa, apāna, vyāna, udāna, samāna) spolu s pěti orgány činnosti. Oživuje fyzické tělo, řídí dýchání, krevní oběh, trávení, hlad i žízeň (Taittirīya-upaniṣad 2.2.1, Vivekačúdámani 165).',
+    neti: 'Prāṇa sama o sobě je nevědomou energií (jaḍa) — dýchá i bez našeho vědomého záměru, proto ani životní dech není vědomým Svědkem Já.',
+    refs: [
+      { label: 'Taittirīya-upaniṣad 2.2.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekačúdámani 165', href: '/vivekacudamani/' },
+      { label: 'Praśna-upaniṣad 2.1', href: '/upanisady/prasna/' },
+    ],
+  },
+  {
+    id: 'manomaya',
+    order: '3. obal · Jemné tělo',
+    sanskrit: 'मनोमयकोशः',
+    iast: 'Manomaya-kośa',
+    czech: 'Obal mysli, pocitů a pochybností',
+    body: 'Jemné tělo (Sūkṣma-śarīra)',
+    state: 'Bdění i sen (Jāgrat & Svapna)',
+    summary:
+      'Mysl (manas) spolu s pěti smysly vnímání. Zde vyvstávají touhy, obavy, smutek, hněv, příchylnost i pocit „moje“. Proto Vivekačúdámani 169 nazývá právě mysl hlavním nástrojem připoutanosti i osvobození.',
+    neti: 'Myšlenky a emoce přicházejí a odcházejí jako oblaka; ten, kdo tiše pozoruje „teď cítím hněv, teď cítím klid“, je od mysli odlišný.',
+    refs: [
+      { label: 'Taittirīya-upaniṣad 2.3.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekačúdámani 169', href: '/vivekacudamani/' },
+      { label: 'Pañcadaśī 3.1', href: '/pancadasi/' },
+    ],
+  },
+  {
+    id: 'vijnanamaya',
+    order: '4. obal · Jemné tělo',
+    sanskrit: 'विज्ञानमयकोशः',
+    iast: 'Vijñānamaya-kośa',
+    czech: 'Obal intelektu, úsudku a pocitu konatele',
+    body: 'Jemné tělo (Sūkṣma-śarīra)',
+    state: 'Bdění i sen (Jāgrat & Svapna)',
+    summary:
+      'Rozhodující intelekt (buddhi) ve spojení s odrazem vědomí (cidābhāsa) a pocitem „já jsem konatel“ (ahaṅkāra). Rozlišuje, soudí a přivlastňuje si zásluhy i viny (Taittirīya-upaniṣad 2.4.1, Vivekačúdámani 184).',
+    neti: 'I sebejemnější intelekt se mění, unaví a v hlubokém spánku utichá — je pouhým zrcadlem, které září vypůjčeným světlem Svědka (Kena-upaniṣad 1.2).',
+    refs: [
+      { label: 'Taittirīya-upaniṣad 2.4.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekačúdámani 184', href: '/vivekacudamani/' },
+      { label: 'Kena-upaniṣad 1.2', href: '/upanisady/kena/' },
+    ],
+  },
+  {
+    id: 'anandamaya',
+    order: '5. vnitřní obal · Příčinné tělo',
+    sanskrit: 'आनन्दमयकोशः',
+    iast: 'Ānandamaya-kośa',
+    czech: 'Obal blaženosti a zárodečné nevědomosti',
+    body: 'Příčinné tělo (Kāraṇa-śarīra)',
+    state: 'Hluboký spánek (Suṣupti · Prājña)',
+    summary:
+      'Nejjemnější závoj tvořený čistým klidem (sattva) smíšeným s nevědomostí (avidyā). Plně se projevuje v hlubokém spánku bez snů, kdy mizí ego i starosti a zůstává tichá spokojenost (Taittirīya-upaniṣad 2.5.1, Vivekačúdámani 207).',
+    neti: 'Šankara v Brahmasútra 1.1.19 a Taittirīya-upaniṣadě vysvětluje, že i tento obal má stupně (priya, moda, pramoda) a je proměnlivým závojem — teprve za ním spočívá neproměnný základ (Brahman pucchaṃ pratiṣṭhā).',
+    refs: [
+      { label: 'Taittirīya-upaniṣad 2.5.1', href: '/upanisady/taittiriya/' },
+      { label: 'Vivekačúdámani 207', href: '/vivekacudamani/' },
+      { label: 'Brahmasútra 1.1.19', href: '/brahmasutra/' },
+    ],
+  },
+  {
+    id: 'atman',
+    order: 'Tichý střed · Za všemi těly a obaly',
+    sanskrit: 'आत्मा · तुरीयम्',
+    iast: 'Ātman · Turīya (Sākṣī)',
+    czech: 'Čiré neproměnné Vědomí — pravé Já',
+    body: 'Mimo všechna tři těla (Aśarīra)',
+    state: 'Čtvrtý základ (Turīya)',
+    summary:
+      'Nezrozený, nedělitelný a sebezářivý Svědek (sākṣī), který oživuje a osvětluje všech pět obalů i všechny tři stavy vědomí, ale žádným z nich není dotčen (Māṇḍūkya-upaniṣad 7, Bṛhadāraṇyaka-upaniṣad 4.3.6). Není „čtvrtým stavem“ vedle bdění, snu a spánku — je jejich věčnou podstatou.',
+    neti: 'Když metodou neti neti („ani toto, ani toto“) odložíme všech pět obalů, nezůstane prázdnota (śūnya), nýbrž plné, jasné, blažené Vědomí: Ayam ātmā brahma.',
+    refs: [
+      { label: 'Māṇḍūkya-upaniṣad 7', href: '/upanisady/mandukya/' },
+      { label: 'Bṛhadāraṇyaka-upaniṣad 4.3.6', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 3.11', href: '/pancadasi/' },
+      { label: 'Klenoty: 4 Mahāvākyas', href: '/klenoty-vedanty/#mahavakyas' },
+    ],
+  },
+];
+
+const states = [
+  {
+    name: 'Bdělý stav (Jāgrat)',
+    skt: 'जाग्रत् · विश्वः',
+    individual: 'Viśva (působí skrze hrubé tělo a smysly)',
+    cosmic: 'Virāṭ (celý viditelný vesmír)',
+    body: 'Hrubé tělo (Sthūla) · Annamaya',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya-upaniṣad 3', href: '/upanisady/mandukya/' }).href,
+  },
+  {
+    name: 'Stav snění (Svapna)',
+    skt: 'स्वप्नः · तैजसः',
+    individual: 'Taijasa (zakouší jemný vnitřní svět otisků)',
+    cosmic: 'Hiraṇyagarbha (kosmická mysl a životní síla)',
+    body: 'Jemné tělo (Sūkṣma) · Prāṇa, Manas, Vijñāna',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya-upaniṣad 4', href: '/upanisady/mandukya/' }).href,
+  },
+  {
+    name: 'Hluboký spánek (Suṣupti)',
+    skt: 'सुषुप्तिः · प्राज्ञः',
+    individual: 'Prājña (jednotná tichá blaženost bez snů)',
+    cosmic: 'Īśvara (příčinný zdroj vesmíru)',
+    body: 'Příčinné tělo (Kāraṇa) · Ānandamaya',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya-upaniṣad 5', href: '/upanisady/mandukya/' }).href,
+  },
+  {
+    name: 'Čtvrtý základ (Turīya)',
+    skt: 'तुरीयम् · आत्मा',
+    individual: 'Neproměnný Svědek všech tří stavů (Sākṣī)',
+    cosmic: 'Nirguṇa Brahman (nedvojná Skutečnost)',
+    body: 'Za všemi těly a obaly (Śāntam Śivam Advaitam)',
+    link: resolveGlossaryRef({ label: 'Māṇḍūkya-upaniṣad 7', href: '/upanisady/mandukya/' }).href,
+  },
+];
+
+const preRenderedLayers = layers.map((l) => ({
+  ...l,
+  summaryHtml: linkGlossaryContext(l.summary),
+  netiHtml: linkGlossaryContext(l.neti),
+  resolvedRefs: l.refs.map((r) => resolveGlossaryRef(r)),
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Mapa vědomí podle advaita-védánty: 3 těla, 5 obalů (Pañca-kośa) a 3 stavy',
+      description: 'Interaktivní vizuální mapa anatomie člověka v Šankarově advaita-védántě: tři těla (śarīra-traya), pět obalů (pañca-kośa), tři stavy vědomí (avasthā-traya) a tichý Svědek Ātman / Turīya.',
+      inLanguage: 'cs',
+      url: 'https://sankara.cz/mapa-vedomi/',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Mapa vědomí', item: 'https://sankara.cz/mapa-vedomi/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mapa vědomí — 3 těla, 5 obalů (Pañca-kośa) a Turīya | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/mapa-vedomi/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Interaktivní vizuální průvodce anatomií člověka podle Ádi Šankaráčárji: tři těla (sthūla, sūkṣma, kāraṇa), pět obalů (pañca-kośa), tři stavy vědomí a neproměnný Svědek Ātman (Turīya)."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Mapa vědomí — 3 těla, 5 obalů (Pañca-kośa) a Turīya | sankara.cz" />
+    <meta property="og:description" content="Soustředný klikací diagram pěti obalů, tří těl a tří stavů vědomí v advaita-védántě s přímými odkazy do Upanišad a traktátů." />
+    <meta property="og:url" content="https://sankara.cz/mapa-vedomi/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="mapa" />
+
+    <main class="container">
+      <StudySubnav active="mapa" />
+
+      <section class="hero-panel">
+        <p class="eyebrow">Anatomie člověka podle védánty · पञ्चकोशविवेकः (Pañca-kośa-viveka)</p>
+        <h1>Mapa vědomí: 3 těla, 5 obalů a tichý Svědek</h1>
+        <p class="lead">
+          Advaita-védánta přirovnává lidskou zkušenost k pěti soustředným závojům (<em>pañca-kośa</em>), které halí jediný neproměnný střed — <strong>Ātman</strong>. Klikněte na libovolný kruh diagramu nebo tlačítko níže a projděte cestu rozlišování od hrubého těla až do tichého jádra vědomí.
+        </p>
+      </section>
+
+      <section class="interactive-panel" aria-label="Interaktivní diagram pěti obalů">
+        <div class="diagram-col">
+          <svg viewBox="0 0 460 460" class="kosha-svg" role="img" aria-label="Soustředné kruhy pěti obalů kolem středu Ātman">
+            <g class="ring-group" data-select="annamaya" tabindex="0" role="button" aria-label="1. Annamaya-kośa (fyzické tělo)">
+              <circle cx="230" cy="230" r="218" class="ring ring-1" />
+              <text x="230" y="34" text-anchor="middle" class="ring-label">1. Annamaya (tělo)</text>
+            </g>
+            <g class="ring-group" data-select="pranamaya" tabindex="0" role="button" aria-label="2. Prāṇamaya-kośa (životní síla)">
+              <circle cx="230" cy="230" r="181" class="ring ring-2" />
+              <text x="230" y="71" text-anchor="middle" class="ring-label">2. Prāṇamaya (dech)</text>
+            </g>
+            <g class="ring-group" data-select="manomaya" tabindex="0" role="button" aria-label="3. Manomaya-kośa (mysl)">
+              <circle cx="230" cy="230" r="144" class="ring ring-3" />
+              <text x="230" y="108" text-anchor="middle" class="ring-label">3. Manomaya (mysl)</text>
+            </g>
+            <g class="ring-group" data-select="vijnanamaya" tabindex="0" role="button" aria-label="4. Vijñānamaya-kośa (intelekt)">
+              <circle cx="230" cy="230" r="107" class="ring ring-4" />
+              <text x="230" y="145" text-anchor="middle" class="ring-label">4. Vijñānamaya</text>
+            </g>
+            <g class="ring-group" data-select="anandamaya" tabindex="0" role="button" aria-label="5. Ānandamaya-kośa (blaženost)">
+              <circle cx="230" cy="230" r="70" class="ring ring-5" />
+              <text x="230" y="182" text-anchor="middle" class="ring-label ring-label-sm">5. Ānandamaya</text>
+            </g>
+            <g class="ring-group is-active" data-select="atman" tabindex="0" role="button" aria-label="Ātman · Turīya (střed vědomí)">
+              <circle cx="230" cy="230" r="36" class="ring ring-center" />
+              <text x="230" y="226" text-anchor="middle" class="center-deva">आत्मा</text>
+              <text x="230" y="244" text-anchor="middle" class="center-iast">Ātman</text>
+            </g>
+          </svg>
+
+          <div class="layer-tabs" role="tablist" aria-label="Výběr vrstvy">
+            {preRenderedLayers.map((l) => (
+              <button
+                type="button"
+                class={`layer-tab ${l.id === 'atman' ? 'is-active' : ''}`}
+                data-select={l.id}
+              >
+                {l.iast.split(' · ')[0]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="detail-col">
+          {preRenderedLayers.map((l) => (
+            <article class="layer-detail" data-detail={l.id} hidden={l.id !== 'atman'}>
+              <span class="detail-order">{l.order}</span>
+              <h2>{l.czech}</h2>
+              <div class="detail-skt">
+                <span class="detail-deva">{l.sanskrit}</span>
+                <span class="detail-iast">· {l.iast}</span>
+              </div>
+
+              <div class="detail-badges">
+                <span class="meta-chip"><strong>Tělo:</strong> {l.body}</span>
+                <span class="meta-chip"><strong>Stav:</strong> {l.state}</span>
+              </div>
+
+              <p class="detail-body" set:html={l.summaryHtml} />
+
+              <div class="neti-box">
+                <strong>Rozlišení (Neti neti · Viveka):</strong>
+                <p set:html={l.netiHtml} />
+              </div>
+
+              <div class="ref-pills">
+                <span class="ref-label">Studovat v knihovně:</span>
+                {l.resolvedRefs.map((r) => (
+                  <a class="ref-pill" href={r.href} title={r.title}>{r.label}</a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Srovnávací tabulka tří těl a tří stavů (Māṇḍūkya-upaniṣad) -->
+      <section class="states-section" aria-labelledby="states-heading">
+        <div class="section-head">
+          <p class="eyebrow">Souvislost mikrokosmu a makrokosmu · अवस्थात्रयम् (Avasthā-traya)</p>
+          <h2 id="states-heading">Tři stavy vědomí, tři těla a čtvrtý základ (Turīya)</h2>
+          <p class="section-intro">
+            <em>Māṇḍūkya-upaniṣad</em> a <em>Tattvabódha</em> ukazují dokonalou symetrii mezi tím, co prožívá jednotlivec (<em>vyaṣṭi</em>), a celkem vesmíru (<em>samaṣṭi</em>).
+          </p>
+        </div>
+
+        <div class="states-grid">
+          {states.map((st, idx) => (
+            <article class={`state-card ${idx === 3 ? 'state-card-turiya' : ''}`}>
+              <div class="state-top">
+                <span class="state-num">{idx < 3 ? `${idx + 1}. stav` : 'Základ všeho'}</span>
+                <span class="state-skt">{st.skt}</span>
+              </div>
+              <h3>{st.name}</h3>
+              <dl class="state-dl">
+                <dt>Jednotlivec (vyaṣṭi)</dt>
+                <dd>{st.individual}</dd>
+                <dt>Vesmírný celek (samaṣṭi)</dt>
+                <dd>{st.cosmic}</dd>
+                <dt>Tělo a obaly</dt>
+                <dd>{st.body}</dd>
+              </dl>
+              <a class="state-link" href={st.link}>Číst v Māṇḍūkya-upaniṣadě →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        const selectors = Array.from(document.querySelectorAll('[data-select]'));
+        const details = Array.from(document.querySelectorAll('[data-detail]'));
+
+        function selectLayer(id) {
+          selectors.forEach((el) => {
+            el.classList.toggle('is-active', el.getAttribute('data-select') === id);
+          });
+          details.forEach((el) => {
+            el.hidden = el.getAttribute('data-detail') !== id;
+          });
+        }
+
+        selectors.forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = el.getAttribute('data-select');
+            if (id) selectLayer(id);
+          });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const id = el.getAttribute('data-select');
+              if (id) selectLayer(id);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 72px;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 26px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 10px;
+    font-size: 1.96rem;
+    color: var(--title);
+    line-height: 1.24;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 0.97rem;
+    color: var(--muted);
+    max-width: 880px;
+  }
+
+  .interactive-panel {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 24px;
+    align-items: start;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 34px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .diagram-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .kosha-svg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    display: block;
+  }
+
+  .ring-group {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .ring {
+    stroke: #b99365;
+    stroke-width: 1.5;
+    transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .ring-1 { fill: #f7eedf; }
+  .ring-2 { fill: #f3e4cc; }
+  .ring-3 { fill: #eed9b7; }
+  .ring-4 { fill: #e7cb9f; }
+  .ring-5 { fill: #dfbe89; }
+  .ring-center { fill: #1b5e43; stroke: #12432f; stroke-width: 2; }
+
+  .ring-group:hover .ring {
+    stroke: #7c3f1d;
+    stroke-width: 2.5;
+  }
+
+  .ring-group.is-active .ring {
+    stroke: #7c3f1d;
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 6px rgba(124, 63, 29, 0.3));
+  }
+
+  .ring-group.is-active .ring-center {
+    fill: #154e37;
+    stroke: #f0cfa0;
+    stroke-width: 3.5;
+  }
+
+  .ring-label {
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    font-weight: 700;
+    fill: #4a2511;
+    pointer-events: none;
+  }
+
+  .ring-label-sm { font-size: 10px; }
+
+  .center-deva {
+    font-family: var(--font-deva);
+    font-size: 14px;
+    font-weight: 700;
+    fill: #ffffff;
+    pointer-events: none;
+  }
+
+  .center-iast {
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: #e7f5ee;
+    pointer-events: none;
+  }
+
+  .layer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .layer-tab {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--heading);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .layer-tab.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #ffffff;
+  }
+
+  .detail-col {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--heading);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+
+  .layer-detail[hidden] { display: none !important; }
+
+  .detail-order {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .layer-detail h2 {
+    margin: 0 0 6px;
+    font-size: 1.42rem;
+    color: var(--title);
+    line-height: 1.25;
+  }
+
+  .detail-skt {
+    margin-bottom: 14px;
+    color: var(--muted);
+  }
+
+  .detail-deva {
+    font-family: var(--font-deva);
+    font-size: 1.15rem;
+    color: var(--heading);
+    margin-right: 6px;
+  }
+
+  .detail-iast {
+    font-style: italic;
+    font-size: 0.96rem;
+  }
+
+  .detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-chip {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 10px;
+    color: var(--ink);
+  }
+
+  .detail-body {
+    margin: 0 0 14px;
+    font-size: 0.94rem;
+    line-height: 1.66;
+  }
+
+  .neti-box {
+    background: var(--phil-bg);
+    border-left: 3px solid var(--green);
+    border-radius: 5px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 0.89rem;
+  }
+
+  .neti-box strong {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .neti-box p { margin: 0; line-height: 1.58; }
+
+  .detail-body :global(a.scripture-ref),
+  .neti-box :global(a.scripture-ref) {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  .ref-pills {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+  }
+
+  .ref-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .ref-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    text-decoration: none;
+  }
+
+  .ref-pill:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+    color: var(--title);
+  }
+
+  /* Tři stavy vědomí */
+  .section-head { margin-bottom: 18px; }
+  .section-head h2 { margin: 0 0 6px; font-size: 1.54rem; color: var(--title); }
+  .section-intro { margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+  .states-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .state-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .state-card-turiya {
+    background: var(--phil-bg);
+    border-top-color: var(--green);
+  }
+
+  .state-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .state-num {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+
+  .state-card-turiya .state-num { color: var(--green); }
+
+  .state-skt {
+    font-family: var(--font-deva);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .state-card h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    color: var(--title);
+  }
+
+  .state-dl {
+    margin: 0;
+    display: grid;
+    gap: 3px;
+  }
+
+  .state-dl dt {
+    font-family: var(--font-ui);
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .state-dl dd {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .state-link {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .state-link:hover { text-decoration: underline; }
+
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .ring-1 { fill: #241e18; }
+  :root[data-theme='dark'] .ring-2 { fill: #2c241c; }
+  :root[data-theme='dark'] .ring-3 { fill: #352b21; }
+  :root[data-theme='dark'] .ring-4 { fill: #3f3225; }
+  :root[data-theme='dark'] .ring-5 { fill: #4a3a2a; }
+  :root[data-theme='dark'] .ring { stroke: #7d6245; }
+  :root[data-theme='dark'] .ring-label { fill: #f0dcc3; }
+  :root[data-theme='dark'] .ring-group.is-active .ring { stroke: #e09f67; }
+  :root[data-theme='dark'] .layer-tab.is-active { background: #b56c2f; border-color: #c98242; color: #ffffff; }
+
+  @media (max-width: 980px) {
+    .interactive-panel { grid-template-columns: 1fr; }
+    .states-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 18px 18px 56px; }
+    .hero-panel, .interactive-panel { padding: 18px; }
+    .states-grid { grid-template-columns: 1fr; }
+  }
+</style>

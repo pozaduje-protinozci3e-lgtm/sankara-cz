@@ -85,7 +85,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 553 stran</span>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 556 stran</span>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -303,6 +303,20 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <h3>Klenoty védánty</h3>
             <p>Čtyři velké výroky Upanišad s rozborem <em>bhāga-tyāga-lakṣaṇā</em> a deset nesmrtelných podobenství advaity prolinkovaných do písem.</p>
             <span class="guide-link">Prozkoumat klenoty →</span>
+          </a>
+
+          <a class="guide-card" href="/mapa-vedomi/">
+            <span class="guide-tag">Interaktivní · Pañca-kośa</span>
+            <h3>Mapa vědomí</h3>
+            <p>Klikací soustředný diagram tří těl, pěti obalů a tří stavů vědomí kolem tichého středu <em>Ātman / Turīya</em>.</p>
+            <span class="guide-link">Otevřít mapu vědomí →</span>
+          </a>
+
+          <a class="guide-card" href="/temata/">
+            <span class="guide-tag">8 okruhů · Samanvaya</span>
+            <h3>Tematický kompas</h3>
+            <p>Co učí Šankara o strachu a smrti, klidu mysli, lásce, práci, spánku či štěstí napříč celou knihovnou.</p>
+            <span class="guide-link">Listovat tématy →</span>
           </a>
 
           <a class="guide-card" href="/otazky/">
@@ -1319,7 +1333,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
   .guides-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 

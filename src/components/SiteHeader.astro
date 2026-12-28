@@ -2,7 +2,7 @@
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
-  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'slovnik' | 'klenoty' | 'vers-dne' | 'otazky';
+  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'slovnik' | 'klenoty' | 'vers-dne' | 'otazky' | 'mapa' | 'temata' | 'oblibene';
 }
 
 const { active = 'home' } = Astro.props;
@@ -10,7 +10,10 @@ const isGuide =
   active === 'studijni-cesty' ||
   active === 'klenoty' ||
   active === 'vers-dne' ||
-  active === 'otazky';
+  active === 'otazky' ||
+  active === 'mapa' ||
+  active === 'temata' ||
+  active === 'oblibene';
 ---
 
 <header class="site-topbar">
