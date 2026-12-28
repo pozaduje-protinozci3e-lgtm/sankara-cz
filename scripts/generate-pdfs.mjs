@@ -1228,6 +1228,47 @@ const CHAPTERS = [
       { slug: 'pancadasi/kapitoly-08-10/10-kapitola-10-01-26', sectionTitle: '10. kapitola: Nāṭakadīpa — Lampa na divadelním jevišti (Verše 10.1–10.26)' },
     ],
   },
+  {
+    id: 'pancadasi-08',
+    pdf: 'pancadasi-08-kapitoly-11-12.pdf',
+    eyebrow: 'Svámí Vidyāraṇya · Pañcadaśī · 8. svazek (Ānanda-pañcaka I)',
+    title: 'पञ्चदशी · योगानन्दः व आत्मानन्दः — Kapitoly 11–12',
+    subtitle: 'Kompletní studijní edice 11. kapitoly (Yogānanda, 134 v.) a 12. kapitoly (Ātmānanda, 90 v.) — 224 veršů ve FORMÁTU 4',
+    footerLeft: 'Pañcadaśī · 8. svazek: Kapitoly 11–12 (Ānanda-pañcaka I) — sankara.cz',
+    intro:
+      'Osmý svazek zahajuje třetí a závěrečný oddíl Pañcadaśī (Ānanda-pañcaka, kapitoly 11–12 · 224 veršů): 11. kapitolu Yogānanda (134 veršů) o trojí blaženosti, hlubokém spánku, ānandamaya-kośe a odlesku Brahmānandy v utišené mysli samādhi, a 12. kapitolu Ātmānanda (90 veršů) o Yājñavalkyově nauce Maitreyī, že jedině vlastní Já (Ātman) je nejvyšším a bezpodmínečným předmětem lásky.',
+    parts: [
+      { slug: 'pancadasi/kapitoly-11-12/01-kapitola-11a-01-27', sectionTitle: '11. kapitola I: Yogānanda — Trojí blaženost a Taittirīya-upaniṣad (Verše 11.1–11.27)' },
+      { slug: 'pancadasi/kapitoly-11-12/02-kapitola-11b-28-54', sectionTitle: '11. kapitola II: Yogānanda — Hluboký spánek a ānandamaya-kośa (Verše 11.28–11.54)' },
+      { slug: 'pancadasi/kapitoly-11-12/03-kapitola-11c-55-81', sectionTitle: '11. kapitola III: Yogānanda — Pět obalů a Māṇḍūkya-upaniṣad (Verše 11.55–11.81)' },
+      { slug: 'pancadasi/kapitoly-11-12/04-kapitola-11d-82-108', sectionTitle: '11. kapitola IV: Yogānanda — Sattvická mysl a odlesk blaženosti (Verše 11.82–11.108)' },
+      { slug: 'pancadasi/kapitoly-11-12/05-kapitola-11e-109-134', sectionTitle: '11. kapitola V: Yogānanda — Samādhi a závěr 11. kapitoly (Verše 11.109–11.134)' },
+      { slug: 'pancadasi/kapitoly-11-12/06-kapitola-12a-01-23', sectionTitle: '12. kapitola I: Ātmānanda — Yājñavalkyova nauka Maitreyī (Verše 12.1–12.23)' },
+      { slug: 'pancadasi/kapitoly-11-12/07-kapitola-12b-24-46', sectionTitle: '12. kapitola II: Ātmānanda — Trojí já a stupně lásky (Verše 12.24–12.46)' },
+      { slug: 'pancadasi/kapitoly-11-12/08-kapitola-12c-47-68', sectionTitle: '12. kapitola III: Ātmānanda — Přirozená láska k vlastnímu bytí (Verše 12.47–12.68)' },
+      { slug: 'pancadasi/kapitoly-11-12/09-kapitola-12d-69-90', sectionTitle: '12. kapitola IV: Ātmānanda — Bezpodmínečná láska a závěr (Verše 12.69–12.90)' },
+    ],
+  },
+  {
+    id: 'pancadasi-09',
+    pdf: 'pancadasi-09-kapitoly-13-15.pdf',
+    eyebrow: 'Svámí Vidyāraṇya · Pañcadaśī · 9. svazek (Ānanda-pañcaka II — Závěr díla)',
+    title: 'पञ्चदशी · अद्वैत-, विद्या- व विषयानन्दः — Kapitoly 13–15',
+    subtitle: 'Kompletní studijní edice 13. kapitoly (Advaitānanda, 105 v.), 14. kapitoly (Vidyānanda, 65 v.) a 15. kapitoly (Viṣayānanda, 35 v.) — 205 veršů ve FORMÁTU 4',
+    footerLeft: 'Pañcadaśī · 9. svazek: Kapitoly 13–15 (Závěr Pañcadaśī) — sankara.cz',
+    intro:
+      'Devátý a závěrečný svazek korunuje celé dílo Pañcadaśī (15 kapitol · 1 571 veršů) závěrečnými třemi kapitolami oddílu Ānanda-pañcaka (205 veršů): 13. kapitolou Advaitānanda (105 veršů) o nedvojné blaženosti Brahman bez rozporů, 14. kapitolou Vidyānanda (65 veršů) o čtyřech plodech poznání a stupnici blaženosti Taittirīya-upaniṣad a 15. kapitolou Viṣayānanda (35 veršů) odhalující každý záblesk světské radosti jako odlesk jediného Brahmānandy.',
+    parts: [
+      { slug: 'pancadasi/kapitoly-13-15/01-kapitola-13a-01-26', sectionTitle: '13. kapitola I: Advaitānanda — Ākāśa, māyā a śakti v Brahman (Verše 13.1–13.26)' },
+      { slug: 'pancadasi/kapitoly-13-15/02-kapitola-13b-27-52', sectionTitle: '13. kapitola II: Advaitānanda — Ārambhaṇa-śruti, hlína a nádoby (Verše 13.27–13.52)' },
+      { slug: 'pancadasi/kapitoly-13-15/03-kapitola-13c-53-78', sectionTitle: '13. kapitola III: Advaitānanda — Příměr snu, zrcadla a zlata (Verše 13.53–13.78)' },
+      { slug: 'pancadasi/kapitoly-13-15/04-kapitola-13d-79-105', sectionTitle: '13. kapitola IV: Advaitānanda — Moře a vlny, závěr 13. kapitoly (Verše 13.79–13.105)' },
+      { slug: 'pancadasi/kapitoly-13-15/05-kapitola-14a-01-22', sectionTitle: '14. kapitola I: Vidyānanda — Čtyři plody osvobozujícího poznání (Verše 14.1–14.22)' },
+      { slug: 'pancadasi/kapitoly-13-15/06-kapitola-14b-23-44', sectionTitle: '14. kapitola II: Vidyānanda — Stupnice blaženosti Taittirīya-upaniṣad (Verše 14.23–14.44)' },
+      { slug: 'pancadasi/kapitoly-13-15/07-kapitola-14c-45-65', sectionTitle: '14. kapitola III: Vidyānanda — Bezmezná blaženost śrotriyi a závěr (Verše 14.45–14.65)' },
+      { slug: 'pancadasi/kapitoly-13-15/08-kapitola-15-01-35', sectionTitle: '15. kapitola: Viṣayānanda — Odlesk Brahmānandy a závěr Pañcadaśī (Verše 15.1–15.35)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
