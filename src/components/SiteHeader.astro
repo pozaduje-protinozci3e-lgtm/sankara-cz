@@ -32,11 +32,107 @@ const isGuide =
         <a href="/sdilejte/">Sdílejte</a>
         <a href="/kontakty/">Kontakty</a>
       </nav>
-      <a class="site-lang-pill" href="/en/" hreflang="en" lang="en" title="English overview">EN</a>
+      {active === 'home' ? (
+        <a class="site-lang-pill" id="site-lang-direct" href="/en/" hreflang="en" lang="en" title="English overview">EN</a>
+      ) : (
+        <div class="site-lang-wrap" id="site-lang-wrap">
+          <button
+            type="button"
+            class="site-lang-pill"
+            id="site-lang-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            title="English version / Translate this page"
+          >
+            EN <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="site-lang-menu" id="site-lang-menu" role="menu" hidden>
+            <a class="site-lang-opt" id="site-lang-translate" role="menuitem" href="/en/" rel="nofollow noopener">
+              <span class="slo-title">Přeložit tuto stránku (EN)</span>
+              <span class="slo-sub">Read this page in English · Sanskrit protected</span>
+            </a>
+            <a class="site-lang-opt" role="menuitem" href="/en/" hreflang="en" lang="en">
+              <span class="slo-title">English Overview (/en/)</span>
+              <span class="slo-sub">Úvodní přehled knihovny v angličtině</span>
+            </a>
+          </div>
+        </div>
+      )}
       <ThemeToggle />
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (() => {
+    const EN_NATIVE_MAP = { '/': '/en/' };
+    const isTranslatedHost = window.location.hostname.endsWith('.translate.goog');
+    const path = window.location.pathname || '/';
+    const hash = window.location.hash || '';
+
+    const direct = document.getElementById('site-lang-direct');
+    if (direct && isTranslatedHost) {
+      direct.href = 'https://sankara.cz' + path + hash;
+      direct.textContent = 'CZ';
+      direct.title = 'Zpět na český originál (sankara.cz)';
+      return;
+    }
+
+    const wrap = document.getElementById('site-lang-wrap');
+    const btn = document.getElementById('site-lang-btn');
+    const menu = document.getElementById('site-lang-menu');
+    const trLink = document.getElementById('site-lang-translate');
+    if (!wrap || !btn || !menu || !trLink) return;
+
+    if (isTranslatedHost) {
+      const a = document.createElement('a');
+      a.className = 'site-lang-pill';
+      a.href = 'https://sankara.cz' + path + hash;
+      a.textContent = 'CZ';
+      a.title = 'Zpět na český originál (sankara.cz)';
+      wrap.replaceWith(a);
+      return;
+    }
+
+    if (EN_NATIVE_MAP[path]) {
+      const a = document.createElement('a');
+      a.className = 'site-lang-pill';
+      a.href = EN_NATIVE_MAP[path];
+      a.hreflang = 'en';
+      a.lang = 'en';
+      a.textContent = 'EN';
+      a.title = 'English version';
+      wrap.replaceWith(a);
+      return;
+    }
+
+    trLink.href =
+      'https://sankara-cz.translate.goog' +
+      path +
+      '?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en' +
+      hash;
+
+    const close = () => {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>
 
 <style>
   .site-topbar {
@@ -108,10 +204,17 @@ const isGuide =
     text-underline-offset: 4px;
   }
 
+  .site-lang-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .site-lang-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 3px;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--accent-soft, #f4e8d4);
@@ -123,12 +226,64 @@ const isGuide =
     letter-spacing: 0.04em;
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .lang-caret {
+    font-size: 0.65rem;
+    opacity: 0.8;
   }
 
   .site-lang-pill:hover {
     border-color: var(--heading, #7c3f1d);
     background: var(--paper, #fdfbf7);
+  }
+
+  .site-lang-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 245px;
+    padding: 6px;
+    background: var(--paper, #fdfbf7);
+    border: 1px solid var(--border, #dfd0b8);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(42, 26, 14, 0.16);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .site-lang-menu[hidden] {
+    display: none;
+  }
+
+  .site-lang-opt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-family: var(--font-ui, 'Inter', sans-serif);
+  }
+
+  .site-lang-opt:hover {
+    background: var(--accent-soft, #f4e8d4);
+  }
+
+  .slo-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--title, #4a2511);
+  }
+
+  .slo-sub {
+    font-size: 0.72rem;
+    color: var(--muted, #5c4b3b);
+    line-height: 1.3;
   }
 
   :global(:root[data-theme='dark']) .site-lang-pill {
@@ -140,6 +295,24 @@ const isGuide =
   :global(:root[data-theme='dark']) .site-lang-pill:hover {
     background: #3a3026;
     border-color: #d9a05b;
+  }
+
+  :global(:root[data-theme='dark']) .site-lang-menu {
+    background: #201b17;
+    border-color: #45382c;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  :global(:root[data-theme='dark']) .site-lang-opt:hover {
+    background: #2e261e;
+  }
+
+  :global(:root[data-theme='dark']) .slo-title {
+    color: #f1dfbf;
+  }
+
+  :global(:root[data-theme='dark']) .slo-sub {
+    color: #b8a793;
   }
 
   @media (max-width: 960px) {

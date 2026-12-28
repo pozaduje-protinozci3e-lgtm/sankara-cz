@@ -147,16 +147,78 @@ export default defineConfig({
                   return wrap;
                 };
 
+                const EN_NATIVE_MAP = { '/': '/en/' };
+                const isTranslatedHost = window.location.hostname.endsWith('.translate.goog');
+
                 const createLangPill = (extraClass) => {
-                  const a = document.createElement('a');
-                  a.className = 'sl-lang-pill ' + extraClass;
-                  a.href = '/en/';
-                  a.hreflang = 'en';
-                  a.lang = 'en';
-                  a.title = 'English overview';
-                  a.setAttribute('data-pagefind-ignore', '');
-                  a.textContent = 'EN';
-                  return a;
+                  const curPath = window.location.pathname || '/';
+                  const curHash = window.location.hash || '';
+                  if (isTranslatedHost) {
+                    const a = document.createElement('a');
+                    a.className = 'sl-lang-pill ' + extraClass;
+                    a.href = 'https://sankara.cz' + curPath + curHash;
+                    a.title = 'Zpět na český originál (sankara.cz)';
+                    a.setAttribute('data-pagefind-ignore', '');
+                    a.textContent = 'CZ';
+                    return a;
+                  }
+                  if (EN_NATIVE_MAP[curPath]) {
+                    const a = document.createElement('a');
+                    a.className = 'sl-lang-pill ' + extraClass;
+                    a.href = EN_NATIVE_MAP[curPath];
+                    a.hreflang = 'en';
+                    a.lang = 'en';
+                    a.title = 'English version';
+                    a.setAttribute('data-pagefind-ignore', '');
+                    a.textContent = 'EN';
+                    return a;
+                  }
+
+                  const wrap = document.createElement('div');
+                  wrap.className = 'sl-lang-wrap ' + extraClass;
+                  wrap.setAttribute('data-pagefind-ignore', '');
+
+                  const translateUrl =
+                    'https://sankara-cz.translate.goog' +
+                    curPath +
+                    '?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en' +
+                    curHash;
+
+                  wrap.innerHTML =
+                    '<button type="button" class="sl-lang-pill" aria-haspopup="menu" aria-expanded="false" title="English version / Translate this page">' +
+                      'EN <span class="sl-lang-caret" aria-hidden="true">▾</span>' +
+                    '</button>' +
+                    '<div class="sl-lang-menu" role="menu" hidden>' +
+                      '<a class="sl-lang-opt" role="menuitem" href="' + translateUrl + '" rel="nofollow noopener">' +
+                        '<span class="sl-lo-title">Přeložit tuto stránku (EN)</span>' +
+                        '<span class="sl-lo-sub">Read this page in English · Sanskrit protected</span>' +
+                      '</a>' +
+                      '<a class="sl-lang-opt" role="menuitem" href="/en/" hreflang="en" lang="en">' +
+                        '<span class="sl-lo-title">English Overview (/en/)</span>' +
+                        '<span class="sl-lo-sub">Úvodní přehled knihovny v angličtině</span>' +
+                      '</a>' +
+                    '</div>';
+
+                  const btn = wrap.querySelector('button.sl-lang-pill');
+                  const menu = wrap.querySelector('.sl-lang-menu');
+                  const close = () => {
+                    menu.hidden = true;
+                    btn.setAttribute('aria-expanded', 'false');
+                  };
+                  btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const willOpen = menu.hidden;
+                    document.querySelectorAll('.sl-lang-menu').forEach((m) => { m.hidden = true; });
+                    menu.hidden = !willOpen;
+                    btn.setAttribute('aria-expanded', String(willOpen));
+                  });
+                  document.addEventListener('click', (e) => {
+                    if (!wrap.contains(e.target)) close();
+                  });
+                  document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') close();
+                  });
+                  return wrap;
                 };
 
                 const rightGroup = document.querySelector('header.header .right-group');

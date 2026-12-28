@@ -251,30 +251,54 @@ import ThemeToggle from '../../components/ThemeToggle.astro';
         <p class="eyebrow">Built for Deep Contemplative Study</p>
         <h2>Interactive Study Tools &amp; Open Downloads</h2>
         <div class="tools-grid">
-          <a class="tool-item" href="/slovnik/">
-            <h3>108-Term Sanskrit Glossary</h3>
+          <div class="tool-item">
+            <h3><a href="/slovnik/">108-Term Sanskrit Glossary</a></h3>
             <p>Each entry includes Devanāgarī, IAST, contextual meaning, grammatical analysis (<em>Vyākaraṇa</em>), etymology, <em>Amarakośa</em> synonyms, and direct links to source verses.</p>
-          </a>
-          <a class="tool-item" href="/klenoty-vedanty/">
-            <h3>Jewels of Vedānta</h3>
+            <div class="tool-links">
+              <a class="tl-en" href="https://sankara-cz.translate.goog/slovnik/?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en" rel="nofollow noopener">Read in English →</a>
+              <a class="tl-cz" href="/slovnik/">Original (CZ + SA)</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <h3><a href="/klenoty-vedanty/">Jewels of Vedānta</a></h3>
             <p>The four great sayings (<em>Mahāvākyas</em>), visual <em>bhāga-tyāga-lakṣaṇā</em> analysis, and 10 classic Advaita analogies (rope–snake, ocean–waves, clay–pots).</p>
-          </a>
-          <a class="tool-item" href="/mapa-vedomi/">
-            <h3>Interactive Map of Consciousness</h3>
+            <div class="tool-links">
+              <a class="tl-en" href="https://sankara-cz.translate.goog/klenoty-vedanty/?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en" rel="nofollow noopener">Read in English →</a>
+              <a class="tl-cz" href="/klenoty-vedanty/">Original (CZ + SA)</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <h3><a href="/mapa-vedomi/">Interactive Map of Consciousness</a></h3>
             <p>Clickable concentric diagram of the three bodies (<em>śarīra-traya</em>), five sheaths (<em>pañca-kośa</em>), three states, and pure witness <em>Turīya</em>.</p>
-          </a>
-          <a class="tool-item" href="/studijni-cesty/">
-            <h3>Guided Study Paths &amp; Daily Verse</h3>
+            <div class="tool-links">
+              <a class="tl-en" href="https://sankara-cz.translate.goog/mapa-vedomi/?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en" rel="nofollow noopener">Read in English →</a>
+              <a class="tl-cz" href="/mapa-vedomi/">Original (CZ + SA)</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <h3><a href="/studijni-cesty/">Guided Study Paths &amp; Daily Verse</a></h3>
             <p>A structured 3-stage curriculum (30-day beginner path to major Upaniṣads &amp; Brahmasūtra), 60 contemplative daily verses, and private local bookmarks.</p>
-          </a>
-          <a class="tool-item" href="/adi-sankaracarja/">
-            <h3>Life of Ādi Śaṅkarācārya &amp; 4 Maṭhas</h3>
+            <div class="tool-links">
+              <a class="tl-en" href="https://sankara-cz.translate.goog/studijni-cesty/?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en" rel="nofollow noopener">Read in English →</a>
+              <a class="tl-cz" href="/studijni-cesty/">Original (CZ + SA)</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <h3><a href="/adi-sankaracarja/">Life of Ādi Śaṅkarācārya &amp; 4 Maṭhas</a></h3>
             <p>Illustrated biography with maps of Kālaḍī and the four cardinal Āmnāya Pīṭhas (Śṛṅgerī, Purī, Dvārakā, Jyotirmaṭha) linked to their official institutions.</p>
-          </a>
-          <a class="tool-item" href="/pdf-soubory/">
-            <h3>76 PDF Books &amp; 22 EPUB 3.0 E-Books</h3>
+            <div class="tool-links">
+              <a class="tl-en" href="https://sankara-cz.translate.goog/adi-sankaracarja/?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en" rel="nofollow noopener">Read in English →</a>
+              <a class="tl-cz" href="/adi-sankaracarja/">Original (CZ + SA)</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <h3><a href="/pdf-soubory/">76 PDF Books &amp; 22 EPUB 3.0 E-Books</a></h3>
             <p>Every work in the library is freely downloadable for offline reading, printing, or e-readers (Kindle, PocketBook, Apple Books) — no registration required.</p>
-          </a>
+            <div class="tool-links">
+              <a class="tl-en" href="https://sankara-cz.translate.goog/pdf-soubory/?_x_tr_sl=cs&_x_tr_tl=en&_x_tr_hl=en" rel="nofollow noopener">Read in English →</a>
+              <a class="tl-cz" href="/pdf-soubory/">Original (CZ + SA)</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -734,18 +758,61 @@ import ThemeToggle from '../../components/ThemeToggle.astro';
       }
 
       .tool-item {
-        display: block;
-        text-decoration: none;
+        display: flex;
+        flex-direction: column;
         background: var(--paper-warm);
         border: 1px solid var(--border);
         border-radius: 10px;
         padding: 16px 18px;
-        transition: border-color 0.15s ease, transform 0.15s ease;
+        transition: border-color 0.15s ease;
       }
 
       .tool-item:hover {
         border-color: var(--accent);
-        transform: translateY(-2px);
+      }
+
+      .tool-item h3 a {
+        color: var(--title);
+        text-decoration: none;
+      }
+
+      .tool-item h3 a:hover {
+        text-decoration: underline;
+      }
+
+      .tool-links {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        font-family: var(--font-ui);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .tl-en {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+        color: var(--title);
+        text-decoration: none;
+      }
+
+      .tl-en:hover {
+        border-color: var(--accent);
+      }
+
+      .tl-cz {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .tl-cz:hover {
+        color: var(--heading);
+        text-decoration: underline;
       }
 
       .reading-box {
