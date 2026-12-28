@@ -107,31 +107,6 @@ import ThemeToggle from '../components/ThemeToggle.astro';
           <p class="dedication">
             Věnováno všem upřímným hledajícím Pravdy (<em>mumukṣu</em>), kteří touží po přímém poznání svého pravého Já (<em>Ātman</em>), a s hlubokou úctou k linii učitelů (<em>guru-paramparā</em>) v čele s Ádi Šankaráčárjou.
           </p>
-
-          <div class="hero-mangala-wrap" aria-label="Maṅgalācaraṇa — požehnání projektu a probouzení vědomí">
-            <div class="mangala-box">
-              <div class="mangala-grid">
-                <div class="mangala-devanagari">
-                  ॐ असतो मा सद्गमय ।<br />
-                  तमसो मा ज्योतिर्गमय ।<br />
-                  मृत्योर्मामृतं गमय ।<br />
-                  ॐ शान्तिः शान्तिः शान्तिः ॥
-                </div>
-                <div class="mangala-iast">
-                  oṃ asato mā sad gamaya |<br />
-                  tamaso mā jyotir gamaya |<br />
-                  mṛtyor māmṛtaṃ gamaya |<br />
-                  oṃ śāntiḥ śāntiḥ śāntiḥ ||
-                </div>
-              </div>
-              <p class="mangala-meaning">
-                „Veď nás od klamu k Pravdě, z temnoty ke Světlu, ze smrti k Nesmrtelnosti. Óm, mír, mír, mír.“
-                <span class="mangala-src">
-                  (<a href="/upanisady/brihadaranyaka/adhyaya-01/03-brahmana-3b/#bṛhadāraṇyaka-upaniṣad-1328--vzestupná-modlitba-pavamāna-asato-mā-sad-gamaya">Bṛhadāraṇyaka-upaniṣad 1.3.28</a>)
-                </span>
-              </p>
-            </div>
-          </div>
         </div>
 
         <div class="hero-art">
@@ -141,6 +116,27 @@ import ThemeToggle from '../components/ThemeToggle.astro';
           <div class="hero-art-links">
             <a class="btn-secondary hero-art-btn" href="/advaita-vedanta/">Co představuje advaita-védánta</a>
             <a class="btn-secondary hero-art-btn" href="/adi-sankaracarja/">Kdo je Ádi Šankaráčárja</a>
+          </div>
+        </div>
+
+        <div class="hero-mangala-wrap" aria-label="Maṅgalācaraṇa — požehnání projektu a probouzení vědomí">
+          <div class="mangala-box">
+            <div class="mangala-grid">
+              <div class="mangala-devanagari">
+                ॐ असतो मा सद्गमय । तमसो मा ज्योतिर्गमय ।<br />
+                मृत्योर्मामृतं गमय । ॐ शान्तिः शान्तिः शान्तिः ॥
+              </div>
+              <div class="mangala-iast">
+                oṃ asato mā sad gamaya | tamaso mā jyotir gamaya |<br />
+                mṛtyor māmṛtaṃ gamaya | oṃ śāntiḥ śāntiḥ śāntiḥ ||
+              </div>
+            </div>
+            <p class="mangala-meaning">
+              „Veď nás od klamu k Pravdě, z temnoty ke Světlu, ze smrti k Nesmrtelnosti. Óm, mír, mír, mír.“
+              <span class="mangala-src">
+                (<a href="/upanisady/brihadaranyaka/adhyaya-01/03-brahmana-3b/#bṛhadāraṇyaka-upaniṣad-1328--vzestupná-modlitba-pavamāna-asato-mā-sad-gamaya">Bṛhadāraṇyaka-upaniṣad 1.3.28</a>)
+              </span>
+            </p>
           </div>
         </div>
       </section>
@@ -478,13 +474,13 @@ import ThemeToggle from '../components/ThemeToggle.astro';
   .hero {
     display: grid;
     grid-template-columns: 1.45fr 0.55fr;
-    gap: 36px;
-    align-items: center;
+    gap: 18px 36px;
+    align-items: start;
     background: var(--paper);
     border: 1px solid var(--border);
     border-top: 3px solid var(--heading);
     border-radius: 8px;
-    padding: 28px 36px;
+    padding: 24px 36px;
     margin-bottom: 24px;
     box-shadow: 0 8px 28px rgba(74, 37, 17, 0.06);
   }
@@ -567,10 +563,11 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     color: var(--muted);
     line-height: 1.65;
     font-size: 0.93rem;
-    margin: 0 0 16px;
+    margin: 0;
   }
 
   .hero-mangala-wrap {
+    grid-column: 1 / -1;
     padding-top: 14px;
     border-top: 1px solid var(--border-soft);
   }
@@ -579,39 +576,39 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     background: var(--phil-bg);
     border-left: 4px solid var(--green);
     border-radius: 4px;
-    padding: 0.85rem 1.15rem;
+    padding: 0.72rem 1.2rem;
     color: #1f2923;
   }
 
   .mangala-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
     align-items: center;
   }
 
   .mangala-devanagari {
     font-family: var(--font-deva);
-    font-size: 1.02rem;
-    line-height: 1.75;
+    font-size: 1.03rem;
+    line-height: 1.68;
     color: #1b2e24;
   }
 
   .mangala-iast {
     font-style: italic;
-    font-size: 0.88rem;
-    line-height: 1.65;
+    font-size: 0.9rem;
+    line-height: 1.6;
     color: #2f4d3d;
     border-left: 1px solid rgba(45, 106, 79, 0.28);
-    padding-left: 1rem;
+    padding-left: 1.25rem;
   }
 
   .mangala-meaning {
-    margin: 0.65rem 0 0;
-    padding-top: 0.55rem;
+    margin: 0.5rem 0 0;
+    padding-top: 0.45rem;
     border-top: 1px solid rgba(45, 106, 79, 0.2);
     font-size: 0.84rem;
-    line-height: 1.5;
+    line-height: 1.48;
     color: #264033;
   }
 
@@ -677,13 +674,14 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    align-self: start;
+    gap: 12px;
   }
 
   .hero-art-links {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     width: 100%;
     max-width: 290px;
   }
@@ -692,12 +690,12 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     display: block;
     width: 100%;
     text-align: center;
-    padding: 9px 14px;
+    padding: 8px 14px;
     font-size: 0.85rem;
   }
 
   .portrait-frame {
-    max-width: 245px;
+    max-width: 225px;
     margin: 0 auto;
     padding: 7px;
     border-radius: 50%;
