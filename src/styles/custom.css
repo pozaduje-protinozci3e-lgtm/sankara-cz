@@ -2054,3 +2054,50 @@ a.format4-pill:focus-visible {
 :root[data-theme='dark'] .gab-dock-status {
   color: #a8c2b4;
 }
+
+/* Přepínač EN v pevné horní liště Starlight */
+.sl-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: #f4e8d4;
+  border: 1px solid #d9c5a5;
+  color: #4a2511 !important;
+  font-family: var(--sl-font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sl-lang-pill:hover {
+  background: #fdfbf7;
+  border-color: #7c3f1d;
+}
+
+.sl-lang-pill.hfc-mobile {
+  display: none;
+  margin-left: 0.4rem;
+}
+
+@media (max-width: 50rem) {
+  .sl-lang-pill.hfc-mobile {
+    display: inline-flex;
+  }
+}
+
+:root[data-theme='dark'] .sl-lang-pill {
+  background: #2e261e;
+  border-color: #4a3d31;
+  color: #f1dfbf !important;
+}
+
+:root[data-theme='dark'] .sl-lang-pill:hover {
+  background: #3a3026;
+  border-color: #d9a05b;
+}

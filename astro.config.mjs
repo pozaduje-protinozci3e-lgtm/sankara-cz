@@ -147,13 +147,27 @@ export default defineConfig({
                   return wrap;
                 };
 
+                const createLangPill = (extraClass) => {
+                  const a = document.createElement('a');
+                  a.className = 'sl-lang-pill ' + extraClass;
+                  a.href = '/en/';
+                  a.hreflang = 'en';
+                  a.lang = 'en';
+                  a.title = 'English overview';
+                  a.setAttribute('data-pagefind-ignore', '');
+                  a.textContent = 'EN';
+                  return a;
+                };
+
                 const rightGroup = document.querySelector('header.header .right-group');
                 if (rightGroup) {
+                  rightGroup.insertBefore(createLangPill('hfc-desktop'), rightGroup.firstChild);
                   rightGroup.insertBefore(createFontGroup('hfc-desktop'), rightGroup.firstChild);
                 }
                 const searchWrap = document.querySelector('header.header site-search')?.parentElement;
                 if (searchWrap) {
                   searchWrap.appendChild(createFontGroup('hfc-mobile'));
+                  searchWrap.appendChild(createLangPill('hfc-mobile'));
                 }
 
                 const syncFontUI = () => {

@@ -32,6 +32,7 @@ const isGuide =
         <a href="/sdilejte/">Sdílejte</a>
         <a href="/kontakty/">Kontakty</a>
       </nav>
+      <a class="site-lang-pill" href="/en/" hreflang="en" lang="en" title="English overview">EN</a>
       <ThemeToggle />
     </div>
   </div>
@@ -105,6 +106,40 @@ const isGuide =
     color: var(--title, #4a2511);
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+
+  .site-lang-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft, #f4e8d4);
+    border: 1px solid var(--border, #dfd0b8);
+    color: var(--title, #4a2511);
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .site-lang-pill:hover {
+    border-color: var(--heading, #7c3f1d);
+    background: var(--paper, #fdfbf7);
+  }
+
+  :global(:root[data-theme='dark']) .site-lang-pill {
+    background: #2e261e;
+    border-color: #4a3d31;
+    color: #f1dfbf;
+  }
+
+  :global(:root[data-theme='dark']) .site-lang-pill:hover {
+    background: #3a3026;
+    border-color: #d9a05b;
   }
 
   @media (max-width: 960px) {
