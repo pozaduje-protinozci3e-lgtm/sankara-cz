@@ -1,6 +1,9 @@
 ---
 import Format4Box from '../components/Format4Box.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ContinueReading from '../components/ContinueReading.astro';
+import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 ---
 
 <html lang="cs">
@@ -76,31 +79,13 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     </script>
   </head>
   <body class="page">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand-wrap" href="/">
-          <span class="brand">Ádi Šankaráčárja</span>
-          <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
-        </a>
-        <div class="topbar-right">
-          <nav class="top-links" aria-label="Hlavní navigace">
-            <a href="/knihovna/">Knihovna</a>
-            <a href="/slovnik/">Slovník</a>
-            <a href="/pdf-soubory/">PDF soubory</a>
-            <a href="/o-projektu/">O projektu</a>
-            <a href="/sdilejte/">Sdílejte</a>
-            <a href="/kontakty/">Kontakty</a>
-          </nav>
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
+    <SiteHeader active="home" />
 
     <main class="container">
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 549 stran</span>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 553 stran</span>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -125,6 +110,8 @@ import ThemeToggle from '../components/ThemeToggle.astro';
         <div id="search-status" class="search-status" aria-live="polite"></div>
         <ul id="search-results" class="search-results" hidden></ul>
       </section>
+
+      <ContinueReading />
 
       <section class="hero">
         <div class="hero-text">
@@ -291,23 +278,51 @@ import ThemeToggle from '../components/ThemeToggle.astro';
           </article>
         </div>
       </section>
+
+      <DailyVerseWidget />
+
+      <section class="guides-section" aria-labelledby="guides-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Průvodci studiem · स्वाध्यायः</p>
+            <h2 id="guides-heading">Kudy vstoupit a jak studium prohloubit</h2>
+          </div>
+          <a class="all-books" href="/studijni-cesty/">Otevřít studijní cesty →</a>
+        </div>
+
+        <div class="guides-grid">
+          <a class="guide-card" href="/studijni-cesty/">
+            <span class="guide-tag">3 stupně · Adhikāra</span>
+            <h3>Studijní cesty</h3>
+            <p>Kudy začít a jak postupovat od prvních 30 dní s <em>Tattvabódhou</em> až po <em>Brahmasútry</em> — s osobním postupem v prohlížeči.</p>
+            <span class="guide-link">Vybrat svou cestu →</span>
+          </a>
+
+          <a class="guide-card" href="/klenoty-vedanty/">
+            <span class="guide-tag">Mahāvākyas &amp; Dṛṣṭāntas</span>
+            <h3>Klenoty védánty</h3>
+            <p>Čtyři velké výroky Upanišad s rozborem <em>bhāga-tyāga-lakṣaṇā</em> a deset nesmrtelných podobenství advaity prolinkovaných do písem.</p>
+            <span class="guide-link">Prozkoumat klenoty →</span>
+          </a>
+
+          <a class="guide-card" href="/otazky/">
+            <span class="guide-tag">16 odpovědí · Saṁśaya-nivṛtti</span>
+            <h3>Otázky hledajících</h3>
+            <p>Je svět iluze? Jak funguje karma, svobodná vůle a život po smrti? Poctivé odpovědi opřené přímo o komentáře Ádi Šankaráčárji.</p>
+            <span class="guide-link">Číst odpovědi →</span>
+          </a>
+
+          <a class="guide-card" href="/pdf-soubory/#epub">
+            <span class="guide-tag">22 kompletních e-knih</span>
+            <h3>EPUB pro čtečky</h3>
+            <p>Všech 22 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
+            <span class="guide-link">Stáhnout EPUB &amp; PDF →</span>
+          </a>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
-        <nav class="footer-links" aria-label="Odkazy v patičce">
-          <a href="/knihovna/">Knihovna</a>
-          <a href="/slovnik/">Slovník pojmů</a>
-          <a href="/pdf-soubory/">PDF soubory</a>
-          <a href="/o-projektu/">O projektu</a>
-          <a href="/sdilejte/">Sdílejte</a>
-          <a href="/kontakty/">Kontakty</a>
-          <a href="/ochrana-soukromi/">Ochrana soukromí</a>
-        </nav>
-        <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena.</p>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <script is:inline>
       (() => {
@@ -1295,5 +1310,81 @@ import ThemeToggle from '../components/ThemeToggle.astro';
   :root[data-theme='dark'] .search-results :global(mark) {
     background: #5a3f1f;
     color: #fde8c8;
+  }
+
+  /* Průvodci studiem pod knihovnou */
+  .guides-section {
+    margin-top: 32px;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 18px 18px 16px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(74, 37, 17, 0.04);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(74, 37, 17, 0.09);
+  }
+
+  .guide-tag {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .guide-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    color: var(--title);
+    line-height: 1.28;
+  }
+
+  .guide-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.56;
+    color: var(--muted);
+  }
+
+  .guide-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  @media (max-width: 980px) {
+    .guides-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -86,6 +86,27 @@ export default defineConfig({
                   }
                 });
               }, true);
+
+              // 3. Tichá lokální záložka „Pokračovat ve čtení“ (uloženo výhradně v prohlížeči čtenáře)
+              try {
+                const path = window.location.pathname;
+                const skip = ['/pdf-soubory/', '/o-projektu/', '/sdilejte/', '/kontakty/', '/ochrana-soukromi/', '/404/'];
+                if (path && path !== '/' && !skip.some((p) => path.startsWith(p))) {
+                  const h1 = document.querySelector('h1#_top');
+                  const title = h1 ? h1.textContent.trim() : document.title.replace(/\\s*\\|\\s*Ádi Šankaráčárja.*$/, '').trim();
+                  const activeLink = topList.querySelector('a[aria-current="page"]');
+                  const topDetails = activeLink ? activeLink.closest('ul.top-level > li')?.querySelector(':scope > details > summary') : null;
+                  const section = topDetails ? topDetails.textContent.trim() : '';
+                  if (title) {
+                    localStorage.setItem('sankara-last-read-v1', JSON.stringify({
+                      url: path,
+                      title,
+                      section,
+                      ts: Date.now(),
+                    }));
+                  }
+                }
+              } catch {}
             });
           `,
         },
@@ -101,8 +122,15 @@ export default defineConfig({
           link: '/knihovna/',
         },
         {
-          label: 'Slovník pojmů (108 hesel)',
-          link: '/slovnik/',
+          label: 'Průvodce studiem',
+          collapsed: true,
+          items: [
+            { label: 'Studijní cesty (3 stupně)', link: '/studijni-cesty/' },
+            { label: 'Klenoty védánty (Mahāvākyas)', link: '/klenoty-vedanty/' },
+            { label: 'Verš dne (60 rozjímání)', link: '/vers-dne/' },
+            { label: 'Otázky hledajících (16 FAQ)', link: '/otazky/' },
+            { label: 'Slovník pojmů (108 hesel)', link: '/slovnik/' },
+          ],
         },
         {
           label: 'Bhagavadgítá',
@@ -1165,7 +1193,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'PDF soubory',
+          label: 'PDF & EPUB soubory',
           slug: 'pdf-soubory',
         },
         {

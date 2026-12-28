@@ -1,5 +1,7 @@
 ---
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ContinueReading from '../components/ContinueReading.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const upanishads = [
   { name: 'Īśa', href: '/upanisady/isavasya/' },
@@ -170,28 +172,10 @@ const prakaranaBooks = [
     </script>
   </head>
   <body class="page">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand-wrap" href="/">
-          <span class="brand">Ádi Šankaráčárja</span>
-          <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
-        </a>
-        <div class="topbar-right">
-          <nav class="top-links" aria-label="Hlavní navigace">
-            <a href="/knihovna/" class="active" aria-current="page">Knihovna</a>
-            <a href="/slovnik/">Slovník</a>
-            <a href="/pdf-soubory/">PDF soubory</a>
-            <a href="/#vyhledavani">Vyhledávání</a>
-            <a href="/o-projektu/">O projektu</a>
-            <a href="/sdilejte/">Sdílejte</a>
-            <a href="/kontakty/">Kontakty</a>
-          </nav>
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
+    <SiteHeader active="knihovna" />
 
     <main class="container">
+      <ContinueReading />
       <!-- Úvodní přehled struktury knihovny (formou přehledných vložených oken) -->
       <section class="intro-panel" aria-labelledby="library-heading">
         <p class="eyebrow">Studijní knihovna advaita-védánty · sankara.cz</p>
@@ -249,7 +233,7 @@ const prakaranaBooks = [
         <div class="intro-unified-bar">
           <span class="intro-unified-label">Společné pro celou knihovnu:</span>
           <p>
-            Všechny dostupné texty v obou větvích sdílejí jednotný studijní <a class="format4-pill" href="/o-projektu/#format4-heading" title="Co znamená FORMÁT 4? Přejít na vysvětlení metodiky">FORMÁT 4</a>, živé celowebové prolinkování citací i knižní <a href="/pdf-soubory/">PDF edice ke stažení</a>.
+            Všechny dostupné texty v obou větvích sdílejí jednotný studijní <a class="format4-pill" href="/o-projektu/#format4-heading" title="Co znamená FORMÁT 4? Přejít na vysvětlení metodiky">FORMÁT 4</a>, živé celowebové prolinkování citací i knižní <a href="/pdf-soubory/">PDF a EPUB edice ke stažení</a>. Nevíte-li, čím začít, otevřete <a href="/studijni-cesty/">Studijní cesty</a>.
           </p>
         </div>
       </section>
@@ -381,21 +365,7 @@ const prakaranaBooks = [
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
-        <nav class="footer-links" aria-label="Odkazy v patičce">
-          <a href="/knihovna/">Knihovna</a>
-          <a href="/slovnik/">Slovník pojmů</a>
-          <a href="/pdf-soubory/">PDF soubory</a>
-          <a href="/o-projektu/">O projektu</a>
-          <a href="/sdilejte/">Sdílejte</a>
-          <a href="/kontakty/">Kontakty</a>
-          <a href="/ochrana-soukromi/">Ochrana soukromí</a>
-        </nav>
-        <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena.</p>
-      </div>
-    </footer>
+    <SiteFooter />
   </body>
 </html>
 

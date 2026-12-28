@@ -2,11 +2,15 @@
 
 > Kompletní česká sanskrtsko-česká studijní knihovna děl Ádi Šankaráčárji a klasické tradice advaita-védánty. Všechny texty jsou zpracovány v jednotném čtyřvrstvém FORMÁTU 4 (Mūla v dévanágarí a IAST, autentická Śāṅkara-bhāṣya či etymologie klíčových slov s kořeny dhātu, plný český překlad a filosofický výklad v kontextu advaita-védánty), vzájemně prolinkovány napříč celou knihovnou a dostupné online i v 76 knižních PDF edicích zdarma.
 
-## Hlavní rozcestníky
-- [Úvodní stránka](https://sankara.cz/): Přehled knihovny, plnotextové vyhledávání (česky, IAST, dévanágarí) a metodika FORMÁT 4.
+## Hlavní rozcestníky a průvodci studiem
+- [Úvodní stránka](https://sankara.cz/): Přehled knihovny, plnotextové vyhledávání (česky, IAST, dévanágarí), Verš dne a metodika FORMÁT 4.
 - [Knihovna (stromový přehled)](https://sankara.cz/knihovna/): Kompletní stromová struktura kánonu Prasthānatrayī a 10 traktátů Prakaraṇa-grantha.
-- [Slovník pojmů advaita-védánty](https://sankara.cz/slovnik/): 108 klíčových sanskrtských pojmů (dévanágarí, IAST, český překlad v kontextu Šankarovy advaity, vyākaraṇa, etymologie a Amarakośa) s okamžitým vyhledáváním a rejstříkem.
-- [PDF soubory ke stažení](https://sankara.cz/pdf-soubory/): Všech 76 knižních PDF edic (A4) pro tisk a offline studium.
+- [Studijní cesty](https://sankara.cz/studijni-cesty/): Tři stupňovité cesty knihovnou (První kroky 30 dní → Bhagavadgítá a krátké Upanišady → Velké Upanišady a Brahmasútra) s osobním checklistem.
+- [Klenoty védánty](https://sankara.cz/klenoty-vedanty/): Čtyři velké výroky Upanišad (Mahāvākyas) s rozborem bhāga-tyāga-lakṣaṇā a deset klasických podobenství advaita-védánty (Dṛṣṭāntas).
+- [Verš dne](https://sankara.cz/vers-dne/): 60 vybraných veršů, manter a súter ze všech 22 knih pro každodenní tiché rozjímání (nididhyāsana).
+- [Otázky hledajících](https://sankara.cz/otazky/): 16 poctivých odpovědí na nejčastější otázky o advaita-védántě, karmě, životě po smrti a meditaci, prolinkovaných přímo do písem.
+- [Slovník pojmů advaita-védánty](https://sankara.cz/slovnik/): 108 klíčových sanskrtských pojmů (dévanágarí, IAST, český překlad v kontextu Šankarovy advaity, vyākaraṇa, etymologie a Amarakośa) s hlubokým prolinkováním do knihovny.
+- [PDF a EPUB soubory ke stažení](https://sankara.cz/pdf-soubory/): Všech 76 knižních PDF edic (A4) a 22 kompletních e-knih EPUB pro čtečky Kindle, PocketBook, Kobo a Apple Books.
 - [Co představuje advaita-védánta](https://sankara.cz/advaita-vedanta/): Srozumitelný 27odstavcový úvod do nedvojné filosofie v kontextu indických škol.
 - [Kdo je Ádi Šankaráčárja](https://sankara.cz/adi-sankaracarja/): Ilustrovaný životní příběh Ádi Šankaráčárji ve 27 odstavcích.
 - [O projektu a metodice](https://sankara.cz/o-projektu/): Detailní vysvětlení metodiky FORMÁT 4 a návod ke studiu.

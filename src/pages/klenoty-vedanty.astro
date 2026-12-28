@@ -1,0 +1,939 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
+
+interface Mahavakya {
+  id: string;
+  veda: string;
+  type: string;
+  sanskrit: string;
+  iast: string;
+  czech: string;
+  source: string;
+  explanation: string;
+  laksana: string;
+  refs: { label: string; href: string }[];
+}
+
+interface Drstanta {
+  id: string;
+  sanskrit: string;
+  iast: string;
+  title: string;
+  teaches: string;
+  explanation: string;
+  limit: string;
+  refs: { label: string; href: string }[];
+}
+
+const mahavakyas: Mahavakya[] = [
+  {
+    id: 'prajnanam-brahma',
+    veda: 'Ṛgveda · Aitareya-upaniṣad 3.1.3',
+    type: 'Lakṣaṇa-vākya (výrok definující podstatu)',
+    sanskrit: 'प्रज्ञानं ब्रह्म',
+    iast: 'prajñānaṃ brahma',
+    czech: '„Čisté vědomí je Brahman.“',
+    source: 'Aitareya-upaniṣad 3.1.3',
+    explanation:
+      'Závěrečný výrok Aitareya-upaniṣady (3.1.3) vymezuje pravou podstatu Nejvyššího: Brahman není neznámým vzdáleným objektem na nebesích, nýbrž samotným bezprostředním vědomím (prajñāna), díky němuž vůbec vidíme, slyšíme, myslíme i pociťujeme. Stejně jako je v Pañcadaśī 5.1–2 vyloženo, vědomí prostupuje všemi bytostmi od Brahmý až po stéblo trávy.',
+    laksana:
+      'Slovo prajñāna zde neoznačuje proměnlivou myšlenku ani smyslový vjem, nýbrž neproměnné, sebezářivé Vědomí, které stojí jako tichý základ za každou myšlenkou.',
+    refs: [
+      { label: 'Aitareya-upaniṣad 3.1.3', href: '/upanisady/aitareya/' },
+      { label: 'Pañcadaśī 5.1', href: '/pancadasi/' },
+      { label: 'Slovník: Caitanya (Vědomí)', href: '/slovnik/#caitanya' },
+    ],
+  },
+  {
+    id: 'aham-brahmasmi',
+    veda: 'Śukla Yajurveda · Bṛhadāraṇyaka-upaniṣad 1.4.10',
+    type: 'Anubhava-vākya (výrok přímého zakoušení)',
+    sanskrit: 'अहं ब्रह्मास्मि',
+    iast: 'ahaṃ brahmāsmi',
+    czech: '„Já jsem Brahman.“',
+    source: 'Bṛhadāraṇyaka-upaniṣad 1.4.10',
+    explanation:
+      'Slavný výrok z Bṛhadāraṇyaka-upaniṣady 1.4.10 vyjadřuje živé probuzení žáka po vyslechnutí a pochopení učení. Ádi Šankaráčárja důrazně varuje, že „Já“ (aham) zde neznamená omezené ego (ahaṅkāra), tělo ani osobnost — takové tvrzení by bylo jen pýchou. Označuje čirého vnitřního Svědka (pratyag-ātman), který je totožný s nekonečným Brahman (viz také Vivekačúdámani 383 a Upadéšasáhasrí 18.197).',
+    laksana:
+      'Zásadní je přítomný čas „jsem“ (asmi): osvobození není budoucí stav, jejž si musíme teprve vyrobit činem, nýbrž odhalení již jsoucí skutečnosti.',
+    refs: [
+      { label: 'Bṛhadāraṇyaka-upaniṣad 1.4.10', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 5.5', href: '/pancadasi/' },
+      { label: 'Vivekačúdámani 383', href: '/vivekacudamani/' },
+      { label: 'Upadéšasáhasrí 18.197', href: '/upadesasahasri/' },
+    ],
+  },
+  {
+    id: 'tat-tvam-asi',
+    veda: 'Sāmaveda · Chāndogya-upaniṣad 6.8.7',
+    type: 'Upadeśa-vākya (výrok učitele žákovi)',
+    sanskrit: 'तत्त्वमसि',
+    iast: 'tat tvam asi',
+    czech: '„To jsi ty.“',
+    source: 'Chāndogya-upaniṣad 6.8.7',
+    explanation:
+      'Devětkrát opakované poučení mudrce Uddālaky Āruṇiho synu Śvetaketuovi v Chāndogya-upaniṣadě 6.8.7. Patří k nejdůkladněji vykládaným větám v celé literatuře advaity — Šankara mu věnuje celou 18. kapitolu Upadéšasáhasrí, podrobně jej rozebírá Tattvabódha, Vivekačúdámani 247, Vedāntasāra 155, Naiṣkarmyasiddhi 3.1 i Pañcadaśī 5.3.',
+    laksana:
+      'Metoda bhāga-tyāga-lakṣaṇā (odložení protikladných přídomků): ze slova Tat („To“, vševědoucí Íšvara) odložíme kosmickou příponu māyā a ponecháme Čisté vědomí; ze slova Tvam („ty“, omezená duše jīva) odložíme tělo, mysl a nevědomost a ponecháme totéž Čisté vědomí. Slovo asi („jsi“) odhaluje jejich bezrozpornou jednotu.',
+    refs: [
+      { label: 'Chāndogya-upaniṣad 6.8.7', href: '/upanisady/chandogya/' },
+      { label: 'Upadéšasáhasrí 18.177', href: '/upadesasahasri/' },
+      { label: 'Vedāntasāra 155', href: '/vedantasara/' },
+      { label: 'Vivekačúdámani 247', href: '/vivekacudamani/' },
+      { label: 'Pañcadaśī 5.3', href: '/pancadasi/' },
+    ],
+  },
+  {
+    id: 'ayam-atma-brahma',
+    veda: 'Atharvaveda · Māṇḍūkya-upaniṣad 2',
+    type: 'Anusandhāna-vākya (výrok přímého zření Já)',
+    sanskrit: 'अयमात्मा ब्रह्म',
+    iast: 'ayam ātmā brahma',
+    czech: '„Toto Já je Brahman.“',
+    source: 'Māṇḍūkya-upaniṣad 2',
+    explanation:
+      'Māṇḍūkya-upaniṣad 2 (a stejně Bṛhadāraṇyaka-upaniṣad 2.5.19) ukazuje ukazovacím zájmenem „toto“ (ayam) na to, co je člověku nejblíže a naprosto nepopiratelné: na vlastní sebe-zřejmé bytí a vědomí, které jako tichý čtvrtý základ (Turīya) prochází bděním, sněním i hlubokým spánkem.',
+    laksana:
+      'Slovo ayam („toto zde“) vyvrací iluzi, že Brahman je cosi skrytého či cizího; právě to, co si bezprostředně uvědomuje každou chvíli našeho života, je nekonečné Brahman (Pañcadaśī 5.7).',
+    refs: [
+      { label: 'Māṇḍūkya-upaniṣad 2', href: '/upanisady/mandukya/' },
+      { label: 'Bṛhadāraṇyaka-upaniṣad 2.5.19', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 5.7', href: '/pancadasi/' },
+    ],
+  },
+];
+
+const drstantas: Drstanta[] = [
+  {
+    id: 'rajju-sarpa',
+    sanskrit: 'रज्जुसर्पः',
+    iast: 'Rajju-sarpa-dṛṣṭānta',
+    title: 'Lano a had v šeru',
+    teaches: 'Adhyāsa (projekce) · Bādha (zrušení klamu světlem poznání)',
+    explanation:
+      'V soumraku si poutník splete stočené lano s jedovatým hadem a zachvátí ho strach. Jakmile přinese lampu, had zmizí — ne proto, že by utekl nebo byl zabit, ale protože tam nikdy nebyl. Podobně nevědomost (avidyā) promítá na jediné Brahman zdánlivý svět utrpení; světlo poznání jej nezničí silou, nýbrž odhalí, že tu vždy bylo jen lano — Brahman.',
+    limit: 'Lano je hmotné a nevědomé, zatímco Brahman je sebezářivé Vědomí, které nepotřebuje vnější lampu.',
+    refs: [
+      { label: 'Adhyāsa-bhāṣya', href: '/brahmasutra/00-adhyasa-bhasya/' },
+      { label: 'Átmabódha 24', href: '/atmabodha/' },
+      { label: 'Vivekačúdámani 112', href: '/vivekacudamani/' },
+      { label: 'Aparokṣānubhūti 45', href: '/aparoksanubhuti/' },
+    ],
+  },
+  {
+    id: 'mrd-ghata',
+    sanskrit: 'मृद्घटः · सुवर्णभूषणम्',
+    iast: 'Mṛd-ghaṭa / Suvarṇa-dṛṣṭānta',
+    title: 'Hlína a džbány · Zlato a šperky',
+    teaches: 'Vācārambhaṇa · Mithyā (závislé bytí tvarů)',
+    explanation:
+      'V Chāndogya-upaniṣadě 6.1.4–6 učí Uddālaka: znáte-li jedinou hroudu hlíny, znáte vše hliněné — džbán, miska i váza jsou jen jména a tvary (nāma-rūpa), skutečná je jen hlína. Stejně tak náhrdelník a náramek neexistují mimo zlato. V Brahmasútra 2.1.14 Šankara na tomto obraze dokazuje neodlišnost světa od Brahman.',
+    limit: 'Hlína se skutečně přetváří (pariṇāma), kdežto Brahman se světem nijak nemění — jde o zdánlivou proměnu (vivarta).',
+    refs: [
+      { label: 'Chāndogya-upaniṣad 6.1.4', href: '/upanisady/chandogya/' },
+      { label: 'Brahmasútra 2.1.14', href: '/brahmasutra/' },
+      { label: 'Vivekačúdámani 367', href: '/vivekacudamani/' },
+    ],
+  },
+  {
+    id: 'samudra-taranga',
+    sanskrit: 'समुद्रतरङ्गः',
+    iast: 'Samudra-taraṅga-dṛṣṭānta',
+    title: 'Oceán a vlny',
+    teaches: 'Jednota podstaty uprostřed rozmanitosti',
+    explanation:
+      'Vlna se zvedá, naráží do jiné vlny a klesá — přesto ani na okamžik nepřestává být vodou oceánu. Vlna náleží oceánu, ale oceán není omezen vlnou (Brahmasútra 2.1.13). Podobně individuální bytost (jīva) není oddělena od Brahman, ačkoli se v rovině jevů zdají odlišné.',
+    limit: 'Oceán má okraje a vlní se v prostoru; Brahman je neomezené a nehybné.',
+    refs: [
+      { label: 'Brahmasútra 2.1.13', href: '/brahmasutra/' },
+      { label: 'Átmabódha 8', href: '/atmabodha/' },
+    ],
+  },
+  {
+    id: 'ghatakasa',
+    sanskrit: 'घटाकाशः महाकाशश्च',
+    iast: 'Ghaṭākāśa-mahākāśa',
+    title: 'Prostor ve džbánu a nekonečný prostor',
+    teaches: 'Upādhi (omezující přípona) · Nerozdělenost Ātmanu',
+    explanation:
+      'Zdá se, že hliněný džbán „vykrojil“ kousek prostoru, který se pohybuje, když džbán přenášíme, a zakalí se, když je ve džbánu kouř. Ve skutečnosti prostor nikdy nebyl rozdělen ani ušpiněn — a když se džbán rozbije, prostor nikam necestuje, protože vždy byl jediným nekonečným prostorem (Pañcadaśī 6.18, Átmabódha 13).',
+    limit: 'Prostor (ākāśa) je prvním hmotným živlem a je nevědomý, zatímco Ātman je čiré Vědomí.',
+    refs: [
+      { label: 'Átmabódha 13', href: '/atmabodha/' },
+      { label: 'Pañcadaśī 6.18', href: '/pancadasi/' },
+      { label: 'Māṇḍūkya-upaniṣad 12', href: '/upanisady/mandukya/' },
+    ],
+  },
+  {
+    id: 'dasama-nyaya',
+    sanskrit: 'दशमस्त्वमसि',
+    iast: 'Daśama-nyāya',
+    title: 'Desátý muž',
+    teaches: 'Prāptasya prāptiḥ (získání již vlastněného) · Moc slova Tat tvam asi',
+    explanation:
+      'Deset poutníků přebrodí rozbouřenou řeku. Každý počítá ostatní a napočítá jen devět — na sebe zapomíná — a všichni propuknou v pláč, že desátý utonul. Kolemjdoucí jim ukáže: „Ty jsi ten desátý!“ (daśamas tvam asi). V tu chvíli žal okamžitě mizí bez jakéhokoli činu či meditace. Přesně tak působí výrok Tat tvam asi (Upadéšasáhasrí 18.177, Pañcadaśī 7.22, Naiṣkarmyasiddhi 3.57).',
+    limit: 'Desátý muž potřeboval k potvrzení jen prosté přepočítání; u Já je třeba, aby mysl byla předem ztišena a zbavena hrubých závojů.',
+    refs: [
+      { label: 'Upadéšasáhasrí 18.177', href: '/upadesasahasri/' },
+      { label: 'Pañcadaśī 7.22', href: '/pancadasi/' },
+      { label: 'Naiṣkarmyasiddhi 3.57', href: '/naiskarmyasiddhi/' },
+    ],
+  },
+  {
+    id: 'pratibimba',
+    sanskrit: 'सूर्यप्रतिबिम्बः · दर्पणमुखम्',
+    iast: 'Pratibimba / Ābhāsa-dṛṣṭānta',
+    title: 'Slunce ve vědrech s vodou · Tvář v zrcadle',
+    teaches: 'Cidābhāsa (odraz vědomí) · Nedotčenost Svědka',
+    explanation:
+      'Jediné slunce se odráží v tisíci nádobách s vodou. Když se voda v jednom vědru rozvlní nebo zakalí, chvěje se a kalí pouze odraz — samotné slunce na nebi zůstává naprosto klidné a jediné (Brahmasútra 2.3.50, Upadéšasáhasrí 18.31). Stejně tak utrpení a neklid mysli náležejí pouze odrazu vědomí (cidābhāsa), nikdy čistému Ātmanu.',
+    limit: 'Slunce a voda jsou od sebe prostorově odděleny, kdežto Brahman je všudypřítomné a neoddělené od mysli.',
+    refs: [
+      { label: 'Brahmasútra 2.3.50', href: '/brahmasutra/' },
+      { label: 'Upadéšasáhasrí 18.31', href: '/upadesasahasri/' },
+      { label: 'Dṛg-dṛśya-viveka 1', href: '/drg-drsya-viveka/' },
+    ],
+  },
+  {
+    id: 'sphatika',
+    sanskrit: 'स्फटिकजपाकुसुमम्',
+    iast: 'Sphaṭika-japākusuma',
+    title: 'Čirý křišťál a červený květ ibišku',
+    teaches: 'Zdánlivý přenos vlastností (upādhi-adhyāsa)',
+    explanation:
+      'Položíme-li vedle čirého křišťálu rudý květ ibišku, celý křišťál se jeví jako červený. Stačí však květ oddálit a uvidíme, že křišťál nikdy ani na okamžik neztratil svou bezbarvou čistotu. Přesně tak se čirý Ātman v blízkosti těla a emocí zdánlivě „zabarvuje“ radostí, strachem či stářím, ačkoli zůstává věčně čistý.',
+    limit: 'Křišťál i květ existují na stejné hmotné rovině; tělo a mysl mají oproti Ātmanu pouze závislou skutečnost.',
+    refs: [
+      { label: 'Átmabódha 16', href: '/atmabodha/' },
+      { label: 'Vivekačúdámani 194', href: '/vivekacudamani/' },
+    ],
+  },
+  {
+    id: 'svapna',
+    sanskrit: 'स्वप्नव्यवहारः',
+    iast: 'Svapna-dṛṣṭānta',
+    title: 'Sen a probuzení',
+    teaches: 'Tři roviny reality (prātibhāsika, vyāvahārika, pāramārthika)',
+    explanation:
+      'Dokud spíme, snový tygr v nás vyvolává naprosto skutečný děs a snová voda hasí snovou žízeň. V okamžiku probuzení poznáme, že celý snový svět byl pouze projekcí jediné mysli — aniž bychom jej museli porážet snovými zbraněmi. Stejně tak celý bdělý svět má platnost jen do probuzení k nejvyšší Skutečnosti (Māṇḍūkya-upaniṣad 7, Brahmasútra 2.1.14).',
+    limit: 'Bdělý svět má na rozdíl od soukromého snu pevný řád sdílený všemi bytostmi (vyāvahārika-satya), a proto v něm platí etika a dharmy až do poznání.',
+    refs: [
+      { label: 'Māṇḍūkya-upaniṣad 7', href: '/upanisady/mandukya/' },
+      { label: 'Upadéšasáhasrí 14.1', href: '/upadesasahasri/' },
+      { label: 'Brahmasútra 3.2.3', href: '/brahmasutra/' },
+    ],
+  },
+  {
+    id: 'natakadipa',
+    sanskrit: 'नाटकदीपः',
+    iast: 'Nāṭakadīpa-dṛṣṭānta',
+    title: 'Lampa na divadelním jevišti',
+    teaches: 'Sākṣī — nehybný Svědek bdění, snění i spánku',
+    explanation:
+      'V proslulé 10. kapitole Pañcadaśī (10.11) přirovnává Vidyāraṇya vnitřního Svědka k lampě zavěšené na jevišti: bez rozdílu a bez pohnutí osvětluje herce, publikum i prázdný sál poté, co všichni odejdou. Stejně tak Svědek osvětluje ego, myšlenky i ticho hlubokého spánku, kdy všechny myšlenky utichnou.',
+    limit: 'Divadelní lampa vyhasne po vyčerpání oleje; Svědek je věčné, sebezářivé světlo Já (Bṛhadāraṇyaka-upaniṣad 4.3.6).',
+    refs: [
+      { label: 'Pañcadaśī 10.11', href: '/pancadasi/' },
+      { label: 'Bṛhadāraṇyaka-upaniṣad 4.3.6', href: '/upanisady/brihadaranyaka/' },
+    ],
+  },
+  {
+    id: 'kulala-cakra',
+    sanskrit: 'कुलालचक्रम् · मुक्तबाणः',
+    iast: 'Kulāla-cakra / Mukta-bāṇa',
+    title: 'Roztočený hrnčířův kruh a vystřelený šíp',
+    teaches: 'Prārabdha-karma a život osvobozeného zaživa (Jīvanmukti)',
+    explanation:
+      'Když poznání spálí všechnu nashromážděnou karmu (sañcita) a zabrání vzniku budoucí (āgāmī), proč mudrc okamžitě nezemře? Protože karma, která již tento život uvedla v chod (prārabdha), dojíždí setrvačností — stejně jako hrnčířův kruh, který se ještě chvíli otáčí poté, co hrnčíř přestal šlapat, nebo šíp, který již opustil tětivu (Brahmasútra 4.1.15, Chāndogya-upaniṣad 6.14.2, Vivekačúdámani 451).',
+    limit: 'Z nejvyššího hlediska mudrce samotného žádná karma vůbec neexistuje (Aparokṣānubhūti 91); obraz slouží k uklidnění pochyb žáka.',
+    refs: [
+      { label: 'Brahmasútra 4.1.15', href: '/brahmasutra/' },
+      { label: 'Chāndogya-upaniṣad 6.14.2', href: '/upanisady/chandogya/' },
+      { label: 'Vivekačúdámani 451', href: '/vivekacudamani/' },
+      { label: 'Aparokṣānubhūti 91', href: '/aparoksanubhuti/' },
+    ],
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Klenoty védánty: 4 Mahāvākyas a 10 klasických podobenství advaity',
+      description: 'Přehled čtyř velkých výroků Upanišad (Prajñānaṃ brahma, Ahaṃ brahmāsmi, Tat tvam asi, Ayam ātmā brahma) s metodou bhāga-tyāga-lakṣaṇā a deseti klasických podobenství Šankarovy advaita-védánty.',
+      inLanguage: 'cs',
+      url: 'https://sankara.cz/klenoty-vedanty/',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Klenoty védánty', item: 'https://sankara.cz/klenoty-vedanty/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Klenoty védánty — 4 Mahāvākyas a 10 podobenství advaity | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/klenoty-vedanty/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Čtyři velké výroky Upanišad (Prajñānaṃ brahma, Ahaṃ brahmāsmi, Tat tvam asi, Ayam ātmā brahma) včetně rozboru bhāga-tyāga-lakṣaṇā a deset nesmrtelných podobenství Šankarovy advaita-védánty s přímými odkazy do písem."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Klenoty védánty — 4 Mahāvākyas a 10 podobenství advaity | sankara.cz" />
+    <meta property="og:description" content="Čtyři velké výroky Upanišad a deset klasických podobenství advaita-védánty prolinkovaných přímo na přesné verše a sútry v knihovně." />
+    <meta property="og:url" content="https://sankara.cz/klenoty-vedanty/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="klenoty" />
+
+    <main class="container">
+      <StudySubnav active="klenoty" />
+
+      <section class="hero-panel">
+        <p class="eyebrow">Esence učení · महावाक्यानि दृष्टान्ताश्च</p>
+        <h1>Klenoty védánty: 4 Mahāvākyas a 10 podobenství</h1>
+        <p class="lead">
+          Celé učení Šankarovy advaita-védánty stojí na dvou křídlech: na <strong>čtyřech velkých výrocích Upanišad</strong> (<em>mahāvākya</em>), které přímo odhalují totožnost <em>Ātmanu</em> a <em>Brahman</em>, a na <strong>klasických podobenstvích</strong> (<em>dṛṣṭānta</em>), jimiž učitelé po staletí pomáhají mysli zahlédnout to, co přesahuje smysly. Každý citovaný odkaz vede přímo na příslušný verš v naší knihovně.
+        </p>
+        <div class="hero-jump">
+          <a href="#mahavakyas" class="btn-primary">I. Čtyři velké výroky (Mahāvākyas) ↓</a>
+          <a href="#bhagatyaga" class="btn-secondary">Jak funguje Bhāga-tyāga-lakṣaṇā ↓</a>
+          <a href="#podobenstvi" class="btn-secondary">II. Deset klasických podobenství ↓</a>
+        </div>
+      </section>
+
+      <!-- ČÁST I: 4 MAHĀVĀKYAS -->
+      <section class="section-block" id="mahavakyas" aria-labelledby="mv-heading">
+        <div class="section-head">
+          <span class="section-tag">Část I · चत्वारि महावाक्यानि</span>
+          <h2 id="mv-heading">Čtyři velké výroky Upanišad (Mahāvākyas)</h2>
+          <p class="section-intro">
+            Každá ze čtyř Véd (<em>Ṛg</em>, <em>Yajur</em>, <em>Sāma</em> a <em>Atharva</em>) uchovává jeden korunní výrok jednoty. Společně tvoří osu celého studia advaita-védánty.
+          </p>
+        </div>
+
+        <div class="mv-grid">
+          {mahavakyas.map((mv, idx) => (
+            <article class="mv-card" id={mv.id}>
+              <div class="mv-top">
+                <span class="mv-num">{idx + 1}. Mahāvākya</span>
+                <span class="mv-veda">{mv.veda}</span>
+              </div>
+              <div class="mv-mula">
+                <div class="mv-deva">{mv.sanskrit}</div>
+                <div class="mv-iast">{mv.iast}</div>
+                <div class="mv-cz">{mv.czech}</div>
+              </div>
+              <p class="mv-type">{mv.type}</p>
+              <p class="mv-body" set:html={linkGlossaryContext(mv.explanation)} />
+              <div class="mv-laksana">
+                <strong>Klíč k pochopení:</strong> {mv.laksana}
+              </div>
+              <div class="ref-pills">
+                <span class="ref-label">Studovat v knihovně:</span>
+                {mv.refs.map((r) => {
+                  const resolved = resolveGlossaryRef(r);
+                  return (
+                    <a class="ref-pill" href={resolved.href} title={resolved.title}>
+                      {resolved.label}
+                    </a>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Vizuální schéma Bhāga-tyāga-lakṣaṇā -->
+      <section class="laksana-panel" id="bhagatyaga" aria-labelledby="btl-heading">
+        <span class="section-tag">Metoda výkladu · भागत्यागलक्षणा</span>
+        <h2 id="btl-heading">Jak porozumět výroku „Tat tvam asi“ (Bhāga-tyāga-lakṣaṇā)</h2>
+        <p class="laksana-lead">
+          Na první pohled se zdá, že vševědoucí Bůh (<em>Tat</em>) a omezený smrtelník (<em>Tvam</em>) nemohou být totéž. Advaita používá přirozenou jazykovou metodu <em>bhāga-tyāga-lakṣaṇā</em> — „odložení protikladné části a ponechání společné podstaty“ (jako když řekneme <em>„Tento muž je onen přítel z dětství“</em>: odložíme jiný čas i vzhled a zůstane tatáž osoba):
+        </p>
+
+        <div class="btl-grid">
+          <div class="btl-col">
+            <span class="btl-word">तत् · TAT („To“)</span>
+            <p class="btl-direct"><strong>Doslovný význam (vācyārtha):</strong> Čisté vědomí <em>+ kosmická přípona māyā</em> (vševědoucnost, tvořivost — Íšvara).</p>
+            <p class="btl-drop">− Odložíme proměnlivou příponu (<em>māyā</em>)</p>
+            <p class="btl-core">= <strong>Čisté, neomezené Vědomí</strong></p>
+          </div>
+          <div class="btl-eq" aria-hidden="true">असि<br /><span>ASI</span><br /><strong>=</strong></div>
+          <div class="btl-col">
+            <span class="btl-word">त्वम् · TVAM („ty“)</span>
+            <p class="btl-direct"><strong>Doslovný význam (vācyārtha):</strong> Čisté vědomí <em>+ omezená přípona avidyā</em> (tělo, mysl, omezené poznání — jīva).</p>
+            <p class="btl-drop">− Odložíme proměnlivou příponu (<em>tělo a mysl</em>)</p>
+            <p class="btl-core">= <strong>Totéž čisté, neomezené Vědomí</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ČÁST II: 10 PODOBENSTVÍ -->
+      <section class="section-block" id="podobenstvi" aria-labelledby="dr-heading">
+        <div class="section-head">
+          <span class="section-tag">Část II · दश दृष्टान्ताः</span>
+          <h2 id="dr-heading">Deset klasických podobenství advaita-védánty (Dṛṣṭāntas)</h2>
+          <p class="section-intro">
+            Každé podobenství má v tradiční metodice přesný úkol — osvětlit jeden konkrétní aspekt učení a současně nezapomenout, kde srovnání končí.
+          </p>
+        </div>
+
+        <div class="dr-grid">
+          {drstantas.map((d, idx) => (
+            <article class="dr-card" id={d.id}>
+              <div class="dr-top">
+                <span class="dr-num">{idx + 1}.</span>
+                <div>
+                  <h3>{d.title}</h3>
+                  <div class="dr-skt">
+                    <span class="dr-deva">{d.sanskrit}</span>
+                    <span class="dr-iast">· {d.iast}</span>
+                  </div>
+                </div>
+              </div>
+              <p class="dr-teaches">{d.teaches}</p>
+              <p class="dr-body" set:html={linkGlossaryContext(d.explanation)} />
+              <p class="dr-limit"><strong>Kde přirovnání končí:</strong> {d.limit}</p>
+              <div class="ref-pills">
+                <span class="ref-label">Prameny:</span>
+                {d.refs.map((r) => {
+                  const resolved = resolveGlossaryRef(r);
+                  return (
+                    <a class="ref-pill" href={resolved.href} title={resolved.title}>
+                      {resolved.label}
+                    </a>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 72px;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 28px 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow,
+  .section-tag {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    line-height: 1.24;
+    color: var(--title);
+  }
+
+  .lead {
+    margin: 0 0 20px;
+    font-size: 0.98rem;
+    color: var(--muted);
+    max-width: 880px;
+  }
+
+  .hero-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 5px;
+    background: var(--heading);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { background: var(--title); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 5px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--title);
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .btn-secondary:hover { background: #efe2cb; }
+
+  .section-block {
+    margin-bottom: 34px;
+    scroll-margin-top: 84px;
+  }
+
+  .section-head {
+    margin-bottom: 18px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 6px;
+    font-size: 1.62rem;
+    color: var(--title);
+  }
+
+  .section-intro {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .mv-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 6px 18px rgba(74, 37, 17, 0.04);
+  }
+
+  .mv-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+  }
+
+  .mv-num {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--heading);
+  }
+
+  .mv-veda {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .mv-mula {
+    background: var(--mula-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 5px;
+    padding: 14px 18px;
+    text-align: center;
+  }
+
+  .mv-deva {
+    font-family: var(--font-deva);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.5;
+  }
+
+  .mv-iast {
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--heading);
+    margin-top: 2px;
+  }
+
+  .mv-cz {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+
+  .mv-type {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .mv-body,
+  .dr-body {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .mv-body :global(a.scripture-ref),
+  .dr-body :global(a.scripture-ref) {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  .mv-body :global(a.scripture-ref:hover),
+  .dr-body :global(a.scripture-ref:hover) {
+    text-decoration-style: solid;
+    color: var(--title);
+  }
+
+  .mv-laksana {
+    background: var(--phil-bg);
+    border-left: 3px solid var(--green);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 0.87rem;
+    line-height: 1.58;
+  }
+
+  .ref-pills {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+  }
+
+  .ref-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+
+  .ref-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    text-decoration: none;
+  }
+
+  .ref-pill:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+    color: var(--title);
+  }
+
+  /* Bhāga-tyāga-lakṣaṇā panel */
+  .laksana-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 26px 30px;
+    margin-bottom: 38px;
+    scroll-margin-top: 84px;
+  }
+
+  .laksana-panel h2 {
+    margin: 0 0 10px;
+    font-size: 1.42rem;
+    color: var(--title);
+  }
+
+  .laksana-lead {
+    margin: 0 0 18px;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  .btl-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btl-col {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 7px;
+    padding: 16px 18px;
+  }
+
+  .btl-word {
+    display: block;
+    font-family: var(--font-deva);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: 8px;
+  }
+
+  .btl-direct {
+    margin: 0 0 8px;
+    font-size: 0.87rem;
+  }
+
+  .btl-drop {
+    margin: 0 0 8px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 5px 9px;
+    background: var(--mula-bg);
+    border-radius: 4px;
+  }
+
+  .btl-core {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--green);
+  }
+
+  .btl-eq {
+    text-align: center;
+    font-family: var(--font-deva);
+    font-size: 1.15rem;
+    color: var(--heading);
+    line-height: 1.3;
+    padding: 8px 10px;
+  }
+
+  .btl-eq span {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .btl-eq strong {
+    font-size: 1.5rem;
+    color: var(--green);
+  }
+
+  /* Podobenství */
+  .dr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .dr-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(74, 37, 17, 0.04);
+  }
+
+  .dr-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dr-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--heading);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .dr-card h3 {
+    margin: 0 0 2px;
+    font-size: 1.14rem;
+    color: var(--title);
+  }
+
+  .dr-skt {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .dr-deva {
+    font-family: var(--font-deva);
+    margin-right: 4px;
+  }
+
+  .dr-iast {
+    font-style: italic;
+  }
+
+  .dr-teaches {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--phil-bg);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+
+  .dr-limit {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+    background: var(--paper-warm);
+    border-left: 3px solid var(--border);
+    padding: 7px 11px;
+    border-radius: 4px;
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .btn-primary {
+    background: #b56c2f;
+    color: #ffffff;
+  }
+
+  :root[data-theme='dark'] .btn-secondary:hover {
+    background: #332a22;
+  }
+
+  @media (max-width: 900px) {
+    .mv-grid,
+    .dr-grid,
+    .btl-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .container {
+      padding: 18px 18px 56px;
+    }
+
+    .hero-panel,
+    .laksana-panel {
+      padding: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,655 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
+
+interface FaqItem {
+  id: string;
+  group: 'skutecnost' | 'karma' | 'zivot' | 'studium';
+  question: string;
+  shortAnswer: string;
+  answer: string;
+  refs: { label: string; href: string }[];
+}
+
+const GROUPS: Record<FaqItem['group'], string> = {
+  skutecnost: 'Skutečnost a svět',
+  karma: 'Karma, osud a život po smrti',
+  zivot: 'Cesta, meditace a každodenní život',
+  studium: 'Studium textů a praxe',
+};
+
+const faqs: FaqItem[] = [
+  {
+    id: 'svet-iluze',
+    group: 'skutecnost',
+    question: 'Je podle advaita-védánty svět jen „iluze“, která vůbec neexistuje?',
+    shortAnswer: 'Ne. Šankara důsledně rozlišuje mezi ničím (asat) a závislou skutečností (mithyā).',
+    answer:
+      'To je nejčastější západní nedorozumění. Ádi Šankaráčárja v Brahmasútra 2.2.28 ostře odmítá představu, že by vnější svět byl jen prázdnou halucinací mysli. Slovo mithyā neznamená „neexistující“ (jako roh zajíce), nýbrž „závisle jsoucí“ — stejně jako džbán nemá vlastní bytí oddělené od hlíny a vlna nemá bytí oddělené od oceánu (Chāndogya-upaniṣad 6.1.4). Dokud žijeme v každodenní rovině (vyāvahārika-satya), svět, etika, odpovědnost i utrpení druhých jsou plně platné a reálné.',
+    refs: [
+      { label: 'Brahmasútra 2.2.28', href: '/brahmasutra/' },
+      { label: 'Chāndogya-upaniṣad 6.1.4', href: '/upanisady/chandogya/' },
+      { label: 'Slovník: Mithyā', href: '/slovnik/#mithya' },
+    ],
+  },
+  {
+    id: 'brahman-isvara-atman',
+    group: 'skutecnost',
+    question: 'Jaký je rozdíl mezi Brahman, Íšvarou (Bohem) a Átmanem (Já)?',
+    shortAnswer: 'V nejvyšší rovině jde o tutéž jedinou Skutečnost nazíranou ze tří úhlů.',
+    answer:
+      'Brahman (Nirguṇa) je absolutní, neomezená Skutečnost mimo všechny vlastnosti a vztahy — Bytí, Vědomí a Nekonečno (Taittirīya-upaniṣad 2.1.1). Íšvara (Saguṇa Brahman) je totéž Brahman nazírané jako tvůrce, udržovatel a moudrý řád vesmíru ve spojení s tvořivou mocí māyā (Brahmasútra 1.1.2). A Átman je totéž věčné Vědomí poznané bezprostředně uvnitř nás samých jako neproměnný Svědek — proto Upanišady hlásají Ayam ātmā brahma (Māṇḍūkya-upaniṣad 2).',
+    refs: [
+      { label: 'Taittirīya-upaniṣad 2.1.1', href: '/upanisady/taittiriya/' },
+      { label: 'Māṇḍūkya-upaniṣad 2', href: '/upanisady/mandukya/' },
+      { label: 'Klenoty: 4 Mahāvākyas', href: '/klenoty-vedanty/#mahavakyas' },
+    ],
+  },
+  {
+    id: 'proc-existuje-avidya',
+    group: 'skutecnost',
+    question: 'Proč vůbec existuje nevědomost (avidyā / māyā), když je vše jen Brahman?',
+    shortAnswer: 'Nevědomost nemá počátek v čase (anādi), má však konec v poznání — a otázka „proč“ patří dovnitř ní.',
+    answer:
+      'Šankara v úvodu Adhyāsa-bhāṣya i v Bhagavadgítá 13.2 ukazuje, že nevědomost je bezpočáteční (anādi) a racionálně nevymezitelná (anirvacanīya): kdybychom jí našli příčinu mimo ni, už by byla sama něčím předcházeným. Praktický přístup védánty je jako u člověka zraněného šípem nebo snícího zlý sen — nesnaží se v rámci snu vypátrat, proč sen vznikl, nýbrž se probudí. Po probuzení pozná, že nevědomost nikdy skutečně neexistovala (Māṇḍūkya-upaniṣad 7).',
+    refs: [
+      { label: 'Adhyāsa-bhāṣya', href: '/brahmasutra/00-adhyasa-bhasya/' },
+      { label: 'Bhagavadgítá 13.2', href: '/bhagavadgita/' },
+      { label: 'Slovník: Avidyā', href: '/slovnik/#avidya' },
+    ],
+  },
+  {
+    id: 'nabozenstvi-nebo-filosofie',
+    group: 'skutecnost',
+    question: 'Je advaita-védánta náboženství, nebo filosofie?',
+    shortAnswer: 'Překračuje toto západní dělení: je to cesta přímého poznání (vidyā) opřená o rozum i živou zkušenost.',
+    answer:
+      'Advaita-védánta nežádá slepou víru v dogmata, nýbrž soustředěné zkoumání (vicāra) naší vlastní každodenní zkušenosti bdění, snění a hlubokého spánku (Aparokṣānubhūti 12). Současně však není pouhým akademickým teoretizováním — vyžaduje vnitřní čistotu srdce, klid mysli a soucit (sādhana-catuṣṭaya), protože pravdu o Já nelze oddělit od toho, jak člověk žije.',
+    refs: [
+      { label: 'Co představuje advaita-védánta', href: '/advaita-vedanta/' },
+      { label: 'Aparokṣānubhūti 12', href: '/aparoksanubhuti/' },
+    ],
+  },
+  {
+    id: 'karma-svobodna-vule',
+    group: 'karma',
+    question: 'Jak Šankara vysvětluje karmu a svobodnou vůli?',
+    shortAnswer: 'Minulá karma vytváří okolnosti dneška, ale dnešní vědomá volba (puruṣārtha) je svobodná.',
+    answer:
+      'Védánta rozlišuje tři vrstvy karmy (Tattvabódha 33): sañcita (celá zásoba minulých sklonů), prārabdha (ta část, která již začala přinášet plody v tomto životě — naše vrozené tělo a základní okolnosti) a āgāmī (nové činy, které právě svobodně tvoříme). Šankara nikdy neučí pasivní fatalismus: Bhagavadgítá 6.5 vyzývá, aby člověk sám sebe pozvedl vlastním úsilím. A jakmile zazáří poznání Brahman, zásoba sañcity je spálena a nová karma k mudrci neulpívá (Brahmasútra 4.1.13).',
+    refs: [
+      { label: 'Brahmasútra 4.1.13', href: '/brahmasutra/' },
+      { label: 'Bhagavadgítá 6.5', href: '/bhagavadgita/' },
+      { label: 'Slovník: Prārabdha', href: '/slovnik/#prarabdha' },
+    ],
+  },
+  {
+    id: 'co-se-deje-po-smrti',
+    group: 'karma',
+    question: 'Co se podle Upanišad a Brahmasúter děje po smrti?',
+    shortAnswer: 'Jemné tělo (sūkṣma-śarīra) odchází podle povahy poznání a činů — ale znalec Nirguṇa Brahman nikam necestuje.',
+    answer:
+      'U bytostí ztotožněných s tělem a touhami opouští při smrti hrubé tělo jemné tělo (mysl, smyslové síly a otisky karmy) a putuje buď cestou předků (pitṛyāna) k novému zrození, nebo — při hluboké meditaci na Saguṇa Brahman — cestou světla (devayāna) k postupnému osvobození (Chāndogya-upaniṣad 5.10.1, Brahmasútra 4.3.1). Naproti tomu u mudrce, který poznal bezpřívlastkové Brahman již zde, životní síly nikam neodcházejí (na tasya prāṇā utkrāmanti — Bṛhadāraṇyaka-upaniṣad 4.4.6, Brahmasútra 4.2.12): protože již je Brahman, dosahuje Brahman tady a teď.',
+    refs: [
+      { label: 'Bṛhadāraṇyaka-upaniṣad 4.4.6', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Brahmasútra 4.2.12', href: '/brahmasutra/' },
+      { label: 'Kaṭha-upaniṣad 1.2.18', href: '/upanisady/katha/' },
+    ],
+  },
+  {
+    id: 'reinkarnace-vystup',
+    group: 'karma',
+    question: 'Existuje v advaitě znovuzrození (reinkarnace) a jak z něj vystoupit?',
+    shortAnswer: 'V rovině nevědomosti ano; z nejvyššího hlediska se Já nikdy nerodí ani neumírá.',
+    answer:
+      'Dokud si mysl zaměňuje sebe za tělo a touží po plodech činů, koloběh zrození a smrti (saṃsāra) pokračuje jako řetězec příčin a následků (Bhagavadgítá 2.22). Ale samotné Já (Ātman) nikdy neputuje — to jen nevědomé ztotožnění střídá oděvy (Bhagavadgítá 2.20). Vystoupit ze saṃsāry proto neznamená někam odletět, nýbrž přímým poznáním prohlédnout klam ztotožnění. O tom hovoří závěrečná věta celých Brahmasúter: „Návratu již není“ (Brahmasútra 4.4.22).',
+    refs: [
+      { label: 'Bhagavadgítá 2.20', href: '/bhagavadgita/' },
+      { label: 'Brahmasútra 4.4.22', href: '/brahmasutra/' },
+      { label: 'Slovník: Saṃsāra', href: '/slovnik/#samsara' },
+    ],
+  },
+  {
+    id: 'jivanmukti-zaziva',
+    group: 'karma',
+    question: 'Může být člověk osvobozen už během tohoto života (jīvanmukti)?',
+    shortAnswer: 'Ano — advaita-védánta učí, že osvobození se nedosahuje až po smrti, ale tady a teď.',
+    answer:
+      'Šankara i Vidyāraṇya v Jīvanmuktivivece 1.1 a Vivekačúdámani 429 učí, že osvobození (mokṣa) není posmrtnou odměnou v dalekém nebi, nýbrž vnitřní svobodou uprostřed tohoto života. Osvobozený mudrc (jīvanmukta) dál jedná, mluví a projevuje přirozený soucit, avšak jeho srdce již nespoutává strach ze ztráty, pýcha ani klam odděleného ega (Bhagavadgítá 2.55).',
+    refs: [
+      { label: 'Jīvanmuktiviveka 1.1', href: '/jivanmukti-viveka/' },
+      { label: 'Vivekačúdámani 429', href: '/vivekacudamani/' },
+      { label: 'Bhagavadgítá 2.55', href: '/bhagavadgita/' },
+    ],
+  },
+  {
+    id: 'meditace-vs-poznani',
+    group: 'zivot',
+    question: 'Jaký je rozdíl mezi meditací (dhyāna) a osvobozujícím poznáním (jñāna)?',
+    shortAnswer: 'Meditace je čin mysli, který ji ztišuje a připravuje; poznání je odhalení skutečnosti takové, jaká je.',
+    answer:
+      'V Brahmasútra 1.1.4 Šankara brilantně rozlišuje čin (kriyā / upāsanā — závislý na naší vůli) a poznání (jñāna — závislé jen na samotné skutečnosti, vastutantra). Meditace je nesmírně cenná: očisťuje neklidnou mysl, rozvíjí soustředění a upevňuje nás v klidu (nididhyāsana). Samotné osvobození však nevyrobí žádná meditační technika, nýbrž jasný vhled, že Svědek je již nyní svobodný — stejně jako temnotu v místnosti nezničí cvičení, ale světlo (Átmabódha 2, Naiṣkarmyasiddhi 1.52).',
+    refs: [
+      { label: 'Brahmasútra 1.1.4', href: '/brahmasutra/' },
+      { label: 'Átmabódha 2', href: '/atmabodha/' },
+      { label: 'Naiṣkarmyasiddhi 1.52', href: '/naiskarmyasiddhi/' },
+    ],
+  },
+  {
+    id: 'advaita-v-rodine',
+    group: 'zivot',
+    question: 'Musím odejít do kláštera, nebo lze žít advaitu v rodině a práci?',
+    shortAnswer: 'Vnitřní svoboda nezávisí na mnišském rouchu, nýbrž na čistotě mysli a pochopení.',
+    answer:
+      'Ačkoli Šankara vysoce cení život úplného odříkání (saṃnyāsa) pro ty, kdo jsou k němu vnitřně zralí, Upanišady i Bhagavadgítá jsou plné osvobozených hospodářů — král Džanaka, mudrc Jádžňavalkja i Uddālaka vedli rodiny a nesli světskou odpovědnost. Bhagavadgítá 5.10 přirovnává mudrce uprostřed každodenní činnosti k lotosovému listu na vodě: žije naplno ve světě, pracuje pro blaho druhých (lokasaṅgraha), ale vnitřně na výsledcích neulpívá.',
+    refs: [
+      { label: 'Bhagavadgítá 5.10', href: '/bhagavadgita/' },
+      { label: 'Bhagavadgítá 3.20', href: '/bhagavadgita/' },
+      { label: 'Bṛhadāraṇyaka-upaniṣad 4.3.1', href: '/upanisady/brihadaranyaka/' },
+    ],
+  },
+  {
+    id: 'bhakti-a-karmayoga',
+    group: 'zivot',
+    question: 'Jak souvisí oddanost (bhakti) a nesobecký čin (karma-yoga) s cestou poznání?',
+    shortAnswer: 'Bez čistého srdce zůstane poznání jen suchou teorií — karma-yoga a bhakti připravují půdu.',
+    answer:
+      'Šankara v Bhagavadgítá 3.4 a 18.46 vysvětluje, že nesobecký čin konaný jako dar Nejvyššímu (karma-yoga) očisťuje mysl (citta-śuddhi) od sobectví, hněvu a neklidu. A Vivekačúdámani 31 nazývá oddanost (bhakti) tou nejvyšší silou na cestě k osvobození — zralá láska k Bohu totiž přirozeně vrcholí v rozpoznání, že mezi milujícím a Milovaným není žádná dělící stěna.',
+    refs: [
+      { label: 'Vivekačúdámani 31', href: '/vivekacudamani/' },
+      { label: 'Bhagavadgítá 2.47', href: '/bhagavadgita/' },
+      { label: 'Bhagavadgítá 12.13', href: '/bhagavadgita/' },
+    ],
+  },
+  {
+    id: 'hluboky-spanek-susupti',
+    group: 'zivot',
+    question: 'Co je stav hlubokého spánku (suṣupti) a proč je pro advaitu tak důležitý?',
+    shortAnswer: 'Každou noc zažíváme, že naše vědomí existuje v naprostém míru i tehdy, když zmizí ego a svět.',
+    answer:
+      'V Māṇḍūkya-upaniṣadě 5 a Bṛhadāraṇyaka-upaniṣadě 4.3.21 je hluboký spánek bez snů klíčovým důkazem přímé zkušenosti: když se ráno probudíme a řekneme „spal jsem hluboce a nic jsem nevěděl“, svědčí to o tom, že Svědek byl přítomen i v nepřítomnosti všech myšlenek, rolí, strachů a tělesných bolestí — a proto je hluboký spánek tak blažený. V hlubokém spánku je však přítomná ještě zárodečná nevědomost; advaita vede k rozpoznání téhož neotřesitelného míru přímo uprostřed bdělého dne (Turīya).',
+    refs: [
+      { label: 'Māṇḍūkya-upaniṣad 5', href: '/upanisady/mandukya/' },
+      { label: 'Bṛhadāraṇyaka-upaniṣad 4.3.21', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Pañcadaśī 1.7', href: '/pancadasi/' },
+    ],
+  },
+  {
+    id: 'kterou-knihou-zacit',
+    group: 'studium',
+    question: 'Kterou knihou na sankara.cz je nejlepší začít?',
+    shortAnswer: 'Pro první kroky Tattvabódhou a Átmabódhou; hned po nich 2. kapitolou Bhagavadgíty a Īśāvāsya-upaniṣadou.',
+    answer:
+      'Není nutné začínat rozsáhlými Brahmasútrami. Nejklidnější vstup nabízí náš přehled 3 studijních cest: krátká Tattvabódha vám během pár večerů vyjasní slovník pojmů, Átmabódha (68 veršů) otevře krásu advaitových obrazů a Dṛg-dṛśya-viveka (46 veršů) naučí rozlišovat Svědka od mysli. Odtud je přirozený krok k Bhagavadgítě a krátkým Upanišadám.',
+    refs: [
+      { label: 'Studijní cesty (3 stupně)', href: '/studijni-cesty/' },
+      { label: 'Tattvabódha', href: '/tattvabodha/' },
+      { label: 'Átmabódha', href: '/atmabodha/' },
+    ],
+  },
+  {
+    id: 'proc-format-4',
+    group: 'studium',
+    question: 'Proč je na webu u každého verše sanskrt, etymologie a Šankarův komentář?',
+    shortAnswer: 'Aby se čtenář nemusel spoléhat jen na volný převyprávěný překlad, ale viděl přesný pramen.',
+    answer:
+      'Jediné sanskrtské slovo jako ātman, māyā, dharma či satya má hloubku, kterou jediné české slovo často zploští. Jednotný FORMÁT 4 (1. originál v dévanágarí a IAST, 2. autentický komentář či doslovný překlad, 3. plný český překlad nebo etymologie z kořenů dhātu, 4. filosofický výklad) vám dává možnost ověřit si každý odstín významu přímo u zdroje — a v každém okamžiku se prokliknout do souvisejících veršů.',
+    refs: [
+      { label: 'O projektu a metodice FORMÁT 4', href: '/o-projektu/#format4-heading' },
+      { label: 'Slovník 108 sanskrtských pojmů', href: '/slovnik/' },
+    ],
+  },
+  {
+    id: 'advaita-vs-buddhismus',
+    group: 'studium',
+    question: 'Jaký je rozdíl mezi advaita-védántou a buddhismem?',
+    shortAnswer: 'Obě cesty odhalují klam ega, ale buddhismus mluví o ne-já (anātman), zatímco advaita o neproměnném plném Já (Ātman).',
+    answer:
+      'Advaita-védánta i buddhismus sdílejí hluboký soucit, bdělost a kritiku ulpívání na pomíjivém egu. Zásadní filosofický rozdíl — který Šankara pečlivě rozebírá v Brahmasútra 2.2.18–32 — spočívá v otázce základu: raný buddhismus i škola vijñānavāda rozkládají zkušenost na pomíjivé okamžiky (kṣaṇika) či prázdnotu (śūnyatā), kdežto advaita ukazuje, že i samotné vnímání pomíjivosti a prázdnoty vyžaduje neproměnného, plného, sebezářivého Svědka — Ātman / Brahman (Vivekačúdámani 213).',
+    refs: [
+      { label: 'Brahmasútra 2.2.18', href: '/brahmasutra/' },
+      { label: 'Co představuje advaita-védánta', href: '/advaita-vedanta/' },
+    ],
+  },
+  {
+    id: 'potrebuji-gurua',
+    group: 'studium',
+    question: 'Potřebuji k pochopení advaity učitele (gurua)?',
+    shortAnswer: 'Autentické texty v linii učitelů jsou již hlasem gurua — a živé setkání s učitelem je vzácným darem.',
+    answer:
+      'Muṇḍaka-upaniṣad 1.2.12 i Bhagavadgítá 4.34 zdůrazňují hodnotu pokorného naslouchání učiteli, který zná písma i živou pravdu (śrotriya brahmaniṣṭha), protože vlastní ego má sklon vykládat si texty tak, jak se mu to hodí. Pokud dnes nemáte živého učitele poblíž, samotné pečlivé studium autentických Šankarových komentářů (které jsou dochovaným slovem největšího učitele tradice) v tichosti a poctivosti dokáže mysl hluboce připravit a otevřít.',
+    refs: [
+      { label: 'Muṇḍaka-upaniṣad 1.2.12', href: '/upanisady/mundaka/' },
+      { label: 'Bhagavadgítá 4.34', href: '/bhagavadgita/' },
+      { label: 'Upadéšasáhasrí (Gadyabandha)', href: '/upadesasahasri/gadya/' },
+    ],
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${f.shortAnswer} ${f.answer}`,
+        },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Otázky hledajících', item: 'https://sankara.cz/otazky/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Otázky hledajících — 16 odpovědí z advaita-védánty | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/otazky/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Nejčastější otázky o Šankarově advaita-védántě: Je svět jen iluze? Jak funguje karma a svobodná vůle? Co se děje po smrti? Jaký je rozdíl mezi meditací a poznáním? 16 srozumitelných odpovědí s přímými odkazy do písem."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Otázky hledajících (Saṁśaya-nivṛtti) | sankara.cz" />
+    <meta property="og:description" content="16 poctivých odpovědí na nejčastější otázky o advaita-védántě, karmě, životě po smrti a meditaci — s přímými odkazy do textů Ádi Šankaráčárji." />
+    <meta property="og:url" content="https://sankara.cz/otazky/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="otazky" />
+
+    <main class="container">
+      <StudySubnav active="otazky" />
+
+      <section class="hero-panel">
+        <p class="eyebrow">Rozptýlení pochyb · संशयनिवृत्तिः (Saṁśaya-nivṛtti)</p>
+        <h1>Otázky hledajících: 16 odpovědí z písem</h1>
+        <p class="lead">
+          Každé upřímné zkoumání začíná otázkami. Zde najdete jasné, nezkreslené odpovědi opřené přímo o komentáře Ádi Šankaráčárji — bez ezoterických klišé a s přímými odkazy do konkrétních veršů, súter a manter naší knihovny.
+        </p>
+
+        <div class="faq-controls">
+          <div class="group-pills" role="tablist" aria-label="Filtrovat okruh otázek">
+            <button type="button" class="group-pill is-active" data-group="all">Všechny otázky ({faqs.length})</button>
+            {Object.entries(GROUPS).map(([key, label]) => (
+              <button type="button" class="group-pill" data-group={key}>{label}</button>
+            ))}
+          </div>
+          <input
+            type="search"
+            id="faq-search"
+            class="faq-search"
+            placeholder="Filtrovat otázku (např. smrt, karma, iluze, meditace)..."
+            aria-label="Hledat v otázkách"
+          />
+        </div>
+      </section>
+
+      <section class="faq-list" id="faq-list" aria-label="Seznam otázek a odpovědí">
+        {faqs.map((item, idx) => (
+          <article
+            class="faq-card"
+            id={item.id}
+            data-group={item.group}
+            data-search={`${item.question} ${item.shortAnswer} ${item.answer}`.toLowerCase()}
+          >
+            <div class="faq-top">
+              <span class="faq-group-tag">{GROUPS[item.group]}</span>
+              <span class="faq-num">#{idx + 1}</span>
+            </div>
+            <h2>{item.question}</h2>
+            <p class="faq-short">{item.shortAnswer}</p>
+            <p class="faq-answer" set:html={linkGlossaryContext(item.answer)} />
+            <div class="ref-pills">
+              <span class="ref-label">Ověřit v pramenech:</span>
+              {item.refs.map((r) => {
+                const resolved = resolveGlossaryRef(r);
+                return (
+                  <a class="ref-pill" href={resolved.href} title={resolved.title}>
+                    {resolved.label}
+                  </a>
+                );
+              })}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <p class="faq-empty" id="faq-empty" hidden>
+        Pro zadaný výraz nebyla nalezena žádná otázka. Zkuste jiné slovo nebo <a href="/#vyhledavani">plnotextové vyhledávání v celé knihovně</a>.
+      </p>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        const pills = Array.from(document.querySelectorAll('[data-group].group-pill'));
+        const cards = Array.from(document.querySelectorAll('.faq-card'));
+        const input = document.getElementById('faq-search');
+        const empty = document.getElementById('faq-empty');
+        let activeGroup = 'all';
+
+        function apply() {
+          const q = (input?.value || '').trim().toLowerCase();
+          let visible = 0;
+          cards.forEach((card) => {
+            const gMatch = activeGroup === 'all' || card.getAttribute('data-group') === activeGroup;
+            const tMatch = !q || (card.getAttribute('data-search') || '').includes(q);
+            const show = gMatch && tMatch;
+            card.hidden = !show;
+            if (show) visible++;
+          });
+          if (empty) empty.hidden = visible > 0;
+        }
+
+        pills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            activeGroup = pill.getAttribute('data-group') || 'all';
+            pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+            apply();
+          });
+        });
+
+        input?.addEventListener('input', apply);
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 72px;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 28px 34px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    line-height: 1.24;
+    color: var(--title);
+  }
+
+  .lead {
+    margin: 0 0 20px;
+    font-size: 0.98rem;
+    color: var(--muted);
+    max-width: 860px;
+  }
+
+  .faq-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .group-pill {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--heading);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .group-pill.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #ffffff;
+  }
+
+  .faq-search {
+    width: 100%;
+    max-width: 520px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+  }
+
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .faq-card[hidden] { display: none !important; }
+
+  .faq-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-margin-top: 84px;
+    box-shadow: 0 4px 16px rgba(74, 37, 17, 0.04);
+  }
+
+  .faq-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+  }
+
+  .faq-group-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+  }
+
+  .faq-num {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .faq-card h2 {
+    margin: 0;
+    font-size: 1.16rem;
+    line-height: 1.34;
+    color: var(--title);
+  }
+
+  .faq-short {
+    margin: 0;
+    padding: 9px 13px;
+    background: var(--phil-bg);
+    border-left: 3px solid var(--green);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .faq-answer {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.66;
+  }
+
+  .faq-answer :global(a.scripture-ref) {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  .faq-answer :global(a.scripture-ref:hover) {
+    text-decoration-style: solid;
+    color: var(--title);
+  }
+
+  .ref-pills {
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+  }
+
+  .ref-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .ref-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    text-decoration: none;
+  }
+
+  .ref-pill:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+    color: var(--title);
+  }
+
+  .faq-empty {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .group-pill.is-active {
+    background: #b56c2f;
+    border-color: #c98242;
+    color: #ffffff;
+  }
+
+  @media (max-width: 900px) {
+    .faq-list { grid-template-columns: 1fr; }
+    .container { padding: 18px 18px 56px; }
+    .hero-panel { padding: 20px; }
+  }
+</style>

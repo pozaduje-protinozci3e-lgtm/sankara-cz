@@ -1,0 +1,113 @@
+---
+interface Props {
+  active: 'studijni-cesty' | 'klenoty' | 'vers-dne' | 'otazky' | 'slovnik';
+}
+
+const { active } = Astro.props;
+
+const items = [
+  { id: 'studijni-cesty', label: 'Studijní cesty', sub: '3 stupně studia', href: '/studijni-cesty/' },
+  { id: 'klenoty', label: 'Klenoty védánty', sub: 'Mahāvākyas & podobenství', href: '/klenoty-vedanty/' },
+  { id: 'vers-dne', label: 'Verš dne', sub: '60 denních rozjímání', href: '/vers-dne/' },
+  { id: 'otazky', label: 'Otázky hledajících', sub: '16 odpovědí z písem', href: '/otazky/' },
+  { id: 'slovnik', label: 'Slovník pojmů', sub: '108 sanskrtských hesel', href: '/slovnik/' },
+] as const;
+---
+
+<nav class="study-subnav" aria-label="Průvodci studiem advaita-védánty">
+  <span class="study-subnav-label">Průvodci studiem:</span>
+  <div class="study-subnav-pills">
+    {items.map((item) => (
+      <a
+        href={item.href}
+        class={`study-pill ${active === item.id ? 'is-active' : ''}`}
+        aria-current={active === item.id ? 'page' : undefined}
+      >
+        <span class="study-pill-title">{item.label}</span>
+        <span class="study-pill-sub">{item.sub}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .study-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    background: var(--paper-warm, #faf6ee);
+    border: 1px solid var(--border-soft, #eadcc8);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 24px;
+    font-family: var(--font-ui, 'Inter', sans-serif);
+  }
+
+  .study-subnav-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted, #5c4b3b);
+    white-space: nowrap;
+  }
+
+  .study-subnav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .study-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #dfd0b8);
+    background: var(--paper, #fffdf9);
+    color: var(--heading, #7c3f1d);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .study-pill-title {
+    font-weight: 600;
+  }
+
+  .study-pill-sub {
+    font-size: 0.71rem;
+    color: var(--muted, #5c4b3b);
+  }
+
+  .study-pill:hover {
+    background: var(--mula-bg, #fbf4ea);
+    border-color: var(--accent, #8b4513);
+    color: var(--title, #4a2511);
+  }
+
+  .study-pill.is-active {
+    background: var(--heading, #7c3f1d);
+    border-color: var(--heading, #7c3f1d);
+    color: #ffffff;
+  }
+
+  .study-pill.is-active .study-pill-sub {
+    color: rgba(255, 250, 240, 0.85);
+  }
+
+  :global(:root[data-theme='dark']) .study-pill.is-active {
+    background: #b56c2f;
+    border-color: #c98242;
+    color: #ffffff;
+  }
+
+  @media (max-width: 720px) {
+    .study-pill-sub {
+      display: none;
+    }
+  }
+</style>

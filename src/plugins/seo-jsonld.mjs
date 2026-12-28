@@ -20,7 +20,7 @@ const SECTION_LABELS = {
   vedantasara: 'Vedāntasāra',
   naiskarmyasiddhi: 'Naiṣkarmyasiddhi',
   'jivanmukti-viveka': 'Jīvanmuktiviveka',
-  'pdf-soubory': 'PDF soubory',
+  'pdf-soubory': 'PDF a EPUB soubory',
   'advaita-vedanta': 'Advaita-védánta',
   'adi-sankaracarja': 'Ádi Šankaráčárja',
   'o-projektu': 'O projektu a metodice',

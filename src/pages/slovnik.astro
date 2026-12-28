@@ -1,5 +1,7 @@
 ---
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
 import batch01 from '../data/slovnik/01-skutecnost.json';
 import batch02 from '../data/slovnik/02-klam.json';
@@ -147,27 +149,10 @@ const jsonLd = {
     </script>
   </head>
   <body class="page">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand-wrap" href="/">
-          <span class="brand">Ádi Šankaráčárja</span>
-          <span class="domain">sankara.cz · studijní knihovna advaita-védánty</span>
-        </a>
-        <div class="topbar-right">
-          <nav class="top-links" aria-label="Hlavní navigace">
-            <a href="/knihovna/">Knihovna</a>
-            <a href="/slovnik/" class="active" aria-current="page">Slovník</a>
-            <a href="/pdf-soubory/">PDF soubory</a>
-            <a href="/o-projektu/">O projektu</a>
-            <a href="/sdilejte/">Sdílejte</a>
-            <a href="/kontakty/">Kontakty</a>
-          </nav>
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
+    <SiteHeader active="slovnik" />
 
     <main class="container">
+      <StudySubnav active="slovnik" />
       <!-- Úvodní hlavička slovníku -->
       <section class="intro-panel" aria-labelledby="glossary-heading">
         <p class="eyebrow">Sanskrtsko-český výkladový rejstřík · {allTerms.length} klíčových pojmů</p>
@@ -361,22 +346,7 @@ const jsonLd = {
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <p class="footer-quote">„Sankara.cz — Stránky věnované odkazu Ádi Šankaráčárji a tradici advaita-védánty.“</p>
-        <nav class="footer-links" aria-label="Odkazy v patičce">
-          <a href="/">Úvod</a>
-          <a href="/knihovna/">Knihovna</a>
-          <a href="/slovnik/">Slovník pojmů</a>
-          <a href="/pdf-soubory/">PDF soubory</a>
-          <a href="/o-projektu/">O projektu</a>
-          <a href="/sdilejte/">Sdílejte</a>
-          <a href="/kontakty/">Kontakty</a>
-          <a href="/ochrana-soukromi/">Ochrana soukromí</a>
-        </nav>
-        <p class="footer-copy">© sankara.cz | Všechna práva vyhrazena.</p>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <script is:inline>
       (() => {

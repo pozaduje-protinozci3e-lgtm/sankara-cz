@@ -1,0 +1,120 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'slovnik' | 'klenoty' | 'vers-dne' | 'otazky';
+}
+
+const { active = 'home' } = Astro.props;
+const isGuide =
+  active === 'studijni-cesty' ||
+  active === 'klenoty' ||
+  active === 'vers-dne' ||
+  active === 'otazky';
+---
+
+<header class="site-topbar">
+  <div class="site-topbar-inner">
+    <a class="site-brand-wrap" href="/">
+      <span class="site-brand">Ádi Šankaráčárja</span>
+      <span class="site-domain">sankara.cz · studijní knihovna advaita-védánty</span>
+    </a>
+    <div class="site-topbar-right">
+      <nav class="site-top-links" aria-label="Hlavní navigace">
+        <a href="/knihovna/" class={active === 'knihovna' ? 'active' : undefined} aria-current={active === 'knihovna' ? 'page' : undefined}>Knihovna</a>
+        <a href="/studijni-cesty/" class={isGuide ? 'active' : undefined} aria-current={active === 'studijni-cesty' ? 'page' : undefined}>Studijní cesty</a>
+        <a href="/slovnik/" class={active === 'slovnik' ? 'active' : undefined} aria-current={active === 'slovnik' ? 'page' : undefined}>Slovník</a>
+        <a href="/pdf-soubory/">PDF &amp; EPUB</a>
+        <a href="/o-projektu/">O projektu</a>
+        <a href="/sdilejte/">Sdílejte</a>
+        <a href="/kontakty/">Kontakty</a>
+      </nav>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-topbar {
+    border-bottom: 1px solid var(--border, #dfd0b8);
+    background: var(--paper-warm, #fbf7ef);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .site-topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .site-brand-wrap {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .site-brand {
+    font-family: var(--font-serif, 'Noto Serif', Georgia, serif);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--title, #4a2511);
+    line-height: 1.2;
+  }
+
+  .site-domain {
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.75rem;
+    color: var(--muted, #5c4b3b);
+    letter-spacing: 0.02em;
+  }
+
+  .site-topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .site-top-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .site-top-links a {
+    color: var(--heading, #7c3f1d);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-top-links a:hover,
+  .site-top-links a.active {
+    color: var(--title, #4a2511);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 960px) {
+    .site-topbar-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 20px;
+      gap: 10px;
+    }
+
+    .site-top-links {
+      gap: 10px 14px;
+      font-size: 0.82rem;
+    }
+  }
+</style>

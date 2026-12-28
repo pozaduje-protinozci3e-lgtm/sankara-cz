@@ -1,0 +1,181 @@
+---
+---
+
+<aside class="continue-reading" id="continue-reading-banner" hidden aria-label="Pokračovat v posledním čtení">
+  <div class="cr-left">
+    <span class="cr-icon" aria-hidden="true">📖</span>
+    <div class="cr-text">
+      <span class="cr-eyebrow">Pokračovat ve čtení · uloženo jen ve vašem prohlížeči</span>
+      <a class="cr-link" id="cr-link" href="/knihovna/">
+        <span id="cr-title">Poslední studovaná kapitola</span>
+        <span class="cr-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="cr-actions">
+    <a class="cr-btn" id="cr-btn" href="/knihovna/">Otevřít kapitolu →</a>
+    <button type="button" class="cr-dismiss" id="cr-dismiss" aria-label="Skrýt záložku posledního čtení" title="Skrýt záložku">×</button>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const KEY = 'sankara-last-read-v1';
+    const banner = document.getElementById('continue-reading-banner');
+    const link = document.getElementById('cr-link');
+    const titleEl = document.getElementById('cr-title');
+    const btn = document.getElementById('cr-btn');
+    const dismiss = document.getElementById('cr-dismiss');
+    if (!banner || !link || !titleEl || !btn || !dismiss) return;
+
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (!data || typeof data.url !== 'string' || !data.url.startsWith('/') || !data.title) return;
+      // Neschovávat uživatele na stejnou stránku
+      if (data.url === window.location.pathname) return;
+
+      const label = data.section ? `${data.section} · ${data.title}` : data.title;
+      titleEl.textContent = label;
+      link.setAttribute('href', data.url);
+      btn.setAttribute('href', data.url);
+      banner.hidden = false;
+    } catch {
+      return;
+    }
+
+    dismiss.addEventListener('click', () => {
+      banner.hidden = true;
+      try {
+        localStorage.removeItem(KEY);
+      } catch {}
+    });
+  })();
+</script>
+
+<style>
+  .continue-reading[hidden] {
+    display: none !important;
+  }
+
+  .continue-reading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    background: var(--phil-bg, #f1f7f3);
+    border: 1px solid var(--border, #dfd0b8);
+    border-left: 4px solid var(--green, #1b5e43);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(27, 94, 67, 0.06);
+  }
+
+  .cr-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .cr-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .cr-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .cr-eyebrow {
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--green, #1b5e43);
+  }
+
+  .cr-link {
+    color: var(--title, #4a2511);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.96rem;
+    line-height: 1.35;
+  }
+
+  .cr-link:hover {
+    text-decoration: underline;
+  }
+
+  .cr-arrow {
+    margin-left: 4px;
+    color: var(--green, #1b5e43);
+  }
+
+  .cr-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .cr-btn {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 5px;
+    background: var(--green, #1b5e43);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cr-btn:hover {
+    filter: brightness(1.08);
+  }
+
+  .cr-dismiss {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border, #dfd0b8);
+    background: var(--paper, #fffdf9);
+    color: var(--muted, #5c4b3b);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cr-dismiss:hover {
+    color: var(--title, #4a2511);
+    border-color: var(--accent, #8b4513);
+  }
+
+  :global(:root[data-theme='dark']) .continue-reading {
+    background: #1a241f;
+    border-color: #2f4238;
+    border-left-color: #6ab08d;
+  }
+
+  :global(:root[data-theme='dark']) .cr-eyebrow,
+  :global(:root[data-theme='dark']) .cr-arrow {
+    color: #7cc49f;
+  }
+
+  :global(:root[data-theme='dark']) .cr-btn {
+    background: #2d6a4f;
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import verses from '../data/vers-dne.json';
+
+// Výchozí (SSR/build-time) verš podle dne v roce — v prohlížeči se dynamicky přepne na aktuální kalendářní den čtenáře
+const now = new Date();
+const start = new Date(now.getFullYear(), 0, 0);
+const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
+const initial = verses[dayOfYear % verses.length];
+---
+
+<section class="daily-widget" aria-labelledby="daily-verse-heading" data-daily-verses={JSON.stringify(verses)}>
+  <div class="dw-head">
+    <div>
+      <p class="dw-eyebrow">Nididhyāsana · Tiché denní rozjímání</p>
+      <h2 id="daily-verse-heading">Verš dne: <span id="dw-source">{initial.source}</span></h2>
+    </div>
+    <span class="dw-theme" id="dw-theme">{initial.theme}</span>
+  </div>
+
+  <div class="dw-mula">
+    <div class="dw-deva" id="dw-deva">{initial.devanagari}</div>
+    <div class="dw-iast" id="dw-iast">{initial.iast}</div>
+  </div>
+
+  <blockquote class="dw-translation" id="dw-translation">
+    {initial.translation}
+  </blockquote>
+
+  <div class="dw-actions">
+    <a class="dw-btn-primary" id="dw-url" href={initial.url}>Studovat tento verš ve FORMÁTU 4 →</a>
+    <a class="dw-btn-secondary" href="/vers-dne/">Všech 60 rozjímání &amp; další verše</a>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-daily-verses]');
+    if (!root) return;
+    let list;
+    try {
+      list = JSON.parse(root.getAttribute('data-daily-verses') || '[]');
+    } catch {
+      return;
+    }
+    if (!Array.isArray(list) || !list.length) return;
+
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const diff = now.getTime() - start.getTime() + (start.getTimezoneOffset() - now.getTimezoneOffset()) * 60000;
+    const dayOfYear = Math.floor(diff / 86400000);
+    const v = list[dayOfYear % list.length];
+    if (!v) return;
+
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    setText('dw-source', v.source);
+    setText('dw-theme', v.theme);
+    setText('dw-deva', v.devanagari);
+    setText('dw-iast', v.iast);
+    setText('dw-translation', v.translation);
+    const link = document.getElementById('dw-url');
+    if (link) link.setAttribute('href', v.url);
+  })();
+</script>
+
+<style>
+  .daily-widget {
+    background: var(--paper, #fffdf9);
+    border: 1px solid var(--border, #dfd0b8);
+    border-left: 4px solid var(--green, #1b5e43);
+    border-radius: 8px;
+    padding: 22px 28px;
+    margin-top: 28px;
+    box-shadow: 0 6px 20px rgba(74, 37, 17, 0.04);
+  }
+
+  .dw-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+
+  .dw-eyebrow {
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--green, #1b5e43);
+    margin: 0 0 4px;
+  }
+
+  .daily-widget h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--title, #4a2511);
+    line-height: 1.3;
+  }
+
+  .dw-theme {
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--heading, #7c3f1d);
+    background: var(--mula-bg, #fbf4ea);
+    border: 1px solid var(--border-soft, #eae0ce);
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+
+  .dw-mula {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+    background: var(--mula-bg, #fbf4ea);
+    border-left: 3px solid var(--accent, #8b4513);
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .dw-deva {
+    font-family: var(--font-deva, 'Noto Serif Devanagari', serif);
+    font-size: 1.03rem;
+    line-height: 1.78;
+    white-space: pre-line;
+    color: var(--title, #4a2511);
+  }
+
+  .dw-iast {
+    font-style: italic;
+    font-size: 0.91rem;
+    line-height: 1.65;
+    white-space: pre-line;
+    color: var(--muted, #5c4b3b);
+    border-left: 1px solid var(--border, #dfd0b8);
+    padding-left: 1.15rem;
+  }
+
+  .dw-translation {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    background: var(--phil-bg, #f6f3eb);
+    border-radius: 5px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink, #231d17);
+  }
+
+  .dw-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dw-btn-primary {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 5px;
+    background: var(--heading, #7c3f1d);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .dw-btn-primary:hover {
+    background: var(--title, #4a2511);
+  }
+
+  .dw-btn-secondary {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: var(--paper-warm, #fbf7ef);
+    border: 1px solid var(--border, #dfd0b8);
+    color: var(--title, #4a2511);
+    text-decoration: none;
+    font-family: var(--font-ui, 'Inter', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .dw-btn-secondary:hover {
+    background: var(--mula-bg, #fbf4ea);
+  }
+
+  :global(:root[data-theme='dark']) .daily-widget {
+    border-left-color: #6ab08d;
+  }
+
+  :global(:root[data-theme='dark']) .dw-btn-primary {
+    background: #b56c2f;
+    color: #ffffff;
+  }
+
+  @media (max-width: 780px) {
+    .daily-widget {
+      padding: 18px 20px;
+    }
+
+    .dw-mula {
+      grid-template-columns: 1fr;
+    }
+
+    .dw-iast {
+      border-left: none;
+      border-top: 1px solid var(--border, #dfd0b8);
+      padding-left: 0;
+      padding-top: 10px;
+    }
+  }
+</style>

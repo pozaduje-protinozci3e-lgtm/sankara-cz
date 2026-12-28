@@ -1,0 +1,611 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import verses from '../data/vers-dne.json';
+
+function pillarOf(book: string): 'gita' | 'upanisady' | 'brahmasutra' | 'prakarana' {
+  if (book === 'Bhagavadgítá') return 'gita';
+  if (book === 'Brahmasútra') return 'brahmasutra';
+  if (book.includes('upaniṣad')) return 'upanisady';
+  return 'prakarana';
+}
+
+const enriched = verses.map((v, idx) => ({
+  ...v,
+  index: idx,
+  pillar: pillarOf(v.book),
+}));
+
+const now = new Date();
+const start = new Date(now.getFullYear(), 0, 0);
+const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
+const initial = enriched[dayOfYear % enriched.length];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Verš dne — Tiché denní rozjímání (Nididhyāsana)',
+      description: 'Každý den jeden vybraný verš, mantra či sútra z knihovny advaita-védánty Ádi Šankaráčárji v dévanágarí, IAST a českém překladu s přímým odkazem do FORMÁTU 4.',
+      url: 'https://sankara.cz/vers-dne/',
+      inLanguage: 'cs',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Verš dne', item: 'https://sankara.cz/vers-dne/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verš dne — Denní rozjímání z děl Ádi Šankaráčárji | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/vers-dne/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="60 vybraných klenotů z Bhagavadgíty, 10 hlavních Upanišad, Brahmasúter a 10 Prakaraṇa-grantha pro tiché ranní rozjímání (nididhyāsana) — dévanágarí, IAST, český překlad a přímý vstup do FORMÁTU 4."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Verš dne — Denní rozjímání | sankara.cz" />
+    <meta property="og:description" content="Každý den jeden vybraný verš z celé knihovny advaita-védánty v dévanágarí, IAST a češtině s přímým proklikem k plnému komentáři." />
+    <meta property="og:url" content="https://sankara.cz/vers-dne/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="vers-dne" />
+
+    <main class="container" data-verses={JSON.stringify(enriched)}>
+      <StudySubnav active="vers-dne" />
+
+      <section class="featured-card" aria-labelledby="vd-heading">
+        <div class="vd-meta-top">
+          <span class="vd-eyebrow">Nididhyāsana · निदिध्यासनम् · Tiché rozjímání</span>
+          <span class="vd-date" id="vd-date">Dnešní rozjímání</span>
+        </div>
+
+        <h1 id="vd-heading">
+          <span id="vd-source">{initial.source}</span>
+          <span class="vd-theme-pill" id="vd-theme">{initial.theme}</span>
+        </h1>
+
+        <div class="vd-mula">
+          <div class="vd-deva" id="vd-deva">{initial.devanagari}</div>
+          <div class="vd-iast" id="vd-iast">{initial.iast}</div>
+        </div>
+
+        <blockquote class="vd-translation" id="vd-translation">
+          {initial.translation}
+        </blockquote>
+
+        <div class="vd-actions-row">
+          <a class="btn-primary" id="vd-url" href={initial.url}>
+            Otevřít celý výklad ve FORMÁTU 4 →
+          </a>
+          <div class="vd-controls" aria-label="Listování verši">
+            <button type="button" class="ctrl-btn" id="vd-prev">← Předchozí</button>
+            <button type="button" class="ctrl-btn" id="vd-today">Dnešní</button>
+            <button type="button" class="ctrl-btn" id="vd-random">Náhodný ✦</button>
+            <button type="button" class="ctrl-btn" id="vd-next">Další →</button>
+          </div>
+        </div>
+        <p class="vd-counter" id="vd-counter">Rozjímání {initial.index + 1} z {enriched.length}</p>
+      </section>
+
+      <section class="archive-section" aria-labelledby="archive-heading">
+        <div class="archive-head">
+          <div>
+            <p class="archive-eyebrow">Pokladnice všech 22 knih · {enriched.length} klenotů</p>
+            <h2 id="archive-heading">Všech 60 vybraných veršů ke kontemplaci</h2>
+          </div>
+          <div class="pillar-filters" role="tablist" aria-label="Filtrovat podle pilíře knihovny">
+            <button type="button" class="filter-pill is-active" data-filter="all">Vše ({enriched.length})</button>
+            <button type="button" class="filter-pill" data-filter="gita">Bhagavadgítá (15)</button>
+            <button type="button" class="filter-pill" data-filter="upanisady">Upanišady (20)</button>
+            <button type="button" class="filter-pill" data-filter="brahmasutra">Brahmasútra (5)</button>
+            <button type="button" class="filter-pill" data-filter="prakarana">Prakaraṇy (20)</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" id="archive-grid">
+          {enriched.map((v) => (
+            <article class="mini-card" data-pillar={v.pillar} data-idx={v.index}>
+              <div class="mini-top">
+                <span class="mini-num">#{v.index + 1}</span>
+                <span class="mini-source">{v.source}</span>
+              </div>
+              <p class="mini-theme">{v.theme}</p>
+              <p class="mini-deva">{v.devanagari.split('\n')[0]}</p>
+              <div class="mini-actions">
+                <button type="button" class="mini-show-btn" data-show-idx={v.index}>Zobrazit nahoře</button>
+                <a class="mini-link" href={v.url}>Formát 4 →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        const main = document.querySelector('main[data-verses]');
+        if (!main) return;
+        let list;
+        try {
+          list = JSON.parse(main.getAttribute('data-verses') || '[]');
+        } catch {
+          return;
+        }
+        if (!list.length) return;
+
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now.getTime() - start.getTime() + (start.getTimezoneOffset() - now.getTimezoneOffset()) * 60000;
+        const todayIdx = Math.floor(diff / 86400000) % list.length;
+        let currentIdx = todayIdx;
+
+        const dateStr = now.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
+        const dateEl = document.getElementById('vd-date');
+        const sourceEl = document.getElementById('vd-source');
+        const themeEl = document.getElementById('vd-theme');
+        const devaEl = document.getElementById('vd-deva');
+        const iastEl = document.getElementById('vd-iast');
+        const transEl = document.getElementById('vd-translation');
+        const urlEl = document.getElementById('vd-url');
+        const counterEl = document.getElementById('vd-counter');
+
+        function render(idx) {
+          currentIdx = ((idx % list.length) + list.length) % list.length;
+          const v = list[currentIdx];
+          if (sourceEl) sourceEl.textContent = v.source;
+          if (themeEl) themeEl.textContent = v.theme;
+          if (devaEl) devaEl.textContent = v.devanagari;
+          if (iastEl) iastEl.textContent = v.iast;
+          if (transEl) transEl.textContent = v.translation;
+          if (urlEl) urlEl.setAttribute('href', v.url);
+          if (dateEl) {
+            dateEl.textContent = currentIdx === todayIdx ? `Dnešní rozjímání · ${dateStr}` : `Vybrané rozjímání · #${currentIdx + 1}`;
+          }
+          if (counterEl) {
+            counterEl.textContent = `Rozjímání ${currentIdx + 1} z ${list.length}`;
+          }
+          document.querySelectorAll('.mini-card').forEach((card) => {
+            card.classList.toggle('is-selected', Number(card.getAttribute('data-idx')) === currentIdx);
+          });
+        }
+
+        render(todayIdx);
+
+        document.getElementById('vd-prev')?.addEventListener('click', () => render(currentIdx - 1));
+        document.getElementById('vd-next')?.addEventListener('click', () => render(currentIdx + 1));
+        document.getElementById('vd-today')?.addEventListener('click', () => render(todayIdx));
+        document.getElementById('vd-random')?.addEventListener('click', () => {
+          let next = Math.floor(Math.random() * list.length);
+          if (next === currentIdx) next = (next + 1) % list.length;
+          render(next);
+        });
+
+        document.querySelectorAll('[data-show-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-show-idx'));
+            render(idx);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        document.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+            document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+            document.querySelectorAll('.mini-card').forEach((card) => {
+              const show = filter === 'all' || card.getAttribute('data-pillar') === filter;
+              card.hidden = !show;
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 72px;
+  }
+
+  .featured-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 30px 36px;
+    margin-bottom: 34px;
+    box-shadow: 0 10px 30px rgba(74, 37, 17, 0.06);
+  }
+
+  .vd-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+    margin-bottom: 10px;
+  }
+
+  .vd-eyebrow,
+  .archive-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0;
+  }
+
+  .vd-date {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 3px 11px;
+  }
+
+  .featured-card h1 {
+    margin: 0 0 18px;
+    font-size: 1.9rem;
+    color: var(--title);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    line-height: 1.25;
+  }
+
+  .vd-theme-pill {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 13px;
+  }
+
+  .vd-mula {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+    background: var(--mula-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+
+  .vd-deva {
+    font-family: var(--font-deva);
+    font-size: 1.2rem;
+    line-height: 1.9;
+    white-space: pre-line;
+    color: var(--title);
+  }
+
+  .vd-iast {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.75;
+    white-space: pre-line;
+    color: var(--muted);
+    border-left: 1px solid var(--border);
+    padding-left: 1.4rem;
+  }
+
+  .vd-translation {
+    margin: 0 0 22px;
+    padding: 16px 20px;
+    background: var(--phil-bg);
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    font-size: 1.04rem;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+
+  .vd-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: var(--heading);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { background: var(--title); }
+
+  .vd-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ctrl-btn {
+    padding: 8px 13px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ctrl-btn:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+  }
+
+  .vd-counter {
+    margin: 12px 0 0;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* Archiv 60 veršů */
+  .archive-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .archive-head h2 {
+    margin: 4px 0 0;
+    font-size: 1.48rem;
+    color: var(--title);
+  }
+
+  .pillar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .filter-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--heading);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-pill.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #ffffff;
+  }
+
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .mini-card[hidden] { display: none !important; }
+
+  .mini-card {
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 7px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s ease;
+  }
+
+  .mini-card.is-selected {
+    border-color: var(--green);
+    background: var(--phil-bg);
+  }
+
+  .mini-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-ui);
+  }
+
+  .mini-num {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .mini-source {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--title);
+    text-align: right;
+  }
+
+  .mini-theme {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .mini-deva {
+    margin: 0;
+    font-family: var(--font-deva);
+    font-size: 0.86rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+  }
+
+  .mini-show-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--green);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-show-btn:hover { text-decoration: underline; }
+
+  .mini-link {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+  }
+
+  .mini-link:hover { text-decoration: underline; }
+
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .btn-primary,
+  :root[data-theme='dark'] .filter-pill.is-active {
+    background: #b56c2f;
+    border-color: #c98242;
+    color: #ffffff;
+  }
+
+  @media (max-width: 960px) {
+    .archive-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 18px 18px 56px; }
+    .featured-card { padding: 20px; }
+    .vd-mula { grid-template-columns: 1fr; }
+    .vd-iast {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-left: 0;
+      padding-top: 12px;
+    }
+    .archive-grid { grid-template-columns: 1fr; }
+  }
+</style>

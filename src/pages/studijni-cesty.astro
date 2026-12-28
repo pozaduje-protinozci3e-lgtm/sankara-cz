@@ -1,0 +1,900 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import ContinueReading from '../components/ContinueReading.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { linkGlossaryContext } from '../plugins/glossary-links.mjs';
+
+interface StepItem {
+  id: string;
+  order: string;
+  title: string;
+  duration: string;
+  desc: string;
+  links: { label: string; href: string; primary?: boolean }[];
+}
+
+interface PathTrack {
+  id: string;
+  badge: string;
+  sanskrit: string;
+  title: string;
+  subtitle: string;
+  audience: string;
+  accent: 'green' | 'ochre' | 'deep';
+  steps: StepItem[];
+}
+
+const tracks: PathTrack[] = [
+  {
+    id: 'cesta-1',
+    badge: '1. stupeň · Začátečník (Prathama-adhikāra)',
+    sanskrit: 'प्रथमः सोपानः · परिचयः',
+    title: 'První kroky do advaita-védánty (30 dní)',
+    subtitle: 'Jasné základy, přesná terminologie a klidný vstup do myšlení Ádi Šankaráčárji',
+    audience: 'Ideální, pokud se s advaita-védántou teprve seznamujete nebo si chcete v klidu utřídit základní pojmy před čtením velkých písem.',
+    accent: 'green',
+    steps: [
+      {
+        id: 'p1-1',
+        order: '1. krok',
+        title: 'Obraz celku: Co je advaita a kdo je Šankara',
+        duration: '1–2 večery',
+        desc: 'Začněte dvěma ilustrovanými úvodními eseji. Uvidíte advaita-védántu v kontextu všech indických škol a seznámíte se s mimořádným životním příběhem Ádi Šankaráčárji.',
+        links: [
+          { label: 'Co představuje advaita-védánta →', href: '/advaita-vedanta/', primary: true },
+          { label: 'Kdo je Ádi Šankaráčárja', href: '/adi-sankaracarja/' },
+          { label: 'Jak funguje FORMÁT 4', href: '/o-projektu/#format4-heading' },
+        ],
+      },
+      {
+        id: 'p1-2',
+        order: '2. krok',
+        title: 'Tattvabódha — katechismus základních pojmů',
+        duration: '5–7 dní (40 krátkých oddílů)',
+        desc: 'Nejpřehlednější tradiční vstupní text. Vysvětluje čtyři předpoklady studia (sādhana-catuṣṭaya), tři těla, pět obalů, pravý smysl výroku Tat tvam asi i tři druhy karmy. Čtěte s etymologií slov v bloku 3.',
+        links: [
+          { label: 'Začít číst Tattvabódhu →', href: '/tattvabodha/', primary: true },
+          { label: 'PDF / EPUB ke stažení', href: '/pdf-soubory/#prakarana-granthas' },
+        ],
+      },
+      {
+        id: 'p1-3',
+        order: '3. krok',
+        title: 'Átmabódha — 68 veršů pro večerní rozjímání',
+        duration: '14 dní (3–5 veršů denně)',
+        desc: 'Básnický klenot Ádi Šankaráčárji. Na srozumitelných obrazech (lano a had, mraky a slunce, zlato a šperky, vlny a oceán) ukazuje, proč jedině poznání rozpouští nevědomost.',
+        links: [
+          { label: 'Studovat Átmabódhu →', href: '/atmabodha/', primary: true },
+          { label: 'Klenoty védánty (podobenství)', href: '/klenoty-vedanty/#podobenstvi' },
+        ],
+      },
+      {
+        id: 'p1-4',
+        order: '4. krok',
+        title: 'Dṛg-dṛśya-viveka — rozlišení Vidoucího a viděného',
+        duration: '7 dní (46 veršů)',
+        desc: 'Krystalicky jasný traktát, který v několika krocích odliší neproměnného Svědka (sākṣī) od těla, smyslů i myšlenek a představí šest stupňů soustředění (samādhi).',
+        links: [
+          { label: 'Studovat Dṛg-dṛśya-viveku →', href: '/drg-drsya-viveka/', primary: true },
+          { label: 'Slovník 108 pojmů po ruce', href: '/slovnik/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cesta-2',
+    badge: '2. stupeň · Pokročilý (Madhyama-adhikāra)',
+    sanskrit: 'द्वितीयः सोपानः · मननम्',
+    title: 'Hlubší pronikání: Bhagavadgítá a krátké Upanišady',
+    subtitle: 'Propojení každodenního života (karma-yoga a bhakti) se zjeveným pramenem Upanišad',
+    audience: 'Pro čtenáře, kteří již znají základní pojmy a chtějí číst autentické Šankarovy komentáře (bhāṣya) k prvním dvěma pilířům Prasthānatrayī.',
+    accent: 'ochre',
+    steps: [
+      {
+        id: 'p2-1',
+        order: '1. krok',
+        title: 'Bhagavadgítá — srdce Šankarova výkladu',
+        duration: 'Průběžně (začněte 2., 3., 4. a 13. kapitolou)',
+        desc: 'Začněte Šankarovou předmluvou k celé Gítě a klíčovou 2. kapitolou (včetně metodologické Upodghāty před veršem 2.11). Následně pokračujte kapitolami 3–6 (karma-yoga a meditace), 12–15 a vrcholnou 18. kapitolou.',
+        links: [
+          { label: 'Přehled Bhagavadgíty →', href: '/bhagavadgita/', primary: true },
+          { label: 'Šankarova předmluva', href: '/kapitola-01/00-uvod-k-gite/' },
+          { label: '2. kapitola (Sāṅkhyayoga)', href: '/kapitola-02/' },
+        ],
+      },
+      {
+        id: 'p2-2',
+        order: '2. krok',
+        title: 'Krátké hlavní Upanišady — zjevené perly',
+        duration: '4–6 týdnů',
+        desc: 'Čtěte postupně od nejkratších a nejpřístupnějších: Īśāvāsya-upaniṣad (18 manter), Kena-upaniṣad (35 manter), Kaṭha-upaniṣad (rozhovor Načikéty se Smrtí), Muṇḍaka-upaniṣad a Taittirīya-upaniṣad (pět obalů a Satyaṃ jñānam anantaṃ brahma).',
+        links: [
+          { label: 'Īśāvāsya-upaniṣad →', href: '/upanisady/isavasya/', primary: true },
+          { label: 'Kena-upaniṣad', href: '/upanisady/kena/' },
+          { label: 'Kaṭha-upaniṣad', href: '/upanisady/katha/' },
+          { label: 'Muṇḍaka-upaniṣad', href: '/upanisady/mundaka/' },
+          { label: 'Taittirīya-upaniṣad', href: '/upanisady/taittiriya/' },
+        ],
+      },
+      {
+        id: 'p2-3',
+        order: '3. krok',
+        title: 'Aparokṣānubhūti a Vivekačúdámani — každodenní praxe rozlišování',
+        duration: '1–2 měsíce',
+        desc: 'Aparokṣānubhūti (144 veršů) spojuje zkoumání „Kdo jsem já?“ s patnácti stupni védántské jógy. Vivekačúdámani (580 veršů) je živým dialogem učitele a žáka o zániku sklonů mysli (vāsanā) a svobodě zaživa.',
+        links: [
+          { label: 'Aparokṣānubhūti →', href: '/aparoksanubhuti/', primary: true },
+          { label: 'Vivekačúdámani', href: '/vivekacudamani/' },
+        ],
+      },
+      {
+        id: 'p2-4',
+        order: '4. krok',
+        title: 'Vedāntasāra — systematická mapa učení',
+        duration: '2 týdny (227 oddílů)',
+        desc: 'Sadānandova „Esence védánty“ přehledně sjednocuje metodiku adhyāropy (dočasného připsání) a apavādy (odvolání), kosmologii i přesný logický rozbor výroku Tat tvam asi.',
+        links: [
+          { label: 'Studovat Vedāntasāru →', href: '/vedantasara/', primary: true },
+          { label: '4 Mahāvākyas podrobně', href: '/klenoty-vedanty/#mahavakyas' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cesta-3',
+    badge: '3. stupeň · Hluboké studium (Uttama-adhikāra)',
+    sanskrit: 'तृतीयः सोपानः · निदिध्यासनम्',
+    title: 'Vrcholné zkoumání: Velké Upanišady a Brahmasútra',
+    subtitle: 'Kompletní filosofická syntéza, velké debaty a vrcholné samostatné traktáty',
+    audience: 'Pro soustředěné studenty usilující o nejhlubší proniknutí do Šankarovy argumentace, velkých Upanišad a nezpochybnitelné jistoty poznání.',
+    accent: 'deep',
+    steps: [
+      {
+        id: 'p3-1',
+        order: '1. krok',
+        title: 'Māṇḍūkya-upaniṣad, Aitareya a Praśna',
+        duration: '2–3 týdny',
+        desc: 'Māṇḍūkya-upaniṣad (12 manter) spolu se syntézou Gauḍapādovy Kāriky odhaluje tři stavy vědomí a tiché Čtvrté (Turīya). Aitareya-upaniṣad přináší mahāvākyu Prajñānaṃ brahma a Praśna-upaniṣad šest zásadních otázek o životní síle a Puruṣovi.',
+        links: [
+          { label: 'Māṇḍūkya-upaniṣad →', href: '/upanisady/mandukya/', primary: true },
+          { label: 'Aitareya-upaniṣad', href: '/upanisady/aitareya/' },
+          { label: 'Praśna-upaniṣad', href: '/upanisady/prasna/' },
+        ],
+      },
+      {
+        id: 'p3-2',
+        order: '2. krok',
+        title: 'Dvě největší Upanišady: Chāndogya a Bṛhadāraṇyaka',
+        duration: 'Dlouhodobé studium po oddílech',
+        desc: 'Vrchol zjeveného kánonu. V Chāndogya-upaniṣadě nevynechejte 6. Prapāṭhaku (devět podobenství Tat tvam asi), 7. (Bhūma-vidyā) a 8. (Dahara-vidyā). V Bṛhadāraṇyaka-upaniṣadě pak Ahaṃ brahmāsmi (1.4.10), rozhovory s Maitréjí (2.4 a 4.5), debatu s Gárgí (3.8) a Jyotir-brāhmaṇu (4.3–4.4).',
+        links: [
+          { label: 'Chāndogya-upaniṣad →', href: '/upanisady/chandogya/', primary: true },
+          { label: 'Bṛhadāraṇyaka-upaniṣad', href: '/upanisady/brihadaranyaka/' },
+        ],
+      },
+      {
+        id: 'p3-3',
+        order: '3. krok',
+        title: 'Brahmasútra — mistrovské dílo Ádi Šankaráčárji',
+        duration: 'Systematické studium po knihách',
+        desc: 'Vstupte proslulým úvodem o vzájemné projekci (Adhyāsa-bhāṣya) a prvními čtyřmi sútrami (Brahmasútra 1.1.1–4). Ve 2. Adhyāyi poznáte Šankarovu filosofickou obhajobu proti všem školám, ve 3. cestu praxe a ve 4. plod poznání a zničení karmy.',
+        links: [
+          { label: 'Úvod: Adhyāsa-bhāṣya →', href: '/brahmasutra/00-adhyasa-bhasya/', primary: true },
+          { label: 'Přehled Brahmasúter (555 súter)', href: '/brahmasutra/' },
+        ],
+      },
+      {
+        id: 'p3-4',
+        order: '4. krok',
+        title: 'Vrcholné Prakaraṇy: Upadéšasáhasrí, Naiṣkarmyasiddhi, Pañcadaśī a Jīvanmuktiviveka',
+        duration: 'Celoroční kontemplativní četba',
+        desc: 'Upadéšasáhasrí je nejvýznamnější autentický samostatný spis samotného Šankary (zvláště Gadyabandha a 18. kapitola o Tat tvam asi). Suréšvarova Naiṣkarmyasiddhi mistrně obhajuje nezávislost poznání, zatímco Vidyāraṇyova Pañcadaśī a Jīvanmuktiviveka dovádějí učení až k tichému životu mudrce osvobozeného zaživa.',
+        links: [
+          { label: 'Upadéšasáhasrí →', href: '/upadesasahasri/', primary: true },
+          { label: 'Naiṣkarmyasiddhi', href: '/naiskarmyasiddhi/' },
+          { label: 'Pañcadaśī', href: '/pancadasi/' },
+          { label: 'Jīvanmuktiviveka', href: '/jivanmukti-viveka/' },
+        ],
+      },
+    ],
+  },
+];
+
+const totalSteps = tracks.reduce((acc, t) => acc + t.steps.length, 0);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'HowTo',
+      name: 'Studijní cesty advaita-védántou na sankara.cz',
+      description: 'Tři uspořádané studijní cesty knihovnou děl Ádi Šankaráčárji podle stupně čtenáře — od prvních 30 dní s Tattvabódhou a Átmabódhou přes Bhagavadgítu a Upanišady až k Brahmasútrám.',
+      inLanguage: 'cs',
+      step: tracks.flatMap((t) =>
+        t.steps.map((s) => ({
+          '@type': 'HowToStep',
+          name: `${t.title}: ${s.title}`,
+          text: s.desc,
+          url: `https://sankara.cz${s.links[0].href}`,
+        }))
+      ),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Studijní cesty', item: 'https://sankara.cz/studijni-cesty/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studijní cesty advaita-védántou (Kudy začít) | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/studijni-cesty/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Tři klidné studijní cesty knihovnou Ádi Šankaráčárji: od prvních 30 dní s Tattvabódhou a Átmabódhou přes Bhagavadgítu a 10 Upanišad až po Brahmasútry a vrcholné traktáty."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Studijní cesty advaita-védántou | sankara.cz" />
+    <meta property="og:description" content="Kudy vstoupit do knihovny advaita-védánty: 3 přehledné studijní cesty od začátečníka až po hluboké studium Brahmasúter." />
+    <meta property="og:url" content="https://sankara.cz/studijni-cesty/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="studijni-cesty" />
+
+    <main class="container">
+      <StudySubnav active="studijni-cesty" />
+      <ContinueReading />
+
+      <section class="hero-panel">
+        <p class="eyebrow">Průvodce čtenáře · અધિકારભેદ (Adhikāra-bheda)</p>
+        <h1>Studijní cesty knihovnou advaita-védánty</h1>
+        <p class="lead">
+          Knihovna <strong>sankara.cz</strong> obsahuje přes dvacet klasických děl a tisíce veršů. Tradiční védánta učí, že ke stejné pravdě vede klidný, postupný vstup odpovídající připravenosti čtenáře (<em>adhikāra</em>). Vyberte si stupeň, který je vám dnes nejbližší — a postupujte vlastním tempem.
+        </p>
+
+        <div class="quick-jump">
+          <a href="#cesta-1" class="jump-card jump-green">
+            <span class="jump-num">1. cesta</span>
+            <strong>První kroky (30 dní)</strong>
+            <span>Úvod, Tattvabódha, Átmabódha, Dṛg-dṛśya-viveka</span>
+          </a>
+          <a href="#cesta-2" class="jump-card jump-ochre">
+            <span class="jump-num">2. cesta</span>
+            <strong>Hlubší pronikání</strong>
+            <span>Bhagavadgítá, krátké Upanišady, Vivekačúdámani, Vedāntasāra</span>
+          </a>
+          <a href="#cesta-3" class="jump-card jump-deep">
+            <span class="jump-num">3. cesta</span>
+            <strong>Vrcholné zkoumání</strong>
+            <span>Māṇḍūkya, Chāndogya, Bṛhadāraṇyaka, Brahmasútra, Pañcadaśī</span>
+          </a>
+        </div>
+
+        <div class="progress-bar-box" aria-live="polite">
+          <div class="progress-meta">
+            <span><strong>Váš osobní postup</strong> (uloženo jen lokálně ve vašem prohlížeči): <strong id="progress-count">0</strong> / {totalSteps} kroků</span>
+            <button type="button" class="progress-reset" id="progress-reset" hidden>Vynulovat odškrtnutí</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tracks-stack">
+        {tracks.map((track) => (
+          <section class={`track-section track-${track.accent}`} id={track.id} aria-labelledby={`${track.id}-title`}>
+            <header class="track-header">
+              <div class="track-head-top">
+                <span class="track-badge">{track.badge}</span>
+                <span class="track-sanskrit">{track.sanskrit}</span>
+              </div>
+              <h2 id={`${track.id}-title`}>{track.title}</h2>
+              <p class="track-sub">{track.subtitle}</p>
+              <p class="track-audience">{track.audience}</p>
+            </header>
+
+            <ol class="steps-list">
+              {track.steps.map((step) => (
+                <li class="step-card" data-step-id={step.id}>
+                  <div class="step-head">
+                    <label class="step-check-wrap" title="Označit krok jako prostudovaný">
+                      <input type="checkbox" class="step-checkbox" data-step-check={step.id} />
+                      <span class="step-order">{step.order}</span>
+                    </label>
+                    <span class="step-duration">{step.duration}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p class="step-desc" set:html={linkGlossaryContext(step.desc)} />
+                  <div class="step-links">
+                    {step.links.map((l) => (
+                      <a href={l.href} class={l.primary ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}>
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+
+      <section class="method-note">
+        <h2>Tradiční rytmus studia: Śravaṇa · Manana · Nididhyāsana</h2>
+        <div class="method-grid">
+          <div class="method-item">
+            <span class="method-tag">1. Śravaṇa · Naslouchání</span>
+            <p>Klidné, soustředěné čtení samotného textu a Šankarova výkladu bez spěchu — raději dva verše denně s pochopením než celou kapitolu letmo.</p>
+          </div>
+          <div class="method-item">
+            <span class="method-tag">2. Manana · Rozvažování</span>
+            <p>Ověřování smyslu pomocí otázek, <a href="/slovnik/">Slovníku pojmů</a>, <a href="/klenoty-vedanty/">podobenství</a> a vzájemných prokliků mezi texty, dokud nezmizí pochyby.</p>
+          </div>
+          <div class="method-item">
+            <span class="method-tag">3. Nididhyāsana · Tiché rozjímání</span>
+            <p>Návrat k jedinému verši či velkému výroku v tichu — jako podporu pro každé ráno můžete využít i sekci <a href="/vers-dne/">Verš dne</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        const KEY = 'sankara-study-progress-v1';
+        const checkboxes = Array.from(document.querySelectorAll('[data-step-check]'));
+        const countEl = document.getElementById('progress-count');
+        const fillEl = document.getElementById('progress-fill');
+        const resetBtn = document.getElementById('progress-reset');
+        const total = checkboxes.length;
+
+        function loadState() {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(KEY) || '{}');
+            return parsed && typeof parsed === 'object' ? parsed : {};
+          } catch {
+            return {};
+          }
+        }
+
+        function saveState(state) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(state));
+          } catch {}
+        }
+
+        function render(state) {
+          let done = 0;
+          checkboxes.forEach((cb) => {
+            const id = cb.getAttribute('data-step-check');
+            const checked = Boolean(id && state[id]);
+            cb.checked = checked;
+            const card = cb.closest('.step-card');
+            if (card) card.classList.toggle('is-done', checked);
+            if (checked) done++;
+          });
+          if (countEl) countEl.textContent = String(done);
+          if (fillEl) fillEl.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+          if (resetBtn) resetBtn.hidden = done === 0;
+        }
+
+        let state = loadState();
+        render(state);
+
+        checkboxes.forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const id = cb.getAttribute('data-step-check');
+            if (!id) return;
+            if (cb.checked) state[id] = true;
+            else delete state[id];
+            saveState(state);
+            render(state);
+          });
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state = {};
+            saveState(state);
+            render(state);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 32px 72px;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 28px 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    line-height: 1.24;
+    color: var(--title);
+  }
+
+  .lead {
+    margin: 0 0 22px;
+    font-size: 0.99rem;
+    color: var(--muted);
+    max-width: 860px;
+  }
+
+  .quick-jump {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .jump-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 7px;
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--heading);
+    background: var(--paper-warm);
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .jump-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(74, 37, 17, 0.08);
+  }
+
+  .jump-green { border-left-color: var(--green); }
+  .jump-ochre { border-left-color: #b4782e; }
+  .jump-deep { border-left-color: #6d2e1b; }
+
+  .jump-num {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .jump-green .jump-num { color: var(--green); }
+
+  .jump-card strong {
+    font-size: 1.02rem;
+    color: var(--title);
+  }
+
+  .jump-card span:last-child {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .progress-bar-box {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: var(--font-ui);
+  }
+
+  .progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.73rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .progress-reset:hover {
+    color: var(--title);
+    border-color: var(--accent);
+  }
+
+  .progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--border-soft);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1b5e43, #3c8c67);
+    transition: width 0.25s ease;
+  }
+
+  .tracks-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .track-section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 26px 30px;
+    scroll-margin-top: 84px;
+    box-shadow: 0 6px 20px rgba(74, 37, 17, 0.04);
+  }
+
+  .track-green { border-top: 4px solid var(--green); }
+  .track-ochre { border-top: 4px solid #b4782e; }
+  .track-deep { border-top: 4px solid #6d2e1b; }
+
+  .track-head-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .track-badge {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .track-green .track-badge { color: var(--green); }
+
+  .track-sanskrit {
+    font-family: var(--font-deva);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .track-header h2 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    color: var(--title);
+  }
+
+  .track-sub {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .track-audience {
+    margin: 0 0 20px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .step-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 7px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .step-card.is-done {
+    background: var(--phil-bg);
+    border-color: rgba(27, 94, 67, 0.35);
+  }
+
+  .step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+  }
+
+  .step-check-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .step-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .step-order {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--heading);
+  }
+
+  .step-duration {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+
+  .step-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.32;
+    color: var(--title);
+  }
+
+  .step-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+
+  .step-desc :global(a.scripture-ref) {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  .step-desc :global(a.scripture-ref:hover) {
+    text-decoration-style: solid;
+    color: var(--title);
+  }
+
+  .step-links {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 5px;
+    background: var(--heading);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { background: var(--title); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 5px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--title);
+    text-decoration: none;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .btn-secondary:hover { background: var(--mula-bg); }
+
+  .method-note {
+    margin-top: 30px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 24px 28px;
+  }
+
+  .method-note h2 {
+    margin: 0 0 14px;
+    font-size: 1.28rem;
+    color: var(--title);
+  }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .method-item {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  .method-tag {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .method-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .method-item a {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  /* Tmavý režim */
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .btn-primary {
+    background: #b56c2f;
+    color: #ffffff;
+  }
+
+  :root[data-theme='dark'] .btn-primary:hover {
+    background: #cc7d3a;
+  }
+
+  @media (max-width: 900px) {
+    .quick-jump,
+    .steps-list,
+    .method-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .container {
+      padding: 18px 18px 56px;
+    }
+
+    .hero-panel,
+    .track-section {
+      padding: 20px;
+    }
+  }
+</style>

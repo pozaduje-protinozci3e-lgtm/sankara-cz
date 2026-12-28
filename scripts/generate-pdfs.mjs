@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 
 const execFileAsync = promisify(execFile);
 
@@ -12,7 +13,7 @@ const PDF_DIR = path.resolve('public/pdf');
 const PODKLADY_DIR = path.resolve('podklady');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-const CHAPTERS = [
+export const CHAPTERS = [
   {
     id: 'kapitola-01',
     pdf: 'bhagavadgita-kapitola-01.pdf',
@@ -1604,7 +1605,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
