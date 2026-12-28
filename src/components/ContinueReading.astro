@@ -3,7 +3,6 @@
 
 <aside class="continue-reading" id="continue-reading-banner" hidden aria-label="Pokračovat v posledním čtení">
   <div class="cr-left">
-    <span class="cr-icon" aria-hidden="true">📖</span>
     <div class="cr-text">
       <span class="cr-eyebrow">Pokračovat ve čtení · uloženo jen ve vašem prohlížeči</span>
       <a class="cr-link" id="cr-link" href="/knihovna/">
@@ -13,6 +12,15 @@
     </div>
   </div>
   <div class="cr-actions">
+    <img
+      class="cr-palm-icon"
+      src="/images/palm-leaf-sanskrit.png"
+      alt=""
+      aria-hidden="true"
+      width="92"
+      height="40"
+      loading="lazy"
+    />
     <a class="cr-btn" id="cr-btn" href="/knihovna/">Otevřít kapitolu →</a>
     <button type="button" class="cr-dismiss" id="cr-dismiss" aria-label="Skrýt záložku posledního čtení" title="Skrýt záložku">×</button>
   </div>
@@ -77,14 +85,18 @@
   .cr-left {
     display: flex;
     align-items: center;
-    gap: 12px;
     min-width: 0;
   }
 
-  .cr-icon {
-    font-size: 1.25rem;
-    line-height: 1;
+  .cr-palm-icon {
+    display: block;
+    height: 38px;
+    width: auto;
+    object-fit: contain;
     flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(38, 24, 12, 0.22));
+    user-select: none;
+    pointer-events: none;
   }
 
   .cr-text {
@@ -123,7 +135,7 @@
   .cr-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     flex-shrink: 0;
   }
 
