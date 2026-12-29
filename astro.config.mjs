@@ -455,6 +455,46 @@ export default defineConfig({
                       partWord: 'Brahma-jñānāvalī-mālā',
                       leaveWord: 'Brahma-jñānāvalī-mālā',
                     },
+                    'pratah-smarana': {
+                      id: 'q-ZCXjbMJ34',
+                      label: 'Prātaḥ-smaraṇa-stotra — kompletní ranní recitace (3 + 1 verš)',
+                      dur: '2:15',
+                      eyebrow: 'Sanskrtská recitace · ranní rozjímání o Ātmanu (brāhma-muhūrta)',
+                      voice: 'Recitace: <strong>The Vedanta Channel</strong> · tradiční ranní hymnus <em>Prātaḥ-smaraṇa-stotra</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=q-ZCXjbMJ34',
+                      partWord: 'Prātaḥ-smaraṇa-stotry',
+                      leaveWord: 'Prātaḥ-smaraṇa-stotru',
+                    },
+                    'kasi-pancakam': {
+                      id: 'PvzWDodrOE8',
+                      label: 'Kāśī-pañcakam — kompletní zpívaná stotra (5 veršů)',
+                      dur: '3:42',
+                      eyebrow: 'Zhudebněná stotra · oficiální nahrávka kláštera Śṛṅgerī Śāradā Pīṭham',
+                      voice: 'Zpěv: <strong>Śṛṅgerī Śāradā Pīṭham</strong> · vydáno při <em>Kāśī Vijaya Yātrā</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=PvzWDodrOE8',
+                      partWord: 'Kāśī-pañcakam',
+                      leaveWord: 'Kāśī-pañcakam',
+                    },
+                    'kanakadhara-stotra': {
+                      id: 'Jy7kEj6QP2w',
+                      label: 'Kanakadhārā-stotra — kompletní zpívaná stotra (22 veršů)',
+                      dur: '8:51',
+                      eyebrow: 'Zhudebněná stotra · legendární karnátický zpěv hymnu bohyni Mahālakṣmī',
+                      voice: 'Zpěv: <strong>M. S. Subbulakshmi &amp; Radha Viswanathan</strong> · klasické podání <em>Śrī Kanakadhārā-stotry</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=Jy7kEj6QP2w',
+                      partWord: 'Kanakadhārā-stotry',
+                      leaveWord: 'Kanakadhārā-stotru',
+                    },
+                    'annapurna-stotra': {
+                      id: '6KwCvAfUL3s',
+                      label: 'Annapūrṇā-stotra — kompletní zpívaná stotra (12 veršů)',
+                      dur: '8:56',
+                      eyebrow: 'Zhudebněná stotra · oficiální nahrávka kláštera Śṛṅgerī Śāradā Pīṭham',
+                      voice: 'Zpěv: <strong>Śṛṅgerī Śāradā Pīṭham</strong> · tradiční chrámové podání <em>Śrī Annapūrṇā Stuti</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=6KwCvAfUL3s',
+                      partWord: 'Annapūrṇā-stotry',
+                      leaveWord: 'Annapūrṇā-stotru',
+                    },
                   };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const VOL_KEY = 'sankara-audio-volume-v1';
@@ -480,7 +520,7 @@ export default defineConfig({
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
-                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala)(?:\\/|$)/.exec(path);
+                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra)(?:\\/|$)/.exec(path);
                   const audioKey = path === '/bhagavadgita/'
                     ? '00'
                     : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (stotraMatch ? stotraMatch[1] : null))));
@@ -1973,7 +2013,7 @@ export default defineConfig({
           label: 'Šankarovy Stotry',
           collapsed: true,
           items: [
-            { label: 'Přehled Šankarových stoter (6 děl)', slug: 'stotry' },
+            { label: 'Přehled Šankarových stoter (10 děl)', slug: 'stotry' },
             {
               label: 'Bhaja Govindam (Moha-mudgara)',
               collapsed: true,
@@ -2024,6 +2064,40 @@ export default defineConfig({
                 { label: 'Úvod a přehled (21 veršů · se zpěvem)', slug: 'stotry/brahmajnanavalimala' },
                 { label: 'Verše 1–11 (Neulpívající Já)', slug: 'stotry/brahmajnanavalimala/01-verse-01-11' },
                 { label: 'Verše 12–21 (Buben védánty a Světlo)', slug: 'stotry/brahmajnanavalimala/02-verse-12-21' },
+              ],
+            },
+            {
+              label: 'Prātaḥ-smaraṇa-stotra',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (3 + 1 verš · se zpěvem)', slug: 'stotry/pratah-smarana' },
+                { label: 'Verše 1–4 (Ranní rozjímání o Ātmanu)', slug: 'stotry/pratah-smarana/01-verse-01-04' },
+              ],
+            },
+            {
+              label: 'Kāśī-pañcakam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 veršů · se zpěvem)', slug: 'stotry/kasi-pancakam' },
+                { label: 'Verše 1–5 (Vnitřní Váránasí Vědomí)', slug: 'stotry/kasi-pancakam/01-verse-01-05' },
+              ],
+            },
+            {
+              label: 'Kanakadhārā-stotra',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (22 veršů · se zpěvem)', slug: 'stotry/kanakadhara-stotra' },
+                { label: 'Verše 1–11 (Soucitný pohled Mahālakṣmī)', slug: 'stotry/kanakadhara-stotra/01-verse-01-11' },
+                { label: 'Verše 12–22 (Poklony Matce světů)', slug: 'stotry/kanakadhara-stotra/02-verse-12-22' },
+              ],
+            },
+            {
+              label: 'Annapūrṇā-stotra',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (12 veršů · se zpěvem)', slug: 'stotry/annapurna-stotra' },
+                { label: 'Verše 1–6 (Matka plnosti a Paní Váránasí)', slug: 'stotry/annapurna-stotra/01-verse-01-06' },
+                { label: 'Verše 7–12 (Almužna poznání a kosmická rodina)', slug: 'stotry/annapurna-stotra/02-verse-07-12' },
               ],
             },
           ],

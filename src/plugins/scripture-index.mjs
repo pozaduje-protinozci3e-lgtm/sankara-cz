@@ -453,6 +453,30 @@ const STOTRA_SPECS = [
     displayName: 'Brahma-jñānāvalī-mālā',
     h2Re: /^Brahma[-\s]*j[ñn][āáa]n[āáa]val[īíi][-\s]*m[āáa]l[āáa]\s+(\d+)\b/i,
   },
+  {
+    id: 'pratahsmarana',
+    dir: 'pratah-smarana',
+    displayName: 'Prātaḥ-smaraṇa-stotra',
+    h2Re: /^Pr[āáa]ta[ḥh][-\s]*smara[ṇn]a[-\s]*stotra(?:m)?\s+(\d+)\b/i,
+  },
+  {
+    id: 'kasipancakam',
+    dir: 'kasi-pancakam',
+    displayName: 'Kāśī-pañcakam',
+    h2Re: /^K[āáa][śšs][īíi][-\s]*pa[ñn][cč]akam\s+(\d+)\b/i,
+  },
+  {
+    id: 'kanakadhara',
+    dir: 'kanakadhara-stotra',
+    displayName: 'Kanakadhārā-stotra',
+    h2Re: /^Kanakadh[āáa]r[āáa][-\s]*stotra(?:m)?\s+(\d+)\b/i,
+  },
+  {
+    id: 'annapurna',
+    dir: 'annapurna-stotra',
+    displayName: 'Annapūrṇā-stotra',
+    h2Re: /^Annap[ūúu]r[ṇn][āáa][-\s]*stotra(?:m)?\s+(\d+)\b/i,
+  },
 ];
 
 export function buildStotraIndices() {

@@ -301,6 +301,42 @@ const BOOKS = [
     pillar: 'Šankarovy Stotry · Stotra-sāhitya',
     chapterIds: ['brahmajnanavalimala'],
   },
+  {
+    id: 'pratah-smarana',
+    file: 'pratah-smarana.epub',
+    title: 'Prātaḥ-smaraṇa-stotra',
+    subtitle: 'Ranní rozjímání o Ātmanu (3 + 1 verš) ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['pratah-smarana'],
+  },
+  {
+    id: 'kasi-pancakam',
+    file: 'kasi-pancakam.epub',
+    title: 'Kāśī-pañcakam',
+    subtitle: 'Pět veršů o vnitřním Váránasí Vědomí ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['kasi-pancakam'],
+  },
+  {
+    id: 'kanakadhara-stotra',
+    file: 'kanakadhara-stotra.epub',
+    title: 'Kanakadhārā-stotra',
+    subtitle: 'Kompletních 22 veršů hymnu bohyni Mahālakṣmī ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['kanakadhara-stotra'],
+  },
+  {
+    id: 'annapurna-stotra',
+    file: 'annapurna-stotra.epub',
+    title: 'Annapūrṇā-stotra',
+    subtitle: 'Kompletních 12 veršů hymnu k Matce Annapūrṇě v Kāśī ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['annapurna-stotra'],
+  },
 ];
 
 const EPUB_CSS = `

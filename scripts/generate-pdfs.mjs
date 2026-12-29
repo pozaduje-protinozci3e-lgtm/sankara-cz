@@ -1551,6 +1551,60 @@ export const CHAPTERS = [
       { slug: 'stotry/brahmajnanavalimala/02-verse-12-21', sectionTitle: 'Verše 12–21: Čtyři bubny védánty a hymnus Vnitřního světla' },
     ],
   },
+  {
+    id: 'pratah-smarana',
+    pdf: 'pratah-smarana.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Brāhma-muhūrta',
+    title: 'प्रातःस्मरणस्तोत्रम् — Prātaḥ-smaraṇa-stotra',
+    subtitle: 'Kompletní studijní edice ranního rozjímání o Ātmanu (3 + 1 verš) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Prātaḥ-smaraṇa-stotra — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Prātaḥ-smaraṇa-stotra (3 základní sloky a závěrečná phala-śruti) je tradičním ranním rozjímáním advaita-védánty pro čas úsvitu (brāhma-muhūrta). Sjednocuje tři lidské mohutnosti — mysl (prātaḥ smarāmi), řeč (prātar bhajāmi) a tělesnou poklonu (prātar namāmi) — v tichém zakotvení v sebezářivém Turīyi za temnotou, na němž se svět jeví jen jako had na provazu.',
+    parts: [
+      { slug: 'stotry/pratah-smarana/01-verse-01-04', sectionTitle: 'Verše 1–4: Ranní rozjímání o Ātmanu a Phala-śruti' },
+    ],
+  },
+  {
+    id: 'kasi-pancakam',
+    pdf: 'kasi-pancakam.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Váránasí',
+    title: 'काशीपञ्चकम् — Kāśī-pañcakam',
+    subtitle: 'Kompletní studijní edice pěti veršů o vnitřním Váránasí Vědomí ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Kāśī-pañcakam — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Kāśī-pañcakam („Pětice o Kāśí“ · 5 veršů) odhaluje vnitřní duchovní smysl posvátného Váránasí (od kořene √kāś, „zářit“). Utišení mysli je pravou Maṇikarṇikou, proud poznání pravou Gangou, pět obalů sídlem Bhavání a tichý Svědek Turīya Pánem Viśveśvarou — pravou Kāśí je samo přirozené Sebepoznání (Sā Kāśikāhaṃ nijabodha-rūpā).',
+    parts: [
+      { slug: 'stotry/kasi-pancakam/01-verse-01-05', sectionTitle: 'Verše 1–5: Vnitřní Váránasí Vědomí (Sā Kāśikāhaṃ nijabodha-rūpā)' },
+    ],
+  },
+  {
+    id: 'kanakadhara-stotra',
+    pdf: 'kanakadhara-stotra.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Śrī Mahālakṣmī',
+    title: 'श्रीकनकधारास्तोत्रम् — Kanakadhārā-stotra',
+    subtitle: 'Kompletní studijní edice všech 22 veršů hymnu bohyni Mahālakṣmī ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Kanakadhārā-stotra — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Kanakadhārā-stotra („Hymnus zlatého deště milosti“ · 22 veršů) je jedním z nejproslulejších zpěvů mladého Ádi Šankaráčárji z Kālaḍī, jímž vyprosil milost Bohyně Mahālakṣmī pro chudou ženu, která mu ze soucitu darovala jediný usušený plod āmalaka. Oslavuje Śrī nikoli jako pouhé hmotné bohatství, nýbrž jako živou milost Parabrahman, matku Véd (Śruti) a jedinou Śakti všech tří světů.',
+    parts: [
+      { slug: 'stotry/kanakadhara-stotra/01-verse-01-11', sectionTitle: 'Verše 1–11: Soucitný pohled Mahālakṣmī a jednota trojí Śakti' },
+      { slug: 'stotry/kanakadhara-stotra/02-verse-12-22', sectionTitle: 'Verše 12–22: Poklony Matce světů, modlitba pokory a Phala-śruti' },
+    ],
+  },
+  {
+    id: 'annapurna-stotra',
+    pdf: 'annapurna-stotra.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Kāśīpurādhīśvarī',
+    title: 'अन्नपूर्णास्तोत्रम् — Annapūrṇā-stotra',
+    subtitle: 'Kompletní studijní edice 12 kanonických veršů hymnu k Matce Annapūrṇě ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Annapūrṇā-stotra — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Annapūrṇā-stotra (12 kanonických veršů dle tradice kláštera Śṛṅgerī Śāradā Pīṭham) je vroucí prosbou Ádi Šankaráčárji k Božské Matce plnosti v Kāśī o „almužnu poznání a odpoutanosti“ (jñāna-vairāgya-siddhyarthaṃ bhikṣāṃ dehi ca pārvati). Vrcholí nesmrtelným vyznáním univerzální rodiny ducha: „Matkou je Bohyně Pārvatī, otcem Pán Maheśvara, příbuznými oddaní Šivy a mou vlastí všechny tři světy.“',
+    parts: [
+      { slug: 'stotry/annapurna-stotra/01-verse-01-06', sectionTitle: 'Verše 1–6: Matka plnosti a Paní posvátného Váránasí' },
+      { slug: 'stotry/annapurna-stotra/02-verse-07-12', sectionTitle: 'Verše 7–12: Almužna poznání a odpoutanosti a kosmická rodina' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
