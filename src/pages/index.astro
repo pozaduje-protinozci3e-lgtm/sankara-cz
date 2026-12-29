@@ -376,9 +376,9 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           </a>
 
           <a class="guide-card" href="/pdf-soubory/#epub">
-            <span class="guide-tag">27 kompletních e-knih</span>
+            <span class="guide-tag">42 kompletních e-knih</span>
             <h3>EPUB pro čtečky</h3>
-            <p>Všech 27 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
+            <p>Všech 42 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
             <span class="guide-link">Stáhnout EPUB &amp; PDF →</span>
           </a>
         </div>
@@ -1143,14 +1143,14 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
   .book-wide-inner {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr) auto;
+    grid-template-columns: 132px minmax(0, 1fr) auto;
     gap: 22px;
     align-items: center;
   }
 
   .cover-link-wide {
     flex: none;
-    width: 88px;
+    width: 132px;
   }
 
   .book-wide-actions {
@@ -1167,8 +1167,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
   @media (max-width: 820px) {
     .book-wide-inner {
-      grid-template-columns: 82px minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 18px;
     }
     .book-wide-actions {
       grid-column: 1 / -1;
@@ -1360,7 +1360,11 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     .book-top {
       flex-direction: column;
     }
-    .cover-link {
+    .book-wide-inner {
+      grid-template-columns: 1fr;
+    }
+    .cover-link,
+    .cover-link-wide {
       flex: 0 0 auto;
       width: 140px;
     }
