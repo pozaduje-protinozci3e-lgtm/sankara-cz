@@ -420,6 +420,63 @@ export function buildBhajaGovindamIndex() {
 }
 
 /**
+ * 3o. Další Šankarovy stotry (Nirvāṇa-ṣaṭkam, Dakṣiṇāmūrti-stotra, Manīṣā-pañcakam, Guru-aṣṭakam, Brahma-jñānāvalī-mālā)
+ */
+const STOTRA_SPECS = [
+  {
+    id: 'nirvanasatkam',
+    dir: 'nirvana-satkam',
+    displayName: 'Nirvāṇa-ṣaṭkam',
+    h2Re: /^Nirv[āáa][ṇn]a[-\s]*[ṣšs]a[ṭt]kam\s+(\d+)\b/i,
+  },
+  {
+    id: 'daksinamurti',
+    dir: 'daksinamurti-stotra',
+    displayName: 'Dakṣiṇāmūrti-stotra',
+    h2Re: /^Dak[ṣšs]i[ṇn][āáa]m[ūúu]rti[-\s]*stotra(?:m)?\s+(\d+)\b/i,
+  },
+  {
+    id: 'manisapancakam',
+    dir: 'manisa-pancakam',
+    displayName: 'Manīṣā-pañcakam',
+    h2Re: /^Man[īíi][ṣšs][āáa][-\s]*pa[ñn][cč]akam\s+(\d+)\b/i,
+  },
+  {
+    id: 'guruastakam',
+    dir: 'guru-astakam',
+    displayName: 'Guru-aṣṭakam',
+    h2Re: /^(?:Guru[-\s]*a[ṣšs][ṭt]akam|Gurva[ṣšs][ṭt]akam)\s+(\d+)\b/i,
+  },
+  {
+    id: 'brahmajnanavalimala',
+    dir: 'brahmajnanavalimala',
+    displayName: 'Brahma-jñānāvalī-mālā',
+    h2Re: /^Brahma[-\s]*j[ñn][āáa]n[āáa]val[īíi][-\s]*m[āáa]l[āáa]\s+(\d+)\b/i,
+  },
+];
+
+export function buildStotraIndices() {
+  const map = {};
+  const stRoot = path.join(DOCS_ROOT, 'stotry');
+  for (const spec of STOTRA_SPECS) {
+    const store = createStore(spec.id, spec.displayName, 1);
+    const dirPath = path.join(stRoot, spec.dir);
+    if (fs.existsSync(dirPath)) {
+      for (const filePath of walkMarkdownFiles(dirPath).sort()) {
+        scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+          const m = spec.h2Re.exec(cleanHeading);
+          if (m) {
+            store.add(`${Number(m[1])}`, pageUrl, id, cleanHeading);
+          }
+        });
+      }
+    }
+    map[spec.id] = store;
+  }
+  return map;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -552,6 +609,7 @@ let cachedRegistry = null;
 export function getScriptureRegistry() {
   if (!cachedRegistry) {
     const upanishads = buildUpanishadIndices();
+    const stotras = buildStotraIndices();
     cachedRegistry = {
       gita: buildGitaIndex(),
       brahmasutra: buildBrahmasutraIndex(),
@@ -569,6 +627,7 @@ export function getScriptureRegistry() {
       sanatsujatiya: buildSanatsujatiyaIndex(),
       visnusahasranama: buildVisnuSahasranamaIndex(),
       bhajagovindam: buildBhajaGovindamIndex(),
+      ...stotras,
       ...upanishads,
     };
   }

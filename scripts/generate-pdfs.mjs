@@ -1484,6 +1484,73 @@ export const CHAPTERS = [
       { slug: 'stotry/bhaja-govindam/03-verse-23-31', sectionTitle: 'Verše 23–31: Caturdaśamañjarikā II, korunní syntéza Ádi Šankaráčárji a závěrečný refrén' },
     ],
   },
+  {
+    id: 'nirvana-satkam',
+    pdf: 'nirvana-satkam.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Ātma-ṣaṭkam',
+    title: 'निर्वाणषट्कम् — Nirvāṇa-ṣaṭkam (Ātma-ṣaṭkam)',
+    subtitle: 'Kompletní studijní edice všech 6 veršů (Cidānanda-rūpaḥ Śivo ’ham) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Nirvāṇa-ṣaṭkam (Ātma-ṣaṭkam) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Nirvāṇa-ṣaṭkam (Ātma-ṣaṭkam, „Šestice o Nirváně“ · 6 veršů) je slavnou odpovědí osmiletého Ádi Šankaráčárji jeho učiteli Govindapádovi na břehu řeky Narmady. Skrze průzračnou cestu vyčleňování neti neti odkládá mysl, smysly, živly, prány, vášně i rituální role a končí čistým spočinutím v nedvojném Vědomí: Cidānanda-rūpaḥ Śivo ’haṃ Śivo ’ham.',
+    parts: [
+      { slug: 'stotry/nirvana-satkam/01-verse-01-06', sectionTitle: 'Verše 1–6: Kompletní text Nirvāṇa-ṣaṭkam (Ātma-ṣaṭkam)' },
+    ],
+  },
+  {
+    id: 'daksinamurti-stotra',
+    pdf: 'daksinamurti-stotra.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Śrī Gurumūrti',
+    title: 'श्रीदक्षिणामूर्तिस्तोत्रम् — Dakṣiṇāmūrti-stotra',
+    subtitle: 'Kompletní studijní edice všech 10 veršů hymnu na Tichého Učitele ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Dakṣiṇāmūrti-stotra — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Dakṣiṇāmūrti-stotra (10 veršů v majestátním metru śārdūlavikrīḍita) je nejhlubším filosofickým hymnem Ádi Šankaráčárji — oslavou tichého Učitele Śrī Dakṣiṇāmūrtiho pod fíkovníkem (vaṭavṛkṣa). Od obrazu města v zrcadle (darpaṇa-nagarī) přes semeno a výhonek, výrok Tat tvam asi, lampu v děravém džbánu, cin-mudru až po poznání všejednoty (sarvātmatva) zhutňuje celé poselství advaita-védánty.',
+    parts: [
+      { slug: 'stotry/daksinamurti-stotra/01-verse-01-05', sectionTitle: 'Verše 1–5: Město v zrcadle, semeno, Tat tvam asi a světlo poznání' },
+      { slug: 'stotry/daksinamurti-stotra/02-verse-06-10', sectionTitle: 'Verše 6–10: Hluboký spánek, Cin-mudrā, Aṣṭamūrti a Sarvātmatva' },
+    ],
+  },
+  {
+    id: 'manisa-pancakam',
+    pdf: 'manisa-pancakam.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Kāśī',
+    title: 'मनीषापञ्चकम् — Manīṣā-pañcakam',
+    subtitle: 'Kompletní studijní edice dialogu u Gangy ve Váránasí a 5 veršů pevného přesvědčení ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Manīṣā-pañcakam — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Manīṣā-pañcakam („Pětice pevného přesvědčení“) uchovává slavné setkání Ádi Šankaráčárji u Gangy ve Váránasí s Pánem Šivou v podobě nedotknutelného caṇḍály. Po dvou břitkých otázkách o jednotě Vědomí Šankara klesá k jeho nohám a vyhlašuje, že každý, kdo je pevně zakotven v nedvojném Já — ať je caṇḍāla či bráhman —, je jeho pravým Guruem.',
+    parts: [
+      { slug: 'stotry/manisa-pancakam/01-verse-01-05', sectionTitle: 'Úvodní dialog u Gangy, pět veršů Manīṣā-pañcakam a závěrečný verš' },
+    ],
+  },
+  {
+    id: 'guru-astakam',
+    pdf: 'guru-astakam.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Gurvaṣṭakam',
+    title: 'गुर्वष्टकम् — Guru-aṣṭakam (Gurvaṣṭakam)',
+    subtitle: 'Kompletní studijní edice všech 8 veršů a Phala-śruti (Manaś cen na lagnaṃ guror aṅghripadme) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Guru-aṣṭakam (Gurvaṣṭakam) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Guru-aṣṭakam (8 veršů + závěrečná phala-śruti v rytmickém metru bhujaṅgaprayāta) klade za každým dosažením světa — od krásy, rodiny, bohatství a učenosti až po královskou slávu i vysokou odpoutanost — naléhavou otázku: „Není-li mysl upnuta k lotosovým nohám Gurua, k čemu to vše?“ Závěrečný verš objasňuje jádro advaity: nejde o kult osoby, nýbrž o zakotvení mysli v živém slově učitele (guror uktavākya), které probouzí poznání Brahman.',
+    parts: [
+      { slug: 'stotry/guru-astakam/01-verse-01-09', sectionTitle: 'Verše 1–9: Osmero o Guruovi a závěrečná Phala-śruti' },
+    ],
+  },
+  {
+    id: 'brahmajnanavalimala',
+    pdf: 'brahmajnanavalimala.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Vedānta-ḍiṇḍima',
+    title: 'ब्रह्मज्ञानावलीमाला — Brahma-jñānāvalī-mālā',
+    subtitle: 'Kompletní studijní edice všech 21 veršů (Asaṅgo ’ham · Brahma satyaṃ jagan mithyā) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Brahma-jñānāvalī-mālā — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Brahma-jñānāvalī-mālā („Věnec řady veršů poznání Brahman“ · 21 veršů) je klenotem každodenního rozjímání (nididhyāsana) v advaita-védántě. Od mocného refrénu Asaṅgo ’ham („Neulpívající jsem“) vrcholí čtyřmi „bubny védánty“ (vedānta-ḍiṇḍimaḥ) včetně nejslavnějšího půlverše celé tradice Brahma satyaṃ jagan mithyā jīvo brahmaiva nāparaḥ (verš 20) a hymnem sebeosvětlujícího Světla (verš 21).',
+    parts: [
+      { slug: 'stotry/brahmajnanavalimala/01-verse-01-11', sectionTitle: 'Verše 1–11: Rozjímání o neulpívajícím Já (Asaṅgo ’ham)' },
+      { slug: 'stotry/brahmajnanavalimala/02-verse-12-21', sectionTitle: 'Verše 12–21: Čtyři bubny védánty a hymnus Vnitřního světla' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

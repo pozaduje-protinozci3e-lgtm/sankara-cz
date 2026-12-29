@@ -405,6 +405,56 @@ export default defineConfig({
                       partWord: 'Bhaja Govindam',
                       leaveWord: 'Bhaja Govindam',
                     },
+                    'nirvana-satkam': {
+                      id: '6KXOkvLS-zk',
+                      label: 'Nirvāṇa-ṣaṭkam (Ātma-ṣaṭkam) — kompletní zpívaná stotra (6 veršů)',
+                      dur: '7:11',
+                      eyebrow: 'Zhudebněná stotra · meditativní sanskrtský zpěv (Cidānanda-rūpaḥ Śivo ’ham)',
+                      voice: 'Zpěv a hudba: <strong>Sounds of Isha</strong> · <em>Vairagya Reprise</em> (kompletních 6 veršů)',
+                      ytUrl: 'https://www.youtube.com/watch?v=6KXOkvLS-zk',
+                      partWord: 'Nirvāṇa-ṣaṭkam',
+                      leaveWord: 'Nirvāṇa-ṣaṭkam',
+                    },
+                    'daksinamurti-stotra': {
+                      id: 'zbzAkH_PthI',
+                      label: 'Dakṣiṇāmūrti-stotra — kompletní zpívaná stotra (10 veršů)',
+                      dur: '9:25',
+                      eyebrow: 'Zhudebněná stotra · klasický karnátický zpěv (metrum śārdūlavikrīḍita)',
+                      voice: 'Zpěv: <strong>Ranjani – Gayatri</strong> · tradiční klasické podání hymnu na Śrī Dakṣiṇāmūrtiho',
+                      ytUrl: 'https://www.youtube.com/watch?v=zbzAkH_PthI',
+                      partWord: 'Dakṣiṇāmūrti-stotry',
+                      leaveWord: 'Dakṣiṇāmūrti-stotru',
+                    },
+                    'manisa-pancakam': {
+                      id: 'Jtmk1QWhEhc',
+                      label: 'Manīṣā-pañcakam — kompletní sanskrtská recitace (5 + 2 verše)',
+                      dur: '6:08',
+                      eyebrow: 'Sanskrtská recitace · setkání u Gangy ve Váránasí',
+                      voice: 'Tradiční recitace: <strong>Manīṣā-pañcakam</strong> · úvodní dialog a pět veršů přesvědčení',
+                      ytUrl: 'https://www.youtube.com/watch?v=Jtmk1QWhEhc',
+                      partWord: 'Manīṣā-pañcakam',
+                      leaveWord: 'Manīṣā-pañcakam',
+                    },
+                    'guru-astakam': {
+                      id: 'pv7ZiedzncE',
+                      label: 'Guru-aṣṭakam (Gurvaṣṭakam) — kompletní zpívaná stotra (8 + 1 verš)',
+                      dur: '10:05',
+                      eyebrow: 'Zhudebněná stotra · metrum bhujaṅgaprayāta (Manaś cen na lagnam)',
+                      voice: 'Zpěv a hudba: <strong>Sounds of Isha</strong> · <em>Guru Ashtakam (Śarīraṃ surūpam)</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=pv7ZiedzncE',
+                      partWord: 'Guru-aṣṭakam',
+                      leaveWord: 'Guru-aṣṭakam',
+                    },
+                    'brahmajnanavalimala': {
+                      id: '5Nn8mcxJT5s',
+                      label: 'Brahma-jñānāvalī-mālā — kompletní zpívaná stotra (21 veršů)',
+                      dur: '9:53',
+                      eyebrow: 'Zhudebněná stotra · kontemplativní sanskrtský zpěv (Asaṅgo ’ham · Vedānta-ḍiṇḍima)',
+                      voice: 'Zpěv: <strong>Gaiea Sanskrit</strong> · všech 21 veršů <em>Brahma-jñānāvalī-mālā</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=5Nn8mcxJT5s',
+                      partWord: 'Brahma-jñānāvalī-mālā',
+                      leaveWord: 'Brahma-jñānāvalī-mālā',
+                    },
                   };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const VOL_KEY = 'sankara-audio-volume-v1';
@@ -430,10 +480,10 @@ export default defineConfig({
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
-                  const isBhajaGovindam = /^\\/stotry\\/bhaja-govindam(?:\\/|$)/.test(path);
+                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala)(?:\\/|$)/.exec(path);
                   const audioKey = path === '/bhagavadgita/'
                     ? '00'
-                    : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (isBhajaGovindam ? 'bhaja-govindam' : null))));
+                    : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (stotraMatch ? stotraMatch[1] : null))));
                   const track = audioKey ? (GITA_AUDIO[audioKey] || MANDUKYA_AUDIO[audioKey] || STOTRA_AUDIO[audioKey] || null) : null;
 
                   const readSaved = () => {
@@ -1923,7 +1973,7 @@ export default defineConfig({
           label: 'Šankarovy Stotry',
           collapsed: true,
           items: [
-            { label: 'Přehled Šankarových stoter', slug: 'stotry' },
+            { label: 'Přehled Šankarových stoter (6 děl)', slug: 'stotry' },
             {
               label: 'Bhaja Govindam (Moha-mudgara)',
               collapsed: true,
@@ -1932,6 +1982,48 @@ export default defineConfig({
                 { label: 'Verše 1–12 (Dvādaśamañjarikā)', slug: 'stotry/bhaja-govindam/01-verse-01-12' },
                 { label: 'Verše 13–22 (Caturdaśamañjarikā I)', slug: 'stotry/bhaja-govindam/02-verse-13-22' },
                 { label: 'Verše 23–31 (Závěr a korunní syntéza)', slug: 'stotry/bhaja-govindam/03-verse-23-31' },
+              ],
+            },
+            {
+              label: 'Nirvāṇa-ṣaṭkam (Ātma-ṣaṭkam)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (6 veršů · se zpěvem)', slug: 'stotry/nirvana-satkam' },
+                { label: 'Verše 1–6 (Kompletní text)', slug: 'stotry/nirvana-satkam/01-verse-01-06' },
+              ],
+            },
+            {
+              label: 'Dakṣiṇāmūrti-stotra',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (10 veršů · se zpěvem)', slug: 'stotry/daksinamurti-stotra' },
+                { label: 'Verše 1–5 (Zrcadlo, semeno, světlo)', slug: 'stotry/daksinamurti-stotra/01-verse-01-05' },
+                { label: 'Verše 6–10 (Spánek, Cin-mudrā, Sarvātmatva)', slug: 'stotry/daksinamurti-stotra/02-verse-06-10' },
+              ],
+            },
+            {
+              label: 'Manīṣā-pañcakam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 + 3 verše · se zpěvem)', slug: 'stotry/manisa-pancakam' },
+                { label: 'Dialog u Gangy a 5 veršů přesvědčení', slug: 'stotry/manisa-pancakam/01-verse-01-05' },
+              ],
+            },
+            {
+              label: 'Guru-aṣṭakam (Gurvaṣṭakam)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (8 + 1 verš · se zpěvem)', slug: 'stotry/guru-astakam' },
+                { label: 'Verše 1–9 (Osmero o Guruovi a Phala-śruti)', slug: 'stotry/guru-astakam/01-verse-01-09' },
+              ],
+            },
+            {
+              label: 'Brahma-jñānāvalī-mālā',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (21 veršů · se zpěvem)', slug: 'stotry/brahmajnanavalimala' },
+                { label: 'Verše 1–11 (Neulpívající Já)', slug: 'stotry/brahmajnanavalimala/01-verse-01-11' },
+                { label: 'Verše 12–21 (Buben védánty a Světlo)', slug: 'stotry/brahmajnanavalimala/02-verse-12-21' },
               ],
             },
           ],
