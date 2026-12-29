@@ -1789,6 +1789,104 @@ export default defineConfig({
               ],
             },
             {
+              label: 'Pañcīkaraṇam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (7 oddílů prózy)', slug: 'pancikaranam' },
+                { label: 'Oddíly 1–7 (Pañcīkaraṇa, Oṃ a samādhi)', slug: 'pancikaranam/01-oddily-01-07' },
+              ],
+            },
+            {
+              label: 'Sādhana-pañcakam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 veršů · 40 pokynů)', slug: 'sadhana-pancakam' },
+                { label: 'Verše 1–5 (40 pokynů duchovní praxe)', slug: 'sadhana-pancakam/01-verse-01-05' },
+              ],
+            },
+            {
+              label: 'Hastāmalakīya',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (14 veršů)', slug: 'hastamalakiya' },
+                { label: 'Verše 1–14 (Rozhovor Šankary s Hastāmalakou)', slug: 'hastamalakiya/01-verse-01-14' },
+              ],
+            },
+            {
+              label: 'Vākyavṛtti',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (53 veršů · Tat tvam asi)', slug: 'vakyavrtti' },
+                { label: 'Verše 1–18 (Otázka žáka a tvam-pada)', slug: 'vakyavrtti/01-verse-01-18' },
+                { label: 'Verše 19–36 (Pět obalů a Svědek sākṣī)', slug: 'vakyavrtti/02-verse-19-36' },
+                { label: 'Verše 37–53 (Tat-pada, lakṣaṇā a jīvanmukti)', slug: 'vakyavrtti/03-verse-37-53' },
+              ],
+            },
+            {
+              label: 'Śataślokī (100 + 1 verš)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (100 + 1 verš)', slug: 'satasloki' },
+                { label: 'Verše 1–20', slug: 'satasloki/01-verse-001-020' },
+                { label: 'Verše 21–40', slug: 'satasloki/02-verse-021-040' },
+                { label: 'Verše 41–60', slug: 'satasloki/03-verse-041-060' },
+                { label: 'Verše 61–80', slug: 'satasloki/04-verse-061-080' },
+                { label: 'Verše 81–101 (Závěr a kolofon)', slug: 'satasloki/05-verse-081-101' },
+              ],
+            },
+            {
+              label: 'Prabodha-sudhākara (257 veršů)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (19 oddílů · 257 veršů)', slug: 'prabodha-sudhakara' },
+                { label: '1. oddíl: Deha-nindā (Verše 1–28)', slug: 'prabodha-sudhakara/01-kapitola-01' },
+                { label: '2.–3. oddíl: Viṣaya- a Mano-nindā (29–54)', slug: 'prabodha-sudhakara/02-kapitoly-02-03' },
+                { label: '4.–6. oddíl: Kázeň a vairāgya (55–85)', slug: 'prabodha-sudhakara/03-kapitoly-04-06' },
+                { label: '7.–9. oddíl: Ātman, māyā a liṅgadeha (86–118)', slug: 'prabodha-sudhakara/04-kapitoly-07-09' },
+                { label: '10.–12. oddíl: Advaita a svaprakāśatā (119–143)', slug: 'prabodha-sudhakara/05-kapitoly-10-12' },
+                { label: '13.–15. oddíl: Nāda, manolaya a prabodha (144–165)', slug: 'prabodha-sudhakara/06-kapitoly-13-15' },
+                { label: '16.–17. oddíl: Bhakti a dhyāna (166–193)', slug: 'prabodha-sudhakara/07-kapitoly-16-17' },
+                { label: '18. oddíl: Jednota saguṇa a nirguṇa (194–226)', slug: 'prabodha-sudhakara/08-kapitola-18' },
+                { label: '19. oddíl: Milost Pána a závěr (227–257)', slug: 'prabodha-sudhakara/09-kapitola-19' },
+              ],
+            },
+            {
+              label: 'Naiṣkarmyasiddhi (Stav bez činnosti)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (4 kapitoly · 423 veršů)', slug: 'naiskarmyasiddhi' },
+                {
+                  label: '1. část: 1. a 2. kapitola (219 veršů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (1. část)', slug: 'naiskarmyasiddhi/cast-01' },
+                    { label: '1. kap. I: Cesta činu a poznání (1.1–1.25)', slug: 'naiskarmyasiddhi/cast-01/01-kapitola-01a-01-25' },
+                    { label: '1. kap. II: Očista mysli a samuccaya (1.26–1.50)', slug: 'naiskarmyasiddhi/cast-01/02-kapitola-01b-26-50' },
+                    { label: '1. kap. III: Světlo poznání a karma (1.51–1.75)', slug: 'naiskarmyasiddhi/cast-01/03-kapitola-01c-51-75' },
+                    { label: '1. kap. IV: Vyvrácení niyogy (1.76–1.100)', slug: 'naiskarmyasiddhi/cast-01/04-kapitola-01d-76-100' },
+                    { label: '2. kap. I: Význam slova Tvam (2.1–2.30)', slug: 'naiskarmyasiddhi/cast-01/05-kapitola-02a-01-30' },
+                    { label: '2. kap. II: Svědek a svaprakāśa (2.31–2.60)', slug: 'naiskarmyasiddhi/cast-01/06-kapitola-02b-31-60' },
+                    { label: '2. kap. III: Sāṅkhya a nyāya (2.61–2.90)', slug: 'naiskarmyasiddhi/cast-01/07-kapitola-02c-61-90' },
+                    { label: '2. kap. IV: Buddhismus a závěr (2.91–2.119)', slug: 'naiskarmyasiddhi/cast-01/08-kapitola-02d-91-119' },
+                  ],
+                },
+                {
+                  label: '2. část: 3. a 4. kapitola (204 veršů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (2. část)', slug: 'naiskarmyasiddhi/cast-02' },
+                    { label: '3. kap. I: Výrok Tat tvam asi (3.1–3.32)', slug: 'naiskarmyasiddhi/cast-02/01-kapitola-03a-01-32' },
+                    { label: '3. kap. II: Avidyā a desátý muž (3.33–3.64)', slug: 'naiskarmyasiddhi/cast-02/02-kapitola-03b-33-64' },
+                    { label: '3. kap. III: Zrcadlo a prasaṅkhyāna (3.65–3.95)', slug: 'naiskarmyasiddhi/cast-02/03-kapitola-03c-65-95' },
+                    { label: '3. kap. IV: Zánik nevědomosti (3.96–3.126)', slug: 'naiskarmyasiddhi/cast-02/04-kapitola-03d-96-126' },
+                    { label: '4. kap. I: Shrnutí 1. a 2. kap. (4.1–4.26)', slug: 'naiskarmyasiddhi/cast-02/05-kapitola-04a-01-26' },
+                    { label: '4. kap. II: Šankara a Gauḍapāda (4.27–4.52)', slug: 'naiskarmyasiddhi/cast-02/06-kapitola-04b-27-52' },
+                    { label: '4. kap. III: Jīvanmukta a závěr (4.53–4.78)', slug: 'naiskarmyasiddhi/cast-02/07-kapitola-04c-53-78' },
+                  ],
+                },
+              ],
+            },
+            {
               label: 'Dṛg-dṛśya-viveka (Vidoucí a viděné)',
               collapsed: true,
               items: [
@@ -1933,6 +2031,35 @@ export default defineConfig({
               ],
             },
             {
+              label: 'Jīvanmuktiviveka (Osvobození zaživa)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 prakaraṇ · 160 oddílů)', slug: 'jivanmukti-viveka' },
+                {
+                  label: '1. část: 1. a 2. Prakaraṇa (80 oddílů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (1. část)', slug: 'jivanmukti-viveka/cast-01' },
+                    { label: '1. Prak. I: Důkazy jīvanmukti (1.1–1.20)', slug: 'jivanmukti-viveka/cast-01/01-prakarana-01a-01-20' },
+                    { label: '1. Prak. II: Sthitaprajña a guṇātīta (1.21–1.40)', slug: 'jivanmukti-viveka/cast-01/02-prakarana-01b-21-40' },
+                    { label: '2. Prak. I: Tři pilíře a vāsany (2.1–2.20)', slug: 'jivanmukti-viveka/cast-01/03-prakarana-02a-01-20' },
+                    { label: '2. Prak. II: Čisté vāsany a ctnosti (2.21–2.40)', slug: 'jivanmukti-viveka/cast-01/04-prakarana-02b-21-40' },
+                  ],
+                },
+                {
+                  label: '2. část: 3., 4. a 5. Prakaraṇa (80 oddílů)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Úvod a přehled (2. část)', slug: 'jivanmukti-viveka/cast-02' },
+                    { label: '3. Prak. I: Mano-nāśa a jóga (3.1–3.20)', slug: 'jivanmukti-viveka/cast-02/01-prakarana-03a-01-20' },
+                    { label: '3. Prak. II: Sedm jñāna-bhūmik (3.21–3.40)', slug: 'jivanmukti-viveka/cast-02/02-prakarana-03b-21-40' },
+                    { label: '4. Prak.: Účel a plody jīvanmukti (4.1–4.20)', slug: 'jivanmukti-viveka/cast-02/03-prakarana-04-01-20' },
+                    { label: '5. Prak.: Vidvat-saṃnyāsa a závěr (5.1–5.20)', slug: 'jivanmukti-viveka/cast-02/04-prakarana-05-01-20' },
+                  ],
+                },
+              ],
+            },
+            {
               label: 'Vedāntasāra (Esence védánty)',
               collapsed: true,
               items: [
@@ -1963,133 +2090,6 @@ export default defineConfig({
                     { label: 'Oddíly 211–227 (Jīvanmukti & závěr)', slug: 'vedantasara/cast-02/06-oddily-211-227' },
                   ],
                 },
-              ],
-            },
-            {
-              label: 'Naiṣkarmyasiddhi (Stav bez činnosti)',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (4 kapitoly · 423 veršů)', slug: 'naiskarmyasiddhi' },
-                {
-                  label: '1. část: 1. a 2. kapitola (219 veršů)',
-                  collapsed: true,
-                  items: [
-                    { label: 'Úvod a přehled (1. část)', slug: 'naiskarmyasiddhi/cast-01' },
-                    { label: '1. kap. I: Cesta činu a poznání (1.1–1.25)', slug: 'naiskarmyasiddhi/cast-01/01-kapitola-01a-01-25' },
-                    { label: '1. kap. II: Očista mysli a samuccaya (1.26–1.50)', slug: 'naiskarmyasiddhi/cast-01/02-kapitola-01b-26-50' },
-                    { label: '1. kap. III: Světlo poznání a karma (1.51–1.75)', slug: 'naiskarmyasiddhi/cast-01/03-kapitola-01c-51-75' },
-                    { label: '1. kap. IV: Vyvrácení niyogy (1.76–1.100)', slug: 'naiskarmyasiddhi/cast-01/04-kapitola-01d-76-100' },
-                    { label: '2. kap. I: Význam slova Tvam (2.1–2.30)', slug: 'naiskarmyasiddhi/cast-01/05-kapitola-02a-01-30' },
-                    { label: '2. kap. II: Svědek a svaprakāśa (2.31–2.60)', slug: 'naiskarmyasiddhi/cast-01/06-kapitola-02b-31-60' },
-                    { label: '2. kap. III: Sāṅkhya a nyāya (2.61–2.90)', slug: 'naiskarmyasiddhi/cast-01/07-kapitola-02c-61-90' },
-                    { label: '2. kap. IV: Buddhismus a závěr (2.91–2.119)', slug: 'naiskarmyasiddhi/cast-01/08-kapitola-02d-91-119' },
-                  ],
-                },
-                {
-                  label: '2. část: 3. a 4. kapitola (204 veršů)',
-                  collapsed: true,
-                  items: [
-                    { label: 'Úvod a přehled (2. část)', slug: 'naiskarmyasiddhi/cast-02' },
-                    { label: '3. kap. I: Výrok Tat tvam asi (3.1–3.32)', slug: 'naiskarmyasiddhi/cast-02/01-kapitola-03a-01-32' },
-                    { label: '3. kap. II: Avidyā a desátý muž (3.33–3.64)', slug: 'naiskarmyasiddhi/cast-02/02-kapitola-03b-33-64' },
-                    { label: '3. kap. III: Zrcadlo a prasaṅkhyāna (3.65–3.95)', slug: 'naiskarmyasiddhi/cast-02/03-kapitola-03c-65-95' },
-                    { label: '3. kap. IV: Zánik nevědomosti (3.96–3.126)', slug: 'naiskarmyasiddhi/cast-02/04-kapitola-03d-96-126' },
-                    { label: '4. kap. I: Shrnutí 1. a 2. kap. (4.1–4.26)', slug: 'naiskarmyasiddhi/cast-02/05-kapitola-04a-01-26' },
-                    { label: '4. kap. II: Šankara a Gauḍapāda (4.27–4.52)', slug: 'naiskarmyasiddhi/cast-02/06-kapitola-04b-27-52' },
-                    { label: '4. kap. III: Jīvanmukta a závěr (4.53–4.78)', slug: 'naiskarmyasiddhi/cast-02/07-kapitola-04c-53-78' },
-                  ],
-                },
-              ],
-            },
-            {
-              label: 'Jīvanmuktiviveka (Osvobození zaživa)',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (5 prakaraṇ · 160 oddílů)', slug: 'jivanmukti-viveka' },
-                {
-                  label: '1. část: 1. a 2. Prakaraṇa (80 oddílů)',
-                  collapsed: true,
-                  items: [
-                    { label: 'Úvod a přehled (1. část)', slug: 'jivanmukti-viveka/cast-01' },
-                    { label: '1. Prak. I: Důkazy jīvanmukti (1.1–1.20)', slug: 'jivanmukti-viveka/cast-01/01-prakarana-01a-01-20' },
-                    { label: '1. Prak. II: Sthitaprajña a guṇātīta (1.21–1.40)', slug: 'jivanmukti-viveka/cast-01/02-prakarana-01b-21-40' },
-                    { label: '2. Prak. I: Tři pilíře a vāsany (2.1–2.20)', slug: 'jivanmukti-viveka/cast-01/03-prakarana-02a-01-20' },
-                    { label: '2. Prak. II: Čisté vāsany a ctnosti (2.21–2.40)', slug: 'jivanmukti-viveka/cast-01/04-prakarana-02b-21-40' },
-                  ],
-                },
-                {
-                  label: '2. část: 3., 4. a 5. Prakaraṇa (80 oddílů)',
-                  collapsed: true,
-                  items: [
-                    { label: 'Úvod a přehled (2. část)', slug: 'jivanmukti-viveka/cast-02' },
-                    { label: '3. Prak. I: Mano-nāśa a jóga (3.1–3.20)', slug: 'jivanmukti-viveka/cast-02/01-prakarana-03a-01-20' },
-                    { label: '3. Prak. II: Sedm jñāna-bhūmik (3.21–3.40)', slug: 'jivanmukti-viveka/cast-02/02-prakarana-03b-21-40' },
-                    { label: '4. Prak.: Účel a plody jīvanmukti (4.1–4.20)', slug: 'jivanmukti-viveka/cast-02/03-prakarana-04-01-20' },
-                    { label: '5. Prak.: Vidvat-saṃnyāsa a závěr (5.1–5.20)', slug: 'jivanmukti-viveka/cast-02/04-prakarana-05-01-20' },
-                  ],
-                },
-              ],
-            },
-            {
-              label: 'Pañcīkaraṇam',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (7 oddílů prózy)', slug: 'pancikaranam' },
-                { label: 'Oddíly 1–7 (Pañcīkaraṇa, Oṃ a samādhi)', slug: 'pancikaranam/01-oddily-01-07' },
-              ],
-            },
-            {
-              label: 'Sādhana-pañcakam',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (5 veršů · 40 pokynů)', slug: 'sadhana-pancakam' },
-                { label: 'Verše 1–5 (40 pokynů duchovní praxe)', slug: 'sadhana-pancakam/01-verse-01-05' },
-              ],
-            },
-            {
-              label: 'Hastāmalakīya',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (14 veršů)', slug: 'hastamalakiya' },
-                { label: 'Verše 1–14 (Rozhovor Šankary s Hastāmalakou)', slug: 'hastamalakiya/01-verse-01-14' },
-              ],
-            },
-            {
-              label: 'Vākyavṛtti',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (53 veršů · Tat tvam asi)', slug: 'vakyavrtti' },
-                { label: 'Verše 1–18 (Otázka žáka a tvam-pada)', slug: 'vakyavrtti/01-verse-01-18' },
-                { label: 'Verše 19–36 (Pět obalů a Svědek sākṣī)', slug: 'vakyavrtti/02-verse-19-36' },
-                { label: 'Verše 37–53 (Tat-pada, lakṣaṇā a jīvanmukti)', slug: 'vakyavrtti/03-verse-37-53' },
-              ],
-            },
-            {
-              label: 'Śataślokī (100 + 1 verš)',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (100 + 1 verš)', slug: 'satasloki' },
-                { label: 'Verše 1–20', slug: 'satasloki/01-verse-001-020' },
-                { label: 'Verše 21–40', slug: 'satasloki/02-verse-021-040' },
-                { label: 'Verše 41–60', slug: 'satasloki/03-verse-041-060' },
-                { label: 'Verše 61–80', slug: 'satasloki/04-verse-061-080' },
-                { label: 'Verše 81–101 (Závěr a kolofon)', slug: 'satasloki/05-verse-081-101' },
-              ],
-            },
-            {
-              label: 'Prabodha-sudhākara (257 veršů)',
-              collapsed: true,
-              items: [
-                { label: 'Úvod a přehled (19 oddílů · 257 veršů)', slug: 'prabodha-sudhakara' },
-                { label: '1. oddíl: Deha-nindā (Verše 1–28)', slug: 'prabodha-sudhakara/01-kapitola-01' },
-                { label: '2.–3. oddíl: Viṣaya- a Mano-nindā (29–54)', slug: 'prabodha-sudhakara/02-kapitoly-02-03' },
-                { label: '4.–6. oddíl: Kázeň a vairāgya (55–85)', slug: 'prabodha-sudhakara/03-kapitoly-04-06' },
-                { label: '7.–9. oddíl: Ātman, māyā a liṅgadeha (86–118)', slug: 'prabodha-sudhakara/04-kapitoly-07-09' },
-                { label: '10.–12. oddíl: Advaita a svaprakāśatā (119–143)', slug: 'prabodha-sudhakara/05-kapitoly-10-12' },
-                { label: '13.–15. oddíl: Nāda, manolaya a prabodha (144–165)', slug: 'prabodha-sudhakara/06-kapitoly-13-15' },
-                { label: '16.–17. oddíl: Bhakti a dhyāna (166–193)', slug: 'prabodha-sudhakara/07-kapitoly-16-17' },
-                { label: '18. oddíl: Jednota saguṇa a nirguṇa (194–226)', slug: 'prabodha-sudhakara/08-kapitola-18' },
-                { label: '19. oddíl: Milost Pána a závěr (227–257)', slug: 'prabodha-sudhakara/09-kapitola-19' },
               ],
             },
           ],
