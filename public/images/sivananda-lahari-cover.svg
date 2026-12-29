@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" role="img" aria-label="Śivānanda-laharī – Ádi Šankaráčárja">
+  <defs>
+    <linearGradient id="bg-sivl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b2135" />
+      <stop offset="55%" stop-color="#521828" />
+      <stop offset="100%" stop-color="#380e1a" />
+    </linearGradient>
+    <linearGradient id="spine-sivl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#260912" />
+      <stop offset="100%" stop-color="#6b2135" />
+    </linearGradient>
+    <radialGradient id="halo-sivl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7dfa8" stop-opacity="0.32" />
+      <stop offset="65%" stop-color="#d8ab5d" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#380e1a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="480" rx="8" fill="url(#bg-sivl)" />
+  <rect x="0" y="0" width="16" height="480" fill="url(#spine-sivl)" />
+  <rect x="24" y="18" width="318" height="444" rx="4" fill="none" stroke="#d8b06a" stroke-width="1.6" stroke-opacity="0.78" />
+  <rect x="30" y="24" width="306" height="432" rx="2" fill="none" stroke="#d8b06a" stroke-width="0.7" stroke-opacity="0.45" />
+
+  <text x="183" y="62" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.2" font-weight="700" letter-spacing="2" fill="#e8c88c">VELKÁ STOTRA · ŚRĪŚAILAM</text>
+  <line x1="88" y1="76" x2="278" y2="76" stroke="#d8b06a" stroke-width="1" stroke-opacity="0.55" />
+
+  <text x="183" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="700" letter-spacing="1.4" fill="#fbf0d9">ŚIVĀNANDA</text>
+  <text x="183" y="143" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" letter-spacing="2.4" fill="#f3d89c">LAHARĪ</text>
+  <text x="183" y="166" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13.5" fill="#e8c88c">Vlna blaženosti Šivy (100 veršů)</text>
+
+  <circle cx="183" cy="264" r="82" fill="url(#halo-sivl)" />
+  <circle cx="183" cy="264" r="62" fill="none" stroke="#d8b06a" stroke-width="1.3" stroke-opacity="0.68" />
+  <circle cx="183" cy="264" r="52" fill="none" stroke="#f3d89c" stroke-width="0.8" stroke-opacity="0.45" stroke-dasharray="3 4" />
+  <text x="183" y="271" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#fbf0d9">शिवानन्दलहरी</text>
+  <text x="183" y="296" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="10.8" fill="#e8c88c">Aṅkolaṃ nijabīja-santatiḥ</text>
+
+  <line x1="82" y1="358" x2="284" y2="358" stroke="#d8b06a" stroke-width="1" stroke-opacity="0.45" />
+  <text x="183" y="384" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#fbf0d9">Ádi Šankaráčárja</text>
+  <text x="183" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" fill="#e8c88c">Kompletních 100 veršů + etymologie</text>
+  <text x="183" y="422" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#e8c88c">Zhudebněno · Bhuvana &amp; Aparna</text>
+  <text x="183" y="444" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" fill="#d8b06a">SANKARA.CZ</text>
+</svg>

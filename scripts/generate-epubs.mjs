@@ -373,6 +373,15 @@ const BOOKS = [
     pillar: 'Šankarovy Stotry · Stotra-sāhitya',
     chapterIds: ['ganga-stotra'],
   },
+  {
+    id: 'sivananda-lahari',
+    file: 'sivananda-lahari.epub',
+    title: 'Śivānanda-laharī (Vlna blaženosti Šivy)',
+    subtitle: 'Kompletních 100 veršů Ádi Šankaráčárji ze Śrīśailamu ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Velká stotra',
+    chapterIds: ['sivananda-lahari'],
+  },
 ];
 
 const EPUB_CSS = `

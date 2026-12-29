@@ -535,6 +535,16 @@ export default defineConfig({
                       partWord: 'Gaṅgā-stotry',
                       leaveWord: 'Gaṅgā-stotru',
                     },
+                    'sivananda-lahari': {
+                      id: 'azNsjQYMoiA',
+                      label: 'Śivānanda-laharī — kompletní zpívaná stotra (všech 100 veršů)',
+                      dur: '49:33',
+                      eyebrow: 'Zhudebněná velká stotra · 100 veršů (Śrīśailam · Vlna blaženosti Šivy)',
+                      voice: 'Zpěv: <strong>Bhuvana &amp; Aparna</strong> · kompletní tradiční podání všech 100 veršů <em>Śivānanda-laharī</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=azNsjQYMoiA',
+                      partWord: 'Śivānanda-laharī',
+                      leaveWord: 'Śivānanda-laharī',
+                    },
                   };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const VOL_KEY = 'sankara-audio-volume-v1';
@@ -560,7 +570,7 @@ export default defineConfig({
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
-                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra|dasasloki|kalabhairava-astakam|siva-pancaksara|ganga-stotra)(?:\\/|$)/.exec(path);
+                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra|dasasloki|kalabhairava-astakam|siva-pancaksara|ganga-stotra|sivananda-lahari)(?:\\/|$)/.exec(path);
                   const audioKey = path === '/bhagavadgita/'
                     ? '00'
                     : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (stotraMatch ? stotraMatch[1] : null))));
@@ -2053,7 +2063,7 @@ export default defineConfig({
           label: 'Šankarovy Stotry',
           collapsed: true,
           items: [
-            { label: 'Přehled Šankarových stoter (14 děl)', slug: 'stotry' },
+            { label: 'Přehled Šankarových stoter (15 děl)', slug: 'stotry' },
             {
               label: 'Bhaja Govindam (Moha-mudgara)',
               collapsed: true,
@@ -2172,6 +2182,23 @@ export default defineConfig({
                 { label: 'Úvod a přehled (14 veršů · se zpěvem)', slug: 'stotry/ganga-stotra' },
                 { label: 'Verše 1–7 (Matka Ganga ze Šivových kadeří)', slug: 'stotry/ganga-stotra/01-verse-01-07' },
                 { label: 'Verše 8–14 (Útočiště a radost u Gangy)', slug: 'stotry/ganga-stotra/02-verse-08-14' },
+              ],
+            },
+            {
+              label: 'Śivānanda-laharī (100 veršů)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (100 veršů · se zpěvem)', slug: 'stotry/sivananda-lahari' },
+                { label: 'Verše 1–10', slug: 'stotry/sivananda-lahari/01-verse-001-010' },
+                { label: 'Verše 11–20', slug: 'stotry/sivananda-lahari/02-verse-011-020' },
+                { label: 'Verše 21–30', slug: 'stotry/sivananda-lahari/03-verse-021-030' },
+                { label: 'Verše 31–40', slug: 'stotry/sivananda-lahari/04-verse-031-040' },
+                { label: 'Verše 41–50 (Śrīśailam)', slug: 'stotry/sivananda-lahari/05-verse-041-050' },
+                { label: 'Verše 51–60', slug: 'stotry/sivananda-lahari/06-verse-051-060' },
+                { label: 'Verše 61–70 (Definice bhakti)', slug: 'stotry/sivananda-lahari/07-verse-061-070' },
+                { label: 'Verše 71–80', slug: 'stotry/sivananda-lahari/08-verse-071-080' },
+                { label: 'Verše 81–90', slug: 'stotry/sivananda-lahari/09-verse-081-090' },
+                { label: 'Verše 91–100 (Závěr a kolofon)', slug: 'stotry/sivananda-lahari/10-verse-091-100' },
               ],
             },
           ],

@@ -1659,6 +1659,28 @@ export const CHAPTERS = [
       { slug: 'stotry/ganga-stotra/02-verse-08-14', sectionTitle: 'Verše 8–14: Útočiště v samsáře a radost z blízkosti Gangy' },
     ],
   },
+  {
+    id: 'sivananda-lahari',
+    pdf: 'sivananda-lahari.pdf',
+    eyebrow: 'Šankarovy Stotry · Velká stotra · Śrīśailam',
+    title: 'शिवानन्दलहरी — Śivānanda-laharī (Vlna blaženosti Šivy)',
+    subtitle: 'Kompletní studijní edice všech 100 veršů ve FORMÁTU 4 s etymologií slov a výkladem advaita-védánty',
+    footerLeft: 'Śivānanda-laharī (100 veršů) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Śivānanda-laharī („Vlna blaženosti Šivy“ · 100 veršů) je jedním ze dvou stoveršových korunních klenotů hymnického díla Ádi Šankaráčárji, podle tradice složeným v posvátném Śrīśailamu před Pánem Mallikārjunou. S nesmírnou básnickou i filosofickou silou spojuje nejvroucnější oddanost (parā bhakti) s nedvojným poznáním advaita-védánty — obsahuje i nesmrtelnou definici bhakti v pěti přírodních podobenstvích (verš 61) a slavný příběh lovce Kannappy Nāyanāra (verš 63).',
+    parts: [
+      { slug: 'stotry/sivananda-lahari/01-verse-001-010', sectionTitle: 'Verše 1–10: Poklona Šivovi a Šakti a řeka oddanosti' },
+      { slug: 'stotry/sivananda-lahari/02-verse-011-020', sectionTitle: 'Verše 11–20: Vnitřní odevzdání a neklidná opice mysli' },
+      { slug: 'stotry/sivananda-lahari/03-verse-021-030', sectionTitle: 'Verše 21–30: Láska k lotosovým nohám a hra kosmického Pána' },
+      { slug: 'stotry/sivananda-lahari/04-verse-031-040', sectionTitle: 'Verše 31–40: Soucit Pána a očista srdce v oddanosti' },
+      { slug: 'stotry/sivananda-lahari/05-verse-041-050', sectionTitle: 'Verše 41–50: Hon mysli a zjevení Mallikārjuny ve Śrīśailamu' },
+      { slug: 'stotry/sivananda-lahari/06-verse-051-060', sectionTitle: 'Verše 51–60: Útočiště v milosti a svoboda od samsáry' },
+      { slug: 'stotry/sivananda-lahari/07-verse-061-070', sectionTitle: 'Verše 61–70: Pět podobenství bhakti a oddanost lovce Kannappy' },
+      { slug: 'stotry/sivananda-lahari/08-verse-071-080', sectionTitle: 'Verše 71–80: Pokladnice srdce a něžná oddanost Šivovi' },
+      { slug: 'stotry/sivananda-lahari/09-verse-081-090', sectionTitle: 'Verše 81–90: Všudypřítomný Sadāśiva a zánik dvojnosti' },
+      { slug: 'stotry/sivananda-lahari/10-verse-091-100', sectionTitle: 'Verše 91–100: Spoutání mysli, nevěsta poezie a kolofon' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

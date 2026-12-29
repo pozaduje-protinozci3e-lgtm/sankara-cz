@@ -37,6 +37,7 @@ const SECTION_LABELS = {
   'kalabhairava-astakam': 'Kāla-bhairava-aṣṭakam',
   'siva-pancaksara': 'Śiva-pañcākṣara-stotra',
   'ganga-stotra': 'Gaṅgā-stotra',
+  'sivananda-lahari': 'Śivānanda-laharī',
   'pdf-soubory': 'PDF a EPUB soubory',
   'advaita-vedanta': 'Advaita-védánta',
   'adi-sankaracarja': 'Ádi Šankaráčárja',

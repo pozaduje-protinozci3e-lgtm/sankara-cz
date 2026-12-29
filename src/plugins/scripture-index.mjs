@@ -501,6 +501,12 @@ const STOTRA_SPECS = [
     displayName: 'Gaṅgā-stotra',
     h2Re: /^Ga[ṅn]g[āáa][-\s]*stotra(?:m)?\s+(\d+)\b/i,
   },
+  {
+    id: 'sivanandalahari',
+    dir: 'sivananda-lahari',
+    displayName: 'Śivānanda-laharī',
+    h2Re: /^[ŚŠS]iv[āáa]nanda[-\s]*lahar[īíi]\s+(\d+)\b/i,
+  },
 ];
 
 export function buildStotraIndices() {
