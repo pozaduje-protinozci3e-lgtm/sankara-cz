@@ -177,19 +177,24 @@ function markOverviewTables(html) {
     const ths = [...theadMatch[1].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, '').trim()
     );
-    if (ths.length !== 3) return full;
-    const col2 = ths[1];
-    const col3 = ths[2];
-    const isRangeCol2 = /^(?:Rozsah|Verše|Mantry|Paragrafy|Páda|Sútry|Oddíly)/i.test(col2);
-    const isTopicsCol3 = !/^Stav$/i.test(col3);
-    if (!isRangeCol2 || !isTopicsCol3) return full;
-    if (/\boverview-table-3col\b/.test(attrs)) return full;
+    let cls = null;
+    if (ths.length === 3) {
+      const isRangeCol2 = /^(?:Rozsah|Verše|Mantry|Paragrafy|Páda|Sútry|Oddíly)/i.test(ths[1]);
+      const isTopicsCol3 = !/^Stav$/i.test(ths[2]);
+      if (isRangeCol2 && isTopicsCol3) cls = 'overview-table-3col';
+    } else if (ths.length === 4) {
+      const isCol2Meta = /^(?:Rozsah|Véda|Verše|Oddíly|Mantry)/i.test(ths[1]);
+      const isCol4Status = /^(?:Stav|PDF)/i.test(ths[3]);
+      if (isCol2Meta && isCol4Status) cls = 'overview-table-4col';
+    }
+    if (!cls) return full;
+    if (new RegExp(`\\b${cls}\\b`).test(attrs)) return full;
     count++;
     if (/\bclass="/i.test(attrs)) {
-      const nextAttrs = attrs.replace(/\bclass="([^"]*)"/i, 'class="$1 overview-table-3col"');
+      const nextAttrs = attrs.replace(/\bclass="([^"]*)"/i, `class="$1 ${cls}"`);
       return `<table${nextAttrs}>${inner}</table>`;
     }
-    return `<table${attrs} class="overview-table-3col">${inner}</table>`;
+    return `<table${attrs} class="${cls}">${inner}</table>`;
   });
   return { html: updated, count };
 }

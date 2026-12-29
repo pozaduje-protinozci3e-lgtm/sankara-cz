@@ -618,7 +618,8 @@ starlight-toc,
 .sl-markdown-content tbody td:first-child {
   font-weight: 700;
   color: #2b1d12;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Jednotné poměry sloupců (25 % / 20 % / 55 %) u všech 3sloupcových přehledových tabulek (Oddíl · Rozsah · Hlavní témata) */
@@ -647,9 +648,44 @@ starlight-toc,
   white-space: normal;
 }
 
+/* Jednotné poměry sloupců (22 % / 13 % / 47 % / 18 %) u 4sloupcových přehledových tabulek (např. Přehled stoter, Upanišad, svazků) */
+.sl-markdown-content table.overview-table-4col {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.sl-markdown-content table.overview-table-4col th:nth-child(1),
+.sl-markdown-content table.overview-table-4col td:nth-child(1) {
+  width: 22%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content table.overview-table-4col th:nth-child(2),
+.sl-markdown-content table.overview-table-4col td:nth-child(2) {
+  width: 13%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content table.overview-table-4col th:nth-child(3),
+.sl-markdown-content table.overview-table-4col td:nth-child(3) {
+  width: 47%;
+  white-space: normal;
+}
+
+.sl-markdown-content table.overview-table-4col th:nth-child(4),
+.sl-markdown-content table.overview-table-4col td:nth-child(4) {
+  width: 18%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 640px) {
   .sl-markdown-content table.overview-table-3col th,
-  .sl-markdown-content table.overview-table-3col td {
+  .sl-markdown-content table.overview-table-3col td,
+  .sl-markdown-content table.overview-table-4col th,
+  .sl-markdown-content table.overview-table-4col td {
     padding: 0.55rem 0.6rem;
     font-size: 0.86rem;
   }
