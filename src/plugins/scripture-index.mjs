@@ -363,6 +363,25 @@ export function buildJivanmuktivivekaIndex() {
 }
 
 /**
+ * 3l. Sanatsujātīya-bhāṣya (4 Adhyāye · 131 veršů: ch.v)
+ */
+export function buildSanatsujatiyaIndex() {
+  const store = createStore('sanatsujatiya', 'Sanatsujātīya', 2);
+  const sjRoot = path.join(DOCS_ROOT, 'sanatsujatiya');
+  if (!fs.existsSync(sjRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(sjRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^Sanatsuj[āáa]t[īíi]ya\s+(\d+)\.(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}.${Number(vm[2])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -509,6 +528,7 @@ export function getScriptureRegistry() {
       vedantasara: buildVedantasaraIndex(),
       naiskarmyasiddhi: buildNaiskarmyasiddhiIndex(),
       jivanmuktiviveka: buildJivanmuktivivekaIndex(),
+      sanatsujatiya: buildSanatsujatiyaIndex(),
       ...upanishads,
     };
   }

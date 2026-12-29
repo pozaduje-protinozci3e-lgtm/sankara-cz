@@ -1777,6 +1777,25 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Další bhāṣya (Mahābhārata)',
+          collapsed: true,
+          items: [
+            {
+              label: 'Sanatsujātīya (Udyoga-parva)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (4 Adhyāye · 131 veršů)', slug: 'sanatsujatiya' },
+                { label: 'Šankarův úvod a přivolání Sanatsudžáty', slug: 'sanatsujatiya/00-uvod-vidura-a-sanatsujata' },
+                { label: '1. Adhyāya I (Verše 1.1–1.20)', slug: 'sanatsujatiya/01-adhyaya-01a-verse-01-20' },
+                { label: '1. Adhyāya II (Verše 1.21–1.41)', slug: 'sanatsujatiya/02-adhyaya-01b-verse-21-41' },
+                { label: '2. Adhyāya (Verše 2.1–2.32)', slug: 'sanatsujatiya/03-adhyaya-02-verse-01-32' },
+                { label: '3. Adhyāya (Verše 3.1–3.31)', slug: 'sanatsujatiya/04-adhyaya-03-verse-01-31' },
+                { label: '4. Adhyāya (Verše 4.1–4.27)', slug: 'sanatsujatiya/05-adhyaya-04-verse-01-27' },
+              ],
+            },
+          ],
+        },
+        {
           label: 'PDF & EPUB soubory',
           slug: 'pdf-soubory',
         },

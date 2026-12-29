@@ -18,14 +18,14 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta
       name="description"
-      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty česky — kompletní Bhagavadgítá (700 veršů), Brahmasútra (555 súter), 12 tradičních Upanišad se Śāṅkara-bhāṣyou, 10 traktátů Prakaraṇa-granthas, Slovník 108 sanskrtských pojmů a 78 knižních PDF zdarma."
+      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty česky — kompletní Bhagavadgítá (700 veršů), Brahmasútra (555 súter), 12 tradičních Upanišad se Śāṅkara-bhāṣyou, 10 traktátů Prakaraṇa-granthas, Sanatsujātīya-bhāṣya, Slovník 108 sanskrtských pojmů a 79 knižních PDF zdarma."
     />
     <meta name="theme-color" content="#7c3f1d" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
     <meta property="og:title" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
-    <meta property="og:description" content="Kompletní česká studijní knihovna advaita-védánty: Bhagavadgítá, Brahmasútra, 12 tradičních Upanišad, 10 Prakaraṇa-grantha, Slovník 108 pojmů a 78 PDF ke stažení." />
+    <meta property="og:description" content="Kompletní česká studijní knihovna advaita-védánty: Bhagavadgítá, Brahmasútra, 12 tradičních Upanišad, 10 Prakaraṇa-grantha, Sanatsujātīya, Slovník 108 pojmů a 79 PDF ke stažení." />
     <meta property="og:url" content="https://sankara.cz/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +33,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     <meta property="og:image:alt" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
-    <meta name="twitter:description" content="Kompletní česká studijní knihovna advaita-védánty: Prasthānatrayī, 10 Prakaraṇa-grantha, Slovník 108 pojmů a 78 PDF zdarma." />
+    <meta name="twitter:description" content="Kompletní česká studijní knihovna advaita-védánty: Prasthānatrayī, 10 Prakaraṇa-grantha, Sanatsujātīya, Slovník 108 pojmů a 79 PDF zdarma." />
     <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -88,7 +88,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 591 stran</span>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 598 stran</span>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -280,6 +280,29 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             </div>
           </article>
         </div>
+
+        <article class="book-card book-card-wide" aria-label="Další Šankarova bhāṣya k Mahābháratě">
+          <div class="book-wide-inner">
+            <a class="cover-link cover-link-wide" href="/sanatsujatiya/">
+              <img src="/images/sanatsujatiya-cover.svg" alt="Sanatsujātīya – komentář Ádi Šankaráčárji (Mahābhārata)" />
+            </a>
+            <div class="book-info book-wide-info">
+              <span class="book-badge book-badge-indigo">3. větev · Další Šankarova bhāṣya (Mahābhārata)</span>
+              <h3>
+                <a class="book-title" href="/sanatsujatiya/">
+                  Další komentáře k Mahābháratě (Itihāsa-bhāṣyāṇi)
+                </a>
+              </h3>
+              <p class="book-sub">
+                Vedle <em>Bhagavadgíty</em> opatřil Ádi Šankaráčárja samostatným komentářem ještě dva vrcholné duchovní klenoty <em>Mahābhāraty</em>: <strong>Sanatsujātīya-bhāṣya</strong> (<em>Udyoga-parva</em> · 4 Adhyāye · 131 veršů o překonání smrti a bdělosti v Já — kompletně online i v PDF) a připravované <strong>Viṣṇu-sahasranāma-bhāṣya</strong> (<em>Anuśāsana-parva</em>).
+              </p>
+            </div>
+            <div class="book-wide-actions">
+              <a class="btn-primary btn-sm" href="/sanatsujatiya/">Sanatsujātīya →</a>
+              <a class="btn-secondary btn-sm" href="/knihovna/#tree-itihasa-heading">Viṣṇu-sahasranāma (brzy)</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <DailyVerseWidget />
@@ -330,9 +353,9 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           </a>
 
           <a class="guide-card" href="/pdf-soubory/#epub">
-            <span class="guide-tag">24 kompletních e-knih</span>
+            <span class="guide-tag">25 kompletních e-knih</span>
             <h3>EPUB pro čtečky</h3>
-            <p>Všech 24 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
+            <p>Všech 25 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
             <span class="guide-link">Stáhnout EPUB &amp; PDF →</span>
           </a>
         </div>
@@ -1071,6 +1094,68 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     background: linear-gradient(135deg, #f5e7cf 0%, #e7d1ae 100%);
     color: #4a2511;
     border-color: #c9ab80;
+  }
+
+  .book-badge-indigo {
+    background: linear-gradient(135deg, #e7edf6 0%, #d5e0f0 100%);
+    color: #192840;
+    border-color: #96acc9;
+  }
+
+  .book-card-wide {
+    margin-top: 22px;
+    border-left: 4px solid #2b456d;
+    padding: 20px 24px;
+  }
+
+  .book-wide-inner {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .cover-link-wide {
+    flex: none;
+    width: 88px;
+  }
+
+  .book-wide-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .book-wide-actions .btn-sm {
+    min-width: 218px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 820px) {
+    .book-wide-inner {
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .book-wide-actions {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .book-wide-actions .btn-sm {
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+  }
+
+  :root[data-theme='dark'] .book-badge-indigo {
+    background: linear-gradient(135deg, #1d2738 0%, #151d2b 100%);
+    color: #dbe6f7;
+    border-color: #465d82;
+  }
+
+  :root[data-theme='dark'] .book-card-wide {
+    border-left-color: #6b8fc2;
   }
 
   .book-info h3 {

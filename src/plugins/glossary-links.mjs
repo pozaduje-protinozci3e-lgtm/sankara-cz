@@ -35,6 +35,7 @@ const BOOK_URLS = {
   vedantasara: '/vedantasara/',
   naiskarmyasiddhi: '/naiskarmyasiddhi/',
   jivanmuktiviveka: '/jivanmukti-viveka/',
+  sanatsujatiya: '/sanatsujatiya/',
 };
 
 const HREF_TO_SCRIPTURE = {
@@ -62,6 +63,7 @@ const HREF_TO_SCRIPTURE = {
   '/vedantasara/': 'vedantasara',
   '/naiskarmyasiddhi/': 'naiskarmyasiddhi',
   '/jivanmukti-viveka/': 'jivanmuktiviveka',
+  '/sanatsujatiya/': 'sanatsujatiya',
 };
 
 const SCRIPTURE_PATTERNS = [
@@ -91,6 +93,7 @@ const SCRIPTURE_PATTERNS = [
   { id: 'vedantasara', re: /Ved[āáa]ntas[āáa](?:ře|r(?:ou|[aěyu]*))/i },
   { id: 'naiskarmyasiddhi', re: /Nai[ṣšs]karmyasiddh[ií]*/i },
   { id: 'jivanmuktiviveka', re: /(?:J[īíi]|D[žz][īíi])vanmuktivive(?:ce|k(?:ou|[aěyu]*))/i },
+  { id: 'sanatsujatiya', re: /Sanatsuj[āáa]t[īíi]y(?:a|e|u|i|ou)?|Sanatsud[žz][āáa]t[īíi]y(?:a|e|u|i)?/i },
 ];
 
 const COMBINED_SCRIPTURE_RE = new RegExp(
@@ -148,6 +151,10 @@ function lookupEntry(scriptureId, rawRef, registry) {
     if (scriptureId === 'nrsimhaputap' && n <= 5) {
       const slugs = ['01-prathamopanisad', '02-dvitiyopanisad', '03-trtiyopanisad', '04-caturthopanisad', '05-pancamopanisad'];
       return { url: `/upanisady/nrsimha-purva-tapaniya/${slugs[n - 1]}/`, heading: `Nṛsiṃha-pūrva-tāpanīya-upaniṣad – ${n}. Upaniṣad` };
+    }
+    if (scriptureId === 'sanatsujatiya' && n <= 4) {
+      const slugs = ['01-adhyaya-01a-verse-01-20', '03-adhyaya-02-verse-01-32', '04-adhyaya-03-verse-01-31', '05-adhyaya-04-verse-01-27'];
+      return { url: `/sanatsujatiya/${slugs[n - 1]}/`, heading: `Sanatsujātīya – ${n}. Adhyāya` };
     }
   }
 

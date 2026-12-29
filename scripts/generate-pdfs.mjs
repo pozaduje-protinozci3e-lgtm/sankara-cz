@@ -1428,6 +1428,24 @@ export const CHAPTERS = [
       { slug: 'jivanmukti-viveka/cast-02/04-prakarana-05-01-20', sectionTitle: '5. Prakaraṇa: Vidvat-saṃnyāsa, paramahaṃsa, avadhūta a závěr díla (5.1–5.20)' },
     ],
   },
+  {
+    id: 'sanatsujatiya',
+    pdf: 'sanatsujatiya.pdf',
+    eyebrow: 'Itihāsa-bhāṣyāṇi · Mahābhārata (Udyoga-parva) · Śāṅkara-bhāṣya',
+    title: 'सनत्सुजातीयभाष्यम् — Sanatsujātīya (Komentář Ádi Šankaráčárji)',
+    subtitle: 'Kompletní studijní edice všech 4 Adhyāy (131 veršů) se Šankarovým komentářem ve FORMÁTU 4',
+    footerLeft: 'Sanatsujātīya-śāṅkara-bhāṣya (Mahābhārata · Udyoga-parva) — sankara.cz',
+    intro:
+      'Sanatsujātīya (Mahābhārata, Udyoga-parva · 4 Adhyāye · 131 veršů) je jedním ze dvou vrcholných mahābháratských spisů (vedle Viṣṇu-sahasranāma), které Ádi Šankaráčárja opatřil samostatným komentářem (Śāṅkara-bhāṣya) mimo rámec Bhagavadgíty. V tajném nočním rozhovoru bezseného krále Dhṛtarāṣṭry s věčným mudrcem Sanatsudžátou odhaluje, že pravou smrtí není zánik těla, nýbrž nepozornost vůči Já (pramāda), a pravou nesmrtelností stálá bdělost v poznání Brahman (apramāda), vykládá pravé ticho (mauna), dvanáct neřestí a dvanáct ctností, čtyři čtvrtiny zrání poznání v brahmacaryi a vrcholí světelným hymnem na věčné Brahman (Yoginas taṃ prapaśyanti bhagavantaṃ sanātanam).',
+    parts: [
+      { slug: 'sanatsujatiya/00-uvod-vidura-a-sanatsujata', sectionTitle: 'Šankarův úvod (Upodghāta) a přivolání mudrce Sanatsudžáty (Udyoga-parva 41)' },
+      { slug: 'sanatsujatiya/01-adhyaya-01a-verse-01-20', sectionTitle: '1. Adhyāya I: Pramāda je smrt, Apramāda nesmrtelnost (Verše 1.1–1.20)' },
+      { slug: 'sanatsujatiya/02-adhyaya-01b-verse-21-41', sectionTitle: '1. Adhyāya II: Pomíjivost obětí a znaky pravého znalce Brahman (Verše 1.21–1.41)' },
+      { slug: 'sanatsujatiya/03-adhyaya-02-verse-01-32', sectionTitle: '2. Adhyāya: Pravé Mauna, 12 neřestí a 12 ctností (Verše 2.1–2.32)' },
+      { slug: 'sanatsujatiya/04-adhyaya-03-verse-01-31', sectionTitle: '3. Adhyāya: Brahmacarya, 4 čtvrtiny poznání a vnitřní Puruṣa (Verše 3.1–3.31)' },
+      { slug: 'sanatsujatiya/05-adhyaya-04-verse-01-27', sectionTitle: '4. Adhyāya: Mahad yaśaḥ — Yoginas taṃ prapaśyanti a závěr díla (Verše 4.1–4.27)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

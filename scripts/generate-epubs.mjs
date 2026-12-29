@@ -227,6 +227,16 @@ const BOOKS = [
     pillar: 'Prakaraṇa-grantha',
     chapterIds: ['naiskarmyasiddhi-01', 'naiskarmyasiddhi-02'],
   },
+  // 3. Další Šankarova bhāṣya (Itihāsa · Mahābhārata)
+  {
+    id: 'sanatsujatiya',
+    file: 'sanatsujatiya.epub',
+    title: 'Sanatsujātīya — komentář Ádi Šankaráčárji',
+    subtitle: 'Kompletní 4 Adhyāye · 131 veršů (Mahābhārata · Udyoga-parva)',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Itihāsa-bhāṣya · Mahābhārata',
+    chapterIds: ['sanatsujatiya'],
+  },
 ];
 
 const EPUB_CSS = `

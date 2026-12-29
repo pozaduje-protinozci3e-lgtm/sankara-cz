@@ -110,6 +110,27 @@ const prakaranaBooks = [
     desc: 'Slavný traktát Suréšvaráčárji, přímého žáka Ádi Šankaráčárji, dokazující, že jedině přímé poznání z výroků Upanišad vede k osvobození — všechny 4 kapitoly (423 veršů) kompletně online i ve 2 knižních PDF.',
   },
 ];
+
+const itihasaBooks = [
+  {
+    title: 'Sanatsujātīya',
+    subtitle: 'Překonání smrti a bdělost v Já',
+    cover: '/images/sanatsujatiya-cover.svg',
+    href: '/sanatsujatiya/',
+    status: 'Kompletní · 4 Adhyāye · 131 veršů + PDF',
+    ready: true,
+    desc: 'Tajný rozhovor věčného mudrce Sanatsudžáty s králem Dhṛtarāṣṭrou z Udyoga-parvy Mahābhāraty s autentickým komentářem Ádi Šankaráčárji o nepozornosti (pramāda) jako pravé smrti, dvanácti ctnostech, brahmacaryi a zření věčného Brahman.',
+  },
+  {
+    title: 'Viṣṇu-sahasranāma',
+    subtitle: 'Tisíc jmen Nejvyššího',
+    cover: '/images/visnu-sahasranama-cover.svg',
+    href: '#tree-itihasa-heading',
+    status: 'Připravujeme · Anuśāsana-parva · 1000 jmen',
+    ready: false,
+    desc: 'Slavný Šankarův komentář k tisíci jménům Viṣṇua z Anuśāsana-parvy Mahābhāraty, v němž každé božské jméno odhaluje jako označení jediného nedvojného Parabrahman.',
+  },
+];
 ---
 
 <html lang="cs">
@@ -128,7 +149,7 @@ const prakaranaBooks = [
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
     <meta property="og:title" content="Knihovna — Prasthānatrayī a Prakaraṇa-grantha | sankara.cz" />
-    <meta property="og:description" content="Kompletní stromový přehled děl Ádi Šankaráčárji a tradice advaita-védánty online i v 78 knižních PDF." />
+    <meta property="og:description" content="Kompletní stromový přehled děl Ádi Šankaráčárji a tradice advaita-védánty online i v 79 knižních PDF." />
     <meta property="og:url" content="https://sankara.cz/knihovna/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
     <meta property="og:image:width" content="1200" />
@@ -183,7 +204,7 @@ const prakaranaBooks = [
         <p class="eyebrow">Studijní knihovna advaita-védánty · sankara.cz</p>
         <h1 id="library-heading">Knihovna textů Ádi Šankaráčárji</h1>
         <p class="intro-lead">
-          Klasická tradice <strong>Šankarovy advaita-védánty</strong> člení své texty do dvou vzájemně se doplňujících větví — páteřního kánonu tří základních pilířů a vstupních pomocných traktátů:
+          Klasická indická tradice souborného díla <strong>Ádi Šankaráčárji (<em>Śaṅkara-granthāvalī</em>)</strong> člení texty advaita-védánty do přehledných, vzájemně se doplňujících větví:
         </p>
 
         <div class="intro-cards-grid">
@@ -228,6 +249,16 @@ const prakaranaBooks = [
                 <strong>Terminologie a každodenní rozjímání</strong>
                 <p>Nabízejí přesné vymezení pojmů védánty a soustředěnou oporu pro tichou kontemplaci (<em>nididhyāsana</em>) — ideální první krok před velkými komentáři.</p>
               </div>
+            </div>
+          </div>
+
+          <div class="intro-card intro-card-itihasa">
+            <div class="intro-card-head">
+              <span class="intro-card-tag">3. větev · Komentáře k Mahābháratě</span>
+              <h2>Další Šankarova bhāṣya (Itihāsa-bhāṣyāṇi)</h2>
+              <p class="intro-card-desc">
+                Vedle <em>Bhagavadgíty</em> uznává živá indická tradice (<em>Śṛṅgerī / Vani Vilas Press</em>) dvě další velká Šankarova <em>bhāṣya</em> k duchovním klenotům <em>Mahābhāraty</em>: <a href="/sanatsujatiya/"><em>Sanatsujātīya-bhāṣya</em></a> a <em>Viṣṇu-sahasranāma-bhāṣya</em>.
+              </p>
             </div>
           </div>
         </div>
@@ -358,6 +389,49 @@ const prakaranaBooks = [
                     <a class="btn-primary btn-sm" href={book.href}>Studovat online →</a>
                   ) : (
                     <a class="btn-secondary btn-sm" href={book.href}>O traktátu →</a>
+                  )}
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Vizuální předěl před 3. větví -->
+      <div class="section-divider" aria-hidden="true">
+        <span>✦</span>
+      </div>
+
+      <!-- VĚTEV 3: Další Šankarova bhāṣya (Mahābhārata · Itihāsa) -->
+      <section class="tree-section tree-section-itihasa" aria-labelledby="tree-itihasa-heading">
+        <div class="tree-root tree-root-itihasa">
+          <span class="tree-eyebrow">3. větev · Itihāsa-bhāṣyāṇi · इतिहासभाष्याणि</span>
+          <h2 id="tree-itihasa-heading">Další Šankarova bhāṣya (Mahābhārata)</h2>
+          <p class="tree-root-sub">Autentické Šankarovy komentáře ke dvěma klenotům Mahābhāraty mimo rámec Bhagavadgíty · ve <a class="format4-pill" href="/o-projektu/#format4-heading" title="Co znamená FORMÁT 4? Přejít na vysvětlení metodiky">FORMÁTU 4</a></p>
+        </div>
+
+        <div class="tree-stem tree-stem-itihasa" aria-hidden="true"></div>
+
+        <div class="tree-branches tree-branches-2">
+          {itihasaBooks.map((book) => (
+            <div class="tree-branch">
+              <article class={`prakarana-card itihasa-card ${book.ready ? 'is-ready' : 'is-upcoming'}`}>
+                <a class="prakarana-cover-wrap" href={book.href}>
+                  <img src={book.cover} alt={`${book.title} — ${book.subtitle}`} />
+                </a>
+                <span class={`status-badge ${book.ready ? 'status-ready' : 'status-upcoming'}`}>
+                  {book.status}
+                </span>
+                <h3>
+                  <a href={book.href}>{book.title}</a>
+                </h3>
+                <p class="prakarana-sub">{book.subtitle}</p>
+                <p class="prakarana-desc">{book.desc}</p>
+                <div class="prakarana-actions">
+                  {book.ready ? (
+                    <a class="btn-primary btn-sm" href={book.href}>Studovat online →</a>
+                  ) : (
+                    <span class="btn-secondary btn-sm btn-disabled">Chystáme do knihovny</span>
                   )}
                 </div>
               </article>
@@ -773,6 +847,55 @@ const prakaranaBooks = [
 
   .tree-root-prakarana .tree-root-sub {
     color: var(--muted);
+  }
+
+  .tree-root-itihasa {
+    background: linear-gradient(135deg, #e7edf6 0%, #d5e0f0 100%);
+    color: #192840;
+    border: 1.5px solid #96acc9;
+  }
+
+  .tree-root-itihasa .tree-eyebrow {
+    color: #2b456d;
+  }
+
+  .tree-root-itihasa h2 {
+    color: #16243a;
+  }
+
+  .tree-root-itihasa .tree-root-sub {
+    color: #364a66;
+  }
+
+  .intro-card-itihasa {
+    border-top-color: #2b456d;
+    background: linear-gradient(180deg, #f8fafd 0%, #f1f5fb 100%);
+  }
+
+  .tree-branches-2 {
+    grid-template-columns: repeat(2, minmax(0, 380px));
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .tree-branches-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% - 204px);
+    right: calc(50% - 204px);
+    height: 2px;
+    background: var(--tree-line);
+  }
+
+  .itihasa-card {
+    border-top: 3px solid #2b456d;
+  }
+
+  .btn-disabled {
+    opacity: 0.72;
+    cursor: default;
+    pointer-events: none;
   }
 
   .tree-eyebrow {
@@ -1268,12 +1391,14 @@ const prakaranaBooks = [
       grid-template-columns: 1fr;
     }
 
-    .tree-branches-3 {
+    .tree-branches-3,
+    .tree-branches-2 {
       grid-template-columns: 1fr;
       padding-top: 8px;
     }
 
     .tree-branches-3::before,
+    .tree-branches-2::before,
     .tree-branch::before,
     .tree-branch::after {
       display: none;
@@ -1342,6 +1467,33 @@ const prakaranaBooks = [
   :root[data-theme='dark'] .tree-root-prakarana {
     background: linear-gradient(135deg, #2e241a 0%, #241c14 100%);
     border-color: #6b5035;
+  }
+
+  :root[data-theme='dark'] .tree-root-itihasa {
+    background: linear-gradient(135deg, #1d2738 0%, #151d2b 100%);
+    border-color: #465d82;
+    color: #dbe6f7;
+  }
+
+  :root[data-theme='dark'] .tree-root-itihasa .tree-eyebrow {
+    color: #9bb7e0;
+  }
+
+  :root[data-theme='dark'] .tree-root-itihasa h2 {
+    color: #edf3fc;
+  }
+
+  :root[data-theme='dark'] .tree-root-itihasa .tree-root-sub {
+    color: #b7c7df;
+  }
+
+  :root[data-theme='dark'] .intro-card-itihasa {
+    background: linear-gradient(180deg, #1a212e 0%, #161c27 100%);
+    border-top-color: #6b8fc2;
+  }
+
+  :root[data-theme='dark'] .itihasa-card {
+    border-top-color: #6b8fc2;
   }
 
   :root[data-theme='dark'] .format4-pill {
