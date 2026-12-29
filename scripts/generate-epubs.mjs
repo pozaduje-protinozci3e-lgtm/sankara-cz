@@ -246,6 +246,16 @@ const BOOKS = [
     pillar: 'Itihāsa-bhāṣya · Mahābhārata',
     chapterIds: ['visnu-sahasranama'],
   },
+  // 4. Šankarovy Stotry (Stotra-sāhitya)
+  {
+    id: 'bhaja-govindam',
+    file: 'bhaja-govindam.epub',
+    title: 'Bhaja Govindam (Moha-mudgara)',
+    subtitle: 'Kompletních 31 veršů Ádi Šankaráčárji a jeho žáků ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['bhaja-govindam'],
+  },
 ];
 
 const EPUB_CSS = `

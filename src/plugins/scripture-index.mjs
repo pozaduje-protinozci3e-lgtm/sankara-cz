@@ -401,6 +401,25 @@ export function buildVisnuSahasranamaIndex() {
 }
 
 /**
+ * 3n. Bhaja Govindam (Moha-mudgara · 31 veršů: n)
+ */
+export function buildBhajaGovindamIndex() {
+  const store = createStore('bhajagovindam', 'Bhaja Govindam', 1);
+  const bgRoot = path.join(DOCS_ROOT, 'stotry', 'bhaja-govindam');
+  if (!fs.existsSync(bgRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(bgRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^Bhaja\s+Govindam\s+(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -549,6 +568,7 @@ export function getScriptureRegistry() {
       jivanmuktiviveka: buildJivanmuktivivekaIndex(),
       sanatsujatiya: buildSanatsujatiyaIndex(),
       visnusahasranama: buildVisnuSahasranamaIndex(),
+      bhajagovindam: buildBhajaGovindamIndex(),
       ...upanishads,
     };
   }

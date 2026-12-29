@@ -18,14 +18,14 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta
       name="description"
-      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty česky — kompletní Bhagavadgítá (700 veršů), Brahmasútra (555 súter), 12 tradičních Upanišad se Śāṅkara-bhāṣyou, 10 traktátů Prakaraṇa-granthas, Sanatsujātīya a Viṣṇu-sahasranāma, Slovník 108 sanskrtských pojmů a 80 knižních PDF zdarma."
+      content="Studijní knihovna děl Ádi Šankaráčárji a tradice advaita-védánty česky — kompletní Bhagavadgítá (700 veršů), Brahmasútra (555 súter), 12 tradičních Upanišad se Śāṅkara-bhāṣyou, 10 traktátů Prakaraṇa-granthas, Sanatsujātīya, Viṣṇu-sahasranāma, Šankarovy Stotry (Bhaja Govindam), Slovník 108 sanskrtských pojmů a 81 knižních PDF zdarma."
     />
     <meta name="theme-color" content="#7c3f1d" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
     <meta property="og:title" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
-    <meta property="og:description" content="Kompletní česká studijní knihovna advaita-védánty: Bhagavadgítá, Brahmasútra, 12 tradičních Upanišad, 10 Prakaraṇa-grantha, Sanatsujātīya a Viṣṇu-sahasranāma, Slovník 108 pojmů a 80 PDF ke stažení." />
+    <meta property="og:description" content="Kompletní česká studijní knihovna advaita-védánty: Bhagavadgítá, Brahmasútra, 12 tradičních Upanišad, 10 Prakaraṇa-grantha, Mahābhārata bhāṣya, Šankarovy Stotry, Slovník 108 pojmů a 81 PDF ke stažení." />
     <meta property="og:url" content="https://sankara.cz/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +33,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     <meta property="og:image:alt" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ádi Šankaráčárja — Esence advaita-védánty | sankara.cz" />
-    <meta name="twitter:description" content="Kompletní česká studijní knihovna advaita-védánty: Prasthānatrayī, 10 Prakaraṇa-grantha, Sanatsujātīya, Viṣṇu-sahasranāma, Slovník 108 pojmů a 80 PDF zdarma." />
+    <meta name="twitter:description" content="Kompletní česká studijní knihovna advaita-védánty: Prasthānatrayī, 10 Prakaraṇa-grantha, Mahābhārata bhāṣya, Šankarovy Stotry, Slovník 108 pojmů a 81 PDF zdarma." />
     <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -88,7 +88,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 610 stran</span>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 615 stran</span>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -303,6 +303,29 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             </div>
           </div>
         </article>
+
+        <article class="book-card book-card-wide book-card-wide-stotry" aria-label="Šankarovy Stotry — duchovní hymny">
+          <div class="book-wide-inner">
+            <a class="cover-link cover-link-wide" href="/stotry/">
+              <img src="/images/stotry-cover.svg" alt="Šankarovy Stotry – Hymny a zpěvy advaita-védánty" />
+            </a>
+            <div class="book-info book-wide-info">
+              <span class="book-badge book-badge-crimson">4. větev · Šankarovy Stotry (Stotra-sāhitya)</span>
+              <h3>
+                <a class="book-title" href="/stotry/">
+                  Šankarovy Stotry — Hymny a zpěvy oddanosti
+                </a>
+              </h3>
+              <p class="book-sub">
+                Slavné duchovní hymny Ádi Šankaráčárji spojující vroucí oddanost (<em>bhakti</em>) s nedvojným poznáním (<em>advaita</em>) — začínáme kompletní <strong>Bhaja Govindam</strong> (<em>Moha-mudgara</em> · 31 veršů s etymologií slov, PDF i <strong>zhudebněnou nahrávkou Dr. M. Balamuralikrishny</strong>).
+              </p>
+            </div>
+            <div class="book-wide-actions">
+              <a class="btn-primary btn-sm" href="/stotry/bhaja-govindam/">Bhaja Govindam (se zpěvem) →</a>
+              <a class="btn-secondary btn-sm" href="/stotry/">Přehled stoter →</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <DailyVerseWidget />
@@ -353,9 +376,9 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           </a>
 
           <a class="guide-card" href="/pdf-soubory/#epub">
-            <span class="guide-tag">26 kompletních e-knih</span>
+            <span class="guide-tag">27 kompletních e-knih</span>
             <h3>EPUB pro čtečky</h3>
-            <p>Všech 26 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
+            <p>Všech 27 kompletních knih v čistém formátu <strong>EPUB 3</strong> pro večerní čtení na Kindle, PocketBook, Kobo a Apple Books.</p>
             <span class="guide-link">Stáhnout EPUB &amp; PDF →</span>
           </a>
         </div>
@@ -1102,10 +1125,20 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     border-color: #96acc9;
   }
 
+  .book-badge-crimson {
+    background: linear-gradient(135deg, #f6e4ea 0%, #ebd0d9 100%);
+    color: #521828;
+    border-color: #c894a3;
+  }
+
   .book-card-wide {
     margin-top: 22px;
     border-left: 4px solid #2b456d;
     padding: 20px 24px;
+  }
+
+  .book-card-wide-stotry {
+    border-left-color: #7b263d;
   }
 
   .book-wide-inner {
@@ -1156,6 +1189,16 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
   :root[data-theme='dark'] .book-card-wide {
     border-left-color: #6b8fc2;
+  }
+
+  :root[data-theme='dark'] .book-badge-crimson {
+    background: linear-gradient(135deg, #3a1a24 0%, #2a1119 100%);
+    color: #f3cfd9;
+    border-color: #7b3c4e;
+  }
+
+  :root[data-theme='dark'] .book-card-wide-stotry {
+    border-left-color: #c96f88;
   }
 
   .book-info h3 {

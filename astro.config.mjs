@@ -394,14 +394,27 @@ export default defineConfig({
                       leaveWord: 'Gauḍapāda-kāriku',
                     },
                   };
+                  const STOTRA_AUDIO = {
+                    'bhaja-govindam': {
+                      id: 'uW7CVOn_ACc',
+                      label: 'Bhaja Govindam (Moha-mudgara) — kompletní zpívaná stotra (31 veršů)',
+                      dur: '21:45',
+                      eyebrow: 'Zhudebněná stotra · klasický karnátický zpěv (film Ádi Šankaráčárja 1983)',
+                      voice: 'Zpěv a hudba: <strong>Dr. M. Balamuralikrishna</strong> · autor hudby k sanskrtskému filmu <em>Ádi Šankaráčárja</em> (1983)',
+                      ytUrl: 'https://www.youtube.com/watch?v=uW7CVOn_ACc',
+                      partWord: 'Bhaja Govindam',
+                      leaveWord: 'Bhaja Govindam',
+                    },
+                  };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
+                  const isBhajaGovindam = /^\\/stotry\\/bhaja-govindam(?:\\/|$)/.test(path);
                   const audioKey = path === '/bhagavadgita/'
                     ? '00'
-                    : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : null)));
-                  const track = audioKey ? (GITA_AUDIO[audioKey] || MANDUKYA_AUDIO[audioKey] || null) : null;
+                    : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (isBhajaGovindam ? 'bhaja-govindam' : null))));
+                  const track = audioKey ? (GITA_AUDIO[audioKey] || MANDUKYA_AUDIO[audioKey] || STOTRA_AUDIO[audioKey] || null) : null;
 
                   const readSaved = () => {
                     try {
@@ -1809,6 +1822,23 @@ export default defineConfig({
                 { label: 'Verše 85–96 (Udbhavaḥ až Svastidakṣiṇaḥ)', slug: 'visnu-sahasranama/08-sloky-085-096' },
                 { label: 'Verše 97–107 (Araudraḥ až Sarvapraharaṇāyudhaḥ)', slug: 'visnu-sahasranama/09-sloky-097-107' },
                 { label: 'Uttara-pīṭhikā, Phala-śruti a kolofon', slug: 'visnu-sahasranama/10-phala-sruti' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Šankarovy Stotry',
+          collapsed: true,
+          items: [
+            { label: 'Přehled Šankarových stoter', slug: 'stotry' },
+            {
+              label: 'Bhaja Govindam (Moha-mudgara)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (31 veršů · se zpěvem)', slug: 'stotry/bhaja-govindam' },
+                { label: 'Verše 1–12 (Dvādaśamañjarikā)', slug: 'stotry/bhaja-govindam/01-verse-01-12' },
+                { label: 'Verše 13–22 (Caturdaśamañjarikā I)', slug: 'stotry/bhaja-govindam/02-verse-13-22' },
+                { label: 'Verše 23–31 (Závěr a korunní syntéza)', slug: 'stotry/bhaja-govindam/03-verse-23-31' },
               ],
             },
           ],

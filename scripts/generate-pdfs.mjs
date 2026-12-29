@@ -1469,6 +1469,21 @@ export const CHAPTERS = [
       { slug: 'visnu-sahasranama/10-phala-sruti', sectionTitle: 'Uttara-pīṭhikā, Phala-śruti (Vanamālī, Śrī Rāma Rāma Rāmeti, Kāyena vācā) a závěrečný kolofon' },
     ],
   },
+  {
+    id: 'bhaja-govindam',
+    pdf: 'bhaja-govindam.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Moha-mudgara',
+    title: 'भज गोविन्दम् (मोहमुद्गरः) — Bhaja Govindam',
+    subtitle: 'Kompletní studijní edice všech 31 veršů (Dvādaśa- a Caturdaśamañjarikā + závěrečná syntéza) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Bhaja Govindam (Moha-mudgara) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Bhaja Govindam (Moha-mudgara, „Kladivo na zaslepenost“ · 31 veršů) je nejslavnějším duchovním hymnem Ádi Šankaráčárji a jeho čtrnácti žáků. Zrodil se na břehu Gangy ve Váránasí jako soucitné probuzení z marné honby za majetkem, mládím a suchou učeností (Dukṛñ-karaṇe) k vroucí oddanosti Bohu (bhakti), společnosti moudrých (satsaṅga), zpěvu Bhagavadgíty a Viṣṇu-sahasranāmy a přímému poznání nedvojného Brahman.',
+    parts: [
+      { slug: 'stotry/bhaja-govindam/01-verse-01-12', sectionTitle: 'Verše 1–12: Dvādaśamañjarikā — 12 základních veršů Ádi Šankaráčárji' },
+      { slug: 'stotry/bhaja-govindam/02-verse-13-22', sectionTitle: 'Verše 13–22: Caturdaśamañjarikā I — Odpoutanost, satsaṅga a Punarapi jananam' },
+      { slug: 'stotry/bhaja-govindam/03-verse-23-31', sectionTitle: 'Verše 23–31: Caturdaśamañjarikā II, korunní syntéza Ádi Šankaráčárji a závěrečný refrén' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

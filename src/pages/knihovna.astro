@@ -131,6 +131,27 @@ const itihasaBooks = [
     desc: 'Slavný Šankarův komentář k tisíci svatým jménům Viṣṇua z Anuśāsana-parvy Mahābhāraty (včetně 6 otázek Judhišthiry, Dhyāny a Phala-śruti), v němž každé jméno odhaluje jako označení jediného nedvojného Parabrahman.',
   },
 ];
+
+const stotraBooks = [
+  {
+    title: 'Bhaja Govindam',
+    subtitle: 'Kladivo na zaslepenost (Moha-mudgara)',
+    cover: '/images/bhaja-govindam-cover.svg',
+    href: '/stotry/bhaja-govindam/',
+    status: 'Kompletní · 31 veršů · se zpěvem + PDF',
+    ready: true,
+    desc: 'Nejslavnější duchovní hymnus Ádi Šankaráčárji a jeho čtrnácti žáků z Váránasí — probuzení z honby za majetkem a suchou učeností k oddanosti, satsaṅgu a nedvojnému poznání s etymologií slov i zhudebněnou nahrávkou Dr. M. Balamuralikrishny.',
+  },
+  {
+    title: 'Další Šankarovy Stotry',
+    subtitle: 'Nirvāṇa-ṣaṭkam, Dakṣiṇāmūrti, Manīṣā-pañcakam aj.',
+    cover: '/images/stotry-cover.svg',
+    href: '/stotry/',
+    status: 'Postupně doplňujeme · Přehled 4. větve',
+    ready: false,
+    desc: 'Další nesmrtelné hymny Ádi Šankaráčárji (Nirvāṇa-ṣaṭkam, Dakṣiṇāmūrti-stotra, Manīṣā-pañcakam, Guru-aṣṭakam, Śivānanda-laharī a Saundarya-laharī) postupně zařazované ve FORMÁTU 4.',
+  },
+];
 ---
 
 <html lang="cs">
@@ -149,7 +170,7 @@ const itihasaBooks = [
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
     <meta property="og:title" content="Knihovna — Prasthānatrayī a Prakaraṇa-grantha | sankara.cz" />
-    <meta property="og:description" content="Kompletní stromový přehled děl Ádi Šankaráčárji a tradice advaita-védánty online i v 80 knižních PDF." />
+    <meta property="og:description" content="Kompletní stromový přehled děl Ádi Šankaráčárji a tradice advaita-védánty online i v 81 knižních PDF." />
     <meta property="og:url" content="https://sankara.cz/knihovna/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
     <meta property="og:image:width" content="1200" />
@@ -258,6 +279,16 @@ const itihasaBooks = [
               <h2>Další Šankarova bhāṣya (Itihāsa-bhāṣyāṇi)</h2>
               <p class="intro-card-desc">
                 Vedle <em>Bhagavadgíty</em> uznává živá indická tradice (<em>Śṛṅgerī / Vani Vilas Press</em>) dvě další velká Šankarova <em>bhāṣya</em> k duchovním klenotům <em>Mahābhāraty</em>: <a href="/sanatsujatiya/"><em>Sanatsujātīya-bhāṣya</em></a> a <a href="/visnu-sahasranama/"><em>Viṣṇu-sahasranāma-bhāṣya</em></a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="intro-card intro-card-stotry">
+            <div class="intro-card-head">
+              <span class="intro-card-tag">4. větev · Hymny a zpěvy oddanosti</span>
+              <h2>Šankarovy Stotry (Stotra-sāhitya)</h2>
+              <p class="intro-card-desc">
+                Zpěvné duchovní hymny propojující vroucí <em>bhakti</em> s vrcholnou advaitou — v čele s <a href="/stotry/bhaja-govindam/"><em>Bhaja Govindam</em></a> (včetně hudebního doprovodu) a dalšími klenoty z <a href="/stotry/">přehledu stoter</a>.
               </p>
             </div>
           </div>
@@ -432,6 +463,51 @@ const itihasaBooks = [
                     <a class="btn-primary btn-sm" href={book.href}>Studovat online →</a>
                   ) : (
                     <span class="btn-secondary btn-sm btn-disabled">Chystáme do knihovny</span>
+                  )}
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Vizuální předěl před 4. větví -->
+      <div class="section-divider" aria-hidden="true">
+        <span>✦</span>
+      </div>
+
+      <!-- VĚTEV 4: Šankarovy Stotry (Stotra-sāhitya) -->
+      <section class="tree-section tree-section-stotry" aria-labelledby="tree-stotry-heading">
+        <div class="tree-root tree-root-stotry">
+          <span class="tree-eyebrow">4. větev · Stotra-sāhitya · स्तोत्रसाहित्यम्</span>
+          <h2 id="tree-stotry-heading">
+            <a href="/stotry/">Šankarovy Stotry — duchovní hymny</a>
+          </h2>
+          <p class="tree-root-sub">Zpěvy oddanosti a nedvojného poznání Ádi Šankaráčárji · ve <a class="format4-pill" href="/o-projektu/#format4-heading" title="Co znamená FORMÁT 4? Přejít na vysvětlení metodiky">FORMÁTU 4</a> s etymologií slov i zhudebněnou recitací</p>
+        </div>
+
+        <div class="tree-stem tree-stem-stotry" aria-hidden="true"></div>
+
+        <div class="tree-branches tree-branches-2">
+          {stotraBooks.map((book) => (
+            <div class="tree-branch">
+              <article class={`prakarana-card stotry-card ${book.ready ? 'is-ready' : 'is-upcoming'}`}>
+                <a class="prakarana-cover-wrap" href={book.href}>
+                  <img src={book.cover} alt={`${book.title} — ${book.subtitle}`} />
+                </a>
+                <span class={`status-badge ${book.ready ? 'status-ready' : 'status-upcoming'}`}>
+                  {book.status}
+                </span>
+                <h3>
+                  <a href={book.href}>{book.title}</a>
+                </h3>
+                <p class="prakarana-sub">{book.subtitle}</p>
+                <p class="prakarana-desc">{book.desc}</p>
+                <div class="prakarana-actions">
+                  {book.ready ? (
+                    <a class="btn-primary btn-sm" href={book.href}>Studovat a poslouchat →</a>
+                  ) : (
+                    <a class="btn-secondary btn-sm" href={book.href}>Přehled 4. větve →</a>
                   )}
                 </div>
               </article>
@@ -890,6 +966,40 @@ const itihasaBooks = [
 
   .itihasa-card {
     border-top: 3px solid #2b456d;
+  }
+
+  .tree-root-stotry {
+    background: linear-gradient(135deg, #f6e4ea 0%, #ead0d9 100%);
+    color: #521828;
+    border: 1.5px solid #c894a3;
+  }
+
+  .tree-root-stotry .tree-eyebrow {
+    color: #7b263d;
+  }
+
+  .tree-root-stotry h2,
+  .tree-root-stotry h2 a {
+    color: #461221;
+    text-decoration: none;
+  }
+
+  .tree-root-stotry h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .tree-root-stotry .tree-root-sub {
+    color: #6b3343;
+  }
+
+  .intro-card-stotry {
+    border-top-color: #7b263d;
+    background: linear-gradient(180deg, #fdf8fa 0%, #f8eef1 100%);
+  }
+
+  .stotry-card {
+    border-top: 3px solid #7b263d;
   }
 
   .btn-disabled {
@@ -1494,6 +1604,34 @@ const itihasaBooks = [
 
   :root[data-theme='dark'] .itihasa-card {
     border-top-color: #6b8fc2;
+  }
+
+  :root[data-theme='dark'] .tree-root-stotry {
+    background: linear-gradient(135deg, #3a1a24 0%, #2a1119 100%);
+    border-color: #7b3c4e;
+    color: #f3cfd9;
+  }
+
+  :root[data-theme='dark'] .tree-root-stotry .tree-eyebrow {
+    color: #e6a8ba;
+  }
+
+  :root[data-theme='dark'] .tree-root-stotry h2,
+  :root[data-theme='dark'] .tree-root-stotry h2 a {
+    color: #fceaf0;
+  }
+
+  :root[data-theme='dark'] .tree-root-stotry .tree-root-sub {
+    color: #e0bcc7;
+  }
+
+  :root[data-theme='dark'] .intro-card-stotry {
+    background: linear-gradient(180deg, #28171d 0%, #211218 100%);
+    border-top-color: #c96f88;
+  }
+
+  :root[data-theme='dark'] .stotry-card {
+    border-top-color: #c96f88;
   }
 
   :root[data-theme='dark'] .format4-pill {
