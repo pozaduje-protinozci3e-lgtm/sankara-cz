@@ -132,6 +132,11 @@ const SCRIPTURE_PATTERNS = [
     devaRe: /(?:मु\.\s*उ\.|मुण्ड\.\s*उ\.|मुण्डक(?:म्)?|मुण्ड\.)/u,
   },
   {
+    id: 'gaudapada',
+    latinRe: /(?:Gau[ḍd]ap[āáa]d(?:a|ov[aěyýu]|īya)[-\s]*k[āáa]rik(?:ou|[aěyu]*)?|M[āáa][ṇn][ḍd][ūúu]k[yj]a[-\s]*k[āáa]rik(?:ou|[aěyu]*)?|\bGK\b)/iu,
+    devaRe: /(?:गौ\.\s*का\.|मा\.\s*का\.|माण्डूक्यकारिका)/u,
+  },
+  {
     id: 'mandukya',
     latinRe: /(?:M[āáa][ṇn][ḍd][ūúu]ky(?:a|o|i)(?!\s*[-\s]k[āáa]rik)(?:[-\s]*upani[ṣšs]ad(?:[aěyu]|ou)?|\s+Up\.?)?)/iu,
     devaRe: /(?:मा\.\s*उ\.|माण्डूक्य(?:म्)?|माण्डू\.)/u,

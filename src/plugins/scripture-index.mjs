@@ -410,6 +410,13 @@ const UPANISHAD_SPECS = [
     h2Re: /^Māṇḍūkya-upaniṣad(?:,\s*mantra\s+|\s+)(\d+)\b/,
   },
   {
+    id: 'gaudapada',
+    dir: 'mandukya',
+    displayName: 'Gauḍapāda-kārikā',
+    arity: 2,
+    h2Re: /^Gauḍapāda-kārikā\s+(\d+\.\d+)\b/,
+  },
+  {
     id: 'taittiriya',
     dir: 'taittiriya',
     displayName: 'Taittirīya-upaniṣad',

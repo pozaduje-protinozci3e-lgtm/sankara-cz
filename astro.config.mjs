@@ -989,13 +989,51 @@ export default defineConfig({
               ],
             },
             {
-              label: 'Māṇḍūkya-upaniṣad',
+              label: 'Māṇḍūkya-upaniṣad a Gauḍapāda-kārikā',
               collapsed: true,
               items: [
-                { label: 'Úvod a přehled (12 manter)', slug: 'upanisady/mandukya' },
+                { label: 'Úvod a přehled (12 manter + 215 kārik)', slug: 'upanisady/mandukya' },
                 { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/mandukya/00-santi-patha-a-uvod' },
                 { label: 'Mantry 1–7 (Tři stavy a Turīya)', slug: 'upanisady/mandukya/01-mantry-01-07' },
-                { label: 'Mantry 8–12 a Gauḍapāda-kārikā', slug: 'upanisady/mandukya/02-mantry-08-12' },
+                { label: 'Mantry 8–12 (A–U–M, Amātra a syntéza)', slug: 'upanisady/mandukya/02-mantry-08-12' },
+                {
+                  label: '1. Āgama-prakaraṇa (29 kārik)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Kāriky 1.1–1.15 (Tři stavy a Turīya)', slug: 'upanisady/mandukya/03-agama-prakarana-01-15' },
+                    { label: 'Kāriky 1.16–1.29 (Māyā a Praṇava Oṃ)', slug: 'upanisady/mandukya/04-agama-prakarana-16-29' },
+                  ],
+                },
+                {
+                  label: '2. Vaitathya-prakaraṇa (38 kārik)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Kāriky 2.1–2.13 (Sen, bdění a māyā)', slug: 'upanisady/mandukya/05-vaitathya-prakarana-01-13' },
+                    { label: 'Kāriky 2.14–2.26 (Lano, had a školy)', slug: 'upanisady/mandukya/06-vaitathya-prakarana-14-26' },
+                    { label: 'Kāriky 2.27–2.38 (Nezrozenost 2.32)', slug: 'upanisady/mandukya/07-vaitathya-prakarana-27-38' },
+                  ],
+                },
+                {
+                  label: '3. Advaita-prakaraṇa (48 kārik)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Kāriky 3.1–3.16 (Ghaṭākāśa a jednota)', slug: 'upanisady/mandukya/08-advaita-prakarana-01-16' },
+                    { label: 'Kāriky 3.17–3.32 (Ajātivāda a amanībhāva)', slug: 'upanisady/mandukya/09-advaita-prakarana-17-32' },
+                    { label: 'Kāriky 3.33–3.48 (Asparśa-yoga a závěr)', slug: 'upanisady/mandukya/10-advaita-prakarana-33-48' },
+                  ],
+                },
+                {
+                  label: '4. Alātaśānti-prakaraṇa (100 kārik)',
+                  collapsed: true,
+                  items: [
+                    { label: 'Kāriky 4.1–4.17 (Kauzalita a semeno)', slug: 'upanisady/mandukya/11-alatasanti-prakarana-01-17' },
+                    { label: 'Kāriky 4.18–4.34 (Objekt a snový rozbor)', slug: 'upanisady/mandukya/12-alatasanti-prakarana-18-34' },
+                    { label: 'Kāriky 4.35–4.50 (Alātacakra — pochodeň)', slug: 'upanisady/mandukya/13-alatasanti-prakarana-35-50' },
+                    { label: 'Kāriky 4.51–4.67 (Saṃvṛti a utišení)', slug: 'upanisady/mandukya/14-alatasanti-prakarana-51-67' },
+                    { label: 'Kāriky 4.68–4.84 (Abhūtābhiniveśa a koṭi)', slug: 'upanisady/mandukya/15-alatasanti-prakarana-68-84' },
+                    { label: 'Kāriky 4.85–4.100 (Trojí poznání a závěr)', slug: 'upanisady/mandukya/16-alatasanti-prakarana-85-100' },
+                  ],
+                },
               ],
             },
             {

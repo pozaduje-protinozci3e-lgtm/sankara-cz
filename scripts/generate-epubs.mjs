@@ -77,7 +77,7 @@ const BOOKS = [
     id: 'mandukya-upanisad',
     file: 'mandukya-upanisad.epub',
     title: 'Māṇḍūkya-upaniṣad a Gauḍapāda-kārikā — komentář Ádi Šankaráčárji',
-    subtitle: 'Všech 12 manter (Turīya a Oṃ) a syntéza Gauḍapādovy Kāriky',
+    subtitle: 'Všech 12 manter (Turīya a Oṃ) a všech 215 veršů Gauḍapādovy Kāriky (4 prakaraṇy)',
     author: 'Ádi Šankaráčárja',
     pillar: 'Prasthānatrayī · Daśopaniṣad',
     chapterIds: ['mandukya-upanisad'],
