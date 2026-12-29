@@ -534,6 +534,7 @@ const jsonLd = {
         let fractalDepth = 1;     // 1..6 (opakovaným klikáním do středu se 3D fraktál dál zanořuje)
         let zoomVisual = 1;
         let divePhase = 0;        // plynulý nekonečný 3D pohyb vpřed do hloubky
+        let lastFrameTime = 0;    // skutečný čas snímku -> stejná rychlost na 60Hz iPadu i 120Hz Macu
         let parallaxX = 0;
         let parallaxY = 0;
         let targetParallaxX = 0;
@@ -871,7 +872,7 @@ const jsonLd = {
         });
 
         // Trojrozměrný perspektivní fraktál — sugestivní nekonečné zanořování do hloubky prostoru
-        function drawFractalLayer(cx, cy, baseR, depth, alpha, t, dark, translucent) {
+        function drawFractalLayer(cx, cy, baseR, depth, alpha, t, dark, translucent, step60) {
           if (alpha <= 0.005 || baseR < 6) return;
 
           const clipR = baseR * 1.88;
@@ -1082,17 +1083,18 @@ const jsonLd = {
             ctx.restore();
           }
 
-          // 4. 3D proudící částice (viśeṣāḥ) s perspektivními stopami vpřed
-          const moteSpeed = reducedMotion
+          // 4. 3D proudící částice (viśeṣāḥ) s perspektivními stopami vpřed (nezávislé na Hz monitoru)
+          const moteSpeedBase = reducedMotion
             ? 0
-            : (translucent ? 0.0014 : (0.0045 + (zoomVisual - 1) * 0.0024) * (1 - (progress / 100) * 0.65));
+            : (translucent ? 0.00065 : (0.0019 + (zoomVisual - 1) * 0.0011) * (1 - (progress / 100) * 0.65));
+          const moteSpeed = moteSpeedBase * step60;
 
           for (let i = 0; i < depthMotes.length; i++) {
             const m = depthMotes[i];
             m.z -= moteSpeed;
             if (m.z <= 0.04) m.z += 0.96;
 
-            const prevZ = Math.min(1.0, m.z + Math.max(0.025, moteSpeed * 7.5));
+            const prevZ = Math.min(1.0, m.z + Math.max(0.018, moteSpeedBase * 8.5));
             const p1 = focal / (m.z + 0.085);
             const p0 = focal / (prevZ + 0.085);
             const ang = m.angle + m.spin * (1 - m.z) + t * 0.08;
@@ -1220,14 +1222,19 @@ const jsonLd = {
           }
         }
 
-        function render() {
+        function render(now) {
+          // Normalizace podle skutečného času snímku (stejné klidné tempo na 60Hz iPadu i 120Hz/144Hz Macu)
+          const dt = lastFrameTime ? Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)) : 1 / 60;
+          lastFrameTime = now;
+          const step60 = dt * 60;
+
           if (animatingProgress) {
             const diff = targetProgress - progress;
             if (Math.abs(diff) < 0.18) {
               progress = targetProgress;
               animatingProgress = false;
             } else {
-              progress += diff * 0.065;
+              progress += diff * (1 - Math.pow(1 - 0.065, step60));
             }
             if (slider) slider.value = progress.toFixed(1);
             syncModeButtons();
@@ -1235,18 +1242,18 @@ const jsonLd = {
           }
 
           // Plynulý vizuální zoom fraktálu a 3D paralaxa
-          zoomVisual += (fractalDepth - zoomVisual) * 0.08;
-          parallaxX += (targetParallaxX - parallaxX) * 0.06;
-          parallaxY += (targetParallaxY - parallaxY) * 0.06;
+          zoomVisual += (fractalDepth - zoomVisual) * (1 - Math.pow(1 - 0.08, step60));
+          parallaxX += (targetParallaxX - parallaxX) * (1 - Math.pow(1 - 0.06, step60));
+          parallaxY += (targetParallaxY - parallaxY) * (1 - Math.pow(1 - 0.06, step60));
 
           const pNow = progress / 100;
           if (!reducedMotion) {
-            time += 0.012;
-            // Soustavné nekonečné 3D zanořování vpřed (při klikání hlouběji zrychluje; v Sahaja plyne tiše a klidně)
+            time += 0.0075 * step60;
+            // Klidné, sugestivní 3D zanořování vpřed (každá forma rozkvétá a přibližuje se v kontemplativním tempu)
             const diveSpeed = sahajaMode
-              ? 0.0018
-              : (0.0068 + (zoomVisual - 1) * 0.0038) * Math.max(0.08, 1 - pNow * 0.92);
-            divePhase += diveSpeed;
+              ? 0.00085
+              : (0.0024 + (zoomVisual - 1) * 0.0013) * Math.max(0.08, 1 - pNow * 0.92);
+            divePhase += diveSpeed * step60;
           }
 
           const dark = isDark();
@@ -1264,8 +1271,8 @@ const jsonLd = {
             for (let i = 0; i < specks.length; i++) {
               const sp = specks[i];
               if (!reducedMotion) {
-                sp.x += sp.driftX;
-                sp.y += sp.driftY;
+                sp.x += sp.driftX * step60;
+                sp.y += sp.driftY * step60;
                 if (sp.x < 0) sp.x += W;
                 if (sp.x > W) sp.x -= W;
                 if (sp.y < 0) sp.y += H;
@@ -1296,7 +1303,7 @@ const jsonLd = {
 
             // Fraktálové rozkvétání uvnitř barevného víru
             const fractalAlpha = cloudAlpha * Math.min(1, cloudScale * 1.4);
-            drawFractalLayer(CX + 8 * cloudScale, CY + 8 * cloudScale, 155 * cloudScale, fractalDepth, fractalAlpha, time, dark, sahajaMode);
+            drawFractalLayer(CX + 8 * cloudScale, CY + 8 * cloudScale, 155 * cloudScale, fractalDepth, fractalAlpha, time, dark, sahajaMode, step60);
 
             // Když se jīva stáhne téměř do jediného bodu (Viveka), jemně ukážeme samotnou tečku uprostřed hemžení
             if (!sahajaMode && p > 0.35 && p < 0.90) {
@@ -1320,7 +1327,7 @@ const jsonLd = {
             ctx.beginPath();
             ctx.arc(touchX, touchY, rad, 0, Math.PI * 2);
             ctx.stroke();
-            pulseRing *= 0.94;
+            pulseRing *= Math.pow(0.94, step60);
           }
 
           updateSvgOverlay();
