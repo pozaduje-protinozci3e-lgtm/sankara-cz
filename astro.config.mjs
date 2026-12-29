@@ -349,7 +349,7 @@ export default defineConfig({
                   syncFavUI();
                 }
 
-                // 5. Tradiční sanskrtská recitace Bhagavadgíty — hlas Svámího Dajánandy Sarasvatího (youtube-nocookie.com + YT IFrame API)
+                // 5. Tradiční sanskrtská recitace Bhagavadgíty (Svámí Dajánanda Sarasvatí) a Māṇḍūkya-upaniṣady + Gauḍapāda-kāriky (Svámí Paramárthánanda)
                 {
                   const GITA_AUDIO = {
                     '00': { id: '0f2AMcWnyGI', label: 'Celá Bhagavadgítá (všech 18 kapitol)', dur: 'kompletní recitace' },
@@ -372,10 +372,36 @@ export default defineConfig({
                     '17': { id: 'R7PRhHEqwWo', label: '17. kapitola Bhagavadgíty (Śraddhātrayavibhāgayoga)', dur: '5:46' },
                     '18': { id: '2Gg985bs4LE', label: '18. kapitola Bhagavadgíty (Mokṣasaṃnyāsayoga)', dur: '17:10' },
                   };
+                  const MANDUKYA_AUDIO = {
+                    'mandukya-up': {
+                      id: 'fWuKTnPDgNA',
+                      label: 'Māṇḍūkya-upaniṣad (Śānti-pāṭha a všech 12 manter)',
+                      dur: '5:12',
+                      eyebrow: 'Védská recitace · Atharvaveda (12 manter)',
+                      voice: 'Hlas: <strong>Svámí Paramárthánanda</strong> · Divyanadam (linie Svámího Dajánandy Sarasvatího)',
+                      ytUrl: 'https://www.youtube.com/watch?v=fWuKTnPDgNA',
+                      partWord: 'Māṇḍūkya-upaniṣady',
+                      leaveWord: 'Māṇḍūkya-upaniṣadu',
+                    },
+                    'mandukya-karika': {
+                      id: 'dnzImCUoSbo',
+                      label: 'Gauḍapāda-kārikā — všechny 4 kapitoly (215 kārik)',
+                      dur: '47:56',
+                      eyebrow: 'Sanskrtská recitace · metrum anuṣṭubh (všechny 4 prakaraṇy)',
+                      voice: 'Hlas: <strong>Svámí Paramárthánanda</strong> · Divyanadam (linie Svámího Dajánandy Sarasvatího)',
+                      ytUrl: 'https://www.youtube.com/watch?v=dnzImCUoSbo',
+                      partWord: 'Gauḍapāda-kāriky',
+                      leaveWord: 'Gauḍapāda-kāriku',
+                    },
+                  };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
-                  const audioKey = path === '/bhagavadgita/' ? '00' : (kapMatch ? kapMatch[1] : null);
-                  const track = audioKey ? GITA_AUDIO[audioKey] : null;
+                  const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
+                  const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
+                  const audioKey = path === '/bhagavadgita/'
+                    ? '00'
+                    : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : null)));
+                  const track = audioKey ? (GITA_AUDIO[audioKey] || MANDUKYA_AUDIO[audioKey] || null) : null;
 
                   const readSaved = () => {
                     try {
@@ -396,7 +422,7 @@ export default defineConfig({
                     return m + ':' + (r < 10 ? '0' : '') + r;
                   };
 
-                  // Pokud čtenář opustil danou kapitolu (nebo Bhagavadgítu), předchozí přehrávač se automaticky ukončí
+                  // Pokud čtenář opustil danou kapitolu/oddíl, předchozí přehrávač se automaticky ukončí
                   const savedState = readSaved();
                   if (savedState && savedState.chapterKey !== audioKey) {
                     writeSaved(null);
@@ -406,14 +432,18 @@ export default defineConfig({
                     const box = document.createElement('section');
                     box.className = 'gita-audio-bar';
                     box.setAttribute('data-pagefind-ignore', '');
-                    box.setAttribute('aria-label', 'Poslech sanskrtské recitace Bhagavadgíty');
-                    const ytUrl = 'https://www.youtube.com/watch?v=' + track.id + '&list=PLWz2Kp5vlIMT_5MrkNYmG2tA00QkXonVU';
+                    box.setAttribute('aria-label', 'Poslech sanskrtské recitace');
+                    const ytUrl = track.ytUrl || ('https://www.youtube.com/watch?v=' + track.id + '&list=PLWz2Kp5vlIMT_5MrkNYmG2tA00QkXonVU');
+                    const eyebrowText = track.eyebrow || 'Sanskrtská recitace · metra anuṣṭubh a triṣṭubh';
+                    const voiceHtml = track.voice || 'Hlas: <strong>Svámí Dajánanda Sarasvatí</strong> · nácvik tradičního sanskrtského rytmu';
+                    const partText = track.partWord ? ('v rámci ' + track.partWord) : 'téže kapitoly';
+                    const leaveText = track.leaveWord ? ('mimo ' + track.leaveWord) : 'do jiné kapitoly nebo mimo Bhagavadgítu';
                     box.innerHTML =
                       '<div class="gab-top">' +
                         '<div class="gab-info">' +
-                          '<span class="gab-eyebrow">Sanskrtská recitace · metra anuṣṭubh a triṣṭubh</span>' +
+                          '<span class="gab-eyebrow">' + eyebrowText + '</span>' +
                           '<div class="gab-title">' + track.label + ' <span class="gab-dur">(' + track.dur + ')</span></div>' +
-                          '<div class="gab-voice">Hlas: <strong>Svámí Dajánanda Sarasvatí</strong> · nácvik tradičního sanskrtského rytmu</div>' +
+                          '<div class="gab-voice">' + voiceHtml + '</div>' +
                         '</div>' +
                         '<div class="gab-actions">' +
                           '<button type="button" class="gab-play-btn" id="gab-play-btn">▶ Přehrát recitaci</button>' +
@@ -424,8 +454,8 @@ export default defineConfig({
                         '<div class="gab-guide-head">Jak přehrávač funguje</div>' +
                         '<ul class="gab-guide">' +
                           '<li><strong>Plovoucí přehrávač:</strong> Po kliknutí na <em>Přehrát recitaci</em> se otevře v pravém dolním rohu — kdykoli jej můžete pozastavit, zmenšit či zavřít.</li>' +
-                          '<li><strong>Plynulé čtení kapitoly:</strong> Při přechodu na další sadu veršů téže kapitoly zůstane přehrávač v rohu pozastavený na přesné vteřině — stačí kliknout na <em>Pokračovat</em>.</li>' +
-                          '<li><strong>Automatické ukončení:</strong> Jakmile přejdete do jiné kapitoly nebo mimo Bhagavadgítu, přehrávač se sám zavře.</li>' +
+                          '<li><strong>Plynulé čtení oddílů:</strong> Při přechodu na další sadu veršů ' + partText + ' zůstane přehrávač v rohu pozastavený na přesné vteřině — stačí kliknout na <em>Pokračovat</em>.</li>' +
+                          '<li><strong>Automatické ukončení:</strong> Jakmile přejdete ' + leaveText + ', přehrávač se sám zavře.</li>' +
                         '</ul>' +
                       '</div>';
 
