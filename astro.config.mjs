@@ -407,6 +407,26 @@ export default defineConfig({
                     },
                   };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
+                  const VOL_KEY = 'sankara-audio-volume-v1';
+                  const MUTE_KEY = 'sankara-audio-muted-v1';
+                  const DEFAULT_VOL = 45;
+                  const readVol = () => {
+                    try {
+                      const raw = localStorage.getItem(VOL_KEY);
+                      if (raw === null) return DEFAULT_VOL;
+                      const n = Number(raw);
+                      return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : DEFAULT_VOL;
+                    } catch { return DEFAULT_VOL; }
+                  };
+                  const writeVol = (v) => {
+                    try { localStorage.setItem(VOL_KEY, String(v)); } catch {}
+                  };
+                  const readMuted = () => {
+                    try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
+                  };
+                  const writeMuted = (m) => {
+                    try { localStorage.setItem(MUTE_KEY, m ? '1' : '0'); } catch {}
+                  };
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
@@ -449,8 +469,13 @@ export default defineConfig({
                     const ytUrl = track.ytUrl || ('https://www.youtube.com/watch?v=' + track.id + '&list=PLWz2Kp5vlIMT_5MrkNYmG2tA00QkXonVU');
                     const eyebrowText = track.eyebrow || 'Sanskrtská recitace · metra anuṣṭubh a triṣṭubh';
                     const voiceHtml = track.voice || 'Hlas: <strong>Svámí Dajánanda Sarasvatí</strong> · nácvik tradičního sanskrtského rytmu';
+                    const performerName = (() => {
+                      const m = /<strong>([^<]+)<\\/strong>/.exec(voiceHtml);
+                      return m ? m[1] : 'Svámí Dajánanda Sarasvatí';
+                    })();
                     const partText = track.partWord ? ('v rámci ' + track.partWord) : 'téže kapitoly';
                     const leaveText = track.leaveWord ? ('mimo ' + track.leaveWord) : 'do jiné kapitoly nebo mimo Bhagavadgítu';
+                    const activeScopeText = track.partWord ? ('zůstává aktivní ' + partText) : 'zůstává aktivní pro celou kapitolu';
                     box.innerHTML =
                       '<div class="gab-top">' +
                         '<div class="gab-info">' +
@@ -466,7 +491,7 @@ export default defineConfig({
                       '<div class="gab-guide-box">' +
                         '<div class="gab-guide-head">Jak přehrávač funguje</div>' +
                         '<ul class="gab-guide">' +
-                          '<li><strong>Plovoucí přehrávač:</strong> Po kliknutí na <em>Přehrát recitaci</em> se otevře v pravém dolním rohu — kdykoli jej můžete pozastavit, zmenšit či zavřít.</li>' +
+                          '<li><strong>Plovoucí přehrávač:</strong> Po kliknutí na <em>Přehrát recitaci</em> se otevře v pravém dolním rohu — kdykoli jej můžete pozastavit, upravit hlasitost, zmenšit či zavřít.</li>' +
                           '<li><strong>Plynulé čtení oddílů:</strong> Při přechodu na další sadu veršů ' + partText + ' zůstane přehrávač v rohu pozastavený na přesné vteřině — stačí kliknout na <em>Pokračovat</em>.</li>' +
                           '<li><strong>Automatické ukončení:</strong> Jakmile přejdete ' + leaveText + ', přehrávač se sám zavře.</li>' +
                         '</ul>' +
@@ -488,6 +513,9 @@ export default defineConfig({
                     let isMinimized = false;
                     let savedSec = 0;
                     let tickTimer = null;
+                    let currentVol = readVol();
+                    let isMuted = readMuted();
+                    let volAppliedOnPlay = false;
 
                     const loadYTApi = (cb) => {
                       if (window.YT && window.YT.Player) { cb(); return; }
@@ -506,6 +534,35 @@ export default defineConfig({
                         s.src = 'https://www.youtube.com/iframe_api';
                         document.head.appendChild(s);
                       }
+                    };
+
+                    const syncVolumeUI = () => {
+                      if (!dockEl) return;
+                      const muteBtn = dockEl.querySelector('#gab-mute-btn');
+                      const slider = dockEl.querySelector('#gab-vol-slider');
+                      const pctEl = dockEl.querySelector('#gab-vol-pct');
+                      const effVol = isMuted ? 0 : currentVol;
+                      if (muteBtn) {
+                        muteBtn.textContent = effVol === 0 ? '🔇' : (effVol < 45 ? '🔉' : '🔊');
+                        muteBtn.setAttribute('title', isMuted || currentVol === 0 ? 'Zapnout zvuk' : 'Ztlumit zvuk');
+                        muteBtn.setAttribute('aria-pressed', String(isMuted || currentVol === 0));
+                      }
+                      if (slider) slider.value = String(effVol);
+                      if (pctEl) pctEl.textContent = effVol + ' %';
+                    };
+
+                    const applyVolume = () => {
+                      syncVolumeUI();
+                      if (!ytPlayer || !playerReady) return;
+                      try {
+                        if (isMuted || currentVol === 0) {
+                          if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(0);
+                          if (typeof ytPlayer.mute === 'function') ytPlayer.mute();
+                        } else {
+                          if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+                          if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(currentVol);
+                        }
+                      } catch {}
                     };
 
                     const persistNow = () => {
@@ -532,6 +589,7 @@ export default defineConfig({
                       }
                       ytPlayer = null;
                       playerReady = false;
+                      volAppliedOnPlay = false;
                       isPlaying = false;
                       if (dockEl) { dockEl.remove(); dockEl = null; }
                       writeSaved(null);
@@ -550,10 +608,11 @@ export default defineConfig({
                         return;
                       }
 
+                      volAppliedOnPlay = false;
                       dockEl = document.createElement('aside');
                       dockEl.className = 'gab-floating-dock' + (isMinimized ? ' is-minimized' : '');
                       dockEl.setAttribute('data-pagefind-ignore', '');
-                      dockEl.setAttribute('aria-label', 'Přehrávač recitace Bhagavadgíty');
+                      dockEl.setAttribute('aria-label', 'Přehrávač recitace: ' + track.label);
                       dockEl.innerHTML =
                         '<div class="gab-dock-head">' +
                           '<div class="gab-dock-title">' +
@@ -566,19 +625,27 @@ export default defineConfig({
                             '<button type="button" class="gab-dock-btn" id="gab-close-btn" title="Ukončit a zavřít recitaci">✕</button>' +
                           '</div>' +
                         '</div>' +
+                        '<div class="gab-dock-vol" aria-label="Ovládání hlasitosti">' +
+                          '<button type="button" class="gab-vol-mute" id="gab-mute-btn" title="Ztlumit zvuk" aria-label="Ztlumit nebo zapnout zvuk">🔉</button>' +
+                          '<input type="range" class="gab-vol-slider" id="gab-vol-slider" min="0" max="100" step="1" value="' + (isMuted ? 0 : currentVol) + '" aria-label="Hlasitost přehrávače" />' +
+                          '<span class="gab-vol-pct" id="gab-vol-pct">' + (isMuted ? 0 : currentVol) + ' %</span>' +
+                        '</div>' +
                         '<div class="gab-dock-body">' +
                           '<div class="gab-iframe-wrap"><div id="gab-yt-mount"></div></div>' +
                           '<p class="gab-dock-status" id="gab-dock-status">' +
-                            (autoPlay ? 'Načítám recitaci Svámího Dajánandy…' : 'Pozastaveno na ' + fmtTime(savedSec) + ' — klikněte na ▶ Pokračovat.') +
+                            (autoPlay ? 'Načítám recitaci (' + performerName + ')…' : 'Pozastaveno na ' + fmtTime(savedSec) + ' — klikněte na ▶ Pokračovat.') +
                           '</p>' +
                         '</div>';
 
                       document.body.appendChild(dockEl);
+                      syncVolumeUI();
                       if (playBtn) playBtn.textContent = '🔊 Přehrávač vpravo dole';
 
                       const toggleBtn = dockEl.querySelector('#gab-toggle-btn');
                       const minBtn = dockEl.querySelector('#gab-min-btn');
                       const closeBtn = dockEl.querySelector('#gab-close-btn');
+                      const muteBtn = dockEl.querySelector('#gab-mute-btn');
+                      const volSlider = dockEl.querySelector('#gab-vol-slider');
                       const statusEl = dockEl.querySelector('#gab-dock-status');
 
                       closeBtn?.addEventListener('click', closeDock);
@@ -592,6 +659,27 @@ export default defineConfig({
                         if (!ytPlayer || !playerReady) return;
                         if (isPlaying) ytPlayer.pauseVideo();
                         else ytPlayer.playVideo();
+                      });
+                      muteBtn?.addEventListener('click', () => {
+                        if (isMuted || currentVol === 0) {
+                          isMuted = false;
+                          if (currentVol === 0) {
+                            currentVol = DEFAULT_VOL;
+                            writeVol(currentVol);
+                          }
+                        } else {
+                          isMuted = true;
+                        }
+                        writeMuted(isMuted);
+                        applyVolume();
+                      });
+                      volSlider?.addEventListener('input', () => {
+                        const val = Math.max(0, Math.min(100, Number(volSlider.value)));
+                        currentVol = val;
+                        isMuted = val === 0;
+                        writeVol(currentVol);
+                        writeMuted(isMuted);
+                        applyVolume();
                       });
 
                       writeSaved({ chapterKey: audioKey, time: savedSec, minimized: isMinimized });
@@ -613,19 +701,24 @@ export default defineConfig({
                           events: {
                             onReady: () => {
                               playerReady = true;
+                              applyVolume();
                               if (statusEl) {
                                 statusEl.textContent = autoPlay
-                                  ? 'Hlas: Svámí Dajánanda Sarasvatí · zůstává aktivní pro celou kapitolu'
+                                  ? 'Hlas: ' + performerName + ' · ' + activeScopeText
                                   : 'Připraveno na ' + fmtTime(savedSec) + ' — klikněte na ▶ Pokračovat.';
                               }
                             },
                             onStateChange: (ev) => {
                               // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
                               isPlaying = ev.data === 1;
+                              if (ev.data === 1 && !volAppliedOnPlay) {
+                                volAppliedOnPlay = true;
+                                applyVolume();
+                              }
                               updateToggleBtn();
                               persistNow();
                               if (ev.data === 1 && statusEl) {
-                                statusEl.textContent = 'Hlas: Svámí Dajánanda Sarasvatí · zůstává aktivní pro celou kapitolu';
+                                statusEl.textContent = 'Hlas: ' + performerName + ' · ' + activeScopeText;
                               } else if (ev.data === 2 && statusEl) {
                                 statusEl.textContent = 'Pozastaveno na ' + fmtTime(savedSec) + ' — můžete přejít na další verše a pokračovat.';
                               } else if (ev.data === 0) {
