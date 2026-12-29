@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" role="img" aria-label="Naiṣkarmyasiddhi – Dosažení stavu bez činnosti">
   <defs>
     <linearGradient id="bg-ns" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f7ecd9" />
-      <stop offset="55%" stop-color="#ebd9bc" />
-      <stop offset="100%" stop-color="#dec39a" />
+      <stop offset="0%" stop-color="#e5cba3" />
+      <stop offset="55%" stop-color="#d6b482" />
+      <stop offset="100%" stop-color="#c49b64" />
     </linearGradient>
     <linearGradient id="spine-ns" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5d2c14" />
-      <stop offset="100%" stop-color="#7c3f1d" />
+      <stop offset="0%" stop-color="#4b220f" />
+      <stop offset="100%" stop-color="#6b3418" />
     </linearGradient>
     <radialGradient id="halo-ns" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.95" />
-      <stop offset="70%" stop-color="#f3dfc0" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#dec39a" stop-opacity="0" />
+      <stop offset="0%" stop-color="#f7ead4" stop-opacity="0.92" />
+      <stop offset="70%" stop-color="#e4c89c" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#c49b64" stop-opacity="0" />
     </radialGradient>
   </defs>
 
