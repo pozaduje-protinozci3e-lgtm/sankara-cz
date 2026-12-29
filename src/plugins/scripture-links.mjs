@@ -127,6 +127,16 @@ const SCRIPTURE_PATTERNS = [
     devaRe: /(?:वाक्यवृत्तिः?)/u,
   },
   {
+    id: 'satasloki',
+    latinRe: /(?:[ŚŠS]ata[-\s]*[śšs]lok[īíi](?:m|y)?)/iu,
+    devaRe: /(?:शतश्लोकी)/u,
+  },
+  {
+    id: 'prabodhasudhakara',
+    latinRe: /(?:Prabodha[-\s]*sudh[āáa]kar(?:a|u|y|e|am|ḥ)?)/iu,
+    devaRe: /(?:प्रबोधसुधाकरः?)/u,
+  },
+  {
     id: 'sanatsujatiya',
     latinRe: /(?:Sanatsuj[āáa]t[īíi]y(?:a|e|u|i|ou)?|Sanatsud[žz][āáa]t[īíi]y(?:a|e|u|i)?)/iu,
     devaRe: /(?:सनत्सुजातीय(?:म्)?|स\.\s*सु\.)/u,

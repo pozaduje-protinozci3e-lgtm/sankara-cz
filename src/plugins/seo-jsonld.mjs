@@ -24,6 +24,8 @@ const SECTION_LABELS = {
   'sadhana-pancakam': 'Sādhana-pañcakam',
   hastamalakiya: 'Hastāmalakīya',
   vakyavrtti: 'Vākyavṛtti',
+  satasloki: 'Śataślokī',
+  'prabodha-sudhakara': 'Prabodha-sudhākara',
   sanatsujatiya: 'Sanatsujātīya-bhāṣya',
   'visnu-sahasranama': 'Viṣṇu-sahasranāma-bhāṣya',
   stotry: 'Šankarovy Stotry',

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" role="img" aria-label="Prabodha-sudhākara – Nektarový oceán probuzení">
+  <defs>
+    <linearGradient id="bg-ps" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7ecd9" />
+      <stop offset="55%" stop-color="#ebd9bc" />
+      <stop offset="100%" stop-color="#dec39a" />
+    </linearGradient>
+    <linearGradient id="spine-ps" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d2c14" />
+      <stop offset="100%" stop-color="#7c3f1d" />
+    </linearGradient>
+    <radialGradient id="halo-ps" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#f3dfc0" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#dec39a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="360" height="480" rx="8" fill="url(#bg-ps)" />
+  <rect x="0" y="0" width="16" height="480" fill="url(#spine-ps)" />
+  <rect x="24" y="18" width="318" height="444" rx="4" fill="none" stroke="#8b4513" stroke-width="1.6" stroke-opacity="0.65" />
+  <rect x="30" y="24" width="306" height="432" rx="2" fill="none" stroke="#8b4513" stroke-width="0.7" stroke-opacity="0.45" />
+
+  <text x="183" y="64" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#8b4513">PRAKARAṆA-GRANTHA</text>
+  <line x1="108" y1="78" x2="258" y2="78" stroke="#8b4513" stroke-width="1" stroke-opacity="0.5" />
+
+  <text x="183" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="0.9" fill="#4a2511">PRABODHA-</text>
+  <text x="183" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="0.9" fill="#4a2511">SUDHĀKARA</text>
+  <text x="183" y="176" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#6b4428">Nektarový oceán probuzení</text>
+
+  <circle cx="183" cy="272" r="74" fill="url(#halo-ps)" />
+  <circle cx="183" cy="272" r="54" fill="none" stroke="#8b4513" stroke-width="1.2" stroke-opacity="0.5" />
+  <circle cx="183" cy="272" r="46" fill="none" stroke="#7c3f1d" stroke-width="0.9" stroke-opacity="0.45" stroke-dasharray="3 4" />
+  <text x="183" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#4a2511">प्रबोधसुधाकरः</text>
+
+  <line x1="88" y1="364" x2="278" y2="364" stroke="#8b4513" stroke-width="1" stroke-opacity="0.45" />
+  <text x="183" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#4a2511">Ádi Šankaráčárja · jednota</text>
+  <text x="183" y="409" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#4a2511">advaita-jñāny, dhyāny a bhakti</text>
+  <text x="183" y="438" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8b4513">19 ODDÍLŮ · 257 VERŠŮ · SANKARA.CZ</text>
+</svg>

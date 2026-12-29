@@ -707,6 +707,8 @@ export function getScriptureRegistry() {
       sadhanapancakam: buildSimplePrakaranaIndex('sadhanapancakam', 'sadhana-pancakam', 'Sādhana-pañcakam', /^(?:Sādhana-pañcakam|Verš)\s+(\d+)\b/),
       hastamalakiya: buildSimplePrakaranaIndex('hastamalakiya', 'hastamalakiya', 'Hastāmalakīya', /^(?:Hastāmalakīya|Verš)\s+(\d+)\b/),
       vakyavrtti: buildSimplePrakaranaIndex('vakyavrtti', 'vakyavrtti', 'Vākyavṛtti', /^(?:Vākyavṛtti|Verš)\s+(\d+)\b/),
+      satasloki: buildSimplePrakaranaIndex('satasloki', 'satasloki', 'Śataślokī', /^(?:Śataślokī|Verš)\s+(\d+)\b/),
+      prabodhasudhakara: buildSimplePrakaranaIndex('prabodhasudhakara', 'prabodha-sudhakara', 'Prabodha-sudhākara', /^(?:Prabodha-sudhākara|Verš)\s+(\d+)\b/),
       sanatsujatiya: buildSanatsujatiyaIndex(),
       visnusahasranama: buildVisnuSahasranamaIndex(),
       bhajagovindam: buildBhajaGovindamIndex(),

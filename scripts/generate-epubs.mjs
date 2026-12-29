@@ -263,6 +263,24 @@ const BOOKS = [
     pillar: 'Prakaraṇa-grantha',
     chapterIds: ['vakyavrtti'],
   },
+  {
+    id: 'satasloki',
+    file: 'satasloki.epub',
+    title: 'Śataślokī (Sto veršů podobenství a poznání)',
+    subtitle: 'Kompletních 100 + 1 verš v metru sragdharā ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Prakaraṇa-grantha',
+    chapterIds: ['satasloki'],
+  },
+  {
+    id: 'prabodha-sudhakara',
+    file: 'prabodha-sudhakara.epub',
+    title: 'Prabodha-sudhākara (Nektarový oceán probuzení)',
+    subtitle: 'Kompletních 19 oddílů · 257 veršů ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Prakaraṇa-grantha',
+    chapterIds: ['prabodha-sudhakara'],
+  },
   // 3. Další Šankarova bhāṣya (Itihāsa · Mahābhārata)
   {
     id: 'sanatsujatiya',

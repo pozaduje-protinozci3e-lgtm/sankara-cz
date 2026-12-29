@@ -1757,6 +1757,44 @@ export const CHAPTERS = [
       { slug: 'vakyavrtti/03-verse-37-53', sectionTitle: 'Verše 37–53: Tat-pada, metoda lakṣaṇā, jīvanmukti a kolofon' },
     ],
   },
+  {
+    id: 'satasloki',
+    pdf: 'satasloki.pdf',
+    eyebrow: 'Prakaraṇa-grantha · Ádi Šankaráčárja',
+    title: 'शतश्लोकी — Śataślokī (Sto veršů podobenství a poznání)',
+    subtitle: 'Kompletní studijní edice všech 100 + 1 veršů v metru sragdharā ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Śataślokī (100 + 1 verš) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Śataślokī („Sto veršů“ · 100 + 1 slok v majestátním 21slabičném metru sragdharā) je pokročilá poetická syntéza advaita-védánty Ádi Šankaráčárji, proslulá nesčetnými zářivými podobenstvími — od slavného úvodního přirovnání pravého Gurua ke kameni mudrců (sparśamaṇi, v. 1), přes rozbor klamu, pěti živlů, tří stavů a zrcadlení vědomí až po tiché spočinutí v nedvojném Brahman.',
+    parts: [
+      { slug: 'satasloki/01-verse-001-020', sectionTitle: 'Verše 1–20: Milost Gurua, rozlišení Já a ne-já a překonání klamu' },
+      { slug: 'satasloki/02-verse-021-040', sectionTitle: 'Verše 21–40: Klam perleti a stříbra, přímé poznání a odpoutanost' },
+      { slug: 'satasloki/03-verse-041-060', sectionTitle: 'Verše 41–60: Svědek, tři stavy vědomí a jednota v prostoru' },
+      { slug: 'satasloki/04-verse-061-080', sectionTitle: 'Verše 61–80: Upanišadová podobenství, prārabdha a svoboda mysli' },
+      { slug: 'satasloki/05-verse-081-101', sectionTitle: 'Verše 81–101: Plnost nedvojnosti, jīvanmukti, závěr a kolofon' },
+    ],
+  },
+  {
+    id: 'prabodha-sudhakara',
+    pdf: 'prabodha-sudhakara.pdf',
+    eyebrow: 'Prakaraṇa-grantha · Ádi Šankaráčárja',
+    title: 'प्रबोधसुधाकरः — Prabodha-sudhākara (Nektarový oceán probuzení)',
+    subtitle: 'Kompletní studijní edice všech 19 oddílů (257 veršů) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Prabodha-sudhākara (19 oddílů · 257 veršů) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Prabodha-sudhākara („Nektarový oceán probuzení“ · 19 tematických prakaraṇ · 257 veršů) je jedním z nejmilovanějších děl indické advaitové tradice. Vede čtenáře krok za krokem od pevného odpoutání od těla, smyslových předmětů a neklidné mysli (oddíly 1–6) přes filosofické důkazy Ātmanu, māyi, nedvojnosti a sebezářivosti Vědomí (oddíly 7–12) a praxi nādānusandhāny, manolayi a probuzení (oddíly 13–15) až po hlubokou syntézu dvojí bhakti, meditace a jednoty saguṇa i nirguṇa Brahman v milosti Šrí Kršny (oddíly 16–19).',
+    parts: [
+      { slug: 'prabodha-sudhakara/01-kapitola-01', sectionTitle: '1. oddíl: Deha-nindā — odpoutání od těla (verše 1–28)' },
+      { slug: 'prabodha-sudhakara/02-kapitoly-02-03', sectionTitle: '2.–3. oddíl: Viṣaya-nindā a Mano-nindā (verše 29–54)' },
+      { slug: 'prabodha-sudhakara/03-kapitoly-04-06', sectionTitle: '4.–6. oddíl: Kázeň smyslů, mysli a vairāgya (verše 55–85)' },
+      { slug: 'prabodha-sudhakara/04-kapitoly-07-09', sectionTitle: '7.–9. oddíl: Ātma-siddhi, Māyā-siddhi a Liṅgadeha (verše 86–118)' },
+      { slug: 'prabodha-sudhakara/05-kapitoly-10-12', sectionTitle: '10.–12. oddíl: Advaita, nekonatelství a sebezářivost (verše 119–143)' },
+      { slug: 'prabodha-sudhakara/06-kapitoly-13-15', sectionTitle: '13.–15. oddíl: Nādānusandhāna, Manolaya a Probuzení (verše 144–165)' },
+      { slug: 'prabodha-sudhakara/07-kapitoly-16-17', sectionTitle: '16.–17. oddíl: Dvojí bhakti a metoda meditace (verše 166–193)' },
+      { slug: 'prabodha-sudhakara/08-kapitola-18', sectionTitle: '18. oddíl: Jednota saguṇa a nirguṇa Brahman (verše 194–226)' },
+      { slug: 'prabodha-sudhakara/09-kapitola-19', sectionTitle: '19. oddíl: Milost Pána, závěr a kolofon (verše 227–257)' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {
