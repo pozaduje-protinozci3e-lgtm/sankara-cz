@@ -451,6 +451,13 @@ const UPANISHAD_SPECS = [
     arity: 2,
     h2Re: /^Śvetāśvatara-upaniṣad\s+(\d+\.\d+)\b/,
   },
+  {
+    id: 'nrsimhaputap',
+    dir: 'nrsimha-purva-tapaniya',
+    displayName: 'Nṛsiṃha-pūrva-tāpanīya-upaniṣad',
+    arity: 2,
+    h2Re: /^Nṛsiṃha-pūrva-tāpanīya-upaniṣad\s+(\d+\.\d+)\b/,
+  },
 ];
 
 export function buildUpanishadIndices() {

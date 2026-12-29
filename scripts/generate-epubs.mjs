@@ -127,6 +127,15 @@ const BOOKS = [
     pillar: 'Prasthānatrayī · Ekādaśopaniṣad',
     chapterIds: ['svetasvatara-upanisad'],
   },
+  {
+    id: 'nrsimha-purva-tapaniya-upanisad',
+    file: 'nrsimha-purva-tapaniya-upanisad.epub',
+    title: 'Nṛsiṃha-pūrva-tāpanīya-upaniṣad — komentář Ádi Šankaráčárji',
+    subtitle: 'Kompletních 5 Upanišad (31 oddílů · Mantrarāja, Oṃ, Aṅga-mantry, Mahācakra)',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Prasthānatrayī · Dvādaśopaniṣad',
+    chapterIds: ['nrsimha-purva-tapaniya-upanisad'],
+  },
   // 2. Prakaraṇa-granthas
   {
     id: 'atmabodha',

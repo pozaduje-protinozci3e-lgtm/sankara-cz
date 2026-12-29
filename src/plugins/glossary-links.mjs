@@ -24,6 +24,7 @@ const BOOK_URLS = {
   chandogya: '/upanisady/chandogya/',
   brihadaranyaka: '/upanisady/brihadaranyaka/',
   svetasvatara: '/upanisady/svetasvatara/',
+  nrsimhaputap: '/upanisady/nrsimha-purva-tapaniya/',
   atmabodha: '/atmabodha/',
   tattvabodha: '/tattvabodha/',
   vivekacudamani: '/vivekacudamani/',
@@ -50,6 +51,7 @@ const HREF_TO_SCRIPTURE = {
   '/upanisady/chandogya/': 'chandogya',
   '/upanisady/brihadaranyaka/': 'brihadaranyaka',
   '/upanisady/svetasvatara/': 'svetasvatara',
+  '/upanisady/nrsimha-purva-tapaniya/': 'nrsimhaputap',
   '/atmabodha/': 'atmabodha',
   '/tattvabodha/': 'tattvabodha',
   '/vivekacudamani/': 'vivekacudamani',
@@ -78,6 +80,7 @@ const SCRIPTURE_PATTERNS = [
   { id: 'kena', re: /Ken(?:a-?upani[ṣšs]ad(?:ou|[aěyu]*)|[óo]pani[ṣšs]ad(?:ou|[aěyu]*))/i },
   { id: 'prasna', re: /Pra[śšs]n(?:a-?upani[ṣšs]ad(?:ou|[aěyu]*)|[óo]pani[ṣšs]ad(?:ou|[aěyu]*))/i },
   { id: 'svetasvatara', re: /[ŚŠS]vet[āáa][śšs]vatar(?:a-?upani[ṣšs]ad(?:ou|[aěyu]*)|[óo]pani[ṣšs]ad(?:ou|[aěyu]*)|[aěyu]*)/i },
+  { id: 'nrsimhaputap', re: /N[ṛr]si[ṃṁm]ha-?p[ūúu]rva-?t[āáa]pan[īíi]y(?:a-?upani[ṣšs]ad(?:ou|[aěyu]*)|[óo]pani[ṣšs]ad(?:ou|[aěyu]*)|[aěyu]*)/i },
   { id: 'atmabodha', re: /[ĀÁA]tmab[óo]dh(?:ou|[aěyu]*)/i },
   { id: 'tattvabodha', re: /Tattvab[óo]dh(?:ou|[aěyu]*)/i },
   { id: 'vivekacudamani', re: /Viv[eé]ka[čc][ūúu][ḍd][āáa]ma[ṇn][ií]*/i },
@@ -141,6 +144,10 @@ function lookupEntry(scriptureId, rawRef, registry) {
     }
     if (scriptureId === 'svetasvatara' && n <= 6) {
       return { url: `/upanisady/svetasvatara/0${n}-adhyaya-0${n}/`, heading: `Śvetāśvatara-upaniṣad – ${n}. Adhyāya` };
+    }
+    if (scriptureId === 'nrsimhaputap' && n <= 5) {
+      const slugs = ['01-prathamopanisad', '02-dvitiyopanisad', '03-trtiyopanisad', '04-caturthopanisad', '05-pancamopanisad'];
+      return { url: `/upanisady/nrsimha-purva-tapaniya/${slugs[n - 1]}/`, heading: `Nṛsiṃha-pūrva-tāpanīya-upaniṣad – ${n}. Upaniṣad` };
     }
   }
 

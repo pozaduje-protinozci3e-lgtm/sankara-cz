@@ -1010,6 +1010,24 @@ export const CHAPTERS = [
     ],
   },
   {
+    id: 'nrsimha-purva-tapaniya-upanisad',
+    pdf: 'nrsimha-purva-tapaniya-upanisad.pdf',
+    eyebrow: 'Dvādaśopaniṣad-śāṅkara-bhāṣya · Nṛsiṃha-pūrva-tāpanīya-upaniṣad (Atharvaveda)',
+    title: 'नृसिंहपूर्वतापनीयोपनिषत् — Nṛsiṃha-pūrva-tāpanīya-upaniṣad',
+    subtitle: 'Kompletní studijní edice všech 5 Upanišad (31 oddílů) se Šankarovým komentářem ve FORMÁTU 4',
+    footerLeft: 'Nṛsiṃha-pūrva-tāpanīya-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Nṛsiṃha-pūrva-tāpanīya-upaniṣad (Atharvaveda · 5 Upanišad · 31 oddílů) je dvanáctou a závěrečnou tradiční Upanišadou se Śāṅkara-bhāṣyou, oficiálně zařazenou klášterem Śṛṅgerī Śāradā Pīṭham do souborného vydání Complete Works of Sri Sankaracharya (Vani Vilas Press, 10. svazek) i Anandashramy a bez výhrad uznávanou Svámím Vidyāraṇyou. V pěti vzestupných oddílech vykládá 32slabičného krále manter Nṛsiṃha-anuṣṭubh-mantrarāja (Ugraṃ vīraṃ mahāviṣṇuṃ...), jeho nedvojnou jednotu se slabikou Oṃ a Turīyou, čtyři doprovodné aṅga-mantry i posvátnou Mahācakru vedoucí k bezprostřednímu poznání sa brahma bhavati.',
+    parts: [
+      { slug: 'upanisady/nrsimha-purva-tapaniya/00-santi-patha-a-uvod', sectionTitle: 'Śānti-pāṭha a Šankarův úvod (Upodghāta)' },
+      { slug: 'upanisady/nrsimha-purva-tapaniya/01-prathamopanisad', sectionTitle: '1. Upaniṣad (Prathamopaniṣad): Prvotní vody, Prajāpati a Ṛtaṃ satyaṃ paraṃ brahma (1.1–1.7)' },
+      { slug: 'upanisady/nrsimha-purva-tapaniya/02-dvitiyopanisad', sectionTitle: '2. Upaniṣad (Dvitīyopaniṣad): Zjevení krále manter Nṛsiṃha-anuṣṭubh-mantrarāja (2.1–2.4)' },
+      { slug: 'upanisady/nrsimha-purva-tapaniya/03-trtiyopanisad', sectionTitle: '3. Upaniṣad (Tṛtīyopaniṣad): Rozbor všech 11 slov Mantrarāji, Śakti a Bīja (3.1–3.6)' },
+      { slug: 'upanisady/nrsimha-purva-tapaniya/04-caturthopanisad', sectionTitle: '4. Upaniṣad (Caturthopaniṣad): Čtyři aṅga-mantry — Praṇava, Sāvitrī, Yajur-lakṣmī a Nṛsiṃha-gāyatrī (4.1–4.4)' },
+      { slug: 'upanisady/nrsimha-purva-tapaniya/05-pancamopanisad', sectionTitle: '5. Upaniṣad (Pañcamopaniṣad): Posvátná Mahācakra, lotos srdce a sa brahma bhavati (5.1–5.10)' },
+    ],
+  },
+  {
     id: 'upadesasahasri-01',
     pdf: 'upadesasahasri-01-gadya.pdf',
     eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 1. svazek (Gadyabandha)',

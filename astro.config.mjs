@@ -1302,6 +1302,19 @@ export default defineConfig({
                 { label: '6. Adhyāya (Mantry 6.1–6.23)', slug: 'upanisady/svetasvatara/06-adhyaya-06' },
               ],
             },
+            {
+              label: 'Nṛsiṃha-pūrva-tāpanīya-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 Upanišad · 31 oddílů)', slug: 'upanisady/nrsimha-purva-tapaniya' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/nrsimha-purva-tapaniya/00-santi-patha-a-uvod' },
+                { label: '1. Upaniṣad (Prathamopaniṣad · 1.1–1.7)', slug: 'upanisady/nrsimha-purva-tapaniya/01-prathamopanisad' },
+                { label: '2. Upaniṣad (Dvitīyopaniṣad · 2.1–2.4)', slug: 'upanisady/nrsimha-purva-tapaniya/02-dvitiyopanisad' },
+                { label: '3. Upaniṣad (Tṛtīyopaniṣad · 3.1–3.6)', slug: 'upanisady/nrsimha-purva-tapaniya/03-trtiyopanisad' },
+                { label: '4. Upaniṣad (Caturthopaniṣad · 4.1–4.4)', slug: 'upanisady/nrsimha-purva-tapaniya/04-caturthopanisad' },
+                { label: '5. Upaniṣad (Pañcamopaniṣad · 5.1–5.10)', slug: 'upanisady/nrsimha-purva-tapaniya/05-pancamopanisad' },
+              ],
+            },
           ],
         },
         {
