@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { CHAPTERS } from './generate-pdfs.mjs';
 
@@ -8,7 +9,7 @@ const DIST_DIR = path.resolve('dist');
 const EPUB_DIR = path.resolve('public/epub');
 const PODKLADY_EPUB_DIR = path.resolve('podklady/epub');
 
-const BOOKS = [
+export const BOOKS = [
   // 1. Prasthānatrayī
   {
     id: 'bhagavadgita',
@@ -928,4 +929,6 @@ function main() {
   console.log(`\nDone! Generated ${targets.length} valid EPUB 3.0 e-books (total ${(totalBytes / 1024 / 1024).toFixed(2)} MB).`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
