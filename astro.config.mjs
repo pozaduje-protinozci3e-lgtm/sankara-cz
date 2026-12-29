@@ -2030,6 +2030,40 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Pañcīkaraṇam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (7 oddílů prózy)', slug: 'pancikaranam' },
+                { label: 'Oddíly 1–7 (Pañcīkaraṇa, Oṃ a samādhi)', slug: 'pancikaranam/01-oddily-01-07' },
+              ],
+            },
+            {
+              label: 'Sādhana-pañcakam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 veršů · 40 pokynů)', slug: 'sadhana-pancakam' },
+                { label: 'Verše 1–5 (40 pokynů duchovní praxe)', slug: 'sadhana-pancakam/01-verse-01-05' },
+              ],
+            },
+            {
+              label: 'Hastāmalakīya',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (14 veršů)', slug: 'hastamalakiya' },
+                { label: 'Verše 1–14 (Rozhovor Šankary s Hastāmalakou)', slug: 'hastamalakiya/01-verse-01-14' },
+              ],
+            },
+            {
+              label: 'Vākyavṛtti',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (53 veršů · Tat tvam asi)', slug: 'vakyavrtti' },
+                { label: 'Verše 1–18 (Otázka žáka a tvam-pada)', slug: 'vakyavrtti/01-verse-01-18' },
+                { label: 'Verše 19–36 (Pět obalů a Svědek sākṣī)', slug: 'vakyavrtti/02-verse-19-36' },
+                { label: 'Verše 37–53 (Tat-pada, lakṣaṇā a jīvanmukti)', slug: 'vakyavrtti/03-verse-37-53' },
+              ],
+            },
           ],
         },
         {

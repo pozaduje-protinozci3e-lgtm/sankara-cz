@@ -107,6 +107,26 @@ const SCRIPTURE_PATTERNS = [
     devaRe: /(?:जीवन्मुक्तिविवेकः?|जी\.\s*वि\.)/u,
   },
   {
+    id: 'pancikaranam',
+    latinRe: /(?:Pa[ñn][cč][īíi]kara[ṇn](?:am|a|u|y|ě)?)/iu,
+    devaRe: /(?:पञ्चीकरणम्|पञ्चीकरण)/u,
+  },
+  {
+    id: 'sadhanapancakam',
+    latinRe: /(?:S[āáa]dhana[-\s]*pa[ñn][cč]ak(?:am|a|u|y|ě)?|Upade[śšs]a[-\s]*pa[ñn][cč]ak(?:am|a|u|y|ě)?)/iu,
+    devaRe: /(?:साधनपञ्चकम्|उपदेशपञ्चकम्)/u,
+  },
+  {
+    id: 'hastamalakiya',
+    latinRe: /(?:Hast[āáa]malak[īíi]y(?:a|e|u|i|ou)?|Hast[āáa]malaka[-\s]*stotr(?:am|a|u|y|ě)?)/iu,
+    devaRe: /(?:हस्तामलकीय(?:म्|भाष्यम्)?|हस्तामलकस्तोत्रम्)/u,
+  },
+  {
+    id: 'vakyavrtti',
+    latinRe: /(?:V[āáa]kya[-\s]*v[ṛr]tt[ií](?:m|y|ḥ)?)/iu,
+    devaRe: /(?:वाक्यवृत्तिः?)/u,
+  },
+  {
     id: 'sanatsujatiya',
     latinRe: /(?:Sanatsuj[āáa]t[īíi]y(?:a|e|u|i|ou)?|Sanatsud[žz][āáa]t[īíi]y(?:a|e|u|i)?)/iu,
     devaRe: /(?:सनत्सुजातीय(?:म्)?|स\.\s*सु\.)/u,

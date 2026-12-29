@@ -1703,6 +1703,60 @@ export const CHAPTERS = [
       { slug: 'stotry/saundarya-lahari/10-verse-091-100', sectionTitle: 'Verše 91–100: Saundarya-laharī VI — Pañcabrahma, Pradīpa-jvālābhiḥ a kolofon' },
     ],
   },
+  {
+    id: 'pancikaranam',
+    pdf: 'pancikaranam.pdf',
+    eyebrow: 'Prakaraṇa-grantha · Ádi Šankaráčárja',
+    title: 'पञ्चीकरणम् — Pañcīkaraṇam (Pět živlů, slabika Oṃ a samādhi)',
+    subtitle: 'Kompletní studijní edice všech 7 oddílů prózy ve FORMÁTU 4 s etymologií slov a výkladem advaita-védánty',
+    footerLeft: 'Pañcīkaraṇam (7 oddílů) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Pañcīkaraṇam je hutná a mimořádně ceněná prozaická příručka Ádi Šankaráčárji věnovaná metodě rozjímání (samādhi-vidhi) pro paramahaṃsy. Od kosmogeneze a pětinásobného smísení živlů (pañcīkaraṇa) vede čtenáře přes tři těla (Virāṭ, Hiraṇyagarbha, Avyākṛta) k postupnému rozpuštění posvátné slabiky Oṃ (a → u → m → Oṃ → Já) až k bezprostřednímu spočinutí v nedvojném Vědomí.',
+    parts: [
+      { slug: 'pancikaranam/01-oddily-01-07', sectionTitle: 'Oddíly 1–7: Kosmogeneze, pañcīkaraṇa, tři těla, slabika Oṃ a samādhi' },
+    ],
+  },
+  {
+    id: 'sadhana-pancakam',
+    pdf: 'sadhana-pancakam.pdf',
+    eyebrow: 'Prakaraṇa-grantha · Ádi Šankaráčárja',
+    title: 'साधनपञ्चकम् — Sādhana-pañcakam (40 pokynů duchovní praxe)',
+    subtitle: 'Kompletní studijní edice všech 5 veršů (40 pokynů v metru śārdūlavikrīḍita) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Sādhana-pañcakam (5 veršů · 40 pokynů) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Sādhana-pañcakam (Upadeśa-pañcakam) je proslulý „zlatý manuál každodenního života hledajícího“, v němž Ádi Šankaráčárja vtěsnal do pouhých pěti majestátních slok přesně čtyřicet konkrétních životních pokynů — od každodenního studia Véd, karma-yogy a bhakti přes vyhledání učitele, rozlišování a vnitřní skromnost až po tiché spočinutí v nejvyšším Brahman.',
+    parts: [
+      { slug: 'sadhana-pancakam/01-verse-01-05', sectionTitle: 'Verše 1–5: Čtyřicet pokynů od každodenní kázně po spočinutí v Brahman' },
+    ],
+  },
+  {
+    id: 'hastamalakiya',
+    pdf: 'hastamalakiya.pdf',
+    eyebrow: 'Prakaraṇa-grantha · Hastāmalaka & Ádi Šankaráčárja',
+    title: 'हस्तामलकीयम् — Hastāmalakīya (Rozhovor Šankary s Hastāmalakou)',
+    subtitle: 'Kompletní studijní edice všech 14 veršů ve světle Šankarovy bhāṣyi ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Hastāmalakīya (14 veršů) — Hastāmalaka & Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Hastāmalakīya zachycuje jeden z nejslavnějších okamžiků života Ádi Šankaráčárji: na otázku „Kdo jsi, chlapče?“ (Kas tvaṃ śiśo?) odpovídá dosud mlčenlivý třináctiletý chlapec dvanácti jiskřivými verši čiré advaity s refrénem Sa nityopalabdhi-svarūpo ’ham ātmā („Jsem to Já, jehož podstatou je věčné přímé Vědomí“), jež Šankara osobně okomentoval ve své Hastāmalakīya-bhāṣyi.',
+    parts: [
+      { slug: 'hastamalakiya/01-verse-01-14', sectionTitle: 'Verše 1–14: Šankarova otázka, dvanáct odpovědí Hastāmalaky a závěr' },
+    ],
+  },
+  {
+    id: 'vakyavrtti',
+    pdf: 'vakyavrtti.pdf',
+    eyebrow: 'Prakaraṇa-grantha · Ádi Šankaráčárja',
+    title: 'वाक्यवृत्तिः — Vākyavṛtti (Výklad velké věty Tat tvam asi)',
+    subtitle: 'Kompletní studijní edice všech 53 veršů ve FORMÁTU 4 s etymologií slov a výkladem advaita-védánty',
+    footerLeft: 'Vākyavṛtti (53 veršů) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Vākyavṛtti („Objasnění výroku“ · 53 veršů) je krystalicky jasný traktát Ádi Šankaráčárji zasvěcený výhradně rozboru velké upanišadové věty Tat tvam asi („To jsi ty“). Systematicky očišťuje význam slova tvam (neproměnný Svědek sākṣī odlišný od pěti obalů), vykládá význam slova tat (Satyaṃ jñānam anantaṃ brahma) a ukazuje jejich jednotu metodou bhāga-tyāga-lakṣaṇā až k jīvanmukti.',
+    parts: [
+      { slug: 'vakyavrtti/01-verse-01-18', sectionTitle: 'Verše 1–18: Maṅgalācaraṇa, prosba žáka a očištění významu tvam' },
+      { slug: 'vakyavrtti/02-verse-19-36', sectionTitle: 'Verše 19–36: Pět obalů (pañca-kośa) a pravý Svědek (sākṣī)' },
+      { slug: 'vakyavrtti/03-verse-37-53', sectionTitle: 'Verše 37–53: Tat-pada, metoda lakṣaṇā, jīvanmukti a kolofon' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

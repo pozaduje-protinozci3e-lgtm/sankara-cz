@@ -666,6 +666,25 @@ export function buildUpanishadIndices() {
  */
 let cachedRegistry = null;
 
+/**
+ * Obecný builder pro jednoúrovňové Prakaraṇa-grantha (Pañcīkaraṇam, Sādhana-pañcakam, Hastāmalakīya, Vākyavṛtti, Śataślokī, Prabodha-sudhākara).
+ */
+export function buildSimplePrakaranaIndex(scriptureId, dirName, displayName, h2Re) {
+  const store = createStore(scriptureId, displayName, 1);
+  const root = path.join(DOCS_ROOT, dirName);
+  if (!fs.existsSync(root)) return store;
+
+  for (const filePath of walkMarkdownFiles(root).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = h2Re.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
 export function getScriptureRegistry() {
   if (!cachedRegistry) {
     const upanishads = buildUpanishadIndices();
@@ -684,6 +703,10 @@ export function getScriptureRegistry() {
       vedantasara: buildVedantasaraIndex(),
       naiskarmyasiddhi: buildNaiskarmyasiddhiIndex(),
       jivanmuktiviveka: buildJivanmuktivivekaIndex(),
+      pancikaranam: buildSimplePrakaranaIndex('pancikaranam', 'pancikaranam', 'Pañcīkaraṇam', /^(?:Pañcīkaraṇam|Oddíl)\s+(\d+)\b/),
+      sadhanapancakam: buildSimplePrakaranaIndex('sadhanapancakam', 'sadhana-pancakam', 'Sādhana-pañcakam', /^(?:Sādhana-pañcakam|Verš)\s+(\d+)\b/),
+      hastamalakiya: buildSimplePrakaranaIndex('hastamalakiya', 'hastamalakiya', 'Hastāmalakīya', /^(?:Hastāmalakīya|Verš)\s+(\d+)\b/),
+      vakyavrtti: buildSimplePrakaranaIndex('vakyavrtti', 'vakyavrtti', 'Vākyavṛtti', /^(?:Vākyavṛtti|Verš)\s+(\d+)\b/),
       sanatsujatiya: buildSanatsujatiyaIndex(),
       visnusahasranama: buildVisnuSahasranamaIndex(),
       bhajagovindam: buildBhajaGovindamIndex(),
