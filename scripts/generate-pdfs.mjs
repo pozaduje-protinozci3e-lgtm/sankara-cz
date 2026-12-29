@@ -991,6 +991,25 @@ export const CHAPTERS = [
     ],
   },
   {
+    id: 'svetasvatara-upanisad',
+    pdf: 'svetasvatara-upanisad.pdf',
+    eyebrow: 'Ekādaśopaniṣad-śāṅkara-bhāṣya · Śvetāśvatara-upaniṣad (Kṛṣṇa Yajurveda)',
+    title: 'श्वेताश्वतरोपनिषद् — Śvetāśvatara-upaniṣad',
+    subtitle: 'Kompletní studijní edice všech 6 Adhyāy (113 manter) se Šankarovým komentářem ve FORMÁTU 4',
+    footerLeft: 'Śvetāśvatara-upaniṣad (Śāṅkara-bhāṣya) — sankara.cz',
+    intro:
+      'Śvetāśvatara-upaniṣad (Kṛṣṇa Yajurveda · 6 Adhyāy · 113 manter) je v živé indické tradici advaita-védánty (Gita Press, Anandashrama) jedenáctou hlavní Upanišadou s komentářem Ádi Šankaráčárji. Spojuje vrcholnou nedvojnou filosofii (nirguṇa Brahman, māyā jako prakṛti a Pán jako māyin) s metodou meditace (dhyāna-yoga) a hlubokou oddaností k Bohu i učiteli (parā bhakti a guru-bhakti). Zahrnuje proslulé mantry Śṛṇvantu viśve amṛtasya putrāḥ (2.5), Māyāṃ tu prakṛtiṃ vidyāt (4.10), Eko devaḥ sarvabhūteṣu gūḍhaḥ — sākṣī cetā kevalo nirguṇaś ca (6.11) a Yasya deve parā bhaktiḥ (6.23).',
+    parts: [
+      { slug: 'upanisady/svetasvatara/00-santi-patha-a-uvod', sectionTitle: 'Śānti-pāṭha a Šankarův úvod (Upodghāta)' },
+      { slug: 'upanisady/svetasvatara/01-adhyaya-01', sectionTitle: '1. Adhyāya: Kolo Brahman a trojí základ (Mantry 1.1–1.16)' },
+      { slug: 'upanisady/svetasvatara/02-adhyaya-02', sectionTitle: '2. Adhyāya: Dhyāna-yoga a záře poznání (Mantry 2.1–2.17)' },
+      { slug: 'upanisady/svetasvatara/03-adhyaya-03', sectionTitle: '3. Adhyāya: Puruṣa a jediný Pán Rudra-Śiva (Mantry 3.1–3.21)' },
+      { slug: 'upanisady/svetasvatara/04-adhyaya-04', sectionTitle: '4. Adhyāya: Māyā jako prakṛti a dva ptáci na stromě (Mantry 4.1–4.22)' },
+      { slug: 'upanisady/svetasvatara/05-adhyaya-05', sectionTitle: '5. Adhyāya: Vidyā a avidyā, tajemství individuální duše (Mantry 5.1–5.14)' },
+      { slug: 'upanisady/svetasvatara/06-adhyaya-06', sectionTitle: '6. Adhyāya: Sākṣī cetā kevalo nirguṇaś ca a guru-bhakti (Mantry 6.1–6.23)' },
+    ],
+  },
+  {
     id: 'upadesasahasri-01',
     pdf: 'upadesasahasri-01-gadya.pdf',
     eyebrow: 'Ádi Šankaráčárja · Upadeśasāhasrī · 1. svazek (Gadyabandha)',

@@ -444,6 +444,13 @@ const UPANISHAD_SPECS = [
     arity: 3,
     h2Re: /^Bṛhadāraṇyaka-upaniṣad\s+(\d+\.\d+\.\d+)\b/,
   },
+  {
+    id: 'svetasvatara',
+    dir: 'svetasvatara',
+    displayName: 'Śvetāśvatara-upaniṣad',
+    arity: 2,
+    h2Re: /^Śvetāśvatara-upaniṣad\s+(\d+\.\d+)\b/,
+  },
 ];
 
 export function buildUpanishadIndices() {

@@ -37,6 +37,7 @@ const SECTION_LABELS = {
   aitareya: 'Aitareya-upaniṣad',
   chandogya: 'Chāndogya-upaniṣad',
   brihadaranyaka: 'Bṛhadāraṇyaka-upaniṣad',
+  svetasvatara: 'Śvetāśvatara-upaniṣad',
 };
 
 function decodeEntities(str) {

@@ -1288,6 +1288,20 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'Śvetāśvatara-upaniṣad',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (6 kapitol · 113 manter)', slug: 'upanisady/svetasvatara' },
+                { label: 'Śānti-pāṭha a Šankarův úvod', slug: 'upanisady/svetasvatara/00-santi-patha-a-uvod' },
+                { label: '1. Adhyāya (Mantry 1.1–1.16)', slug: 'upanisady/svetasvatara/01-adhyaya-01' },
+                { label: '2. Adhyāya (Mantry 2.1–2.17)', slug: 'upanisady/svetasvatara/02-adhyaya-02' },
+                { label: '3. Adhyāya (Mantry 3.1–3.21)', slug: 'upanisady/svetasvatara/03-adhyaya-03' },
+                { label: '4. Adhyāya (Mantry 4.1–4.22)', slug: 'upanisady/svetasvatara/04-adhyaya-04' },
+                { label: '5. Adhyāya (Mantry 5.1–5.14)', slug: 'upanisady/svetasvatara/05-adhyaya-05' },
+                { label: '6. Adhyāya (Mantry 6.1–6.23)', slug: 'upanisady/svetasvatara/06-adhyaya-06' },
+              ],
+            },
           ],
         },
         {

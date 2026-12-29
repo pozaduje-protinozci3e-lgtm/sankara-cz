@@ -118,6 +118,15 @@ const BOOKS = [
     pillar: 'Prasthānatrayī · Daśopaniṣad',
     chapterIds: Array.from({ length: 6 }, (_, i) => `brihadaranyaka-adhyaya-${String(i + 1).padStart(2, '0')}`),
   },
+  {
+    id: 'svetasvatara-upanisad',
+    file: 'svetasvatara-upanisad.epub',
+    title: 'Śvetāśvatara-upaniṣad — komentář Ádi Šankaráčárji',
+    subtitle: 'Kompletních 6 Adhyāy (113 manter · Māyā, Dhyāna-yoga, Sākṣī, Guru-bhakti)',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Prasthānatrayī · Ekādaśopaniṣad',
+    chapterIds: ['svetasvatara-upanisad'],
+  },
   // 2. Prakaraṇa-granthas
   {
     id: 'atmabodha',
