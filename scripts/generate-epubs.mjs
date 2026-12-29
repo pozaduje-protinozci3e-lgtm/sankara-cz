@@ -382,6 +382,15 @@ const BOOKS = [
     pillar: 'Šankarovy Stotry · Velká stotra',
     chapterIds: ['sivananda-lahari'],
   },
+  {
+    id: 'saundarya-lahari',
+    file: 'saundarya-lahari.epub',
+    title: 'Saundarya-laharī (Vlna krásy Matky)',
+    subtitle: 'Kompletních 100 veršů (Ānanda-laharī 1–41 a Saundarya-laharī 42–100) ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Velká stotra',
+    chapterIds: ['saundarya-lahari'],
+  },
 ];
 
 const EPUB_CSS = `

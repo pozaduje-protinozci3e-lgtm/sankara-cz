@@ -1681,6 +1681,28 @@ export const CHAPTERS = [
       { slug: 'stotry/sivananda-lahari/10-verse-091-100', sectionTitle: 'Verše 91–100: Spoutání mysli, nevěsta poezie a kolofon' },
     ],
   },
+  {
+    id: 'saundarya-lahari',
+    pdf: 'saundarya-lahari.pdf',
+    eyebrow: 'Šankarovy Stotry · Velká stotra · Śrī Tripurasundarī',
+    title: 'सौन्दर्यलहरी — Saundarya-laharī (Vlna krásy Matky)',
+    subtitle: 'Kompletní studijní edice všech 100 veršů (Ānanda-laharī 1–41 a Saundarya-laharī 42–100) v metru śikhariṇī ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Saundarya-laharī (100 veršů) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Saundarya-laharī („Vlna krásy Matky“ · 100 veršů v majestátním 17slabičném metru śikhariṇī) je druhým stoveršovým korunním klenotem Ádi Šankaráčárji, uctívaným jako jednota advaita-védánty, Śrī-vidyi a nejvyšší sanskrtské poezie. První část (Ānanda-laharī, verše 1–41) vyjevuje nedělitelnou jednotu Śivy a Śakti (v. 1), geometrii Śrī-cakry (v. 11), posvěcení celého života jako bohoslužby (Japo jalpaḥ, v. 27) a šest čaker; druhá část (Saundarya-laharī, verše 42–100) rozjímá o záři Śrī Tripurasundarī od koruny k lotosovým nohám až po pokorné finále Pradīpa-jvālābhiḥ (v. 100).',
+    parts: [
+      { slug: 'stotry/saundarya-lahari/01-verse-001-010', sectionTitle: 'Verše 1–10: Ānanda-laharī I — Jednota Śiva–Śakti a cesta Kuṇḍalinī' },
+      { slug: 'stotry/saundarya-lahari/02-verse-011-020', sectionTitle: 'Verše 11–20: Ānanda-laharī II — Śrī-cakra a kontemplace Kāmakalā' },
+      { slug: 'stotry/saundarya-lahari/03-verse-021-030', sectionTitle: 'Verše 21–30: Ānanda-laharī III — Bhavāni tvaṃ dāse a Japo jalpaḥ' },
+      { slug: 'stotry/saundarya-lahari/04-verse-031-041', sectionTitle: 'Verše 31–41: Ānanda-laharī IV — Pañcadaśī a šest čaker' },
+      { slug: 'stotry/saundarya-lahari/05-verse-042-050', sectionTitle: 'Verše 42–50: Saundarya-laharī I — Koruna, kadeře a oči Matky' },
+      { slug: 'stotry/saundarya-lahari/06-verse-051-060', sectionTitle: 'Verše 51–60: Saundarya-laharī II — Pohledy milosti a uši Matky' },
+      { slug: 'stotry/saundarya-lahari/07-verse-061-070', sectionTitle: 'Verše 61–70: Saundarya-laharī III — Úsměv, hlas vīṇy a ramena' },
+      { slug: 'stotry/saundarya-lahari/08-verse-071-080', sectionTitle: 'Verše 71–80: Saundarya-laharī IV — Mateřská milost a Draviḍa-śiśu' },
+      { slug: 'stotry/saundarya-lahari/09-verse-081-090', sectionTitle: 'Verše 81–90: Saundarya-laharī V — Lotosové nohy Śrī Tripurasundarī' },
+      { slug: 'stotry/saundarya-lahari/10-verse-091-100', sectionTitle: 'Verše 91–100: Saundarya-laharī VI — Pañcabrahma, Pradīpa-jvālābhiḥ a kolofon' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

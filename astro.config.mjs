@@ -545,6 +545,16 @@ export default defineConfig({
                       partWord: 'Śivānanda-laharī',
                       leaveWord: 'Śivānanda-laharī',
                     },
+                    'saundarya-lahari': {
+                      id: 'RKEKnVyaDl0',
+                      label: 'Saundarya-laharī — kompletní zpívaná stotra (všech 100 veršů)',
+                      dur: '53:27',
+                      eyebrow: 'Zhudebněná velká stotra · 100 veršů v metru śikhariṇī (Vlna krásy Matky)',
+                      voice: 'Zpěv: <strong>Sivasri Skandaprasad</strong> · kompletní klasické karnátické podání všech 100 veršů <em>Saundarya-laharī</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=RKEKnVyaDl0',
+                      partWord: 'Saundarya-laharī',
+                      leaveWord: 'Saundarya-laharī',
+                    },
                   };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const VOL_KEY = 'sankara-audio-volume-v1';
@@ -570,7 +580,7 @@ export default defineConfig({
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
-                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra|dasasloki|kalabhairava-astakam|siva-pancaksara|ganga-stotra|sivananda-lahari)(?:\\/|$)/.exec(path);
+                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra|dasasloki|kalabhairava-astakam|siva-pancaksara|ganga-stotra|sivananda-lahari|saundarya-lahari)(?:\\/|$)/.exec(path);
                   const audioKey = path === '/bhagavadgita/'
                     ? '00'
                     : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (stotraMatch ? stotraMatch[1] : null))));
@@ -2063,7 +2073,7 @@ export default defineConfig({
           label: 'Šankarovy Stotry',
           collapsed: true,
           items: [
-            { label: 'Přehled Šankarových stoter (15 děl)', slug: 'stotry' },
+            { label: 'Přehled Šankarových stoter (16 děl)', slug: 'stotry' },
             {
               label: 'Bhaja Govindam (Moha-mudgara)',
               collapsed: true,
@@ -2199,6 +2209,23 @@ export default defineConfig({
                 { label: 'Verše 71–80', slug: 'stotry/sivananda-lahari/08-verse-071-080' },
                 { label: 'Verše 81–90', slug: 'stotry/sivananda-lahari/09-verse-081-090' },
                 { label: 'Verše 91–100 (Závěr a kolofon)', slug: 'stotry/sivananda-lahari/10-verse-091-100' },
+              ],
+            },
+            {
+              label: 'Saundarya-laharī (100 veršů)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (100 veršů · se zpěvem)', slug: 'stotry/saundarya-lahari' },
+                { label: 'Verše 1–10 (Ānanda-laharī I)', slug: 'stotry/saundarya-lahari/01-verse-001-010' },
+                { label: 'Verše 11–20 (Ānanda-laharī II · Śrī-cakra)', slug: 'stotry/saundarya-lahari/02-verse-011-020' },
+                { label: 'Verše 21–30 (Ānanda-laharī III · Japo jalpaḥ)', slug: 'stotry/saundarya-lahari/03-verse-021-030' },
+                { label: 'Verše 31–41 (Ānanda-laharī IV · Šest čaker)', slug: 'stotry/saundarya-lahari/04-verse-031-041' },
+                { label: 'Verše 42–50 (Saundarya-laharī I)', slug: 'stotry/saundarya-lahari/05-verse-042-050' },
+                { label: 'Verše 51–60 (Saundarya-laharī II)', slug: 'stotry/saundarya-lahari/06-verse-051-060' },
+                { label: 'Verše 61–70 (Saundarya-laharī III)', slug: 'stotry/saundarya-lahari/07-verse-061-070' },
+                { label: 'Verše 71–80 (Saundarya-laharī IV · Draviḍa-śiśu)', slug: 'stotry/saundarya-lahari/08-verse-071-080' },
+                { label: 'Verše 81–90 (Saundarya-laharī V · Lotosové nohy)', slug: 'stotry/saundarya-lahari/09-verse-081-090' },
+                { label: 'Verše 91–100 (Závěr a kolofon)', slug: 'stotry/saundarya-lahari/10-verse-091-100' },
               ],
             },
           ],

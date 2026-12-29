@@ -507,6 +507,12 @@ const STOTRA_SPECS = [
     displayName: 'Śivānanda-laharī',
     h2Re: /^[ŚŠS]iv[āáa]nanda[-\s]*lahar[īíi]\s+(\d+)\b/i,
   },
+  {
+    id: 'saundaryalahari',
+    dir: 'saundarya-lahari',
+    displayName: 'Saundarya-laharī',
+    h2Re: /^Saundarya[-\s]*lahar[īíi]\s+(\d+)\b/i,
+  },
 ];
 
 export function buildStotraIndices() {
