@@ -1446,6 +1446,29 @@ export const CHAPTERS = [
       { slug: 'sanatsujatiya/05-adhyaya-04-verse-01-27', sectionTitle: '4. Adhyāya: Mahad yaśaḥ — Yoginas taṃ prapaśyanti a závěr díla (Verše 4.1–4.27)' },
     ],
   },
+  {
+    id: 'visnu-sahasranama',
+    pdf: 'visnu-sahasranama.pdf',
+    eyebrow: 'Itihāsa-bhāṣyāṇi · Mahābhārata (Anuśāsana-parva) · Śāṅkara-bhāṣya',
+    title: 'श्रीविष्णुसहस्रनामभाष्यम् — Viṣṇu-sahasranāma (Komentář Ádi Šankaráčárji)',
+    subtitle: 'Kompletní studijní edice všech 107 kanonických veršů (1 000 svatých jmen) včetně Upodghāty, Pūrva-pīṭhiky, Dhyāny a Phala-śruti ve FORMÁTU 4',
+    footerLeft: 'Viṣṇu-sahasranāma-śāṅkara-bhāṣya (Mahābhārata · Anuśāsana-parva) — sankara.cz',
+    intro:
+      'Śrī Viṣṇu-sahasranāma-bhāṣya (Mahābhārata, Anuśāsana-parva · Adhyāya 149 · 107 veršů · 1 000 svatých jmen) je jedním z nejmilovanějších a nejvlivnějších komentářů Ádi Šankaráčárji. V odpovědi umírajícího děda Bhīṣmy na šest zásadních otázek krále Yudhiṣṭhiry (Kim ekaṃ daivataṃ loke?) předkládá tisíc posvátných jmen Pána Viṣṇua od Viśvam (1) až po Sarvapraharaṇāyudhaḥ (1000) a v Šankarově nedvojném výkladu odhaluje, že každé božské jméno, ctnost i kosmický čin ukazují k jedinému bezpřívlastkovému Parabrahman totožnému s naším pravým Já (Ātman).',
+    parts: [
+      { slug: 'visnu-sahasranama/00-upodghata-a-purva-pithika', sectionTitle: 'Šankarova předmluva (Upodghāta), 6 otázek Judhišthiry (Pūrva-pīṭhikā) a Dhyāna' },
+      { slug: 'visnu-sahasranama/01-sloky-001-012', sectionTitle: 'Verše 1–12: Viśvam, Viṣṇuḥ, Vaṣaṭkāraḥ až Vṛṣākṛtiḥ' },
+      { slug: 'visnu-sahasranama/02-sloky-013-024', sectionTitle: 'Verše 13–24: Rudraḥ, Bahuśirāḥ až Sahasramūrdhā Viśvātmā Sahasrapāt' },
+      { slug: 'visnu-sahasranama/03-sloky-025-036', sectionTitle: 'Verše 25–36: Āvartanaḥ, Nivṛttātmā až Vāsudevaḥ Purandaraḥ' },
+      { slug: 'visnu-sahasranama/04-sloky-037-048', sectionTitle: 'Verše 37–48: Aśokaḥ, Tāraṇaḥ až Sarvajño Jñānam Uttamam' },
+      { slug: 'visnu-sahasranama/05-sloky-049-060', sectionTitle: 'Verše 49–60: Suvrataḥ, Sumukhaḥ až Bhagavān Sahiṣṇur Gatisattamaḥ' },
+      { slug: 'visnu-sahasranama/06-sloky-061-072', sectionTitle: 'Verše 61–72: Sudhanvā, Khaṇḍaparaśuḥ až Mahāyajño Mahāhaviḥ' },
+      { slug: 'visnu-sahasranama/07-sloky-073-084', sectionTitle: 'Verše 73–84: Stavyaḥ, Pūrṇaḥ až Indrakarmā Kṛtāgamaḥ' },
+      { slug: 'visnu-sahasranama/08-sloky-085-096', sectionTitle: 'Verše 85–96: Udbhavaḥ, Sundaraḥ až Svastibhuk Svastidakṣiṇaḥ' },
+      { slug: 'visnu-sahasranama/09-sloky-097-107', sectionTitle: 'Verše 97–107: Araudraḥ, Tattvaṃ Tattvavid Ekātmā až Sarvapraharaṇāyudhaḥ (1000. jméno)' },
+      { slug: 'visnu-sahasranama/10-phala-sruti', sectionTitle: 'Uttara-pīṭhikā, Phala-śruti (Vanamālī, Śrī Rāma Rāma Rāmeti, Kāyena vācā) a závěrečný kolofon' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

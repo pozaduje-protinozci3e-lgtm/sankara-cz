@@ -237,6 +237,15 @@ const BOOKS = [
     pillar: 'Itihāsa-bhāṣya · Mahābhārata',
     chapterIds: ['sanatsujatiya'],
   },
+  {
+    id: 'visnu-sahasranama',
+    file: 'visnu-sahasranama.epub',
+    title: 'Viṣṇu-sahasranāma — komentář Ádi Šankaráčárji',
+    subtitle: 'Kompletních 107 veršů · 1 000 svatých jmen včetně Pūrva-pīṭhiky a Phala-śruti',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Itihāsa-bhāṣya · Mahābhārata',
+    chapterIds: ['visnu-sahasranama'],
+  },
 ];
 
 const EPUB_CSS = `

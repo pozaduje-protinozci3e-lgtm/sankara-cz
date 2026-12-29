@@ -36,6 +36,7 @@ const BOOK_URLS = {
   naiskarmyasiddhi: '/naiskarmyasiddhi/',
   jivanmuktiviveka: '/jivanmukti-viveka/',
   sanatsujatiya: '/sanatsujatiya/',
+  visnusahasranama: '/visnu-sahasranama/',
 };
 
 const HREF_TO_SCRIPTURE = {
@@ -64,6 +65,7 @@ const HREF_TO_SCRIPTURE = {
   '/naiskarmyasiddhi/': 'naiskarmyasiddhi',
   '/jivanmukti-viveka/': 'jivanmuktiviveka',
   '/sanatsujatiya/': 'sanatsujatiya',
+  '/visnu-sahasranama/': 'visnusahasranama',
 };
 
 const SCRIPTURE_PATTERNS = [
@@ -94,6 +96,7 @@ const SCRIPTURE_PATTERNS = [
   { id: 'naiskarmyasiddhi', re: /Nai[ṣšs]karmyasiddh[ií]*/i },
   { id: 'jivanmuktiviveka', re: /(?:J[īíi]|D[žz][īíi])vanmuktivive(?:ce|k(?:ou|[aěyu]*))/i },
   { id: 'sanatsujatiya', re: /Sanatsuj[āáa]t[īíi]y(?:a|e|u|i|ou)?|Sanatsud[žz][āáa]t[īíi]y(?:a|e|u|i)?/i },
+  { id: 'visnusahasranama', re: /Vi[ṣšs][ṇn]u-?sahasran[āáa]m(?:a|e|u|y|i|ou)?/i },
 ];
 
 const COMBINED_SCRIPTURE_RE = new RegExp(

@@ -382,6 +382,25 @@ export function buildSanatsujatiyaIndex() {
 }
 
 /**
+ * 3m. Viṣṇu-sahasranāma-bhāṣya (107 veršů · 1 000 jmen: n)
+ */
+export function buildVisnuSahasranamaIndex() {
+  const store = createStore('visnusahasranama', 'Viṣṇu-sahasranāma', 1);
+  const vsnRoot = path.join(DOCS_ROOT, 'visnu-sahasranama');
+  if (!fs.existsSync(vsnRoot)) return store;
+
+  for (const filePath of walkMarkdownFiles(vsnRoot).sort()) {
+    scanFileHeadings(filePath, (cleanHeading, id, pageUrl) => {
+      const vm = /^Vi[ṣšs][ṇn]u[-\s]*sahasran[āáa]ma\s+(\d+)\b/i.exec(cleanHeading);
+      if (vm) {
+        store.add(`${Number(vm[1])}`, pageUrl, id, cleanHeading);
+      }
+    });
+  }
+  return store;
+}
+
+/**
  * 4. Deset hlavních Upanišad (Daśopaniṣad) — automaticky indexuje každou
  *    dokončenou Upanišadu pod src/content/docs/upanisady/<slug>/
  */
@@ -529,6 +548,7 @@ export function getScriptureRegistry() {
       naiskarmyasiddhi: buildNaiskarmyasiddhiIndex(),
       jivanmuktiviveka: buildJivanmuktivivekaIndex(),
       sanatsujatiya: buildSanatsujatiyaIndex(),
+      visnusahasranama: buildVisnuSahasranamaIndex(),
       ...upanishads,
     };
   }
