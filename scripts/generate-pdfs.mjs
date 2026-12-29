@@ -1605,6 +1605,60 @@ export const CHAPTERS = [
       { slug: 'stotry/annapurna-stotra/02-verse-07-12', sectionTitle: 'Verše 7–12: Almužna poznání a odpoutanosti a kosmická rodina' },
     ],
   },
+  {
+    id: 'dasasloki',
+    pdf: 'dasasloki.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Nirvāṇa-daśakam',
+    title: 'दशश्लोकी — Daśaślokī (Nirvāṇa-daśakam)',
+    subtitle: 'Kompletní studijní edice všech 10 veršů (Tad eko ’vaśiṣṭaḥ Śivaḥ kevalo ’ham) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Daśaślokī (Nirvāṇa-daśakam) — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Daśaślokī (Nirvāṇa-daśakam · 10 veršů v metru bhujaṅgaprayāta) je jedním z nejostřejších filosofických klenotů Ádi Šankaráčárji, k němuž Madhusūdana Sarasvatī napsal slavný komentář Siddhānta-bindu. Skrze desatero průzračných slok s refrénem Tad eko ’vaśiṣṭaḥ Śivaḥ kevalo ’ham překračuje živly, společenské role, filosofické školy, směry prostoru i tři stavy vědomí až k závěrečnému verši 10 za jedním i prázdnotou.',
+    parts: [
+      { slug: 'stotry/dasasloki/01-verse-01-05', sectionTitle: 'Verše 1–5: Za živly, kasty, školy i směry prostoru' },
+      { slug: 'stotry/dasasloki/02-verse-06-10', sectionTitle: 'Verše 6–10: Za barvy, tři stavy, jedno i prázdnotu' },
+    ],
+  },
+  {
+    id: 'kalabhairava-astakam',
+    pdf: 'kalabhairava-astakam.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Kāśikāpurādhinātha',
+    title: 'कालभैरवाष्टकम् — Kāla-bhairava-aṣṭakam',
+    subtitle: 'Kompletní studijní edice 8 + 1 verše hymnu k Pánu času v Kāśí ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Kāla-bhairava-aṣṭakam — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Kāla-bhairava-aṣṭakam (8 veršů + závěrečná phala-śruti) oslavuje Śrī Kālabhairavu — strážce posvátného Váránasí (Kāśikāpurādhinātha) a přemožitele samotného času i strachu ze smrti (Kāla-kāla, mṛtyu-darpa-nāśana). Pod mocnou symbolikou odhaluje věčné, nedvojné a neposkvrněné Božství (nityam advitīyam iṣṭadaivataṃ nirañjanam), které osvobozuje z pout karmy.',
+    parts: [
+      { slug: 'stotry/kalabhairava-astakam/01-verse-01-09', sectionTitle: 'Verše 1–9: Osmero k Pánu času v Kāśí a Phala-śruti' },
+    ],
+  },
+  {
+    id: 'siva-pancaksara',
+    pdf: 'siva-pancaksara.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Na–Maḥ–Śi–Vā–Ya',
+    title: 'शिवपञ्चाक्षरस्तोत्रम् — Śiva-pañcākṣara-stotra',
+    subtitle: 'Kompletní studijní edice pěti posvátných slabik (5 + 1 verš) ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Śiva-pañcākṣara-stotra — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Śiva-pañcākṣara-stotra (5 základních veršů na slabiky Na–Maḥ–Śi–Vā–Ya + phala-śruti) rozvíjí védskou pětislabičnou mantru Namaḥ Śivāya ze Śrī Rudram. Každá sloka uctívá jednu z pěti slabik i odpovídající živel a společně zjevují Pána Šivu jako věčné, čisté, prostorem oděné Vědomí (Nityāya śuddhāya digambarāya).',
+    parts: [
+      { slug: 'stotry/siva-pancaksara/01-verse-01-06', sectionTitle: 'Verše 1–6: Pět posvátných slabik Na–Maḥ–Śi–Vā–Ya a Phala-śruti' },
+    ],
+  },
+  {
+    id: 'ganga-stotra',
+    pdf: 'ganga-stotra.pdf',
+    eyebrow: 'Šankarovy Stotry · Stotra-sāhitya · Bhagavatī Gaṅgā',
+    title: 'श्रीगङ्गास्तोत्रम् — Gaṅgā-stotra',
+    subtitle: 'Kompletní studijní edice všech 14 veršů ódy na Matku Gangu ve FORMÁTU 4 s etymologií slov',
+    footerLeft: 'Gaṅgā-stotra — Ádi Šankaráčárja · sankara.cz',
+    intro:
+      'Gaṅgā-stotra (14 veršů v plynoucím metru pajjhaṭikā, Devi Sureśvari Bhagavati Gaṅge) je nesmrtelnou ódou Ádi Šankaráčárji na posvátnou řeku Gangu — pramenící z Viṣṇuových nohou a Šivových kadeří, utišující strach ze samsáry, přijímající s rovností každého bez ohledu na původ a symbolizující očistný proud poznání (jñāna-gaṅgā).',
+    parts: [
+      { slug: 'stotry/ganga-stotra/01-verse-01-07', sectionTitle: 'Verše 1–7: Matka Ganga, pramen ze Šivových kadeří' },
+      { slug: 'stotry/ganga-stotra/02-verse-08-14', sectionTitle: 'Verše 8–14: Útočiště v samsáře a radost z blízkosti Gangy' },
+    ],
+  },
 ];
 
 function extractMarkdownContent(html) {

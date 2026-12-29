@@ -337,6 +337,42 @@ const BOOKS = [
     pillar: 'Šankarovy Stotry · Stotra-sāhitya',
     chapterIds: ['annapurna-stotra'],
   },
+  {
+    id: 'dasasloki',
+    file: 'dasasloki.epub',
+    title: 'Daśaślokī (Nirvāṇa-daśakam)',
+    subtitle: 'Kompletních 10 veršů (Tad eko ’vaśiṣṭaḥ Śivaḥ kevalo ’ham) ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['dasasloki'],
+  },
+  {
+    id: 'kalabhairava-astakam',
+    file: 'kalabhairava-astakam.epub',
+    title: 'Kāla-bhairava-aṣṭakam',
+    subtitle: 'Kompletních 8 + 1 verš hymnu k Pánu času v Kāśí ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['kalabhairava-astakam'],
+  },
+  {
+    id: 'siva-pancaksara',
+    file: 'siva-pancaksara.epub',
+    title: 'Śiva-pañcākṣara-stotra',
+    subtitle: 'Kompletních 5 + 1 verš na pět posvátných slabik Na–Maḥ–Śi–Vā–Ya ve FORMÁTU 4',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['siva-pancaksara'],
+  },
+  {
+    id: 'ganga-stotra',
+    file: 'ganga-stotra.epub',
+    title: 'Gaṅgā-stotra',
+    subtitle: 'Kompletních 14 veršů ódy na posvátnou Matku Gangu ve FORMÁTU 4 s etymologií slov',
+    author: 'Ádi Šankaráčárja',
+    pillar: 'Šankarovy Stotry · Stotra-sāhitya',
+    chapterIds: ['ganga-stotra'],
+  },
 ];
 
 const EPUB_CSS = `

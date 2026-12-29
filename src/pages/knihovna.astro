@@ -224,6 +224,42 @@ const stotraBooks = [
     desc: 'Dojemná modlitba k Matce Annapūrṇě v Kāśī o „almužnu poznání a odpoutanosti“ (jñāna-vairāgya-siddhyartham) a závěrečné vyznání kosmické rodiny — s oficiální nahrávkou Śṛṅgerī Śāradā Pīṭham.',
   },
   {
+    title: 'Daśaślokī',
+    subtitle: 'Deset slok o ryzím Vědomí (Nirvāṇa-daśakam)',
+    cover: '/images/dasasloki-cover.svg',
+    href: '/stotry/dasasloki/',
+    status: 'Kompletní · 10 veršů · se zpěvem + PDF',
+    ready: true,
+    desc: 'Břitká desítka advaitových veršů (základ slavného komentáře Siddhānta-bindu Madhusūdany Sarasvatího) s refrénem Tad eko ’vaśiṣṭaḥ Śivaḥ kevalo ’ham — se zpěvem Bhuvana & Aparna.',
+  },
+  {
+    title: 'Kāla-bhairava-aṣṭakam',
+    subtitle: 'Osmero k Pánu času v Kāśí',
+    cover: '/images/kalabhairava-astakam-cover.svg',
+    href: '/stotry/kalabhairava-astakam/',
+    status: 'Kompletní · 8 + 1 verš · se zpěvem + PDF',
+    ready: true,
+    desc: 'Mocný hymnus ke strážci Váránasí a přemožiteli smrti (Kāla-kāla), osvoboditeli z pout karmy a věčnému nedvojnému Božství — s oficiální nahrávkou Śṛṅgerī Śāradā Pīṭham.',
+  },
+  {
+    title: 'Śiva-pañcākṣara-stotra',
+    subtitle: 'Hymnus pěti posvátných slabik',
+    cover: '/images/siva-pancaksara-cover.svg',
+    href: '/stotry/siva-pancaksara/',
+    status: 'Kompletní · 5 + 1 verš · se zpěvem + PDF',
+    ready: true,
+    desc: 'Pět krystalických slok věnovaných pěti slabikám mantry Namaḥ Śivāya (Na–Maḥ–Śi–Vā–Ya), spojujících pět živlů i věčné, čisté, prostorem oděné Vědomí.',
+  },
+  {
+    title: 'Gaṅgā-stotra',
+    subtitle: 'Óda na posvátnou Matku Gangu',
+    cover: '/images/ganga-stotra-cover.svg',
+    href: '/stotry/ganga-stotra/',
+    status: 'Kompletní · 14 veršů · se zpěvem + PDF',
+    ready: true,
+    desc: 'Zpěvná óda Devi Sureśvari Bhagavati Gaṅge v plynoucím metru pajjhaṭikā, opěvující očistný proud milosti a poznání pro každého bez rozdílu — se zpěvem Svámího Brahmánandy.',
+  },
+  {
     title: 'Velké stotry (Laharī)',
     subtitle: 'Śivānanda-laharī & Saundarya-laharī',
     cover: '/images/stotry-cover.svg',
@@ -251,7 +287,7 @@ const stotraBooks = [
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
     <meta property="og:title" content="Knihovna — Prasthānatrayī a Prakaraṇa-grantha | sankara.cz" />
-    <meta property="og:description" content="Kompletní stromový přehled děl Ádi Šankaráčárji a tradice advaita-védánty online i v 90 knižních PDF." />
+    <meta property="og:description" content="Kompletní stromový přehled děl Ádi Šankaráčárji a tradice advaita-védánty online i v 94 knižních PDF." />
     <meta property="og:url" content="https://sankara.cz/knihovna/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
     <meta property="og:image:width" content="1200" />
@@ -481,7 +517,7 @@ const stotraBooks = [
 
         <div class="tree-stem tree-stem-prakarana" aria-hidden="true"></div>
 
-        <div class="tree-branches tree-branches-5">
+        <div class="tree-branches tree-branches-4">
           {prakaranaBooks.map((book) => (
             <div class="tree-branch">
               <article class={`prakarana-card ${book.ready ? 'is-ready' : 'is-upcoming'}`}>
@@ -569,7 +605,7 @@ const stotraBooks = [
 
         <div class="tree-stem tree-stem-stotry" aria-hidden="true"></div>
 
-        <div class="tree-branches tree-branches-2">
+        <div class="tree-branches tree-branches-4">
           {stotraBooks.map((book) => (
             <div class="tree-branch">
               <article class={`prakarana-card stotry-card ${book.ready ? 'is-ready' : 'is-upcoming'}`}>
@@ -1030,23 +1066,40 @@ const stotraBooks = [
   }
 
   .tree-branches-2 {
-    grid-template-columns: repeat(2, minmax(0, 380px));
+    grid-template-columns: repeat(2, calc((100% - 48px) / 3));
     justify-content: center;
-    gap: 28px;
+    gap: 24px;
   }
 
   .tree-branches-2::before {
     content: '';
     position: absolute;
     top: 0;
-    left: calc(50% - 204px);
-    right: calc(50% - 204px);
+    left: calc(50% - (100% - 48px) / 6 - 12px);
+    right: calc(50% - (100% - 48px) / 6 - 12px);
     height: 2px;
     background: var(--tree-line);
   }
 
   .itihasa-card {
     border-top: 3px solid #2b456d;
+    border-radius: 9px;
+    padding: 20px 20px 22px;
+  }
+
+  .itihasa-card h3 {
+    font-size: 1.42rem;
+    margin-bottom: 4px;
+  }
+
+  .itihasa-card .prakarana-sub {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  .itihasa-card .prakarana-desc {
+    font-size: 0.9rem;
+    line-height: 1.62;
   }
 
   .tree-root-stotry {
@@ -1134,14 +1187,14 @@ const stotraBooks = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .tree-branches-5 {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 24px 16px;
+  .tree-branches-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 18px;
   }
 
-  /* Druhá řada karet v 10položkové větvi Prakarana grantha bez horních stopek */
-  .tree-section-prakarana .tree-branch:nth-child(n + 6)::before,
-  .tree-section-prakarana .tree-branch:nth-child(n + 6)::after {
+  /* Druhá a další řady karet ve 4sloupcových větvích bez horních stopek */
+  .tree-branches-4 .tree-branch:nth-child(n + 5)::before,
+  .tree-branches-4 .tree-branch:nth-child(n + 5)::after {
     display: none;
   }
 
@@ -1156,12 +1209,12 @@ const stotraBooks = [
     background: var(--tree-line);
   }
 
-  .tree-branches-5::before {
+  .tree-branches-4::before {
     content: '';
     position: absolute;
     top: 0;
-    left: calc((100% - 64px) / 10);
-    right: calc((100% - 64px) / 10);
+    left: calc((100% - 54px) / 8);
+    right: calc((100% - 54px) / 8);
     height: 2px;
     background: var(--tree-line);
   }
@@ -1389,8 +1442,9 @@ const stotraBooks = [
 
   .prakarana-cover-wrap {
     display: block;
-    width: 118px;
-    margin: 0 auto 12px;
+    width: 158px;
+    max-width: 100%;
+    margin: 0 auto 16px;
     transition: transform 0.2s ease;
   }
 
@@ -1402,9 +1456,9 @@ const stotraBooks = [
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 6px;
     border: 1px solid var(--border);
-    box-shadow: 0 7px 16px rgba(74, 37, 17, 0.14);
+    box-shadow: 0 10px 22px rgba(74, 37, 17, 0.18);
     display: block;
   }
 
@@ -1537,19 +1591,25 @@ const stotraBooks = [
 
   /* Responzivita (tablet a mobil) */
   @media (max-width: 1020px) {
-    .tree-branches-5 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .tree-branches-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+      padding-top: 6px;
     }
 
-    .tree-branches-5::before,
-    .tree-section-prakarana .tree-branch::before,
-    .tree-section-prakarana .tree-branch::after {
+    .tree-branches-4::before,
+    .tree-branches-4 .tree-branch::before,
+    .tree-branches-4 .tree-branch::after {
       display: none;
     }
 
-    .tree-branches-5 {
-      padding-top: 6px;
+    .tree-branches-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tree-branches-2::before {
+      left: calc(25% - 6px);
+      right: calc(25% - 6px);
     }
   }
 
@@ -1595,7 +1655,7 @@ const stotraBooks = [
       display: none;
     }
 
-    .tree-branches-5 {
+    .tree-branches-4 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -1750,8 +1810,8 @@ const stotraBooks = [
     color: #9d8f7e;
   }
 
-  @media (max-width: 520px) {
-    .tree-branches-5 {
+  @media (max-width: 560px) {
+    .tree-branches-4 {
       grid-template-columns: 1fr;
     }
   }

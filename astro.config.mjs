@@ -495,6 +495,46 @@ export default defineConfig({
                       partWord: 'Annapūrṇā-stotry',
                       leaveWord: 'Annapūrṇā-stotru',
                     },
+                    'dasasloki': {
+                      id: 'IK2hyTGVB1A',
+                      label: 'Daśaślokī (Nirvāṇa-daśakam) — kompletní zpívaná stotra (10 veršů)',
+                      dur: '4:34',
+                      eyebrow: 'Zhudebněná stotra · metrum bhujaṅgaprayāta (Tad eko ’vaśiṣṭaḥ Śivaḥ kevalo ’ham)',
+                      voice: 'Zpěv: <strong>Bhuvana &amp; Aparna</strong> · tradiční podání <em>Daśaślokī</em> (<em>Nirvāṇa-daśakam</em>)',
+                      ytUrl: 'https://www.youtube.com/watch?v=IK2hyTGVB1A',
+                      partWord: 'Daśaślokī',
+                      leaveWord: 'Daśaślokī',
+                    },
+                    'kalabhairava-astakam': {
+                      id: '7I-p_-RZikA',
+                      label: 'Kāla-bhairava-aṣṭakam — kompletní zpívaná stotra (8 + 1 verš)',
+                      dur: '3:19',
+                      eyebrow: 'Zhudebněná stotra · oficiální nahrávka kláštera Śṛṅgerī Śāradā Pīṭham',
+                      voice: 'Zpěv: <strong>Śṛṅgerī Śāradā Pīṭham</strong> · vydáno při <em>Vārāṇasī Vijaya Yātrā</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=7I-p_-RZikA',
+                      partWord: 'Kāla-bhairava-aṣṭakam',
+                      leaveWord: 'Kāla-bhairava-aṣṭakam',
+                    },
+                    'siva-pancaksara': {
+                      id: 'diFnyW6KIJ8',
+                      label: 'Śiva-pañcākṣara-stotra — kompletní sanskrtská recitace (5 + 1 verš)',
+                      dur: '1:57',
+                      eyebrow: 'Sanskrtská recitace · pět posvátných slabik Na–Maḥ–Śi–Vā–Ya',
+                      voice: 'Recitace: <strong>Nirvana Academy</strong> · čistá sanskrtská výslovnost <em>Śiva-pañcākṣara-stotry</em>',
+                      ytUrl: 'https://www.youtube.com/watch?v=diFnyW6KIJ8',
+                      partWord: 'Śiva-pañcākṣara-stotry',
+                      leaveWord: 'Śiva-pañcākṣara-stotru',
+                    },
+                    'ganga-stotra': {
+                      id: 'RhSStLVDrm0',
+                      label: 'Gaṅgā-stotra — kompletní zpívaná stotra (14 veršů)',
+                      dur: '4:51',
+                      eyebrow: 'Zhudebněná stotra · metrum pajjhaṭikā (Devi Sureśvari Bhagavati Gaṅge)',
+                      voice: 'Zpěv: <strong>Svámí Brahmánanda</strong> · <em>Chinmaya Mission</em> (klasické podání <em>Śrī Gaṅgā-stotry</em>)',
+                      ytUrl: 'https://www.youtube.com/watch?v=RhSStLVDrm0',
+                      partWord: 'Gaṅgā-stotry',
+                      leaveWord: 'Gaṅgā-stotru',
+                    },
                   };
                   const PLAYER_KEY = 'sankara-gita-player-v1';
                   const VOL_KEY = 'sankara-audio-volume-v1';
@@ -520,7 +560,7 @@ export default defineConfig({
                   const kapMatch = /^\\/kapitola-(\\d{2})(?:\\/|$)/.exec(path);
                   const isMandukyaKarika = /^\\/upanisady\\/mandukya\\/(?:0[3-9]|1[0-6])-/.test(path);
                   const isMandukyaUp = !isMandukyaKarika && /^\\/upanisady\\/mandukya(?:\\/|$)/.test(path);
-                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra)(?:\\/|$)/.exec(path);
+                  const stotraMatch = /^\\/stotry\\/(bhaja-govindam|nirvana-satkam|daksinamurti-stotra|manisa-pancakam|guru-astakam|brahmajnanavalimala|pratah-smarana|kasi-pancakam|kanakadhara-stotra|annapurna-stotra|dasasloki|kalabhairava-astakam|siva-pancaksara|ganga-stotra)(?:\\/|$)/.exec(path);
                   const audioKey = path === '/bhagavadgita/'
                     ? '00'
                     : (kapMatch ? kapMatch[1] : (isMandukyaKarika ? 'mandukya-karika' : (isMandukyaUp ? 'mandukya-up' : (stotraMatch ? stotraMatch[1] : null))));
@@ -2013,7 +2053,7 @@ export default defineConfig({
           label: 'Šankarovy Stotry',
           collapsed: true,
           items: [
-            { label: 'Přehled Šankarových stoter (10 děl)', slug: 'stotry' },
+            { label: 'Přehled Šankarových stoter (14 děl)', slug: 'stotry' },
             {
               label: 'Bhaja Govindam (Moha-mudgara)',
               collapsed: true,
@@ -2098,6 +2138,40 @@ export default defineConfig({
                 { label: 'Úvod a přehled (12 veršů · se zpěvem)', slug: 'stotry/annapurna-stotra' },
                 { label: 'Verše 1–6 (Matka plnosti a Paní Váránasí)', slug: 'stotry/annapurna-stotra/01-verse-01-06' },
                 { label: 'Verše 7–12 (Almužna poznání a kosmická rodina)', slug: 'stotry/annapurna-stotra/02-verse-07-12' },
+              ],
+            },
+            {
+              label: 'Daśaślokī (Nirvāṇa-daśakam)',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (10 veršů · se zpěvem)', slug: 'stotry/dasasloki' },
+                { label: 'Verše 1–5 (Za živly, kasty i směry)', slug: 'stotry/dasasloki/01-verse-01-05' },
+                { label: 'Verše 6–10 (Za barvy, stavy i jedno)', slug: 'stotry/dasasloki/02-verse-06-10' },
+              ],
+            },
+            {
+              label: 'Kāla-bhairava-aṣṭakam',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (8 + 1 verš · se zpěvem)', slug: 'stotry/kalabhairava-astakam' },
+                { label: 'Verše 1–9 (Osmero k Pánu času v Kāśí)', slug: 'stotry/kalabhairava-astakam/01-verse-01-09' },
+              ],
+            },
+            {
+              label: 'Śiva-pañcākṣara-stotra',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (5 + 1 verš · se zpěvem)', slug: 'stotry/siva-pancaksara' },
+                { label: 'Verše 1–6 (Pět slabik Na–Maḥ–Śi–Vā–Ya)', slug: 'stotry/siva-pancaksara/01-verse-01-06' },
+              ],
+            },
+            {
+              label: 'Gaṅgā-stotra',
+              collapsed: true,
+              items: [
+                { label: 'Úvod a přehled (14 veršů · se zpěvem)', slug: 'stotry/ganga-stotra' },
+                { label: 'Verše 1–7 (Matka Ganga ze Šivových kadeří)', slug: 'stotry/ganga-stotra/01-verse-01-07' },
+                { label: 'Verše 8–14 (Útočiště a radost u Gangy)', slug: 'stotry/ganga-stotra/02-verse-08-14' },
               ],
             },
           ],
