@@ -871,16 +871,11 @@ const jsonLd = {
           targetParallaxY = 0;
         });
 
-        // Trojrozměrný perspektivní fraktál — sugestivní nekonečné zanořování do hloubky prostoru
+        // Trojrozměrný perspektivní fraktál — sugestivní nekonečné zanořování přímo v otevřeném Plátně Brahman
         function drawFractalLayer(cx, cy, baseR, depth, alpha, t, dark, translucent, step60) {
           if (alpha <= 0.005 || baseR < 6) return;
 
-          const clipR = baseR * 1.88;
           ctx.save();
-          // Měkké prostorové ohraničení uvnitř akvarelové mlhoviny jívy
-          ctx.beginPath();
-          ctx.arc(cx, cy, clipR, 0, Math.PI * 2);
-          ctx.clip();
 
           const SLICE_COUNT = 14;
           const focal = baseR * 0.34;
@@ -906,22 +901,22 @@ const jsonLd = {
             return dark ? `rgba(74, 212, 202, ${o})` : `rgba(18, 148, 140, ${o})`;
           }
 
-          // 1. Hluboký úběžník uvnitř jádra (dodává 3D hloubku „bezedného prostoru“)
+          // 1. Nepatrný náznak hloubky úběžníku uvnitř jádra (bez ohraničeného tmavého kruhu)
           const coreShiftX = cx - parallaxX * 0.35;
           const coreShiftY = cy - parallaxY * 0.35;
-          const abyss = ctx.createRadialGradient(coreShiftX, coreShiftY, 1, coreShiftX, coreShiftY, baseR * 0.72);
+          const abyss = ctx.createRadialGradient(coreShiftX, coreShiftY, 1, coreShiftX, coreShiftY, baseR * 0.65);
           if (dark) {
-            abyss.addColorStop(0, `rgba(10, 26, 18, ${(0.68 * alpha * intensity).toFixed(3)})`);
-            abyss.addColorStop(0.35, `rgba(28, 62, 34, ${(0.28 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(0, `rgba(18, 36, 24, ${(0.34 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(0.45, `rgba(28, 52, 34, ${(0.12 * alpha * intensity).toFixed(3)})`);
             abyss.addColorStop(1, 'rgba(0, 0, 0, 0)');
           } else {
-            abyss.addColorStop(0, `rgba(38, 86, 44, ${(0.34 * alpha * intensity).toFixed(3)})`);
-            abyss.addColorStop(0.38, `rgba(128, 168, 56, ${(0.14 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(0, `rgba(68, 118, 54, ${(0.14 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(0.45, `rgba(148, 178, 72, ${(0.05 * alpha * intensity).toFixed(3)})`);
             abyss.addColorStop(1, 'rgba(255, 255, 255, 0)');
           }
           ctx.fillStyle = abyss;
           ctx.beginPath();
-          ctx.arc(coreShiftX, coreShiftY, baseR * 0.72, 0, Math.PI * 2);
+          ctx.arc(coreShiftX, coreShiftY, baseR * 0.65, 0, Math.PI * 2);
           ctx.fill();
 
           // Předpočítat 3D roviny od nejvzdálenější (z ≈ 1) k nejbližší (z ≈ 0)
@@ -939,9 +934,9 @@ const jsonLd = {
             const sy = cy + parallaxY * (sway - 0.35) + Math.cos(z * 4.2 - t * 0.45) * 11 * sway * (baseR / 155);
             const dir = gen % 2 === 0 ? 1 : -1;
             const rot = t * 0.14 * dir + z * 1.45 * dir + (gen * 0.52);
-            // Hladký vznik v dalekém úběžníku (raw->1) a rozplynutí přesně ve chvíli, kdy forma projde kolem oka (raw->0)
-            const farFade = Math.min(1, (1 - raw) / 0.20);
-            const nearFade = Math.pow(Math.min(1, raw / 0.20), 1.35);
+            // Hladký vznik v dalekém úběžníku (raw->1) a plynulé rozplynutí přímo do Plátna (raw->0) bez okrajového kruhu
+            const farFade = Math.min(1, (1 - raw) / 0.22);
+            const nearFade = Math.pow(Math.min(1, raw / 0.28), 1.65);
             const sliceAlpha = alpha * intensity * farFade * nearFade;
             const formType = ((gen % 6) + 6) % 6;
             const slicePetals = [5, 6, 8, 7, 9, 12][formType] + Math.min(4, Math.max(0, depth - 2));
@@ -1106,8 +1101,8 @@ const jsonLd = {
             const x0 = cx + parallaxX * (sway0 - 0.35) + Math.cos(ang - 0.02) * p0 * m.radius * 1.15;
             const y0 = cy + parallaxY * (sway0 - 0.35) + Math.sin(ang - 0.02) * p0 * m.radius * 1.15;
 
-            const mFade = Math.min(1, (1 - m.z) / 0.25) * Math.min(1, (m.z - 0.04) / 0.14);
-            const mOp = alpha * intensity * mFade * (dark ? 0.62 : 0.48);
+            const mFade = Math.min(1, (1 - m.z) / 0.25) * Math.pow(Math.min(1, (m.z - 0.04) / 0.24), 1.5);
+            const mOp = alpha * intensity * mFade * (dark ? 0.54 : 0.42);
             if (mOp < 0.015) continue;
 
             ctx.strokeStyle = depthColor(m.z, mOp);
@@ -1118,15 +1113,6 @@ const jsonLd = {
             ctx.stroke();
           }
 
-          // Jemná okrajová maska, aby se 3D prostor plynule rozplýval do akvarelu Plátna
-          const edgeFade = ctx.createRadialGradient(cx, cy, clipR * 0.56, cx, cy, clipR);
-          edgeFade.addColorStop(0, 'rgba(0,0,0,0)');
-          edgeFade.addColorStop(1, dark ? 'rgba(27,23,19,0.55)' : 'rgba(244,239,230,0.55)');
-          ctx.fillStyle = edgeFade;
-          ctx.beginPath();
-          ctx.arc(cx, cy, clipR, 0, Math.PI * 2);
-          ctx.fill();
-
           ctx.restore();
         }
 
@@ -1136,56 +1122,56 @@ const jsonLd = {
           const breathe = 1 + Math.sin(t * 0.9) * 0.018;
           const s = scale * breathe;
 
-          // 1. Vnější tyrkysová aura (Ahaṅkāra)
-          const g1 = ctx.createRadialGradient(cx + 8 * s, cy + 4 * s, 30 * s, cx + 8 * s, cy + 4 * s, 310 * s);
+          // 1. Vnější sotva znatelný tyrkysový opar (Ahaṅkāra) — rozplývá se bezešvě přímo v Plátně bez kruhového okraje
+          const g1 = ctx.createRadialGradient(cx + 8 * s, cy + 4 * s, 20 * s, cx + 8 * s, cy + 4 * s, 360 * s);
           if (dark) {
-            g1.addColorStop(0, `rgba(52, 184, 174, ${(0.28 * alpha * mul).toFixed(3)})`);
-            g1.addColorStop(0.62, `rgba(42, 162, 154, ${(0.18 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(0, `rgba(52, 184, 174, ${(0.12 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(0.50, `rgba(42, 162, 154, ${(0.045 * alpha * mul).toFixed(3)})`);
             g1.addColorStop(1, 'rgba(42, 162, 154, 0)');
           } else {
-            g1.addColorStop(0, `rgba(74, 189, 182, ${(0.30 * alpha * mul).toFixed(3)})`);
-            g1.addColorStop(0.64, `rgba(98, 202, 196, ${(0.20 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(0, `rgba(74, 189, 182, ${(0.13 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(0.50, `rgba(98, 202, 196, ${(0.045 * alpha * mul).toFixed(3)})`);
             g1.addColorStop(1, 'rgba(98, 202, 196, 0)');
           }
           ctx.fillStyle = g1;
           ctx.beginPath();
-          ctx.arc(cx + 8 * s, cy + 4 * s, 310 * s, 0, Math.PI * 2);
+          ctx.arc(cx + 8 * s, cy + 4 * s, 360 * s, 0, Math.PI * 2);
           ctx.fill();
 
-          // 2. Střední karmínově-růžová mlhovina (Manas / smyslový vír)
-          const g2 = ctx.createRadialGradient(cx - 10 * s, cy - 8 * s, 20 * s, cx - 10 * s, cy - 8 * s, 232 * s);
+          // 2. Střední jemná karmínově-růžová mlhovina (Manas / smyslový vír)
+          const g2 = ctx.createRadialGradient(cx - 10 * s, cy - 8 * s, 16 * s, cx - 10 * s, cy - 8 * s, 250 * s);
           if (dark) {
-            g2.addColorStop(0, `rgba(218, 92, 108, ${(0.42 * alpha * mul).toFixed(3)})`);
-            g2.addColorStop(0.55, `rgba(186, 86, 102, ${(0.28 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(0, `rgba(218, 92, 108, ${(0.26 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(0.52, `rgba(186, 86, 102, ${(0.11 * alpha * mul).toFixed(3)})`);
             g2.addColorStop(1, 'rgba(186, 86, 102, 0)');
           } else {
-            g2.addColorStop(0, `rgba(216, 104, 114, ${(0.46 * alpha * mul).toFixed(3)})`);
-            g2.addColorStop(0.58, `rgba(196, 118, 124, ${(0.30 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(0, `rgba(216, 104, 114, ${(0.28 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(0.52, `rgba(196, 118, 124, ${(0.11 * alpha * mul).toFixed(3)})`);
             g2.addColorStop(1, 'rgba(196, 118, 124, 0)');
           }
           ctx.fillStyle = g2;
           ctx.beginPath();
-          ctx.arc(cx - 10 * s, cy - 8 * s, 232 * s, 0, Math.PI * 2);
+          ctx.arc(cx - 10 * s, cy - 8 * s, 250 * s, 0, Math.PI * 2);
           ctx.fill();
 
           // 3. Zlato-žluté vnitřní jádro (Indriyāṇi)
-          const g3 = ctx.createRadialGradient(cx + 22 * s, cy + 16 * s, 10 * s, cx + 22 * s, cy + 16 * s, 138 * s);
-          g3.addColorStop(0, `rgba(242, 224, 72, ${(0.72 * alpha * mul).toFixed(3)})`);
-          g3.addColorStop(0.62, `rgba(228, 208, 64, ${(0.36 * alpha * mul).toFixed(3)})`);
+          const g3 = ctx.createRadialGradient(cx + 22 * s, cy + 16 * s, 8 * s, cx + 22 * s, cy + 16 * s, 146 * s);
+          g3.addColorStop(0, `rgba(242, 224, 72, ${(0.52 * alpha * mul).toFixed(3)})`);
+          g3.addColorStop(0.58, `rgba(228, 208, 64, ${(0.20 * alpha * mul).toFixed(3)})`);
           g3.addColorStop(1, 'rgba(228, 208, 64, 0)');
           ctx.fillStyle = g3;
           ctx.beginPath();
-          ctx.arc(cx + 22 * s, cy + 16 * s, 138 * s, 0, Math.PI * 2);
+          ctx.arc(cx + 22 * s, cy + 16 * s, 146 * s, 0, Math.PI * 2);
           ctx.fill();
 
           // 4. Živě zelený střed (Viśeṣāḥ)
-          const g4 = ctx.createRadialGradient(cx + 6 * s, cy + 18 * s, 4 * s, cx + 6 * s, cy + 18 * s, 88 * s);
-          g4.addColorStop(0, `rgba(128, 208, 72, ${(0.72 * alpha * mul).toFixed(3)})`);
-          g4.addColorStop(0.65, `rgba(116, 194, 68, ${(0.30 * alpha * mul).toFixed(3)})`);
+          const g4 = ctx.createRadialGradient(cx + 6 * s, cy + 18 * s, 4 * s, cx + 6 * s, cy + 18 * s, 92 * s);
+          g4.addColorStop(0, `rgba(128, 208, 72, ${(0.52 * alpha * mul).toFixed(3)})`);
+          g4.addColorStop(0.60, `rgba(116, 194, 68, ${(0.18 * alpha * mul).toFixed(3)})`);
           g4.addColorStop(1, 'rgba(116, 194, 68, 0)');
           ctx.fillStyle = g4;
           ctx.beginPath();
-          ctx.arc(cx + 6 * s, cy + 18 * s, 88 * s, 0, Math.PI * 2);
+          ctx.arc(cx + 6 * s, cy + 18 * s, 92 * s, 0, Math.PI * 2);
           ctx.fill();
         }
 
