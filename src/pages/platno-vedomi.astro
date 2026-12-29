@@ -24,7 +24,7 @@ const nodes: ConceptNode[] = [
     czech: 'Ztotožnění se „svým malým světem“',
     color: '#13968d',
     role: 'Tyrkysová šipka zabodnutá do středu',
-    desc: 'Pocit odděleného „já“ a „moje“ (abhimāna), který si přivlastňuje tělo, mysl i celý výsek prožívané zkušenosti. Díky tomuto přirozenému, bezpočátečnému (naisargika) nevědomí Brahman běží koloběh saṃsāry v plném proudu — jediný nepatrný bod na plátně se sám sobě jeví jako střed celého vesmíru.',
+    desc: 'Pocit odděleného „já“ a „moje“ (aham–mama–abhimāna), který si přivlastňuje tělo, mysl i celý výsek prožívané zkušenosti. Díky tomuto přirozenému (naisargika), bezpočátečnímu (anādi) neuvědomování si Brahman běží koloběh saṃsāry v plném proudu — jediný nepatrný bod na plátně se sám sobě jeví jako střed celého vesmíru.',
     quote: '„Směšování pravého Já a ne-já je přirozeným během lidské zkušenosti (naisargiko ’yaṃ lokavyavahāraḥ).“ — Ádi Šankaráčárja, Adhyāsa-bhāṣya',
     refs: [
       { label: 'Brahmasútra · Adhyāsa-bhāṣya', href: '/brahmasutra/00-adhyasa-bhasya/' },
@@ -132,7 +132,7 @@ const essayBlocks = [
     num: '03',
     title: 'Ahaṅkāra a aparát zrcadlení světa',
     sanskrit: 'अन्तःकरण-अभिमानः · नैसर्गिक-अविद्या',
-    body: 'Tyrkysová šipka अहंकार (ahaṅkāra · antaḥkaraṇa-abhimāna) vyjadřuje ztotožnění se „svým malým světem“ uprostřed zcela přirozeného, bezpočátečného nevědomí (naisargika-avidyā), kdy saṃsāra jede v plném proudu. Vrstvy बुद्धि (buddhi), मनस् (manas) a इन्द्रियाणि (indriyāṇi) samy o sobě nejsou nepřítelem — tvoří jen jemný aparát, díky němuž „odjakživa“ přirozeně reflektujeme zdánlivě projevený, objektivizovaný svět jmen a forem (विशेषाः · viśeṣāḥ · jagat) v sobě. Rozhodující zlom leží právě v zakroužkované buddhi: dokud její šipka míří dovnitř do barevného víru, svět se zahušťuje; jakmile se obrátí ven směrem k plátnu, ztotožnění povoluje.',
+    body: 'Tyrkysová šipka अहंकार (ahaṅkāra · antaḥkaraṇa-abhimāna) vyjadřuje ztotožnění se „svým malým světem“ uprostřed zcela přirozeného (naisargika), bezpočátečního (anādi) neuvědomování si Brahman, kdy saṃsāra jede v plném proudu. Vrstvy बुद्धि (buddhi), मनस् (manas) a इन्द्रियाणि (indriyāṇi) samy o sobě nejsou nepřítelem — tvoří jen jemný aparát, díky němuž „odjakživa“ přirozeně reflektujeme zdánlivě projevený, objektivizovaný svět jmen a forem (विशेषाः · viśeṣāḥ · jagat) v sobě. Rozhodující zlom leží právě v zakroužkované buddhi: dokud její šipka míří dovnitř do barevného víru, svět se zahušťuje; jakmile se obrátí ven směrem k plátnu, ztotožnění povoluje.',
   },
   {
     num: '04',
@@ -328,47 +328,68 @@ const jsonLd = {
 
           <!-- Ovládací lišta pod plátnem -->
           <div class="controls-panel">
-            <div class="mode-buttons" role="group" aria-label="Čtyři roviny pohledu">
-              <button type="button" class="mode-btn is-active" data-mode="vyavahara">
-                <span class="mode-title">1. Vyāvahāra</span>
-                <span class="mode-sub">Ponoření do fraktálu</span>
-              </button>
-              <button type="button" class="mode-btn" data-mode="viveka">
-                <span class="mode-title">2. Viveka</span>
-                <span class="mode-sub">Obrat v buddhi</span>
-              </button>
-              <button type="button" class="mode-btn" data-mode="paramarthika">
-                <span class="mode-title">3. Pāramārthika</span>
-                <span class="mode-sub">Jen Plátno</span>
-              </button>
-              <button type="button" class="mode-btn mode-btn-sahaja" data-mode="sahaja">
-                <span class="mode-title">4. Sahaja</span>
-                <span class="mode-sub">Plátno skrz formy</span>
-              </button>
+            <div class="duality-block">
+              <div class="control-group-head">
+                <span class="control-group-label">DUALITA</span>
+                <span class="control-group-sub">Čtyři kroky od ponoření do forem k tichému Plátnu</span>
+              </div>
+
+              <div class="mode-buttons" role="group" aria-label="Dualita — čtyři stupně posuvníku">
+                <button type="button" class="mode-btn is-active" data-mode="vyavahara">
+                  <span class="mode-title">1. Vyāvahāra</span>
+                  <span class="mode-sub">Ponoření do fraktálu</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="viveka">
+                  <span class="mode-title">2. Viveka</span>
+                  <span class="mode-sub">Obrat v buddhi</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="laya">
+                  <span class="mode-title">3. Laya</span>
+                  <span class="mode-sub">Rozplývání forem</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="paramarthika">
+                  <span class="mode-title">4. Pāramārthika</span>
+                  <span class="mode-sub">Jen Plátno</span>
+                </button>
+              </div>
+
+              <div class="slider-row">
+                <label class="slider-label-left" for="contemplation-slider">Ponoření do forem</label>
+                <input
+                  type="range"
+                  id="contemplation-slider"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.5"
+                  aria-label="Plynulý přechod od ponoření do forem k rozpoznání Plátna"
+                />
+                <label class="slider-label-right" for="contemplation-slider">Rozpoznání Plátna</label>
+              </div>
+
+              <div class="action-bar">
+                <button type="button" class="action-pill" id="btn-fractal-deeper">
+                  ◎ Zanořit se hlouběji do fraktálu forem
+                </button>
+                <button type="button" class="action-pill action-pill-quiet" id="btn-reset-depth" hidden>
+                  ↺ Vrátit hloubku
+                </button>
+                <span class="canvas-tip" id="canvas-tip">Tip: Klikněte přímo do barevného středu — nebo na šipku <em>viveka ↗</em> z <em>buddhi</em>.</span>
+              </div>
             </div>
 
-            <div class="slider-row">
-              <label class="slider-label-left" for="contemplation-slider">Ponoření do forem</label>
-              <input
-                type="range"
-                id="contemplation-slider"
-                min="0"
-                max="100"
-                value="0"
-                step="0.5"
-                aria-label="Plynulý přechod od ponoření do forem k rozpoznání Plátna"
-              />
-              <label class="slider-label-right" for="contemplation-slider">Rozpoznání Plátna</label>
-            </div>
-
-            <div class="action-bar">
-              <button type="button" class="action-pill" id="btn-fractal-deeper">
-                ◎ Zanořit se hlouběji do fraktálu forem
+            <div class="advaita-block">
+              <div class="control-group-head">
+                <span class="control-group-label control-group-label-advaita">ADVAITA</span>
+                <span class="control-group-sub">Mimo posuvník duality · přirozené ukotvení v Skutečnosti</span>
+              </div>
+              <button type="button" class="advaita-card-btn" data-mode="sahaja" aria-pressed="false">
+                <div class="advaita-card-main">
+                  <span class="advaita-card-title">Sahaja — Plátno bez formy · Jīvanmukta</span>
+                  <span class="advaita-card-sub">Dosud jakoby žijící, ukotvený již v Brahman: tvary i svět volně plynou, avšak bez ztotožnění <em>ahaṅkāry</em>.</span>
+                </div>
+                <span class="advaita-card-badge" id="advaita-badge">Vstoupit</span>
               </button>
-              <button type="button" class="action-pill action-pill-quiet" id="btn-reset-depth" hidden>
-                ↺ Vrátit hloubku
-              </button>
-              <span class="canvas-tip" id="canvas-tip">Tip: Klikněte přímo do barevného středu — nebo na šipku <em>viveka ↗</em> z <em>buddhi</em>.</span>
             </div>
           </div>
 
@@ -510,8 +531,13 @@ const jsonLd = {
         let targetProgress = 0;
         let animatingProgress = false;
         let sahajaMode = false;
-        let fractalDepth = 1;     // 1..6 (opakovaným klikáním do středu se fraktál dál větví)
+        let fractalDepth = 1;     // 1..6 (opakovaným klikáním do středu se 3D fraktál dál zanořuje)
         let zoomVisual = 1;
+        let divePhase = 0;        // plynulý nekonečný 3D pohyb vpřed do hloubky
+        let parallaxX = 0;
+        let parallaxY = 0;
+        let targetParallaxX = 0;
+        let targetParallaxY = 0;
         let pulseRing = 0;        // jemný dotyk prázdného plátna
         let touchX = CX;
         let touchY = CY;
@@ -689,11 +715,20 @@ const jsonLd = {
         function syncModeButtons() {
           let activeMode = 'vyavahara';
           if (sahajaMode) activeMode = 'sahaja';
-          else if (progress >= 92) activeMode = 'paramarthika';
-          else if (progress >= 34) activeMode = 'viveka';
+          else if (progress >= 94) activeMode = 'paramarthika';
+          else if (progress >= 70) activeMode = 'laya';
+          else if (progress >= 32) activeMode = 'viveka';
           modeBtns.forEach((b) => {
-            b.classList.toggle('is-active', b.getAttribute('data-mode') === activeMode);
+            const isAct = b.getAttribute('data-mode') === activeMode;
+            b.classList.toggle('is-active', isAct);
+            if (b.hasAttribute('aria-pressed')) {
+              b.setAttribute('aria-pressed', String(isAct));
+            }
           });
+          const advBadge = document.getElementById('advaita-badge');
+          if (advBadge) {
+            advBadge.textContent = sahajaMode ? '✓ Aktivní' : 'Vstoupit';
+          }
 
           const showDepthControls = !sahajaMode && progress < 35;
           if (btnDeeper) btnDeeper.disabled = !showDepthControls;
@@ -706,9 +741,9 @@ const jsonLd = {
           }
           if (canvasTip) {
             if (sahajaMode) {
-              canvasTip.innerHTML = 'Režim <strong>Sahaja</strong>: formy plynou, avšak bez ztotožnění <em>ahaṅkāry</em>.';
+              canvasTip.innerHTML = '<strong>ADVAITA · Sahaja</strong>: formy plynou, avšak bez ztotožnění <em>ahaṅkāry</em>.';
             } else if (progress >= 95) {
-              canvasTip.innerHTML = 'Ticho Plátna. Vraťte posuvník zpět nebo zvolte <strong>4. Sahaja</strong>.';
+              canvasTip.innerHTML = 'Ticho Plátna. Vraťte posuvník zpět nebo vstupte níže do <strong>ADVAITA · Sahaja</strong>.';
             } else {
               canvasTip.innerHTML = 'Tip: Klikněte přímo do barevného středu — nebo na šipku <em>viveka ↗</em> z <em>buddhi</em>.';
             }
@@ -730,8 +765,13 @@ const jsonLd = {
             } else if (mode === 'viveka') {
               sahajaMode = false;
               fractalDepth = 1;
-              animateTo(54);
+              animateTo(52);
               selectNode('buddhi');
+            } else if (mode === 'laya') {
+              sahajaMode = false;
+              fractalDepth = 1;
+              animateTo(80);
+              selectNode('brahman');
             } else if (mode === 'paramarthika') {
               sahajaMode = false;
               fractalDepth = 1;
@@ -801,75 +841,289 @@ const jsonLd = {
           }
         });
 
-        // Rekurzivní jemný organický fraktál (fylotaxe + soustředné rozkvétající okvětní spirály)
+        // 3D částice unášené perspektivou z hloubky tunelu vpřed
+        const depthMotes = [];
+        const MOTE_COUNT = 96;
+        for (let i = 0; i < MOTE_COUNT; i++) {
+          const ang = rand() * Math.PI * 2;
+          const rad = 0.22 + rand() * 0.88;
+          depthMotes.push({
+            angle: ang,
+            radius: rad,
+            z: rand(),
+            spin: (rand() - 0.5) * 0.35,
+            size: 0.7 + rand() * 1.4,
+            hueSlot: Math.floor(rand() * 4),
+          });
+        }
+
+        // Jemná 3D paralaxa podle polohy kurzoru nad plátnem
+        canvas.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          targetParallaxX = nx * 28;
+          targetParallaxY = ny * 22;
+        });
+        canvas.addEventListener('mouseleave', () => {
+          targetParallaxX = 0;
+          targetParallaxY = 0;
+        });
+
+        // Trojrozměrný perspektivní fraktál — sugestivní nekonečné zanořování do hloubky prostoru
         function drawFractalLayer(cx, cy, baseR, depth, alpha, t, dark, translucent) {
-          if (alpha <= 0.005) return;
+          if (alpha <= 0.005 || baseR < 6) return;
+
+          const clipR = baseR * 1.88;
           ctx.save();
-          ctx.translate(cx, cy);
+          // Měkké prostorové ohraničení uvnitř akvarelové mlhoviny jívy
+          ctx.beginPath();
+          ctx.arc(cx, cy, clipR, 0, Math.PI * 2);
+          ctx.clip();
 
-          const layers = Math.min(5, depth + 1);
-          const zoomMul = 1 + (zoomVisual - 1) * 0.42;
+          const SLICE_COUNT = 14;
+          const focal = baseR * 0.34;
+          const petals = 6 + Math.min(6, (depth - 1) * 2);
+          const intensity = translucent ? 0.42 : 1.0;
 
-          for (let l = 0; l < layers; l++) {
-            const ratio = (l + 1) / layers;
-            const r = baseR * (0.28 + 0.68 * ratio) * zoomMul;
-            const petals = 6 + l * 3 + Math.min(6, (depth - 1) * 2);
-            const rot = t * (l % 2 === 0 ? 0.14 : -0.11) * (1 + l * 0.18);
-            const layerAlpha = alpha * (translucent ? 0.24 : 0.42) * (1 - l * 0.12);
+          // Barevný přechod podle 3D hloubky z (hluboký střed -> střední hloubka -> popředí)
+          function depthColor(zNorm, op) {
+            const o = Math.max(0, Math.min(1, op)).toFixed(3);
+            if (zNorm > 0.68) {
+              // Hluboké jádro (zelená / zlatá — viśeṣāḥ)
+              return dark ? `rgba(148, 224, 118, ${o})` : `rgba(64, 152, 46, ${o})`;
+            }
+            if (zNorm > 0.44) {
+              // Zlatá přechodová vrstva (indriyāṇi)
+              return dark ? `rgba(244, 212, 92, ${o})` : `rgba(196, 154, 26, ${o})`;
+            }
+            if (zNorm > 0.22) {
+              // Karmínově-růžová vrstva (manas)
+              return dark ? `rgba(232, 116, 132, ${o})` : `rgba(196, 62, 82, ${o})`;
+            }
+            // Popředí u pozorovatele (tyrkysová — ahaṅkāra)
+            return dark ? `rgba(74, 212, 202, ${o})` : `rgba(18, 148, 140, ${o})`;
+          }
+
+          // 1. Hluboký úběžník uvnitř jádra (dodává 3D hloubku „bezedného prostoru“)
+          const coreShiftX = cx - parallaxX * 0.35;
+          const coreShiftY = cy - parallaxY * 0.35;
+          const abyss = ctx.createRadialGradient(coreShiftX, coreShiftY, 1, coreShiftX, coreShiftY, baseR * 0.72);
+          if (dark) {
+            abyss.addColorStop(0, `rgba(10, 26, 18, ${(0.68 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(0.35, `rgba(28, 62, 34, ${(0.28 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          } else {
+            abyss.addColorStop(0, `rgba(38, 86, 44, ${(0.34 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(0.38, `rgba(128, 168, 56, ${(0.14 * alpha * intensity).toFixed(3)})`);
+            abyss.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          }
+          ctx.fillStyle = abyss;
+          ctx.beginPath();
+          ctx.arc(coreShiftX, coreShiftY, baseR * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Předpočítat 3D roviny od nejvzdálenější (z ≈ 1) k nejbližší (z ≈ 0)
+          // Každá vrstva má stálé generační ID (gen), které se změní jen v neviditelném úběžníku ->
+          // z hloubky tak nepřetržitě přilétají stále NOVÉ a odlišné formy fraktálů, zvětšují se k pozorovateli a mizí!
+          const slices = [];
+          for (let i = 0; i < SLICE_COUNT; i++) {
+            const u = i / SLICE_COUNT - divePhase;
+            const raw = ((u % 1) + 1) % 1;
+            const gen = -Math.floor(u);
+            const z = 0.02 + raw * 0.98; // menší z = blíž k oku
+            const persp = (focal * 1.18) / (z + 0.048);
+            const sway = 1 - z;
+            const sx = cx + parallaxX * (sway - 0.35) + Math.sin(z * 4.8 + t * 0.55) * 14 * sway * (baseR / 155);
+            const sy = cy + parallaxY * (sway - 0.35) + Math.cos(z * 4.2 - t * 0.45) * 11 * sway * (baseR / 155);
+            const dir = gen % 2 === 0 ? 1 : -1;
+            const rot = t * 0.14 * dir + z * 1.45 * dir + (gen * 0.52);
+            // Hladký vznik v dalekém úběžníku (raw->1) a rozplynutí přesně ve chvíli, kdy forma projde kolem oka (raw->0)
+            const farFade = Math.min(1, (1 - raw) / 0.20);
+            const nearFade = Math.pow(Math.min(1, raw / 0.20), 1.35);
+            const sliceAlpha = alpha * intensity * farFade * nearFade;
+            const formType = ((gen % 6) + 6) % 6;
+            const slicePetals = [5, 6, 8, 7, 9, 12][formType] + Math.min(4, Math.max(0, depth - 2));
+            slices.push({ z, raw, gen, formType, slicePetals, persp, sx, sy, rot, sliceAlpha });
+          }
+          slices.sort((a, b) => b.z - a.z);
+
+          // 2. Podélná 3D žebra spojující roviny v perspektivě (okamžitý dojem 3D tunelu do nekonečna)
+          const ribCount = petals;
+          ctx.lineWidth = Math.max(0.55, 0.95 * (baseR / 155));
+          for (let r = 0; r < ribCount; r++) {
+            const baseAng = (r / ribCount) * Math.PI * 2;
+            ctx.beginPath();
+            let started = false;
+            for (let s = 0; s < slices.length; s++) {
+              const sl = slices[s];
+              if (sl.sliceAlpha < 0.02) continue;
+              const a = baseAng + t * 0.14 + sl.z * 1.5;
+              const rad = sl.persp * 0.92;
+              const px = sl.sx + Math.cos(a) * rad;
+              const py = sl.sy + Math.sin(a) * rad;
+              if (!started) {
+                ctx.moveTo(px, py);
+                started = true;
+              } else {
+                ctx.lineTo(px, py);
+              }
+            }
+            ctx.strokeStyle = dark
+              ? `rgba(218, 198, 152, ${(0.15 * alpha * intensity).toFixed(3)})`
+              : `rgba(124, 78, 42, ${(0.14 * alpha * intensity).toFixed(3)})`;
+            ctx.stroke();
+          }
+
+          // 3. Kreslení samotných 3D fraktálových vrstev od hloubky k popředí (každá generace = jiná forma!)
+          for (let s = 0; s < slices.length; s++) {
+            const sl = slices[s];
+            if (sl.sliceAlpha < 0.015) continue;
+
+            const r = sl.persp;
+            const sp = sl.slicePetals;
+            const lw = Math.max(0.6, Math.min(2.8, (0.55 + (1 - sl.z) * 2.05) * (baseR / 155)));
 
             ctx.save();
-            ctx.rotate(rot);
+            ctx.translate(sl.sx, sl.sy);
+            ctx.rotate(sl.rot);
 
-            // Harmonické akvarelové barvy odpovídající obrazu: zelená -> zlatá -> růžová -> tyrkysová
-            const palette = dark
-              ? ['rgba(124,209,112,', 'rgba(235,204,96,', 'rgba(222,118,132,', 'rgba(72,196,188,', 'rgba(196,142,92,']
-              : ['rgba(86,168,58,', 'rgba(218,184,48,', 'rgba(198,82,98,', 'rgba(42,166,158,', 'rgba(156,96,52,'];
-            const strokeBase = palette[l % palette.length];
-
-            ctx.strokeStyle = `${strokeBase}${(layerAlpha * 0.95).toFixed(3)})`;
-            ctx.lineWidth = Math.max(0.7, 1.5 - l * 0.18);
-
-            // Souvislá fraktálová rozeta (epitrochoida — organická, živá, bez ostré geometrie)
+            // Primární fraktálová forma podle typu generace (0..5)
             ctx.beginPath();
-            const steps = 160;
-            for (let i = 0; i <= steps; i++) {
-              const a = (i / steps) * Math.PI * 2;
-              const wave1 = Math.sin(a * petals + t * 0.6);
-              const wave2 = Math.cos(a * (petals * 2 - 1) - t * 0.4) * (0.28 + (depth - 1) * 0.08);
-              const rr = r * (0.82 + 0.18 * wave1 + 0.09 * wave2);
-              const px = Math.cos(a) * rr;
-              const py = Math.sin(a) * rr;
-              if (i === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
+            if (sl.formType === 1 || sl.formType === 5) {
+              // Krystalická hvězdicová geometrie (ostré vrcholy a vnořené mnohoúhelníky)
+              const pts = sp * 2;
+              const innerRatio = sl.formType === 1 ? 0.56 : 0.66;
+              for (let k = 0; k <= pts; k++) {
+                const a = (k / pts) * Math.PI * 2;
+                const rr = k % 2 === 0 ? r : r * innerRatio;
+                const px = Math.cos(a) * rr;
+                const py = Math.sin(a) * rr;
+                if (k === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+            } else {
+              // Organická květová / mandalová epitrochoida s různými harmonickými
+              const steps = 96;
+              const modDepth = (sl.formType === 0 ? 0.24 : sl.formType === 3 ? 0.19 : 0.16) + Math.min(0.12, (depth - 1) * 0.025);
+              const harm = sl.formType === 4 ? 3 : 2;
+              for (let k = 0; k <= steps; k++) {
+                const a = (k / steps) * Math.PI * 2;
+                const lobe1 = Math.sin(a * sp);
+                const lobe2 = Math.cos(a * (sp * harm) - sl.z * 3.0) * (0.34 + (depth - 1) * 0.07);
+                const rr = r * (0.86 + modDepth * lobe1 + 0.08 * lobe2);
+                const px = Math.cos(a) * rr;
+                const py = Math.sin(a) * rr;
+                if (k === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
             }
             ctx.closePath();
+            ctx.strokeStyle = depthColor(sl.z, sl.sliceAlpha * (dark ? 0.72 : 0.62));
+            ctx.lineWidth = lw;
             ctx.stroke();
 
-            // Menší vnořené fraktálové uzly (při větším zanoření přibývají sub-spirály!)
-            if (depth >= 2 && l < 3) {
-              const subCount = 5 + l * 2;
-              for (let k = 0; k < subCount; k++) {
-                const ang = (k / subCount) * Math.PI * 2 + rot * 0.7;
-                const sx = Math.cos(ang) * r * 0.74;
-                const sy = Math.sin(ang) * r * 0.74;
-                const sr = r * (0.14 + 0.03 * Math.sin(t + k));
+            // Doplňková vnitřní geometrie pro krystalické a pavučinové generace
+            if ((sl.formType === 1 || sl.formType === 4) && r > 22) {
+              ctx.beginPath();
+              const stepSkip = sl.formType === 1 ? 2 : 3;
+              for (let k = 0; k < sp; k++) {
+                const a1 = (k / sp) * Math.PI * 2;
+                const a2 = (((k + stepSkip) % sp) / sp) * Math.PI * 2;
+                ctx.moveTo(Math.cos(a1) * r * 0.78, Math.sin(a1) * r * 0.78);
+                ctx.lineTo(Math.cos(a2) * r * 0.78, Math.sin(a2) * r * 0.78);
+              }
+              ctx.strokeStyle = depthColor(Math.min(1, sl.z + 0.14), sl.sliceAlpha * (dark ? 0.42 : 0.34));
+              ctx.lineWidth = Math.max(0.45, lw * 0.55);
+              ctx.stroke();
+            }
+
+            // 2. řád soběpodobného fraktálu na vrcholech (vnořené zmenšené tvary téže generace)
+            if (r > 18) {
+              const subNodes = sp;
+              const subR = r * (0.16 + Math.min(0.08, (depth - 1) * 0.02));
+              ctx.lineWidth = Math.max(0.45, lw * 0.65);
+              ctx.strokeStyle = depthColor(Math.min(1, sl.z + 0.18), sl.sliceAlpha * (dark ? 0.54 : 0.46));
+              for (let n = 0; n < subNodes; n++) {
+                const ang = (n / subNodes) * Math.PI * 2;
+                const nx = Math.cos(ang) * r * 0.92;
+                const ny = Math.sin(ang) * r * 0.92;
                 ctx.beginPath();
-                for (let j = 0; j <= 36; j++) {
-                  const b = (j / 36) * Math.PI * 2;
-                  const srr = sr * (0.78 + 0.22 * Math.sin(b * (3 + depth) + t));
-                  const qx = sx + Math.cos(b) * srr;
-                  const qy = sy + Math.sin(b) * srr;
+                const subSteps = sl.formType === 1 ? 12 : 24;
+                for (let j = 0; j <= subSteps; j++) {
+                  const b = (j / subSteps) * Math.PI * 2;
+                  const srr = sl.formType === 1
+                    ? (j % 2 === 0 ? subR : subR * 0.55)
+                    : subR * (0.76 + 0.24 * Math.sin(b * (3 + (sl.formType % 4)) - t * 0.8));
+                  const qx = nx + Math.cos(b) * srr;
+                  const qy = ny + Math.sin(b) * srr;
                   if (j === 0) ctx.moveTo(qx, qy);
                   else ctx.lineTo(qx, qy);
                 }
                 ctx.closePath();
-                ctx.strokeStyle = `${strokeBase}${(layerAlpha * 0.62).toFixed(3)})`;
                 ctx.stroke();
+
+                // 3. řád rekurze při hlubším zanoření (depth >= 3)
+                if (depth >= 3 && subR > 12) {
+                  const microCount = 3;
+                  const microR = subR * 0.34;
+                  for (let m = 0; m < microCount; m++) {
+                    const ma = (m / microCount) * Math.PI * 2 + t * 0.4;
+                    const mx = nx + Math.cos(ma) * subR * 0.85;
+                    const my = ny + Math.sin(ma) * subR * 0.85;
+                    ctx.beginPath();
+                    ctx.arc(mx, my, microR, 0, Math.PI * 2);
+                    ctx.stroke();
+                  }
+                }
               }
             }
 
             ctx.restore();
           }
+
+          // 4. 3D proudící částice (viśeṣāḥ) s perspektivními stopami vpřed
+          const moteSpeed = reducedMotion
+            ? 0
+            : (translucent ? 0.0014 : (0.0045 + (zoomVisual - 1) * 0.0024) * (1 - (progress / 100) * 0.65));
+
+          for (let i = 0; i < depthMotes.length; i++) {
+            const m = depthMotes[i];
+            m.z -= moteSpeed;
+            if (m.z <= 0.04) m.z += 0.96;
+
+            const prevZ = Math.min(1.0, m.z + Math.max(0.025, moteSpeed * 7.5));
+            const p1 = focal / (m.z + 0.085);
+            const p0 = focal / (prevZ + 0.085);
+            const ang = m.angle + m.spin * (1 - m.z) + t * 0.08;
+            const sway1 = 1 - m.z;
+            const sway0 = 1 - prevZ;
+
+            const x1 = cx + parallaxX * (sway1 - 0.35) + Math.cos(ang) * p1 * m.radius * 1.15;
+            const y1 = cy + parallaxY * (sway1 - 0.35) + Math.sin(ang) * p1 * m.radius * 1.15;
+            const x0 = cx + parallaxX * (sway0 - 0.35) + Math.cos(ang - 0.02) * p0 * m.radius * 1.15;
+            const y0 = cy + parallaxY * (sway0 - 0.35) + Math.sin(ang - 0.02) * p0 * m.radius * 1.15;
+
+            const mFade = Math.min(1, (1 - m.z) / 0.25) * Math.min(1, (m.z - 0.04) / 0.14);
+            const mOp = alpha * intensity * mFade * (dark ? 0.62 : 0.48);
+            if (mOp < 0.015) continue;
+
+            ctx.strokeStyle = depthColor(m.z, mOp);
+            ctx.lineWidth = Math.max(0.7, m.size * (1.2 - m.z * 0.6) * (baseR / 155));
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+            ctx.stroke();
+          }
+
+          // Jemná okrajová maska, aby se 3D prostor plynule rozplýval do akvarelu Plátna
+          const edgeFade = ctx.createRadialGradient(cx, cy, clipR * 0.56, cx, cy, clipR);
+          edgeFade.addColorStop(0, 'rgba(0,0,0,0)');
+          edgeFade.addColorStop(1, dark ? 'rgba(27,23,19,0.55)' : 'rgba(244,239,230,0.55)');
+          ctx.fillStyle = edgeFade;
+          ctx.beginPath();
+          ctx.arc(cx, cy, clipR, 0, Math.PI * 2);
+          ctx.fill();
 
           ctx.restore();
         }
@@ -980,11 +1234,19 @@ const jsonLd = {
             updateCaption();
           }
 
-          // Plynulý vizuální zoom fraktálu
+          // Plynulý vizuální zoom fraktálu a 3D paralaxa
           zoomVisual += (fractalDepth - zoomVisual) * 0.08;
+          parallaxX += (targetParallaxX - parallaxX) * 0.06;
+          parallaxY += (targetParallaxY - parallaxY) * 0.06;
 
+          const pNow = progress / 100;
           if (!reducedMotion) {
             time += 0.012;
+            // Soustavné nekonečné 3D zanořování vpřed (při klikání hlouběji zrychluje; v Sahaja plyne tiše a klidně)
+            const diveSpeed = sahajaMode
+              ? 0.0018
+              : (0.0068 + (zoomVisual - 1) * 0.0038) * Math.max(0.08, 1 - pNow * 0.92);
+            divePhase += diveSpeed;
           }
 
           const dark = isDark();
@@ -1334,7 +1596,40 @@ const jsonLd = {
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+  }
+
+  .duality-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .control-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+
+  .control-group-label {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--heading);
+  }
+
+  .control-group-label-advaita {
+    color: var(--green);
+  }
+
+  .control-group-sub {
+    font-family: var(--font-ui);
+    font-size: 0.73rem;
+    color: var(--muted);
   }
 
   .mode-buttons {
@@ -1370,9 +1665,85 @@ const jsonLd = {
     color: #ffffff;
   }
 
-  .mode-btn-sahaja.is-active {
+  .advaita-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .advaita-card-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #9fc3b0;
+    background: var(--phil-bg);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .advaita-card-btn:hover {
+    border-color: var(--green);
+    background: #e5f1ea;
+    box-shadow: 0 2px 10px rgba(45, 90, 71, 0.1);
+  }
+
+  .advaita-card-btn.is-active {
     background: var(--green);
     border-color: var(--green);
+    color: #ffffff;
+    box-shadow: 0 3px 14px rgba(45, 90, 71, 0.22);
+  }
+
+  .advaita-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .advaita-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .advaita-card-sub {
+    font-size: 0.78rem;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+
+  .advaita-card-badge {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    background: rgba(45, 90, 71, 0.12);
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  .advaita-card-btn.is-active .advaita-card-title {
+    color: #ffffff;
+  }
+
+  .advaita-card-btn.is-active .advaita-card-sub {
+    color: rgba(242, 252, 246, 0.9);
+  }
+
+  .advaita-card-btn.is-active .advaita-card-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
   }
 
   .mode-title {
@@ -1875,9 +2246,22 @@ const jsonLd = {
     border-color: #c98242;
     color: #ffffff;
   }
-  :root[data-theme='dark'] .mode-btn-sahaja.is-active {
+  :root[data-theme='dark'] .advaita-card-btn {
+    background: #19241e;
+    border-color: #355847;
+  }
+  :root[data-theme='dark'] .advaita-card-btn:hover {
+    background: #1f2f27;
+    border-color: #569b7b;
+  }
+  :root[data-theme='dark'] .advaita-card-btn.is-active {
     background: #2f6c52;
-    border-color: #4a9273;
+    border-color: #56a883;
+    color: #ffffff;
+  }
+  :root[data-theme='dark'] .advaita-card-badge {
+    background: rgba(124, 196, 159, 0.16);
+    color: #9be0bd;
   }
 
   @media (max-width: 1020px) {
