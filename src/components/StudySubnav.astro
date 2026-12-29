@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active: 'studijni-cesty' | 'klenoty' | 'mapa' | 'temata' | 'vers-dne' | 'otazky' | 'slovnik' | 'oblibene';
+  active: 'studijni-cesty' | 'klenoty' | 'mapa' | 'platno' | 'temata' | 'vers-dne' | 'otazky' | 'slovnik' | 'oblibene';
 }
 
 const { active } = Astro.props;
@@ -9,6 +9,7 @@ const items = [
   { id: 'studijni-cesty', label: 'Studijní cesty', sub: '3 stupně', href: '/studijni-cesty/' },
   { id: 'klenoty', label: 'Klenoty védánty', sub: 'Mahāvākyas', href: '/klenoty-vedanty/' },
   { id: 'mapa', label: 'Mapa vědomí', sub: '5 obalů', href: '/mapa-vedomi/' },
+  { id: 'platno', label: 'Plátno vědomí', sub: 'Kontemplace', href: '/platno-vedomi/' },
   { id: 'temata', label: 'Tematický kompas', sub: '8 témat', href: '/temata/' },
   { id: 'vers-dne', label: 'Verš dne', sub: 'Rozjímání', href: '/vers-dne/' },
   { id: 'otazky', label: 'Otázky', sub: '16 FAQ', href: '/otazky/' },

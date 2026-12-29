@@ -1,0 +1,1898 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { linkGlossaryContext, resolveGlossaryRef } from '../plugins/glossary-links.mjs';
+
+interface ConceptNode {
+  id: string;
+  sanskrit: string;
+  iast: string;
+  czech: string;
+  color: string;
+  role: string;
+  desc: string;
+  quote: string;
+  refs: { label: string; href: string }[];
+}
+
+const nodes: ConceptNode[] = [
+  {
+    id: 'ahankara',
+    sanskrit: 'अहंकार',
+    iast: 'Ahaṅkāra (Antaḥkaraṇa-abhimāna)',
+    czech: 'Ztotožnění se „svým malým světem“',
+    color: '#13968d',
+    role: 'Tyrkysová šipka zabodnutá do středu',
+    desc: 'Pocit odděleného „já“ a „moje“ (abhimāna), který si přivlastňuje tělo, mysl i celý výsek prožívané zkušenosti. Díky tomuto přirozenému, bezpočátečnému (naisargika) nevědomí Brahman běží koloběh saṃsāry v plném proudu — jediný nepatrný bod na plátně se sám sobě jeví jako střed celého vesmíru.',
+    quote: '„Směšování pravého Já a ne-já je přirozeným během lidské zkušenosti (naisargiko ’yaṃ lokavyavahāraḥ).“ — Ádi Šankaráčárja, Adhyāsa-bhāṣya',
+    refs: [
+      { label: 'Brahmasútra · Adhyāsa-bhāṣya', href: '/brahmasutra/00-adhyasa-bhasya/' },
+      { label: 'Vivekačúdámani 298', href: '/vivekacudamani/' },
+      { label: 'Tattvabódha 11', href: '/tattvabodha/' },
+    ],
+  },
+  {
+    id: 'buddhi',
+    sanskrit: 'बुद्धि',
+    iast: 'Buddhi (Intelekt · Rozlišovací schopnost)',
+    czech: 'Práh mezi ponořením a probuzením',
+    color: '#9c582b',
+    role: 'Zakroužkovaný uzel se dvěma šipkami',
+    desc: 'Nejjemnější zrcadlo vnitřního ústrojí (antaḥkaraṇa). V obrázku z ní vycházejí dvě šipky: první směřuje dovnitř do barevného víru (pravṛtti — obracení se k formám a upevňování ztotožnění), druhá míří ven do otevřeného plátna (viveka — rozlišení mezi proměnlivým a neproměnným). Právě v buddhi se může pozornost obrátit zpět ke zdroji.',
+    quote: '„Intelekt čistý a klidný odráží světlo Já nejjasněji — a jeho jediným konečným úkolem je rozpoznat, že sám září jen vypůjčeným světlem.“',
+    refs: [
+      { label: 'Kaṭha-upaniṣad 1.3.3', href: '/upanisady/katha/' },
+      { label: 'Bhagavadgítá 2.41', href: '/kapitola-02/' },
+      { label: 'Dṛg-dṛśya-viveka 6', href: '/drg-drsya-viveka/' },
+    ],
+  },
+  {
+    id: 'manas',
+    sanskrit: 'मनस्',
+    iast: 'Manas (Mysl · Proud myšlenek a tužeb)',
+    czech: 'Zrcadlo pochybností, emocí a přání',
+    color: '#c93848',
+    role: 'Karmínová vrstva vnitřního pohybu',
+    desc: 'Spolu s buddhi a smysly tvoří jemný aparát, jímž „odjakživa“ reflektujeme zdánlivě projevený svět uvnitř sebe. Manas shromažďuje smyslové dojmy, splétá z nich obavy, vzpomínky a tužby (saṅkalpa–vikalpa) a dává barevnému víru jeho sugestivní sílu.',
+    quote: '„Mysl samotná je příčinou spoutanosti i osvobození lidí: připoutaná k předmětům poutá, odpoutaná osvobozuje.“ — Vivekačúdámani 169',
+    refs: [
+      { label: 'Vivekačúdámani 169', href: '/vivekacudamani/' },
+      { label: 'Kena-upaniṣad 1.6', href: '/upanisady/kena/' },
+      { label: 'Bhagavadgítá 6.5', href: '/kapitola-06/' },
+    ],
+  },
+  {
+    id: 'indriyani',
+    sanskrit: 'इन्द्रियाणि',
+    iast: 'Indriyāṇi (Smysly vnímání a činnosti)',
+    czech: 'Brány zrcadlení vnějšího světa',
+    color: '#5fa332',
+    role: 'Zelená vrstva smyslového styku',
+    desc: 'Pět smyslů poznání (jñānendriya — sluch, hmat, zrak, chuť, čich) a pět orgánů činnosti (karmendriya). Samy o sobě jsou nevědomými nástroji (jaḍa), které „ožívají“ jedině díky přítomnosti vědomí, jež prosvítá skrze jemné tělo jako světlo skrze čočku.',
+    quote: '„Tvůrce obrátil smysly ven; proto člověk hledí ven a nikoli na vnitřní Já.“ — Kaṭha-upaniṣad 2.1.1',
+    refs: [
+      { label: 'Kaṭha-upaniṣad 2.1.1', href: '/upanisady/katha/' },
+      { label: 'Kena-upaniṣad 1.2', href: '/upanisady/kena/' },
+      { label: 'Tattvabódha 10', href: '/tattvabodha/' },
+    ],
+  },
+  {
+    id: 'visesah',
+    sanskrit: 'विशेषाः',
+    iast: 'Viśeṣāḥ (Jagat · Objektivizovaný svět)',
+    czech: 'Projevený svět jmen a forem (nāma-rūpa)',
+    color: '#2d7a36',
+    role: 'Zářící fraktálové jádro zkušenosti',
+    desc: 'Konkrétní, vymezené a objektivizované jevy světa (jagat) — nekonečná pestrost tvarů, zvuků, událostí a jmen. Čím hlouběji do nich vědomí jívy zanořuje svou pozornost, tím nekonečněji se větví jako fraktál: každé uchopení otevírá další vrstvu forem, v níž je pozorovatel (tripuṭī) ztracen.',
+    quote: '„Všechny tyto proměny jsou pouhým slovním označením, jménem; pravdou je jedině hlína (podklad).“ — Chāndogya-upaniṣad 6.1.4',
+    refs: [
+      { label: 'Chāndogya-upaniṣad 6.1.4', href: '/upanisady/chandogya/' },
+      { label: 'Pañcadaśī 6 · Citradīpa', href: '/pancadasi/' },
+      { label: 'Māṇḍūkya-upaniṣad 7', href: '/upanisady/mandukya/' },
+    ],
+  },
+  {
+    id: 'brahman',
+    sanskrit: 'ब्रह्म',
+    iast: 'Brahman (Samotné Plátno · Adhiṣṭhāna)',
+    czech: 'Bezpříznakový, vždy jsoucí podklad všeho',
+    color: '#7c3f1d',
+    role: 'Nikoli tvar v obraze — samotné Plátno',
+    desc: 'Brahman na tomto obraze není žádným bodem, kruhem ani středem. Je jím výhradně samotné plátno, na kterém se celé nekonečné hemžení i „můj“ zvětšený svět vůbec mohou objevit. Nelze jej popsat z pohledu vyāvahāry jako předmět — v pāramārthice mizí i samotný nápis ब्रह्म a zůstává čisté: Jsem.',
+    quote: '„Jako plátno zůstává nedotčeno malbou hor, řek i postav, které na něm září, tak nedvojné Vědomí zůstává nedotčeno světem, který v něm vyvstává.“ — srov. Pañcadaśī 6.1–6',
+    refs: [
+      { label: 'Pañcadaśī 6 · Citradīpa', href: '/pancadasi/' },
+      { label: 'Bṛhadāraṇyaka-upaniṣad 1.4.10', href: '/upanisady/brihadaranyaka/' },
+      { label: 'Taittirīya-upaniṣad 2.1.1', href: '/upanisady/taittiriya/' },
+    ],
+  },
+];
+
+const preRenderedNodes = nodes.map((n) => ({
+  ...n,
+  descHtml: linkGlossaryContext(n.desc),
+  resolvedRefs: n.refs.map((r) => resolveGlossaryRef(r)),
+}));
+
+const essayBlocks = [
+  {
+    num: '01',
+    title: 'Proč nelze Brahman nakreslit: Světlo a tma',
+    sanskrit: 'तमःप्रकाशवत् · व्यवहारात् परमार्थः',
+    body: 'Vědomí omezeného jívy a Vědomí Brahman vůči sobě nestojí jako dva předměty vedle sebe — Ádi Šankaráčárja v úvodu své Adhyāsa-bhāṣyi říká, že se od sebe liší jako tma a světlo (tamaḥ-prakāśa-vat). Brahman nepopisuje Brahman. Pouze jíva, ponořený uvnitř svého „malého“ vědomí, se snaží myšlenkou či obrazem zachytit to, co zachytit nelze — právě proto, že tím sám je. Z pohledu relativní zkušenosti (vyāvahārika) nelze Brahman nikdy uchopit jako objekt; lze se jím jen stát, což znamená pustit křečovité lpění na odděleném „malém sobě“. A z pohledu nejvyšší skutečnosti (pāramārthika) už není co popisovat: ve skutečnosti Jsem, toť vše — Jsem, v němž se sám projevuji jako jíva ve formě trojice pozorovatele, pozorování a pozorovaného (tripuṭī).',
+  },
+  {
+    num: '02',
+    title: 'Plátno a nekonečné hemžení (Paṭa-citra)',
+    sanskrit: 'पटचित्रन्यायः · अधिष्ठानम्',
+    body: 'Na tomto interaktivním plátně proto Brahman nepředstavuje žádný obrazec, zářící koule ani klikací bod — představuje jej výhradně samotné plátno v pozadí. Po celém jeho povrchu se tiše hemží nespočetné množství mikroskopických teček, které vyjadřují nevyjádřitelné hemžení entit všeho druhu trvajících v Brahman, aniž si uvědomují svůj pravý zdroj. A jediný z těchto nepatrných bodů, jakoby „vytažený“ pod lupu, tvoří barevnou zvětšeninu uprostřed: naše vlastní já ve formě jívy. Stačí pohnout posuvníkem směrem k vivece a náhle spatříme nepoměr — celý ten sugestivní svět, za který jsme ochotni trpět i bojovat, se stáhne zpět do jediné tečky uprostřed nekonečného plátna.',
+  },
+  {
+    num: '03',
+    title: 'Ahaṅkāra a aparát zrcadlení světa',
+    sanskrit: 'अन्तःकरण-अभिमानः · नैसर्गिक-अविद्या',
+    body: 'Tyrkysová šipka अहंकार (ahaṅkāra · antaḥkaraṇa-abhimāna) vyjadřuje ztotožnění se „svým malým světem“ uprostřed zcela přirozeného, bezpočátečného nevědomí (naisargika-avidyā), kdy saṃsāra jede v plném proudu. Vrstvy बुद्धि (buddhi), मनस् (manas) a इन्द्रियाणि (indriyāṇi) samy o sobě nejsou nepřítelem — tvoří jen jemný aparát, díky němuž „odjakživa“ přirozeně reflektujeme zdánlivě projevený, objektivizovaný svět jmen a forem (विशेषाः · viśeṣāḥ · jagat) v sobě. Rozhodující zlom leží právě v zakroužkované buddhi: dokud její šipka míří dovnitř do barevného víru, svět se zahušťuje; jakmile se obrátí ven směrem k plátnu, ztotožnění povoluje.',
+  },
+  {
+    num: '04',
+    title: 'Nekonečný fraktál forem a tichý návrat (Sahaja)',
+    sanskrit: 'प्रपञ्चभ्रमः · सहजदृष्टिः',
+    body: 'Klikání hlouběji do barevného víru napodobuje klamnou přitažlivost projevených forem: jako nekonečná fraktálová projekce se každá struktura větví do dalších a dalších detailů, takže jsme zcela ztraceni pohledem na ně, místo abychom rozpoznali tichou esenci, ze které se vše v nekonečných formách emanuje — jenom proto, že Jsme. V krajní poloze Pāramārthika proto mizí fraktál, hemžení teček i samotné slovo ब्रह्म v rohu. A v režimu Sahaja („přirozený pohled v poznání“) se pak barvy a tvary mohou klidně vrátit: svět nemusí zmizet, aby bylo zřejmé Plátno — pod každou formou už nerušeně prosvítá jediné nedvojné Vědomí.',
+  },
+].map((b) => ({
+  ...b,
+  bodyHtml: linkGlossaryContext(b.body),
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Plátno vědomí — Vyāvahāra, fraktál forem a Pāramārthika v advaita-védántě',
+      description: 'Interaktivní kontemplativní plátno advaita-védánty: Brahman jako podkladové plátno, nekonečné hemžení entit, zvětšený bod jívy (ahaṅkāra, buddhi, manas, indriyāṇi, viśeṣāḥ) a tichý přechod z vyāvahāry k pāramārthice.',
+      inLanguage: 'cs',
+      url: 'https://sankara.cz/platno-vedomi/',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Studijní cesty', item: 'https://sankara.cz/studijni-cesty/' },
+        { '@type': 'ListItem', position: 3, name: 'Plátno vědomí', item: 'https://sankara.cz/platno-vedomi/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plátno vědomí — Vyāvahāra, fraktál forem a Pāramārthika | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/platno-vedomi/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Interaktivní kontemplativní plátno advaita-védánty: jak se v bezpříznakovém Plátně Brahman jeví nekonečné hemžení a jediný zvětšený bod jívy (ahaṅkāra, buddhi, manas, indriyāṇi, viśeṣāḥ)."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Plátno vědomí — Vyāvahāra a Pāramārthika | sankara.cz" />
+    <meta property="og:description" content="Interaktivní kontemplativní ilustrace vztahu omezeného vědomí jívy a bezpříznakového Plátna Brahman." />
+    <meta property="og:url" content="https://sankara.cz/platno-vedomi/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="platno" />
+
+    <main class="container">
+      <StudySubnav active="platno" />
+
+      <section class="hero-panel">
+        <p class="eyebrow">Kontemplativní ilustrace · <span lang="sa" translate="no">पटचित्रन्यायः</span> (Paṭa-citra · Vyāvahāra &amp; Pāramārthika)</p>
+        <h1>Plátno vědomí: Jediný bod uprostřed nekonečna</h1>
+        <p class="lead">
+          <em>Brahman</em> nelze nakreslit jako kruh uprostřed stránky — v tomto obraze je jím <strong>výhradně samotné plátno v pozadí</strong>. Celá plocha se tiše hemží nespočetnými mikroskopickými body, aniž si uvědomují svůj zdroj; a <strong>jediný z nich, vytažený pod lupu</strong>, tvoří barevný vír „mého malého světa“ (<em>jīva</em>). Zkuste kliknout dovnitř do barevného fraktálu — a poté obrátit pohled šipkou z <em>buddhi</em> nebo táhnout posuvníkem zpět k Plátnu.
+        </p>
+      </section>
+
+      <section class="studio-grid" aria-label="Interaktivní kontemplativní plátno">
+        <div class="canvas-column">
+          <div class="canvas-frame" id="canvas-frame">
+            <canvas id="platno-canvas" width="960" height="720" aria-label="Interaktivní kontemplativní plátno Brahman a zvětšeného bodu jívy"></canvas>
+
+            <!-- Jemná vektorová vrstva popisků a šipek (přesně dle autorského obrazu; plynule mizí v Pāramārthice) -->
+            <svg
+              id="diagram-overlay"
+              class="diagram-overlay"
+              viewBox="0 0 960 720"
+              role="group"
+              aria-label="Vrstvy vědomí na plátně"
+            >
+              <defs>
+                <marker id="arr-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M1,2 L10,6 L1,10" fill="none" stroke="#13968d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="arr-brown" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M1,2 L10,6 L1,10" fill="none" stroke="#9c582b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="arr-brown-out" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M1,2 L10,6 L1,10" fill="none" stroke="#8b4513" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="arr-red" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M1,2 L10,6 L1,10" fill="none" stroke="#c93848" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="arr-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M1,2 L10,6 L1,10" fill="none" stroke="#4d942a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+
+              <!-- Nápis ब्रह्म v levém dolním rohu — neklikací na plátně, v Pāramārthice mizí až jako poslední -->
+              <g id="grp-brahman" class="svg-brahman-label" data-node="brahman" tabindex="0" role="button" aria-label="Brahman — samotné Plátno">
+                <text x="64" y="540" transform="rotate(-24 64 540)" class="skt-brahman" lang="sa" translate="no">ब्रह्म</text>
+                <text x="58" y="576" class="sub-brahman">Plátno samo</text>
+              </g>
+
+              <!-- Celá zvětšená struktura jívy (při přechodu k Vivece se zmenšuje zpět do jediného bodu uprostřed) -->
+              <g id="grp-jiva-diagram">
+                <!-- Tyrkysová šipka Ahaṅkāry prorážející do středu (slábne jako první!) -->
+                <g id="grp-ahankara-arrow">
+                  <line x1="286" y1="184" x2="508" y2="374" class="arrow-teal" marker-end="url(#arr-teal)" />
+                </g>
+
+                <!-- Ahaṅkāra -->
+                <g id="grp-ahankara" class="svg-node" data-node="ahankara" tabindex="0" role="button" aria-label="Ahaṅkāra — ztotožnění se svým malým světem">
+                  <rect x="172" y="102" width="154" height="72" rx="12" class="hit-box" />
+                  <text x="248" y="146" transform="rotate(-14 248 146)" text-anchor="middle" class="skt-node skt-teal" lang="sa" translate="no">अहंकार</text>
+                  <text x="248" y="169" text-anchor="middle" class="iast-node iast-teal">ahaṅkāra</text>
+                </g>
+
+                <!-- Dvě šipky z zakroužkované Buddhi -->
+                <!-- 1. Šipka dovnitř do víru (pravṛtti) -->
+                <path id="arrow-buddhi-in" d="M 382 146 L 352 174 L 478 332" class="arrow-brown-in" marker-end="url(#arr-brown)" />
+
+                <!-- 2. Šipka VEN z Buddhi směrem do otevřeného Plátna (VIVEKA — kliknutím obrátí pohled!) -->
+                <g id="btn-buddhi-out" class="svg-viveka-trigger" tabindex="0" role="button" aria-label="Obrátit pohled šipkou z buddhi k Plátnu (Viveka)">
+                  <line x1="396" y1="92" x2="328" y2="28" class="arrow-brown-out-hit" />
+                  <line x1="396" y1="92" x2="328" y2="28" class="arrow-brown-out" marker-end="url(#arr-brown-out)" />
+                  <text x="314" y="42" text-anchor="end" class="viveka-hint">viveka · obrat ↗</text>
+                </g>
+
+                <!-- Zakroužkovaná Buddhi -->
+                <g id="grp-buddhi" class="svg-node" data-node="buddhi" tabindex="0" role="button" aria-label="Buddhi — rozlišující intelekt">
+                  <ellipse cx="442" cy="128" rx="68" ry="42" class="buddhi-ring" />
+                  <text x="442" y="135" text-anchor="middle" class="skt-node skt-brown" lang="sa" translate="no">बुद्धि</text>
+                  <text x="442" y="156" text-anchor="middle" class="iast-node iast-brown">buddhi</text>
+                </g>
+
+                <!-- Šipka Manas -> Indriyāṇi -->
+                <path d="M 418 208 Q 412 246 448 272" class="arrow-red" marker-end="url(#arr-red)" />
+
+                <!-- Manas -->
+                <g id="grp-manas" class="svg-node" data-node="manas" tabindex="0" role="button" aria-label="Manas — mysl">
+                  <rect x="404" y="176" width="126" height="58" rx="10" class="hit-box" />
+                  <text x="467" y="210" text-anchor="middle" class="skt-node skt-red" lang="sa" translate="no">मनस्</text>
+                  <text x="467" y="229" text-anchor="middle" class="iast-node iast-red">manas</text>
+                </g>
+
+                <!-- Šipka Indriyāṇi -> Viśeṣāḥ -->
+                <path d="M 594 274 Q 612 310 578 332" class="arrow-green" marker-end="url(#arr-green)" />
+
+                <!-- Indriyāṇi -->
+                <g id="grp-indriyani" class="svg-node" data-node="indriyani" tabindex="0" role="button" aria-label="Indriyāṇi — smysly">
+                  <rect x="442" y="238" width="170" height="58" rx="10" class="hit-box" />
+                  <text x="526" y="274" text-anchor="middle" class="skt-node skt-lime" lang="sa" translate="no">इन्द्रियाणि</text>
+                  <text x="526" y="293" text-anchor="middle" class="iast-node iast-lime">indriyāṇi</text>
+                </g>
+
+                <!-- Viśeṣāḥ -->
+                <g id="grp-visesah" class="svg-node" data-node="visesah" tabindex="0" role="button" aria-label="Viśeṣāḥ — objektivizovaný svět jmen a forem (jagat)">
+                  <rect x="454" y="302" width="150" height="58" rx="10" class="hit-box" />
+                  <text x="529" y="336" text-anchor="middle" class="skt-node skt-forest" lang="sa" translate="no">विशेषाः</text>
+                  <text x="529" y="355" text-anchor="middle" class="iast-node iast-forest">viśeṣāḥ · jagat</text>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Nenásilný indikátor hloubky fraktálu jen při zanoření v režimu Vyāvahāra -->
+            <div class="fractal-badge" id="fractal-badge" hidden>
+              <span id="fractal-badge-text">Hloubka zanoření: 1×</span>
+            </div>
+          </div>
+
+          <!-- Ovládací lišta pod plátnem -->
+          <div class="controls-panel">
+            <div class="mode-buttons" role="group" aria-label="Čtyři roviny pohledu">
+              <button type="button" class="mode-btn is-active" data-mode="vyavahara">
+                <span class="mode-title">1. Vyāvahāra</span>
+                <span class="mode-sub">Ponoření do fraktálu</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="viveka">
+                <span class="mode-title">2. Viveka</span>
+                <span class="mode-sub">Obrat v buddhi</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="paramarthika">
+                <span class="mode-title">3. Pāramārthika</span>
+                <span class="mode-sub">Jen Plátno</span>
+              </button>
+              <button type="button" class="mode-btn mode-btn-sahaja" data-mode="sahaja">
+                <span class="mode-title">4. Sahaja</span>
+                <span class="mode-sub">Plátno skrz formy</span>
+              </button>
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label-left" for="contemplation-slider">Ponoření do forem</label>
+              <input
+                type="range"
+                id="contemplation-slider"
+                min="0"
+                max="100"
+                value="0"
+                step="0.5"
+                aria-label="Plynulý přechod od ponoření do forem k rozpoznání Plátna"
+              />
+              <label class="slider-label-right" for="contemplation-slider">Rozpoznání Plátna</label>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="action-pill" id="btn-fractal-deeper">
+                ◎ Zanořit se hlouběji do fraktálu forem
+              </button>
+              <button type="button" class="action-pill action-pill-quiet" id="btn-reset-depth" hidden>
+                ↺ Vrátit hloubku
+              </button>
+              <span class="canvas-tip" id="canvas-tip">Tip: Klikněte přímo do barevného středu — nebo na šipku <em>viveka ↗</em> z <em>buddhi</em>.</span>
+            </div>
+          </div>
+
+          <!-- Tichý vzkaz pod rámem plátna (dynamicky se mění podle roviny prožitku) -->
+          <div class="contemplation-caption" id="contemplation-caption" aria-live="polite">
+            <span class="caption-tag" id="caption-tag">Vyāvahāra · Ponoření do jednoho bodu</span>
+            <p id="caption-text">
+              Jediný mikroskopický bod z nekonečného hemžení je zvětšen v celý „můj svět“. Tyrkysová šipka <em>ahaṅkāry</em> drží ztotožnění v jádru a barevné formy <em>viśeṣāḥ</em> poutají pozornost dovnitř.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pravý informační sloupec: Výklad vybrané vrstvy obrazu -->
+        <aside class="inspector-column" aria-label="Význam jednotlivých vrstev obrazu">
+          <div class="inspector-header">
+            <span class="inspector-eyebrow">Anatomie obrazu</span>
+            <div class="node-pills" role="tablist" aria-label="Výběr pojmu v obraze">
+              {preRenderedNodes.map((n) => (
+                <button
+                  type="button"
+                  class={`node-pill ${n.id === 'ahankara' ? 'is-active' : ''}`}
+                  data-select-node={n.id}
+                  style={`--node-accent: ${n.color};`}
+                >
+                  <span lang="sa" translate="no">{n.sanskrit}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {preRenderedNodes.map((n) => (
+            <article
+              class={`node-card ${n.id === 'ahankara' ? 'is-active' : ''}`}
+              data-node-panel={n.id}
+              style={`--node-accent: ${n.color};`}
+            >
+              <div class="node-card-top">
+                <span class="node-role">{n.role}</span>
+                <span class="node-deva" lang="sa" translate="no">{n.sanskrit}</span>
+              </div>
+              <h2>{n.iast}</h2>
+              <p class="node-czech">{n.czech}</p>
+              <p class="node-desc" set:html={n.descHtml} />
+              <blockquote class="node-quote">{n.quote}</blockquote>
+              <div class="node-refs">
+                <span class="node-refs-label">Související místa v knihovně:</span>
+                <div class="node-refs-links">
+                  {n.resolvedRefs.map((r) => (
+                    <a href={r.href} class="ref-chip">{r.label} →</a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+
+          <div class="paradox-box">
+            <span class="paradox-label">Klíč ke kontemplaci</span>
+            <p>
+              Zkusíte-li kliknout na <strong>prázdné místo plátna</strong> kolem barevného víru, zjistíte, že na něm není žádný bod k uchopení. Plátno neunáší jen „můj svět“, nýbrž i každé z nekonečných hemžení — a zůstává nedotčeno, ať se na něm odehrává cokoli.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Hlubší filosofický výklad pod interaktivním plátnem -->
+      <section class="essay-section" aria-labelledby="essay-heading">
+        <div class="essay-head">
+          <p class="eyebrow">Filosofické vysvětlení · <span lang="sa" translate="no">विवेकः</span></p>
+          <h2 id="essay-heading">Jak číst obraz: od ztotožnění k čistému „Jsem“</h2>
+          <p class="essay-lead">
+            Tento obraz nevznikl jako scholastické schéma, nýbrž jako vizuální pokus přiblížit to, co se slovům vzpírá: vztah zdánlivě omezeného vědomí uprostřed sugestivní <em>vyāvahāry</em> k bezpříznakové, vždy jsoucí a plné skutečnosti, ve které a jako která existujeme.
+          </p>
+        </div>
+
+        <div class="essay-grid">
+          {essayBlocks.map((b) => (
+            <article class="essay-card">
+              <div class="essay-card-top">
+                <span class="essay-num">{b.num}</span>
+                <span class="essay-skt" lang="sa" translate="no">{b.sanskrit}</span>
+              </div>
+              <h3>{b.title}</h3>
+              <p set:html={b.bodyHtml} />
+            </article>
+          ))}
+        </div>
+
+        <div class="bridge-card">
+          <div>
+            <span class="bridge-eyebrow">Navazující kontemplace a studium</span>
+            <h3>Chcete projít i tradiční analýzu pěti obalů a tří stavů?</h3>
+            <p>
+              Zatímco <strong>Plátno vědomí</strong> ukazuje přímý vztah <em>vyāvahāry</em> a <em>pāramārthiky</em> jedním pohledem, <strong>Mapa vědomí</strong> provádí krok za krokem tradiční upanišadové rozlišování <em>neti neti</em> přes pět obalů (<em>pañca-kośa</em>) až k <em>Turīyi</em>.
+            </p>
+          </div>
+          <div class="bridge-actions">
+            <a href="/mapa-vedomi/" class="btn-primary">Otevřít Mapu vědomí (5 obalů) →</a>
+            <a href="/brahmasutra/00-adhyasa-bhasya/" class="btn-secondary">Číst Adhyāsa-bhāṣyu</a>
+            <a href="/pancadasi/" class="btn-secondary">Pañcadaśī (Citradīpa)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        const canvas = document.getElementById('platno-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        if (!canvas || !ctx) return;
+
+        const overlay = document.getElementById('diagram-overlay');
+        const grpJiva = document.getElementById('grp-jiva-diagram');
+        const grpAhankaraArrow = document.getElementById('grp-ahankara-arrow');
+        const grpBrahman = document.getElementById('grp-brahman');
+        const btnBuddhiOut = document.getElementById('btn-buddhi-out');
+        const slider = document.getElementById('contemplation-slider');
+        const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+        const btnDeeper = document.getElementById('btn-fractal-deeper');
+        const btnResetDepth = document.getElementById('btn-reset-depth');
+        const fractalBadge = document.getElementById('fractal-badge');
+        const fractalBadgeText = document.getElementById('fractal-badge-text');
+        const captionTag = document.getElementById('caption-tag');
+        const captionText = document.getElementById('caption-text');
+        const canvasTip = document.getElementById('canvas-tip');
+        const nodePills = Array.from(document.querySelectorAll('[data-select-node]'));
+        const nodePanels = Array.from(document.querySelectorAll('[data-node-panel]'));
+        const svgNodes = Array.from(document.querySelectorAll('[data-node]'));
+
+        const W = canvas.width;
+        const H = canvas.height;
+        const CX = 515;
+        const CY = 365;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Stav interaktivního plátna
+        let progress = 0;         // 0 = Vyāvahāra, 54 = Viveka, 100 = Pāramārthika
+        let targetProgress = 0;
+        let animatingProgress = false;
+        let sahajaMode = false;
+        let fractalDepth = 1;     // 1..6 (opakovaným klikáním do středu se fraktál dál větví)
+        let zoomVisual = 1;
+        let pulseRing = 0;        // jemný dotyk prázdného plátna
+        let touchX = CX;
+        let touchY = CY;
+        let time = 0;
+
+        // Deterministický generátor pro stálé organické hemžení a strukturu papíru
+        function mulberry32(a) {
+          return function () {
+            let t = (a += 0x6d2b79f5);
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        const rand = mulberry32(108788);
+
+        // Předpřipravená textura ručního plátna (offscreen canvas — rychlá a autentická)
+        const paperLight = document.createElement('canvas');
+        paperLight.width = W;
+        paperLight.height = H;
+        const paperDark = document.createElement('canvas');
+        paperDark.width = W;
+        paperDark.height = H;
+
+        function buildPaperTexture(targetCanvas, dark) {
+          const pctx = targetCanvas.getContext('2d');
+          const bg = dark ? '#1b1713' : '#f4efe6';
+          pctx.fillStyle = bg;
+          pctx.fillRect(0, 0, W, H);
+
+          // Jemné křížové tkaní plátna
+          pctx.strokeStyle = dark ? 'rgba(255,244,228,0.024)' : 'rgba(92,75,59,0.032)';
+          pctx.lineWidth = 1;
+          for (let y = 0; y < H; y += 6) {
+            pctx.beginPath();
+            pctx.moveTo(0, y);
+            pctx.lineTo(W, y);
+            pctx.stroke();
+          }
+          for (let x = 0; x < W; x += 6) {
+            pctx.beginPath();
+            pctx.moveTo(x, 0);
+            pctx.lineTo(x, H);
+            pctx.stroke();
+          }
+
+          // Jemná organická zrnitost papíru
+          const pr = mulberry32(dark ? 4049 : 2029);
+          for (let i = 0; i < 4200; i++) {
+            const x = pr() * W;
+            const y = pr() * H;
+            const r = 0.5 + pr() * 1.1;
+            const alpha = dark ? (0.02 + pr() * 0.04) : (0.025 + pr() * 0.045);
+            pctx.fillStyle = dark
+              ? `rgba(243,213,181,${alpha.toFixed(3)})`
+              : `rgba(88,70,54,${alpha.toFixed(3)})`;
+            pctx.fillRect(x, y, r, r);
+          }
+
+          // Nepatrná teplá viněta okrajů plátna
+          const vig = pctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.25, W * 0.5, H * 0.5, W * 0.68);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, dark ? 'rgba(0,0,0,0.22)' : 'rgba(124,63,29,0.06)');
+          pctx.fillStyle = vig;
+          pctx.fillRect(0, 0, W, H);
+        }
+        buildPaperTexture(paperLight, false);
+        buildPaperTexture(paperDark, true);
+
+        // Nekonečné hemžení mikroskopických teček po celém plátně
+        const specks = [];
+        const SPECK_COUNT = 520;
+        for (let i = 0; i < SPECK_COUNT; i++) {
+          specks.push({
+            x: rand() * W,
+            y: rand() * H,
+            r: 0.75 + rand() * 1.45,
+            phase: rand() * Math.PI * 2,
+            speed: 0.25 + rand() * 0.65,
+            driftX: (rand() - 0.5) * 0.14,
+            driftY: (rand() - 0.5) * 0.14,
+            tint: rand(),
+          });
+        }
+
+        function isDark() {
+          return document.documentElement.dataset.theme === 'dark';
+        }
+
+        function selectNode(id) {
+          nodePills.forEach((btn) => {
+            btn.classList.toggle('is-active', btn.getAttribute('data-select-node') === id);
+          });
+          nodePanels.forEach((panel) => {
+            panel.classList.toggle('is-active', panel.getAttribute('data-node-panel') === id);
+          });
+          svgNodes.forEach((el) => {
+            el.classList.toggle('is-selected', el.getAttribute('data-node') === id);
+          });
+        }
+
+        nodePills.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-select-node');
+            if (id) selectNode(id);
+          });
+        });
+
+        svgNodes.forEach((el) => {
+          const trigger = (e) => {
+            e.stopPropagation();
+            const id = el.getAttribute('data-node');
+            if (id) selectNode(id);
+          };
+          el.addEventListener('click', trigger);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              trigger(e);
+            }
+          });
+        });
+
+        // Kliknutí na šipku VIVEKA ven z buddhi -> plynulý obrat k Plátnu
+        if (btnBuddhiOut) {
+          const runViveka = (e) => {
+            e.stopPropagation();
+            selectNode('buddhi');
+            sahajaMode = false;
+            animateTo(100);
+          };
+          btnBuddhiOut.addEventListener('click', runViveka);
+          btnBuddhiOut.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              runViveka(e);
+            }
+          });
+        }
+
+        function updateCaption() {
+          if (sahajaMode) {
+            captionTag.textContent = 'Sahaja · Přirozené poznání v každodennosti';
+            captionText.innerHTML =
+              'Tvary, barvy i nekonečné hemžení pokračují — avšak bez zarývající se šipky <em>ahaṅkāry</em>. Skrz každou formu nerušeně prosvítá jediné Plátno (<em>Sarvaṃ khalv idaṃ brahma</em>).';
+            return;
+          }
+          if (progress >= 96) {
+            captionTag.textContent = 'Pāramārthika · Čiré Plátno (Aham asmi)';
+            captionText.innerHTML =
+              'Nic nezmizelo a nic nevzniklo. Plátno tu bylo po celou dobu — i ve chvíli, kdy Vás nejvíc poutaly barvy. Nelze na něj ukázat prstem jako na předmět, protože jím právě teď <strong>Jste</strong>.';
+          } else if (progress >= 72) {
+            captionTag.textContent = 'Laya · Rozplývání jmen a forem';
+            captionText.innerHTML =
+              'Utichá i hemžení nepatrných bodů a postupně bledne samotný nápis <em>ब्रह्म</em> — protože Skutečnost není slovem na plátně, nýbrž plátnem samotným.';
+          } else if (progress >= 32) {
+            captionTag.textContent = 'Viveka · Obrat pohledu v buddhi';
+            captionText.innerHTML =
+              'Tyrkysová šipka <em>ahaṅkāry</em> povoluje svůj stisk. Celý zdánlivě ohromný „můj svět“ se stahuje zpět do jediné drobné tečky uprostřed nekonečného hemžení na Plátně.';
+          } else if (fractalDepth >= 3) {
+            captionTag.textContent = `Vyāvahāra · Nekonečný fraktál forem (${fractalDepth}× hlouběji)`;
+            captionText.innerHTML =
+              'Každé zanoření do <em>viśeṣāḥ</em> rodí jen další jemnější tvary a nové <em>tripuṭī</em>. Hledáním uvnitř projekce se k Plátnu nikdy nedojde — zkuste kliknout na šipku <em>viveka ↗</em> z <em>buddhi</em> nebo táhnout posuvník doprava.';
+          } else if (fractalDepth === 2) {
+            captionTag.textContent = 'Vyāvahāra · Zaujetí fraktálem forem (2×)';
+            captionText.innerHTML =
+              'Čím pozorněji zkoumáme projevený svět jmen a forem (<em>viśeṣāḥ</em>), tím hlouběji nás pohlcuje vlastní obrazec — a Plátno v pozadí mizí ze zřetele.';
+          } else {
+            captionTag.textContent = 'Vyāvahāra · Jediný bod vytažený pod lupu';
+            captionText.innerHTML =
+              'Jediný mikroskopický bod z nekonečného hemžení je zvětšen v celý „můj svět“. Tyrkysová šipka <em>ahaṅkāry</em> drží ztotožnění v jádru a aparát <em>buddhi · manas · indriyāṇi</em> zrcadlí barevný vír <em>viśeṣāḥ</em>.';
+          }
+        }
+
+        function syncModeButtons() {
+          let activeMode = 'vyavahara';
+          if (sahajaMode) activeMode = 'sahaja';
+          else if (progress >= 92) activeMode = 'paramarthika';
+          else if (progress >= 34) activeMode = 'viveka';
+          modeBtns.forEach((b) => {
+            b.classList.toggle('is-active', b.getAttribute('data-mode') === activeMode);
+          });
+
+          const showDepthControls = !sahajaMode && progress < 35;
+          if (btnDeeper) btnDeeper.disabled = !showDepthControls;
+          if (btnResetDepth) btnResetDepth.hidden = !(showDepthControls && fractalDepth > 1);
+          if (fractalBadge) {
+            fractalBadge.hidden = !(showDepthControls && fractalDepth > 1);
+            if (fractalBadgeText) {
+              fractalBadgeText.textContent = `Zanoření do fraktálu: ${fractalDepth}× · saṃsāra bez dna`;
+            }
+          }
+          if (canvasTip) {
+            if (sahajaMode) {
+              canvasTip.innerHTML = 'Režim <strong>Sahaja</strong>: formy plynou, avšak bez ztotožnění <em>ahaṅkāry</em>.';
+            } else if (progress >= 95) {
+              canvasTip.innerHTML = 'Ticho Plátna. Vraťte posuvník zpět nebo zvolte <strong>4. Sahaja</strong>.';
+            } else {
+              canvasTip.innerHTML = 'Tip: Klikněte přímo do barevného středu — nebo na šipku <em>viveka ↗</em> z <em>buddhi</em>.';
+            }
+          }
+        }
+
+        function animateTo(val) {
+          targetProgress = val;
+          animatingProgress = true;
+        }
+
+        modeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-mode');
+            if (mode === 'vyavahara') {
+              sahajaMode = false;
+              animateTo(0);
+              selectNode('ahankara');
+            } else if (mode === 'viveka') {
+              sahajaMode = false;
+              fractalDepth = 1;
+              animateTo(54);
+              selectNode('buddhi');
+            } else if (mode === 'paramarthika') {
+              sahajaMode = false;
+              fractalDepth = 1;
+              animateTo(100);
+              selectNode('brahman');
+            } else if (mode === 'sahaja') {
+              sahajaMode = true;
+              fractalDepth = 1;
+              animateTo(8);
+              selectNode('brahman');
+            }
+            syncModeButtons();
+            updateCaption();
+          });
+        });
+
+        if (slider) {
+          slider.addEventListener('input', () => {
+            sahajaMode = false;
+            animatingProgress = false;
+            progress = parseFloat(slider.value);
+            targetProgress = progress;
+            if (progress > 35 && fractalDepth > 1) fractalDepth = 1;
+            syncModeButtons();
+            updateCaption();
+          });
+        }
+
+        function deepenFractal() {
+          if (sahajaMode || progress >= 35) return;
+          fractalDepth = Math.min(6, fractalDepth + 1);
+          selectNode('visesah');
+          syncModeButtons();
+          updateCaption();
+        }
+
+        if (btnDeeper) btnDeeper.addEventListener('click', deepenFractal);
+        if (btnResetDepth) {
+          btnResetDepth.addEventListener('click', () => {
+            fractalDepth = 1;
+            syncModeButtons();
+            updateCaption();
+          });
+        }
+
+        // Kliknutí přímo na plátno: uvnitř barevného víru = zanoření do fraktálu; vně = tichý dotyk Plátna
+        canvas.addEventListener('click', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * W;
+          const y = ((e.clientY - rect.top) / rect.height) * H;
+          const dx = x - CX;
+          const dy = y - CY;
+          const dist = Math.hypot(dx, dy);
+
+          if (!sahajaMode && progress < 35 && dist < 175) {
+            deepenFractal();
+          } else {
+            touchX = x;
+            touchY = y;
+            pulseRing = 1;
+            selectNode('brahman');
+            if (progress >= 92) {
+              captionTag.textContent = 'Dotyk prázdného Plátna';
+              captionText.innerHTML =
+                'Na plátně není nic k uchopení. Každý dotyk, myšlenka i pohled vyvstává v Plátně — a samo Plátno zůstává nezměněno.';
+            }
+          }
+        });
+
+        // Rekurzivní jemný organický fraktál (fylotaxe + soustředné rozkvétající okvětní spirály)
+        function drawFractalLayer(cx, cy, baseR, depth, alpha, t, dark, translucent) {
+          if (alpha <= 0.005) return;
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          const layers = Math.min(5, depth + 1);
+          const zoomMul = 1 + (zoomVisual - 1) * 0.42;
+
+          for (let l = 0; l < layers; l++) {
+            const ratio = (l + 1) / layers;
+            const r = baseR * (0.28 + 0.68 * ratio) * zoomMul;
+            const petals = 6 + l * 3 + Math.min(6, (depth - 1) * 2);
+            const rot = t * (l % 2 === 0 ? 0.14 : -0.11) * (1 + l * 0.18);
+            const layerAlpha = alpha * (translucent ? 0.24 : 0.42) * (1 - l * 0.12);
+
+            ctx.save();
+            ctx.rotate(rot);
+
+            // Harmonické akvarelové barvy odpovídající obrazu: zelená -> zlatá -> růžová -> tyrkysová
+            const palette = dark
+              ? ['rgba(124,209,112,', 'rgba(235,204,96,', 'rgba(222,118,132,', 'rgba(72,196,188,', 'rgba(196,142,92,']
+              : ['rgba(86,168,58,', 'rgba(218,184,48,', 'rgba(198,82,98,', 'rgba(42,166,158,', 'rgba(156,96,52,'];
+            const strokeBase = palette[l % palette.length];
+
+            ctx.strokeStyle = `${strokeBase}${(layerAlpha * 0.95).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.7, 1.5 - l * 0.18);
+
+            // Souvislá fraktálová rozeta (epitrochoida — organická, živá, bez ostré geometrie)
+            ctx.beginPath();
+            const steps = 160;
+            for (let i = 0; i <= steps; i++) {
+              const a = (i / steps) * Math.PI * 2;
+              const wave1 = Math.sin(a * petals + t * 0.6);
+              const wave2 = Math.cos(a * (petals * 2 - 1) - t * 0.4) * (0.28 + (depth - 1) * 0.08);
+              const rr = r * (0.82 + 0.18 * wave1 + 0.09 * wave2);
+              const px = Math.cos(a) * rr;
+              const py = Math.sin(a) * rr;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            // Menší vnořené fraktálové uzly (při větším zanoření přibývají sub-spirály!)
+            if (depth >= 2 && l < 3) {
+              const subCount = 5 + l * 2;
+              for (let k = 0; k < subCount; k++) {
+                const ang = (k / subCount) * Math.PI * 2 + rot * 0.7;
+                const sx = Math.cos(ang) * r * 0.74;
+                const sy = Math.sin(ang) * r * 0.74;
+                const sr = r * (0.14 + 0.03 * Math.sin(t + k));
+                ctx.beginPath();
+                for (let j = 0; j <= 36; j++) {
+                  const b = (j / 36) * Math.PI * 2;
+                  const srr = sr * (0.78 + 0.22 * Math.sin(b * (3 + depth) + t));
+                  const qx = sx + Math.cos(b) * srr;
+                  const qy = sy + Math.sin(b) * srr;
+                  if (j === 0) ctx.moveTo(qx, qy);
+                  else ctx.lineTo(qx, qy);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = `${strokeBase}${(layerAlpha * 0.62).toFixed(3)})`;
+                ctx.stroke();
+              }
+            }
+
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        function drawWatercolorCloud(cx, cy, scale, alpha, t, dark, translucent) {
+          if (alpha <= 0.004) return;
+          const mul = translucent ? 0.42 : 1;
+          const breathe = 1 + Math.sin(t * 0.9) * 0.018;
+          const s = scale * breathe;
+
+          // 1. Vnější tyrkysová aura (Ahaṅkāra)
+          const g1 = ctx.createRadialGradient(cx + 8 * s, cy + 4 * s, 30 * s, cx + 8 * s, cy + 4 * s, 310 * s);
+          if (dark) {
+            g1.addColorStop(0, `rgba(52, 184, 174, ${(0.28 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(0.62, `rgba(42, 162, 154, ${(0.18 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(1, 'rgba(42, 162, 154, 0)');
+          } else {
+            g1.addColorStop(0, `rgba(74, 189, 182, ${(0.30 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(0.64, `rgba(98, 202, 196, ${(0.20 * alpha * mul).toFixed(3)})`);
+            g1.addColorStop(1, 'rgba(98, 202, 196, 0)');
+          }
+          ctx.fillStyle = g1;
+          ctx.beginPath();
+          ctx.arc(cx + 8 * s, cy + 4 * s, 310 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 2. Střední karmínově-růžová mlhovina (Manas / smyslový vír)
+          const g2 = ctx.createRadialGradient(cx - 10 * s, cy - 8 * s, 20 * s, cx - 10 * s, cy - 8 * s, 232 * s);
+          if (dark) {
+            g2.addColorStop(0, `rgba(218, 92, 108, ${(0.42 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(0.55, `rgba(186, 86, 102, ${(0.28 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(1, 'rgba(186, 86, 102, 0)');
+          } else {
+            g2.addColorStop(0, `rgba(216, 104, 114, ${(0.46 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(0.58, `rgba(196, 118, 124, ${(0.30 * alpha * mul).toFixed(3)})`);
+            g2.addColorStop(1, 'rgba(196, 118, 124, 0)');
+          }
+          ctx.fillStyle = g2;
+          ctx.beginPath();
+          ctx.arc(cx - 10 * s, cy - 8 * s, 232 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 3. Zlato-žluté vnitřní jádro (Indriyāṇi)
+          const g3 = ctx.createRadialGradient(cx + 22 * s, cy + 16 * s, 10 * s, cx + 22 * s, cy + 16 * s, 138 * s);
+          g3.addColorStop(0, `rgba(242, 224, 72, ${(0.72 * alpha * mul).toFixed(3)})`);
+          g3.addColorStop(0.62, `rgba(228, 208, 64, ${(0.36 * alpha * mul).toFixed(3)})`);
+          g3.addColorStop(1, 'rgba(228, 208, 64, 0)');
+          ctx.fillStyle = g3;
+          ctx.beginPath();
+          ctx.arc(cx + 22 * s, cy + 16 * s, 138 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 4. Živě zelený střed (Viśeṣāḥ)
+          const g4 = ctx.createRadialGradient(cx + 6 * s, cy + 18 * s, 4 * s, cx + 6 * s, cy + 18 * s, 88 * s);
+          g4.addColorStop(0, `rgba(128, 208, 72, ${(0.72 * alpha * mul).toFixed(3)})`);
+          g4.addColorStop(0.65, `rgba(116, 194, 68, ${(0.30 * alpha * mul).toFixed(3)})`);
+          g4.addColorStop(1, 'rgba(116, 194, 68, 0)');
+          ctx.fillStyle = g4;
+          ctx.beginPath();
+          ctx.arc(cx + 6 * s, cy + 18 * s, 88 * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        function updateSvgOverlay() {
+          if (!overlay) return;
+          const p = progress / 100; // 0..1
+
+          // 1. Nápis ब्रह्म v rohu zůstává nejdéle a mezi 80 % a 98 % tiše mizí úplně!
+          if (grpBrahman) {
+            const bOp = sahajaMode
+              ? 0.85
+              : Math.max(0, Math.min(1, 1 - (p - 0.78) / 0.19));
+            grpBrahman.style.opacity = bOp.toFixed(3);
+            grpBrahman.style.pointerEvents = bOp > 0.15 ? 'auto' : 'none';
+          }
+
+          // 2. Tyrkysová šipka Ahaṅkāry mizí jako PRVNÍ (již mezi 8 % a 42 %) a v režimu Sahaja mizí zcela!
+          if (grpAhankaraArrow) {
+            const aOp = sahajaMode
+              ? 0
+              : Math.max(0, Math.min(1, 1 - (p - 0.08) / 0.34));
+            grpAhankaraArrow.style.opacity = aOp.toFixed(3);
+          }
+
+          // 3. Celá skupina popisků jívy se plynule zmenšuje k bodu (CX, CY) a vytrácí mezi 25 % a 68 %
+          if (grpJiva) {
+            const jivaScale = sahajaMode ? 0.94 : Math.max(0.18, 1 - p * 0.86);
+            const jivaOp = sahajaMode
+              ? 0.52
+              : Math.max(0, Math.min(1, 1 - (p - 0.22) / 0.44));
+            grpJiva.style.opacity = jivaOp.toFixed(3);
+            grpJiva.style.transform = `translate(${CX}px, ${CY}px) scale(${jivaScale.toFixed(4)}) translate(${-CX}px, ${-CY}px)`;
+            grpJiva.style.pointerEvents = jivaOp > 0.22 ? 'auto' : 'none';
+          }
+        }
+
+        function render() {
+          if (animatingProgress) {
+            const diff = targetProgress - progress;
+            if (Math.abs(diff) < 0.18) {
+              progress = targetProgress;
+              animatingProgress = false;
+            } else {
+              progress += diff * 0.065;
+            }
+            if (slider) slider.value = progress.toFixed(1);
+            syncModeButtons();
+            updateCaption();
+          }
+
+          // Plynulý vizuální zoom fraktálu
+          zoomVisual += (fractalDepth - zoomVisual) * 0.08;
+
+          if (!reducedMotion) {
+            time += 0.012;
+          }
+
+          const dark = isDark();
+          const p = progress / 100;
+
+          // 1. Podklad: samotné Plátno (Brahman) — NIKDY nemizí
+          ctx.drawImage(dark ? paperDark : paperLight, 0, 0);
+
+          // 2. Nekonečné hemžení mikroskopických teček na plátně (mizí až mezi 68 % a 94 %)
+          const speckAlpha = sahajaMode
+            ? 0.52
+            : Math.max(0, Math.min(1, 1 - (p - 0.66) / 0.28));
+
+          if (speckAlpha > 0.005) {
+            for (let i = 0; i < specks.length; i++) {
+              const sp = specks[i];
+              if (!reducedMotion) {
+                sp.x += sp.driftX;
+                sp.y += sp.driftY;
+                if (sp.x < 0) sp.x += W;
+                if (sp.x > W) sp.x -= W;
+                if (sp.y < 0) sp.y += H;
+                if (sp.y > H) sp.y -= H;
+              }
+              const twinkle = 0.55 + 0.45 * Math.sin(time * sp.speed + sp.phase);
+              const op = speckAlpha * twinkle * (dark ? 0.32 : 0.28);
+              ctx.fillStyle = dark
+                ? `rgba(232, 212, 186, ${op.toFixed(3)})`
+                : `rgba(92, 74, 58, ${op.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // 3. Zvětšený bod jívy (akvarelová mlhovina + fraktál forem)
+          // Při posuvu 0 -> 72 se zmenšuje z plné velikosti (1.0) až do jediné nepatrné tečky (0.014)
+          const cloudScale = sahajaMode
+            ? 0.96
+            : Math.max(0.012, Math.pow(Math.max(0, 1 - p / 0.80), 1.55));
+          const cloudAlpha = sahajaMode
+            ? 0.85
+            : Math.max(0, Math.min(1, 1 - (p - 0.62) / 0.30));
+
+          if (cloudAlpha > 0.004) {
+            drawWatercolorCloud(CX, CY, cloudScale, cloudAlpha, time, dark, sahajaMode);
+
+            // Fraktálové rozkvétání uvnitř barevného víru
+            const fractalAlpha = cloudAlpha * Math.min(1, cloudScale * 1.4);
+            drawFractalLayer(CX + 8 * cloudScale, CY + 8 * cloudScale, 155 * cloudScale, fractalDepth, fractalAlpha, time, dark, sahajaMode);
+
+            // Když se jīva stáhne téměř do jediného bodu (Viveka), jemně ukážeme samotnou tečku uprostřed hemžení
+            if (!sahajaMode && p > 0.35 && p < 0.90) {
+              const dotOp = Math.sin(Math.min(1, (p - 0.35) / 0.55) * Math.PI) * 0.85;
+              ctx.fillStyle = dark
+                ? `rgba(218, 168, 96, ${dotOp.toFixed(3)})`
+                : `rgba(124, 63, 29, ${dotOp.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(CX, CY, 2.4 + cloudScale * 6, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // 4. Tichá kružnice při dotyku prázdného plátna
+          if (pulseRing > 0.01) {
+            const rad = (1 - pulseRing) * 95 + 10;
+            ctx.strokeStyle = dark
+              ? `rgba(224, 159, 103, ${(pulseRing * 0.28).toFixed(3)})`
+              : `rgba(124, 63, 29, ${(pulseRing * 0.24).toFixed(3)})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(touchX, touchY, rad, 0, Math.PI * 2);
+            ctx.stroke();
+            pulseRing *= 0.94;
+          }
+
+          updateSvgOverlay();
+          requestAnimationFrame(render);
+        }
+
+        syncModeButtons();
+        updateCaption();
+        requestAnimationFrame(render);
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fffdf9;
+    --paper-warm: #faf6ee;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f2f7f3;
+    --ink: #241b13;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #2d5a47;
+    --border: #dfd0b8;
+    --border-soft: #eadcc8;
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.68;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 28px 72px;
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 34px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(74, 37, 17, 0.04);
+  }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+    line-height: 1.24;
+    color: var(--title);
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.99rem;
+    max-width: 82ch;
+  }
+
+  /* Hlavní dvou-sloupcový kontemplativní blok */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.92fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 34px;
+  }
+
+  .canvas-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(74, 37, 17, 0.08);
+    background: #f4efe6;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #platno-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .diagram-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hit-box {
+    fill: transparent;
+    stroke: transparent;
+  }
+
+  .svg-node {
+    cursor: pointer;
+    pointer-events: auto;
+    transition: filter 0.18s ease;
+  }
+
+  .svg-node:hover,
+  .svg-node:focus-visible {
+    filter: drop-shadow(0 0 8px rgba(124, 63, 29, 0.35));
+    outline: none;
+  }
+
+  .svg-node.is-selected .skt-node {
+    filter: drop-shadow(0 0 6px rgba(124, 63, 29, 0.25));
+  }
+
+  .svg-brahman-label {
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 0.25s ease;
+  }
+
+  .skt-brahman {
+    font-family: var(--font-deva);
+    font-size: 46px;
+    font-weight: 700;
+    fill: #7d1f1f;
+  }
+
+  .sub-brahman {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: #7c5642;
+  }
+
+  .skt-node {
+    font-family: var(--font-deva);
+    font-size: 38px;
+    font-weight: 700;
+  }
+
+  .iast-node {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .skt-teal, .iast-teal { fill: #0d8d84; }
+  .skt-brown, .iast-brown { fill: #8c4a21; }
+  .skt-red, .iast-red { fill: #c42b3c; }
+  .skt-lime, .iast-lime { fill: #4a8a21; }
+  .skt-forest, .iast-forest { fill: #206328; }
+
+  .buddhi-ring {
+    fill: rgba(255, 250, 240, 0.42);
+    stroke: #9c582b;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+  }
+
+  .arrow-teal {
+    stroke: #13968d;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+  }
+
+  .arrow-brown-in {
+    fill: none;
+    stroke: #9c582b;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .svg-viveka-trigger {
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .arrow-brown-out-hit {
+    stroke: transparent;
+    stroke-width: 28;
+  }
+
+  .arrow-brown-out {
+    stroke: #8b4513;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    transition: stroke-width 0.15s ease;
+  }
+
+  .svg-viveka-trigger:hover .arrow-brown-out {
+    stroke-width: 4.5;
+  }
+
+  .viveka-hint {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    fill: #7c3f1d;
+    letter-spacing: 0.03em;
+  }
+
+  .arrow-red {
+    fill: none;
+    stroke: #c93848;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+  }
+
+  .arrow-green {
+    fill: none;
+    stroke: #4d942a;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+  }
+
+  .fractal-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 253, 249, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--heading);
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+
+  /* Ovládací panel pod plátnem */
+  .controls-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-ui);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mode-btn:hover {
+    border-color: var(--accent);
+    background: var(--mula-bg);
+  }
+
+  .mode-btn.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #ffffff;
+  }
+
+  .mode-btn-sahaja.is-active {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .mode-title {
+    font-size: 0.79rem;
+    font-weight: 700;
+  }
+
+  .mode-sub {
+    font-size: 0.69rem;
+    color: var(--muted);
+  }
+
+  .mode-btn.is-active .mode-sub {
+    color: rgba(255, 250, 240, 0.86);
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  #contemplation-slider {
+    width: 100%;
+    accent-color: var(--heading);
+    cursor: pointer;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .action-pill {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--mula-bg);
+    color: var(--heading);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .action-pill:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #f5e6d0;
+  }
+
+  .action-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .action-pill-quiet {
+    background: var(--paper-warm);
+    color: var(--muted);
+  }
+
+  .canvas-tip {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* Kontemplativní věta pod plátnem */
+  .contemplation-caption {
+    background: var(--phil-bg);
+    border: 1px solid #cadcd1;
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+
+  .caption-tag {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .contemplation-caption p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+
+  /* Pravý sloupec — inspektor vrstev */
+  .inspector-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .inspector-header {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .inspector-eyebrow {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .node-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .node-pill {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-deva);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .node-pill:hover {
+    border-color: var(--node-accent, var(--accent));
+  }
+
+  .node-pill.is-active {
+    background: var(--node-accent, var(--heading));
+    border-color: var(--node-accent, var(--heading));
+    color: #ffffff;
+  }
+
+  .node-card {
+    display: none;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--node-accent, var(--heading));
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(74, 37, 17, 0.04);
+  }
+
+  .node-card.is-active {
+    display: block;
+  }
+
+  .node-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .node-role {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--node-accent, var(--heading));
+  }
+
+  .node-deva {
+    font-family: var(--font-deva);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--node-accent, var(--title));
+  }
+
+  .node-card h2 {
+    margin: 0 0 4px;
+    font-size: 1.18rem;
+    color: var(--title);
+  }
+
+  .node-czech {
+    margin: 0 0 12px;
+    font-family: var(--font-ui);
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .node-desc {
+    margin: 0 0 14px;
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .node-quote {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--node-accent, var(--accent));
+    background: var(--mula-bg);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.86rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .node-refs {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .node-refs-label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .node-refs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ref-chip {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 9px;
+    text-decoration: none;
+  }
+
+  .ref-chip:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+  }
+
+  .paradox-box {
+    background: var(--paper-warm);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .paradox-label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--heading);
+    margin-bottom: 5px;
+  }
+
+  .paradox-box p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.58;
+    color: var(--muted);
+  }
+
+  /* Filosofická esej pod plátnem */
+  .essay-section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px;
+    box-shadow: 0 2px 10px rgba(74, 37, 17, 0.04);
+  }
+
+  .essay-head {
+    margin-bottom: 22px;
+  }
+
+  .essay-head h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    color: var(--title);
+  }
+
+  .essay-lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: 80ch;
+  }
+
+  .essay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .essay-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .essay-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .essay-num {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .essay-skt {
+    font-family: var(--font-deva);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .essay-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--title);
+  }
+
+  .essay-card p {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.66;
+    color: var(--ink);
+  }
+
+  .essay-card :global(a.glossary-link),
+  .node-desc :global(a.glossary-link) {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+
+  .bridge-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    background: var(--phil-bg);
+    border: 1px solid #cadcd1;
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+
+  .bridge-eyebrow {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .bridge-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    color: var(--title);
+  }
+
+  .bridge-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--muted);
+    max-width: 64ch;
+  }
+
+  .bridge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--heading);
+    color: #ffffff;
+    border: 1px solid var(--heading);
+  }
+
+  .btn-primary:hover {
+    background: var(--title);
+    border-color: var(--title);
+  }
+
+  .btn-secondary {
+    background: var(--paper);
+    color: var(--heading);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--mula-bg);
+    border-color: var(--accent);
+  }
+
+  /* Tmavý režim */
+  :root[data-theme='dark'] {
+    --bg: #14110e;
+    --paper: #1d1915;
+    --paper-warm: #231e19;
+    --mula-bg: #29221b;
+    --phil-bg: #19241e;
+    --ink: #e8e1d7;
+    --muted: #b8aa98;
+    --title: #f3d5b5;
+    --heading: #e09f67;
+    --accent: #d48c46;
+    --green: #7cc49f;
+    --border: #3a3027;
+    --border-soft: #2e261f;
+  }
+
+  :root[data-theme='dark'] .canvas-frame {
+    background: #1b1713;
+  }
+
+  :root[data-theme='dark'] .skt-brahman { fill: #e2827a; }
+  :root[data-theme='dark'] .sub-brahman { fill: #c6a88c; }
+  :root[data-theme='dark'] .skt-teal,
+  :root[data-theme='dark'] .iast-teal { fill: #4fd6cc; }
+  :root[data-theme='dark'] .skt-brown,
+  :root[data-theme='dark'] .iast-brown { fill: #e6a66c; }
+  :root[data-theme='dark'] .skt-red,
+  :root[data-theme='dark'] .iast-red { fill: #f27c88; }
+  :root[data-theme='dark'] .skt-lime,
+  :root[data-theme='dark'] .iast-lime { fill: #9ee06e; }
+  :root[data-theme='dark'] .skt-forest,
+  :root[data-theme='dark'] .iast-forest { fill: #7bd684; }
+  :root[data-theme='dark'] .buddhi-ring {
+    fill: rgba(29, 25, 21, 0.55);
+    stroke: #e09f67;
+  }
+  :root[data-theme='dark'] .arrow-brown-out { stroke: #e09f67; }
+  :root[data-theme='dark'] .viveka-hint { fill: #f0c292; }
+  :root[data-theme='dark'] .fractal-badge {
+    background: rgba(29, 25, 21, 0.86);
+  }
+  :root[data-theme='dark'] .contemplation-caption,
+  :root[data-theme='dark'] .bridge-card {
+    border-color: #2f4a3c;
+  }
+  :root[data-theme='dark'] .mode-btn.is-active {
+    background: #b56c2f;
+    border-color: #c98242;
+    color: #ffffff;
+  }
+  :root[data-theme='dark'] .mode-btn-sahaja.is-active {
+    background: #2f6c52;
+    border-color: #4a9273;
+  }
+
+  @media (max-width: 1020px) {
+    .studio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .container { padding: 18px 16px 56px; }
+    .hero-panel, .essay-section { padding: 20px; }
+    .mode-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .essay-grid { grid-template-columns: 1fr; }
+    .slider-row { grid-template-columns: 1fr; gap: 6px; }
+    .slider-label-right { text-align: right; }
+    .canvas-tip { margin-left: 0; }
+  }
+</style>

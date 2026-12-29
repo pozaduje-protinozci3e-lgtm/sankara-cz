@@ -2241,6 +2241,7 @@ export default defineConfig({
             { label: 'Přehled cest (3 stupně)', link: '/studijni-cesty/' },
             { label: 'Klenoty védánty (Mahāvākyas)', link: '/klenoty-vedanty/' },
             { label: 'Mapa vědomí (5 obalů)', link: '/mapa-vedomi/' },
+            { label: 'Plátno vědomí (Kontemplace)', link: '/platno-vedomi/' },
             { label: 'Tematický kompas', link: '/temata/' },
             { label: 'Verš dne (60 rozjímání)', link: '/vers-dne/' },
             { label: 'Otázky hledajících (16 FAQ)', link: '/otazky/' },

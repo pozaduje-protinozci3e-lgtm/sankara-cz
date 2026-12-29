@@ -348,6 +348,17 @@ const jsonLd = {
           ))}
         </div>
       </section>
+
+      <section class="platno-bridge" aria-label="Navazující kontemplace: Plátno vědomí">
+        <div>
+          <span class="platno-bridge-eyebrow">Navazující interaktivní kontemplace</span>
+          <h2>Plátno vědomí: Jediný bod uprostřed nekonečna</h2>
+          <p>
+            Prohlédněte si stejnou pravdu z druhé strany — jak se v bezpříznakovém Plátně (<em>Brahman</em>) jeví nekonečné hemžení entit, jediný zvětšený bod <em>jívy</em> s aparátem <em>ahaṅkāra · buddhi · manas · indriyāṇi · viśeṣāḥ</em> a jak se pohled obrací zpět k Plátnu.
+          </p>
+        </div>
+        <a href="/platno-vedomi/" class="platno-bridge-btn">Otevřít Plátno vědomí →</a>
+      </section>
     </main>
 
     <SiteFooter />
@@ -790,6 +801,65 @@ const jsonLd = {
   }
 
   .state-link:hover { text-decoration: underline; }
+
+  .platno-bridge {
+    margin-top: 26px;
+    background: var(--phil-bg);
+    border: 1px solid #cadcd1;
+    border-radius: 10px;
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .platno-bridge-eyebrow {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .platno-bridge h2 {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+    color: var(--title);
+  }
+
+  .platno-bridge p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+
+  .platno-bridge-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: var(--heading);
+    color: #ffffff;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .platno-bridge-btn:hover {
+    background: var(--title);
+  }
+
+  :root[data-theme='dark'] .platno-bridge {
+    border-color: #2f4a3c;
+  }
 
   :root[data-theme='dark'] {
     --bg: #14110e;
