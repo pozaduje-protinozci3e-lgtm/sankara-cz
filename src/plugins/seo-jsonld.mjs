@@ -169,6 +169,31 @@ function injectHreflangForPairedCs(html) {
   return html.replace('</head>', `${tags}</head>`);
 }
 
+function markOverviewTables(html) {
+  let count = 0;
+  const updated = html.replace(/<table(\s[^>]*)?>([\s\S]*?)<\/table>/gi, (full, attrs = '', inner) => {
+    const theadMatch = /<thead[^>]*>([\s\S]*?)<\/thead>/i.exec(inner);
+    if (!theadMatch) return full;
+    const ths = [...theadMatch[1].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((m) =>
+      m[1].replace(/<[^>]+>/g, '').trim()
+    );
+    if (ths.length !== 3) return full;
+    const col2 = ths[1];
+    const col3 = ths[2];
+    const isRangeCol2 = /^(?:Rozsah|Verše|Mantry|Paragrafy|Páda|Sútry|Oddíly)/i.test(col2);
+    const isTopicsCol3 = !/^Stav$/i.test(col3);
+    if (!isRangeCol2 || !isTopicsCol3) return full;
+    if (/\boverview-table-3col\b/.test(attrs)) return full;
+    count++;
+    if (/\bclass="/i.test(attrs)) {
+      const nextAttrs = attrs.replace(/\bclass="([^"]*)"/i, 'class="$1 overview-table-3col"');
+      return `<table${nextAttrs}>${inner}</table>`;
+    }
+    return `<table${attrs} class="overview-table-3col">${inner}</table>`;
+  });
+  return { html: updated, count };
+}
+
 export default function seoJsonLdIntegration() {
   return {
     name: 'sankara-seo-jsonld',
@@ -178,6 +203,7 @@ export default function seoJsonLdIntegration() {
         const files = walkHtml(distDir);
         let injected = 0;
         let protectedElements = 0;
+        let markedTables = 0;
 
         for (const file of files) {
           const rel = path.relative(distDir, file).split(path.sep).join('/');
@@ -186,7 +212,9 @@ export default function seoJsonLdIntegration() {
           const originalHtml = fs.readFileSync(file, 'utf8');
           const { html: protectedHtml, count } = protectSanskritFromTranslate(originalHtml);
           protectedElements += count;
-          let html = injectHreflangForPairedCs(protectedHtml);
+          const { html: tableHtml, count: tableCount } = markOverviewTables(protectedHtml);
+          markedTables += tableCount;
+          let html = injectHreflangForPairedCs(tableHtml);
 
           if (!html.includes('application/ld+json')) {
             const titleMatch = /<title>([^<]+)<\/title>/i.exec(html);
@@ -278,7 +306,7 @@ export default function seoJsonLdIntegration() {
             fs.writeFileSync(file, html, 'utf8');
           }
         }
-        console.log(`[sankara-seo-jsonld] Injected JSON-LD into ${injected} pages; protected ${protectedElements} Sanskrit blocks (translate="no").`);
+        console.log(`[sankara-seo-jsonld] Injected JSON-LD into ${injected} pages; protected ${protectedElements} Sanskrit blocks (translate="no"); styled ${markedTables} 3-col overview tables (25%/20%/55%).`);
       },
     },
   };

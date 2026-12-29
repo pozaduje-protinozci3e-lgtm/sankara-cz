@@ -621,6 +621,40 @@ starlight-toc,
   white-space: nowrap;
 }
 
+/* Jednotné poměry sloupců (25 % / 20 % / 55 %) u všech 3sloupcových přehledových tabulek (Oddíl · Rozsah · Hlavní témata) */
+.sl-markdown-content table.overview-table-3col {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.sl-markdown-content table.overview-table-3col th:nth-child(1),
+.sl-markdown-content table.overview-table-3col td:nth-child(1) {
+  width: 25%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content table.overview-table-3col th:nth-child(2),
+.sl-markdown-content table.overview-table-3col td:nth-child(2) {
+  width: 20%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content table.overview-table-3col th:nth-child(3),
+.sl-markdown-content table.overview-table-3col td:nth-child(3) {
+  width: 55%;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .sl-markdown-content table.overview-table-3col th,
+  .sl-markdown-content table.overview-table-3col td {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.86rem;
+  }
+}
+
 /* 9. Tmavý režim pro obsahové bloky */
 :root[data-theme='dark'] .sl-markdown-content h2 {
   color: #e09f67;
