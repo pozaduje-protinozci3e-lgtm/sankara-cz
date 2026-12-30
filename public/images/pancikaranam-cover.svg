@@ -21,7 +21,7 @@
   <rect x="24" y="18" width="318" height="444" rx="4" fill="none" stroke="#8b4513" stroke-width="1.6" stroke-opacity="0.65" />
   <rect x="30" y="24" width="306" height="432" rx="2" fill="none" stroke="#8b4513" stroke-width="0.7" stroke-opacity="0.45" />
 
-  <text x="183" y="64" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#8b4513">PRAKARAṆA-GRANTHA</text>
+  <text x="183" y="64" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#8b4513">ÁDI ŠANKARÁČÁRJA</text>
   <line x1="108" y1="78" x2="258" y2="78" stroke="#8b4513" stroke-width="1" stroke-opacity="0.5" />
 
   <text x="183" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" letter-spacing="0.8" fill="#4a2511">PAÑCĪKARAṆAM</text>
@@ -35,5 +35,5 @@
   <line x1="88" y1="364" x2="278" y2="364" stroke="#8b4513" stroke-width="1" stroke-opacity="0.45" />
   <text x="183" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#4a2511">Ádi Šankaráčárja · metoda</text>
   <text x="183" y="409" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#4a2511">rozjímání o Oṃ pro paramahaṃsy</text>
-  <text x="183" y="438" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8b4513">7 ODDÍLŮ PRÓZY · SANKARA.CZ</text>
+  <text x="183" y="438" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#1b5e43">SANKARA.CZ</text>
 </svg>

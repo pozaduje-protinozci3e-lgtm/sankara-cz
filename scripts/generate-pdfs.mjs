@@ -11,7 +11,103 @@ const execFileAsync = promisify(execFile);
 const DIST_DIR = path.resolve('dist');
 const PDF_DIR = path.resolve('public/pdf');
 const PODKLADY_DIR = path.resolve('podklady');
+const COVERS_DIR = path.resolve('obrazky/Obálky knih');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+const TRADITION_DARK_COVERS = new Set([
+  'drg-drsya-viveka',
+  'pancadasi',
+  'jivanmukti-viveka',
+  'vedantasara',
+  'naiskarmyasiddhi',
+]);
+
+const STOTRA_COVER_IDS = new Set([
+  'bhaja-govindam',
+  'nirvana-satkam',
+  'daksinamurti-stotra',
+  'manisa-pancakam',
+  'guru-astakam',
+  'brahmajnanavalimala',
+  'pratah-smarana',
+  'kasi-pancakam',
+  'kanakadhara-stotra',
+  'annapurna-stotra',
+  'dasasloki',
+  'kalabhairava-astakam',
+  'siva-pancaksara',
+  'ganga-stotra',
+  'sivananda-lahari',
+  'saundarya-lahari',
+]);
+
+function resolveCoverInfo(chapter) {
+  let bookId = chapter.id;
+  let isMultiVolume = false;
+
+  if (chapter.id.startsWith('kapitola-')) {
+    bookId = 'bhagavadgita';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('brahmasutra-')) {
+    bookId = 'brahmasutra';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('chandogya-')) {
+    bookId = 'chandogya-upanisad';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('brihadaranyaka-')) {
+    bookId = 'brihadaranyaka-upanisad';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('vivekacudamani-')) {
+    bookId = 'vivekacudamani';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('upadesasahasri-')) {
+    bookId = 'upadesasahasri';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('pancadasi-')) {
+    bookId = 'pancadasi';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('jivanmukti-viveka-')) {
+    bookId = 'jivanmukti-viveka';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('vedantasara-')) {
+    bookId = 'vedantasara';
+    isMultiVolume = true;
+  } else if (chapter.id.startsWith('naiskarmyasiddhi-')) {
+    bookId = 'naiskarmyasiddhi';
+    isMultiVolume = true;
+  }
+
+  const allCovers = fs.existsSync(COVERS_DIR) ? fs.readdirSync(COVERS_DIR) : [];
+  const match = allCovers.find((f) => f.endsWith(`-${bookId}.jpg`));
+  if (!match) {
+    throw new Error(`Chybí JPG obálka pro bookId="${bookId}" ve složce ${COVERS_DIR}. Spusť nejdříve node scripts/generate-covers.mjs.`);
+  }
+
+  let bgColor = '#ebd8b8';
+  const fitMode = 'contain';
+  if (bookId === 'bhagavadgita') {
+    bgColor = '#fdf8ee';
+  } else if (bookId === 'brahmasutra') {
+    bgColor = '#441b17';
+  } else if (bookId.endsWith('-upanisad')) {
+    bgColor = '#153428';
+  } else if (bookId === 'sanatsujatiya' || bookId === 'visnu-sahasranama') {
+    bgColor = '#1f3250';
+  } else if (STOTRA_COVER_IDS.has(bookId)) {
+    bgColor = '#661d31';
+  } else if (TRADITION_DARK_COVERS.has(bookId)) {
+    bgColor = '#d4b17d';
+  }
+
+  const volumeBadge = isMultiVolume ? chapter.footerLeft.replace(/\s*—\s*sankara\.cz\s*$/i, '').trim() : '';
+  return {
+    bookId,
+    coverPath: path.join(COVERS_DIR, match),
+    bgColor,
+    fitMode,
+    volumeBadge,
+  };
+}
 
 export const CHAPTERS = [
   {
@@ -1829,7 +1925,198 @@ function stripBannerAndAnchors(fragment) {
   return out.trim();
 }
 
-function buildCombinedHtml(chapter, customCss) {
+function escapeHtmlText(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function stripTags(html) {
+  return html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Z binárního PDF vygenerovaného Chromem zjistí přesné číslo strany pro každou kotvu (#toc-...).
+ * Čte tabulku objektů (/Pages strom + /Dests nebo /Names nebo /Subtype /Link anotace).
+ */
+function extractDestinationPageNumbers(pdfPath, tocEntries) {
+  const raw = fs.readFileSync(pdfPath).toString('latin1');
+  // 1. Extrahuj slovníky všech nepřímých objektů bez binárních streamů
+  const objMap = new Map();
+  const objRe = /(\d+)\s+0\s+obj\b([\s\S]*?)endobj/g;
+  let m;
+  while ((m = objRe.exec(raw)) !== null) {
+    const objNum = Number(m[1]);
+    let body = m[2];
+    const streamIdx = body.indexOf('stream');
+    if (streamIdx !== -1) body = body.slice(0, streamIdx);
+    objMap.set(objNum, body);
+  }
+
+  // 2. Sestav přesné pořadí stránek rekurzivním průchodem kořenového /Type /Pages
+  const pagesNodes = [];
+  const referencedAsKid = new Set();
+  for (const [objNum, body] of objMap.entries()) {
+    if (/\/Type\s*\/Pages\b/.test(body)) {
+      pagesNodes.push(objNum);
+      const kidsM = body.match(/\/Kids\s*\[([\s\S]*?)\]/);
+      if (kidsM) {
+        for (const km of kidsM[1].matchAll(/(\d+)\s+0\s+R/g)) {
+          referencedAsKid.add(Number(km[1]));
+        }
+      }
+    }
+  }
+  const rootPagesObj = pagesNodes.find((n) => !referencedAsKid.has(n)) ?? pagesNodes[0];
+  const orderedPageObjs = [];
+  function walkPages(nodeNum) {
+    const body = objMap.get(nodeNum);
+    if (!body) return;
+    if (/\/Type\s*\/Pages\b/.test(body)) {
+      const kidsM = body.match(/\/Kids\s*\[([\s\S]*?)\]/);
+      if (!kidsM) return;
+      for (const km of kidsM[1].matchAll(/(\d+)\s+0\s+R/g)) {
+        walkPages(Number(km[1]));
+      }
+    } else if (/\/Type\s*\/Page\b/.test(body)) {
+      orderedPageObjs.push(nodeNum);
+    }
+  }
+  if (rootPagesObj !== undefined) walkPages(rootPagesObj);
+  const pageObjToNum = new Map(orderedPageObjs.map((objNum, idx) => [objNum, idx + 1]));
+
+  // 3. Získej mapu pojmenovaných destinací (toc-...) -> číslo strany
+  const destPageMap = new Map();
+
+  function resolveDestRefToPage(destStr) {
+    // Přímé pole [ 12 0 R /XYZ ... ]
+    const direct = destStr.match(/\[\s*(\d+)\s+0\s+R/);
+    if (direct) return pageObjToNum.get(Number(direct[1])) || null;
+    // Odkaz na jiný objekt obsahující /D [ 12 0 R ... ] nebo [ 12 0 R ... ]
+    const ref = destStr.match(/^(\d+)\s+0\s+R$/);
+    if (ref) {
+      const targetBody = objMap.get(Number(ref[1])) || '';
+      const tm = targetBody.match(/\[\s*(\d+)\s+0\s+R/);
+      if (tm) return pageObjToNum.get(Number(tm[1])) || null;
+    }
+    return null;
+  }
+
+  // Prohledej všechny /Names pole v PDF (strom pojmenovaných destinací)
+  for (const [, body] of objMap.entries()) {
+    const namesM = body.match(/\/Names\s*\[([\s\S]*?)\](?=\s*(?:\/|>>))/);
+    if (!namesM) continue;
+    const content = namesM[1];
+    // Dvojice: (name) [ 12 0 R ... ] nebo (name) 34 0 R nebo <hex> [ 12 0 R ... ]
+    const pairRe = /(?:\(([^)]+)\)|<([0-9A-Fa-f]+)>)\s*(\[[^\]]*\]|\d+\s+0\s+R)/g;
+    let pm;
+    while ((pm = pairRe.exec(content)) !== null) {
+      let name = pm[1];
+      if (!name && pm[2]) {
+        name = Buffer.from(pm[2], 'hex').toString('utf8');
+      }
+      if (!name) continue;
+      const pNum = resolveDestRefToPage(pm[3].trim());
+      if (pNum) destPageMap.set(name, pNum);
+    }
+  }
+
+  // Zkontroluj přímý slovník /Dests z /Catalog (standardní výstup Chromia: /Dests 215 0 R -> <</toc-v-1 [64 0 R /XYZ ...]>>)
+  for (const [, body] of objMap.entries()) {
+    if (/\/Type\s*\/Catalog\b/.test(body)) {
+      const destsRef = body.match(/\/Dests\s+(\d+)\s+0\s+R/);
+      if (destsRef) {
+        const destsBody = objMap.get(Number(destsRef[1])) || '';
+        const pairRe = /\/(toc-[a-z0-9-]+)\s*(\[[^\]]*\]|\d+\s+0\s+R)/g;
+        let pm;
+        while ((pm = pairRe.exec(destsBody)) !== null) {
+          const pNum = resolveDestRefToPage(pm[2].trim());
+          if (pNum) destPageMap.set(pm[1], pNum);
+        }
+      }
+    }
+  }
+
+  // Záloha: přímý inline slovník /Dests << /toc-... [ 12 0 R ... ] >>
+  for (const [, body] of objMap.entries()) {
+    if (!body.includes('/toc-')) continue;
+    const pairRe = /\/(toc-[a-z0-9-]+)\s*(\[\s*\d+\s+0\s+R[^\]]*\])/g;
+    let pm;
+    while ((pm = pairRe.exec(body)) !== null) {
+      const pNum = resolveDestRefToPage(pm[2].trim());
+      if (pNum && !destPageMap.has(pm[1])) destPageMap.set(pm[1], pNum);
+    }
+  }
+
+  // Fallback: pokud Chromium uložil přímé /Dest [ P 0 R /XYZ ... ] přímo v /Subtype /Link anotacích stránek obsahu
+  if (destPageMap.size < tocEntries.length) {
+    const tocLinkPages = [];
+    // Projdeme stránky obsahu (strana 2 až dokud nenajdeme odkazy)
+    for (let pIdx = 1; pIdx < orderedPageObjs.length; pIdx++) {
+      const pageBody = objMap.get(orderedPageObjs[pIdx]) || '';
+      const annotsM = pageBody.match(/\/Annots\s*\[([\s\S]*?)\]/);
+      let annotRefs = [];
+      if (annotsM) {
+        annotRefs = [...annotsM[1].matchAll(/(\d+)\s+0\s+R/g)].map((x) => Number(x[1]));
+      } else {
+        const annotRefM = pageBody.match(/\/Annots\s+(\d+)\s+0\s+R/);
+        if (annotRefM) {
+          const arrBody = objMap.get(Number(annotRefM[1])) || '';
+          annotRefs = [...arrBody.matchAll(/(\d+)\s+0\s+R/g)].map((x) => Number(x[1]));
+        }
+      }
+      let foundInternalOnPage = false;
+      for (const aObj of annotRefs) {
+        const aBody = objMap.get(aObj) || '';
+        if (!/\/Subtype\s*\/Link\b/.test(aBody)) continue;
+        // Ignoruj externí /URI odkazy
+        if (/\/URI\b/.test(aBody)) continue;
+        let targetPage = null;
+        const dArr = aBody.match(/\/(?:Dest|D)\s*\[\s*(\d+)\s+0\s+R/);
+        if (dArr) {
+          targetPage = pageObjToNum.get(Number(dArr[1])) || null;
+        } else {
+          const dName = aBody.match(/\/(?:Dest|D)\s*\(([^)]+)\)/);
+          if (dName && destPageMap.has(dName[1])) {
+            targetPage = destPageMap.get(dName[1]);
+          }
+        }
+        if (targetPage) {
+          foundInternalOnPage = true;
+          tocLinkPages.push(targetPage);
+        }
+      }
+      if (!foundInternalOnPage && tocLinkPages.length > 0) break;
+    }
+
+    if (tocLinkPages.length === tocEntries.length) {
+      tocEntries.forEach((entry, idx) => {
+        if (!destPageMap.has(entry.id)) {
+          destPageMap.set(entry.id, tocLinkPages[idx]);
+        }
+      });
+    }
+  }
+
+  return destPageMap;
+}
+
+function prepareChapterContent(chapter) {
+  const tocEntries = [];
+  let verseIdx = 0;
+  const multiPart = chapter.parts.length > 1;
+
   const sectionsHtml = chapter.parts
     .map((part, idx) => {
       const htmlPath = path.join(DIST_DIR, part.slug, 'index.html');
@@ -1837,20 +2124,75 @@ function buildCombinedHtml(chapter, customCss) {
         throw new Error(`Missing built page: ${htmlPath}`);
       }
       const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
-      const content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
+      let content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
+
+      const partId = `toc-p-${idx + 1}`;
+      if (multiPart) {
+        tocEntries.push({
+          id: partId,
+          title: part.sectionTitle,
+          isPartHeader: true,
+        });
+      }
+
+      // Přiřaď jednoznačné PDF kotvy všem <h2> (verše, mantry, sútry, oddíly = pravý panel „Na této stránce“)
+      content = content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, attrs, inner) => {
+        verseIdx++;
+        const anchorId = `toc-v-${verseIdx}`;
+        const cleanTitle = stripTags(inner);
+        if (cleanTitle) {
+          tocEntries.push({
+            id: anchorId,
+            title: cleanTitle,
+            isPartHeader: false,
+          });
+        }
+        const cleanedAttrs = attrs.replace(/\sid="[^"]*"/g, '');
+        return `<h2 id="${anchorId}"${cleanedAttrs}>${inner}</h2>`;
+      });
+
       const breakClass = idx === 0 ? 'chapter-part' : 'chapter-part chapter-part-break';
       return `<section class="${breakClass}">
-        <div class="part-divider">${part.sectionTitle}</div>
+        <div id="${partId}" class="part-divider">${escapeHtmlText(part.sectionTitle)}</div>
         ${content}
       </section>`;
     })
     .join('\n');
 
+  return { sectionsHtml, tocEntries };
+}
+
+function buildCombinedHtml(chapter, customCss, coverInfo, prepared, pageMap = null) {
+  const { sectionsHtml, tocEntries } = prepared;
+  const isDenseToc = tocEntries.length > 34;
+
+  const tocRowsHtml = tocEntries
+    .map((entry) => {
+      const pageLabel = pageMap && pageMap.get(entry.id) ? String(pageMap.get(entry.id)) : '000';
+      if (entry.isPartHeader) {
+        return `<a class="toc-row toc-row-part" href="#${entry.id}">
+          <span class="toc-title">${escapeHtmlText(entry.title)}</span>
+          <span class="toc-dots" aria-hidden="true"></span>
+          <span class="toc-page">${pageLabel}</span>
+        </a>`;
+      }
+      return `<a class="toc-row toc-row-verse" href="#${entry.id}">
+        <span class="toc-title">${escapeHtmlText(entry.title)}</span>
+        <span class="toc-dots" aria-hidden="true"></span>
+        <span class="toc-page">${pageLabel}</span>
+      </a>`;
+    })
+    .join('\n');
+
+  const volumeRibbonHtml = coverInfo.volumeBadge
+    ? `<div class="pdf-cover-ribbon">${escapeHtmlText(coverInfo.volumeBadge)}</div>`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="cs" data-theme="light">
 <head>
   <meta charset="utf-8" />
-  <title>${chapter.title}</title>
+  <title>${escapeHtmlText(chapter.title)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" />
@@ -1861,7 +2203,7 @@ ${customCss}
   size: A4 portrait;
   margin: 18mm 17mm 20mm 17mm;
   @bottom-left {
-    content: "${chapter.footerLeft}";
+    content: "${chapter.footerLeft.replace(/"/g, '\\"')}";
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 8pt;
     color: #7c6a58;
@@ -1880,45 +2222,182 @@ ${customCss}
   }
 }
 
+@page cover {
+  size: A4 portrait;
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
 * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 html, body { margin: 0; padding: 0; background: #ffffff; color: #1f2421; font-family: var(--sl-font); }
 
+/* STRANA 1: PLNOSTRÁNKOVÁ BAREVNÁ OBÁLKA KNIHY */
+.pdf-cover-page {
+  page: cover;
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: ${coverInfo.bgColor};
+  break-after: page;
+  page-break-after: always;
+}
+.pdf-cover-img {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: ${coverInfo.fitMode};
+  display: block;
+}
+.pdf-cover-ribbon {
+  flex: 0 0 auto;
+  width: calc(100% - 28mm);
+  margin: 2mm 14mm 7mm;
+  text-align: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9.8pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbf0d9;
+  background: #2b1a10;
+  border: 1pt solid #d8b06a;
+  border-radius: 4pt;
+  padding: 5.5pt 12pt;
+}
+
+/* STRANA 2+: HLAVIČKA KNIHY + KLIKATELNÝ OBSAH S ČÍSLY STRAN */
+.toc-front-page {
+  break-after: page;
+  page-break-after: always;
+}
 .book-header {
-  padding-bottom: 11pt;
+  padding-bottom: 9pt;
   border-bottom: 1.8pt solid #7c3f1d;
-  margin-bottom: 14pt;
+  margin-bottom: 10pt;
 }
 .book-eyebrow {
   font-family: var(--sl-font-ui);
-  font-size: 8pt;
+  font-size: 7.8pt;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #8b4513;
-  margin: 0 0 5pt;
+  margin: 0 0 4pt;
 }
 .book-title {
   font-family: var(--sl-font-deva), var(--sl-font);
-  font-size: 18pt;
+  font-size: 16.5pt;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.26;
   color: #4a2511;
-  margin: 0 0 5pt;
+  margin: 0 0 4pt;
 }
 .book-subtitle {
   font-family: var(--sl-font);
   font-style: italic;
-  font-size: 9.6pt;
+  font-size: 9.2pt;
   color: #5c4b3b;
   margin: 0;
 }
 .book-intro {
   font-family: var(--sl-font);
-  font-size: 9.8pt;
-  line-height: 1.68;
+  font-size: 9pt;
+  line-height: 1.56;
   color: #2b2118;
-  margin: 0 0 14pt;
+  margin: 0 0 12pt;
 }
+.pdf-toc-box {
+  background: #fdfaf3;
+  border: 0.8pt solid #e2d1b8;
+  border-top: 2.5pt solid #7c3f1d;
+  border-radius: 4pt;
+  padding: 11pt 13pt 12pt;
+}
+.pdf-toc-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 8pt;
+  padding-bottom: 5pt;
+  border-bottom: 0.75pt solid #e2d1b8;
+}
+.pdf-toc-heading h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-family: var(--sl-font-ui);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4a2511;
+}
+.pdf-toc-hint {
+  font-family: var(--sl-font-ui);
+  font-size: 7.4pt;
+  color: #7c6a58;
+}
+.pdf-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: ${isDenseToc ? '2.2pt' : '3.6pt'};
+}
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5pt;
+  text-decoration: none;
+  color: #231d17;
+  font-family: var(--sl-font);
+  font-size: ${isDenseToc ? '8.3pt' : '9pt'};
+  line-height: ${isDenseToc ? '1.32' : '1.4'};
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.toc-row-part {
+  margin-top: ${isDenseToc ? '5pt' : '7pt'};
+  padding-top: 3pt;
+  border-top: 0.5pt solid #eadcc8;
+  font-family: var(--sl-font-ui);
+  font-size: ${isDenseToc ? '7.9pt' : '8.4pt'};
+  font-weight: 700;
+  color: #7c3f1d;
+}
+.toc-row-part:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.toc-row-verse {
+  padding-left: ${chapter.parts.length > 1 ? '8pt' : '0'};
+}
+.toc-title {
+  flex: 0 1 auto;
+}
+.toc-dots {
+  flex: 1 1 auto;
+  min-width: 14pt;
+  border-bottom: 0.8pt dotted #c8b397;
+  transform: translateY(-2pt);
+}
+.toc-page {
+  flex: 0 0 auto;
+  font-family: var(--sl-font-ui);
+  font-size: ${isDenseToc ? '8pt' : '8.5pt'};
+  font-weight: 700;
+  color: #7c3f1d;
+  min-width: 20pt;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .part-divider {
   font-family: var(--sl-font-ui);
   font-size: 8.5pt;
@@ -1951,17 +2430,53 @@ html, body { margin: 0; padding: 0; background: #ffffff; color: #1f2421; font-fa
   </style>
 </head>
 <body>
-  <header class="book-header">
-    <p class="book-eyebrow">${chapter.eyebrow}</p>
-    <h1 class="book-title">${chapter.title}</h1>
-    <p class="book-subtitle">${chapter.subtitle}</p>
-  </header>
-  <p class="book-intro">${chapter.intro}</p>
+  <section class="pdf-cover-page" aria-label="Titulní obálka">
+    <img class="pdf-cover-img" src="/cover.jpg" alt="${escapeHtmlText(chapter.title)}" />
+    ${volumeRibbonHtml}
+  </section>
+
+  <section class="toc-front-page" aria-label="Obsah">
+    <header class="book-header">
+      <p class="book-eyebrow">${escapeHtmlText(chapter.eyebrow)}</p>
+      <h1 class="book-title">${escapeHtmlText(chapter.title)}</h1>
+      <p class="book-subtitle">${escapeHtmlText(chapter.subtitle)}</p>
+    </header>
+    <p class="book-intro">${escapeHtmlText(chapter.intro)}</p>
+    <nav class="pdf-toc-box">
+      <div class="pdf-toc-heading">
+        <h2>Obsah svazku</h2>
+        <span class="pdf-toc-hint">Kliknutím na řádek nebo číslo strany skočíte přímo na verš</span>
+      </div>
+      <div class="pdf-toc-list">
+        ${tocRowsHtml}
+      </div>
+    </nav>
+  </section>
+
   <main class="sl-markdown-content">
     ${sectionsHtml}
   </main>
 </body>
 </html>`;
+}
+
+async function printPdfWithChrome(port, outPdf, tmpProfile) {
+  await execFileAsync(
+    CHROME,
+    [
+      '--headless=new',
+      `--user-data-dir=${tmpProfile}`,
+      '--disable-gpu',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--no-pdf-header-footer',
+      '--run-all-compositor-stages-before-draw',
+      '--virtual-time-budget=4000',
+      `--print-to-pdf=${outPdf}`,
+      `http://127.0.0.1:${port}/`,
+    ],
+    { timeout: 90000 }
+  );
 }
 
 async function main() {
@@ -1978,7 +2493,13 @@ async function main() {
   const tmpProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'sankara-chrome-'));
 
   let activeHtml = '';
+  let activeCoverBuf = Buffer.alloc(0);
   const server = http.createServer((req, res) => {
+    if (req.url === '/cover.jpg') {
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': activeCoverBuf.length });
+      res.end(activeCoverBuf);
+      return;
+    }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(activeHtml);
   });
@@ -1994,28 +2515,28 @@ async function main() {
 
   try {
     for (const chapter of targets) {
-      activeHtml = buildCombinedHtml(chapter, customCss);
+      const coverInfo = resolveCoverInfo(chapter);
+      activeCoverBuf = fs.readFileSync(coverInfo.coverPath);
+      const prepared = prepareChapterContent(chapter);
       const outPdf = path.join(PDF_DIR, chapter.pdf);
       const podkladyPdf = path.join(PODKLADY_DIR, chapter.pdf);
-      await execFileAsync(
-        CHROME,
-        [
-          '--headless=new',
-          `--user-data-dir=${tmpProfile}`,
-          '--disable-gpu',
-          '--no-first-run',
-          '--no-default-browser-check',
-          '--no-pdf-header-footer',
-          '--run-all-compositor-stages-before-draw',
-          '--virtual-time-budget=4000',
-          `--print-to-pdf=${outPdf}`,
-          `http://127.0.0.1:${port}/`,
-        ],
-        { timeout: 60000 }
-      );
+      const pass1Pdf = path.join(tmpProfile, 'pass1.pdf');
+
+      // 1. průchod: vygeneruj dočasné PDF pro zjištění přesných čísel stran všech kotv #toc-*
+      activeHtml = buildCombinedHtml(chapter, customCss, coverInfo, prepared, null);
+      await printPdfWithChrome(port, pass1Pdf, tmpProfile);
+      const pageMap = extractDestinationPageNumbers(pass1Pdf, prepared.tocEntries);
+
+      // 2. průchod: dosaď zjištěná přesná čísla stran a vygeneruj finální PDF
+      activeHtml = buildCombinedHtml(chapter, customCss, coverInfo, prepared, pageMap);
+      await printPdfWithChrome(port, outPdf, tmpProfile);
       fs.copyFileSync(outPdf, podkladyPdf);
+
       const sizeKb = Math.round(fs.statSync(outPdf).size / 1024);
-      console.log(`Generated ${chapter.pdf} (${sizeKb} KB) -> public/pdf/ & podklady/`);
+      const resolvedCount = prepared.tocEntries.filter((e) => pageMap.has(e.id)).length;
+      console.log(
+        `Generated ${chapter.pdf} (${sizeKb} KB · obsah ${resolvedCount}/${prepared.tocEntries.length} přesných stran) -> public/pdf/ & podklady/`
+      );
     }
   } finally {
     server.close();

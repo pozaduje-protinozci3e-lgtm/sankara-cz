@@ -8,6 +8,16 @@ import { CHAPTERS } from './generate-pdfs.mjs';
 const DIST_DIR = path.resolve('dist');
 const EPUB_DIR = path.resolve('public/epub');
 const PODKLADY_EPUB_DIR = path.resolve('podklady/epub');
+const COVERS_DIR = path.resolve('obrazky/Obálky knih');
+
+function resolveBookCoverJpg(bookId) {
+  const files = fs.existsSync(COVERS_DIR) ? fs.readdirSync(COVERS_DIR) : [];
+  const match = files.find((f) => f.endsWith(`-${bookId}.jpg`));
+  if (!match) {
+    throw new Error(`Chybí JPG obálka pro "${bookId}" v ${COVERS_DIR}. Spusť nejdříve node scripts/generate-covers.mjs.`);
+  }
+  return path.join(COVERS_DIR, match);
+}
 
 export const BOOKS = [
   // 1. Prasthānatrayī
@@ -492,6 +502,88 @@ p {
   text-align: center;
   padding: 2.5em 0.8em;
 }
+.cover-page {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.cover-img {
+  max-width: 100%;
+  max-height: 98vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.toc-page {
+  padding: 0.4em 0.2em 1.2em;
+}
+.toc-header {
+  border-bottom: 2px solid #7c3f1d;
+  padding-bottom: 0.55em;
+  margin-bottom: 0.9em;
+}
+.toc-eyebrow {
+  font-size: 0.74em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8b4513;
+  margin: 0 0 0.35em;
+}
+.toc-book-title {
+  font-size: 1.45em;
+  border: none;
+  padding: 0;
+  margin: 0 0 0.25em;
+  color: #4a2511;
+}
+.toc-book-sub {
+  font-style: italic;
+  font-size: 0.92em;
+  color: #5c4b3b;
+  margin: 0 0 0.3em;
+}
+.toc-book-author {
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #4a2511;
+  margin: 0;
+}
+.toc-heading {
+  font-size: 1.05em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7c3f1d;
+  border-bottom: 1px solid #dccbb3;
+  padding-bottom: 0.25em;
+  margin: 0.8em 0 0.55em;
+}
+.toc-group-title {
+  font-weight: bold;
+  font-size: 0.92em;
+  color: #4a2511;
+  margin: 0.85em 0 0.3em;
+}
+.toc-group-title a {
+  color: #4a2511;
+  text-decoration: none;
+}
+.toc-verse-list {
+  list-style: none;
+  margin: 0 0 0.5em;
+  padding: 0 0 0 0.6em;
+}
+.toc-verse-list li {
+  margin: 0.22em 0;
+  font-size: 0.88em;
+  line-height: 1.42;
+  border-bottom: 1px dotted #e2d4bf;
+  padding-bottom: 0.18em;
+}
+.toc-verse-list li a {
+  color: #2b2118;
+  text-decoration: none;
+}
 .tp-eyebrow {
   font-size: 0.78em;
   letter-spacing: 0.08em;
@@ -713,6 +805,21 @@ ${bodyHtml}
 `;
 }
 
+function stripXmlTags(str) {
+  return String(str)
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#160;/g, ' ')
+    .replace(/&#8211;/g, '–')
+    .replace(/&#8212;/g, '—')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function generateBook(book, chapterMap, modifiedIso) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `sankara-epub-${book.id}-`));
   try {
@@ -737,24 +844,18 @@ function generateBook(book, chapterMap, modifiedIso) {
       'utf8'
     );
 
-    // 3. styles.css
+    // 3. styles.css + barevná obálka cover.jpg
     fs.writeFileSync(path.join(oebps, 'styles.css'), EPUB_CSS.trim() + '\n', 'utf8');
+    const coverSrc = resolveBookCoverJpg(book.id);
+    fs.copyFileSync(coverSrc, path.join(oebps, 'cover.jpg'));
 
-    // 4. title.xhtml
-    const titleBody = `<section class="title-page" epub:type="titlepage">
-  <p class="tp-eyebrow">${escapeXml(book.pillar)} · sankara.cz</p>
-  <h1 class="tp-title">${escapeXml(book.title)}</h1>
-  <p class="tp-sub">${escapeXml(book.subtitle)}</p>
-  <p class="tp-author">${escapeXml(book.author)}</p>
-  <div class="tp-colophon">
-    <p><strong>Studijní knihovna advaita-védánty · sankara.cz</strong></p>
-    <p>Jednotný studijní FORMÁT 4: sanskrtský originál (dévanágarí a IAST), autentická Śāṅkara-bhāṣya či etymologie klíčových slov, český překlad a filosofický výklad v duchu advaita-védánty.</p>
-    <p>Online edice s plnotextovým vyhledáváním a živým prolinkováním písem: <a href="https://sankara.cz/">https://sankara.cz</a></p>
-  </div>
+    // 4. STRANA 1: cover.xhtml (plná barevná obálka knihy)
+    const coverBody = `<section class="cover-page" epub:type="cover">
+  <img class="cover-img" src="cover.jpg" alt="${escapeXml(book.title)}"/>
 </section>`;
-    fs.writeFileSync(path.join(oebps, 'title.xhtml'), buildXhtmlDoc(book.title, titleBody), 'utf8');
+    fs.writeFileSync(path.join(oebps, 'cover.xhtml'), buildXhtmlDoc(`Obálka — ${book.title}`, coverBody), 'utf8');
 
-    // 5. Chapter XHTML files
+    // 5. Chapter XHTML files + extrakce všech <h2> veršů/oddílů pro klikatelný obsah
     const items = [];
     let partCounter = 0;
 
@@ -769,9 +870,23 @@ function generateBook(book, chapterMap, modifiedIso) {
           throw new Error(`Missing built page: ${htmlPath}`);
         }
         const rawHtml = fs.readFileSync(htmlPath, 'utf8');
-        const cleaned = htmlToXhtml(extractMarkdownContent(rawHtml));
+        let cleaned = htmlToXhtml(extractMarkdownContent(rawHtml));
         const filename = `ch-${String(partCounter).padStart(3, '0')}.xhtml`;
-        const tocTitle = showGroupPrefix ? `${ch.footerLeft.split(' — ')[0]} — ${part.sectionTitle}` : part.sectionTitle;
+        const groupPrefix = ch.footerLeft.replace(/\s*—\s*sankara\.cz\s*$/i, '').trim();
+        const tocTitle = showGroupPrefix ? `${groupPrefix} — ${part.sectionTitle}` : part.sectionTitle;
+
+        const verses = [];
+        let vIdx = 0;
+        cleaned = cleaned.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, attrs, inner) => {
+          vIdx++;
+          const vid = `v-${vIdx}`;
+          const label = stripXmlTags(inner);
+          if (label) {
+            verses.push({ id: vid, href: `${filename}#${vid}`, title: label });
+          }
+          const cleanAttrs = attrs.replace(/\sid="[^"]*"/g, '');
+          return `<h2 id="${vid}"${cleanAttrs}>${inner}</h2>`;
+        });
 
         const body = `<section epub:type="chapter">
   <p class="chapter-eyebrow">${escapeXml(ch.eyebrow)}</p>
@@ -779,13 +894,56 @@ function generateBook(book, chapterMap, modifiedIso) {
   ${cleaned}
 </section>`;
         fs.writeFileSync(path.join(oebps, filename), buildXhtmlDoc(tocTitle, body), 'utf8');
-        items.push({ id: `ch${String(partCounter).padStart(3, '0')}`, href: filename, title: tocTitle });
+        items.push({ id: `ch${String(partCounter).padStart(3, '0')}`, href: filename, title: tocTitle, verses });
       }
     }
 
-    // 6. nav.xhtml (EPUB 3 navigation)
+    // 5b. STRANA 2: toc-page.xhtml (hlavička + kompletní klikatelný Obsah všech oddílů a veršů)
+    const showPartGroups = items.length > 1;
+    const tocSectionsHtml = items
+      .map((it) => {
+        const groupHead = showPartGroups
+          ? `<p class="toc-group-title"><a href="${it.href}">${escapeXml(it.title)}</a></p>`
+          : '';
+        const verseLis = it.verses.length
+          ? `<ul class="toc-verse-list">\n${it.verses
+              .map((v) => `    <li><a href="${v.href}">${escapeXml(v.title)}</a></li>`)
+              .join('\n')}\n  </ul>`
+          : showPartGroups
+            ? ''
+            : `<ul class="toc-verse-list"><li><a href="${it.href}">${escapeXml(it.title)}</a></li></ul>`;
+        return `${groupHead}\n${verseLis}`;
+      })
+      .join('\n');
+
+    const tocPageBody = `<section class="toc-page" epub:type="toc">
+  <div class="toc-header">
+    <p class="toc-eyebrow">${escapeXml(book.pillar)} · sankara.cz</p>
+    <h1 class="toc-book-title">${escapeXml(book.title)}</h1>
+    <p class="toc-book-sub">${escapeXml(book.subtitle)}</p>
+    <p class="toc-book-author">${escapeXml(book.author)}</p>
+  </div>
+  <h2 class="toc-heading">Obsah — přehled veršů a oddílů</h2>
+  ${tocSectionsHtml}
+  <div class="tp-colophon">
+    <p><strong>Studijní knihovna advaita-védánty · sankara.cz</strong></p>
+    <p>Jednotný studijní FORMÁT 4: sanskrtský originál (dévanágarí a IAST), autentická Śāṅkara-bhāṣya či etymologie klíčových slov, český překlad a filosofický výklad v duchu advaita-védánty.</p>
+    <p>Online edice s plnotextovým vyhledáváním a živým prolinkováním písem: <a href="https://sankara.cz/">https://sankara.cz</a></p>
+  </div>
+</section>`;
+    fs.writeFileSync(path.join(oebps, 'toc-page.xhtml'), buildXhtmlDoc(`Obsah — ${book.title}`, tocPageBody), 'utf8');
+
+    // 6. nav.xhtml (EPUB 3 navigation — včetně vnořených odkazů na jednotlivé verše)
     const navList = items
-      .map((it) => `      <li><a href="${it.href}">${escapeXml(it.title)}</a></li>`)
+      .map((it) => {
+        if (!it.verses.length) {
+          return `      <li><a href="${it.href}">${escapeXml(it.title)}</a></li>`;
+        }
+        const sub = it.verses
+          .map((v) => `          <li><a href="${v.href}">${escapeXml(v.title)}</a></li>`)
+          .join('\n');
+        return `      <li>\n        <a href="${it.href}">${escapeXml(it.title)}</a>\n        <ol>\n${sub}\n        </ol>\n      </li>`;
+      })
       .join('\n');
     const navXhtml = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
@@ -799,7 +957,8 @@ function generateBook(book, chapterMap, modifiedIso) {
   <nav epub:type="toc" id="toc">
     <h1>Obsah</h1>
     <ol>
-      <li><a href="title.xhtml">Titulní strana</a></li>
+      <li><a href="cover.xhtml">Obálka</a></li>
+      <li><a href="toc-page.xhtml">Obsah knihy</a></li>
 ${navList}
     </ol>
   </nav>
@@ -809,23 +968,39 @@ ${navList}
     fs.writeFileSync(path.join(oebps, 'nav.xhtml'), navXhtml, 'utf8');
 
     // 7. toc.ncx (EPUB 2 compatibility for Kindle / PocketBook)
+    let playOrder = 1;
     const navPoints = [
-      { id: 'np-title', order: 1, title: 'Titulní strana', src: 'title.xhtml' },
-      ...items.map((it, idx) => ({ id: `np-${idx + 2}`, order: idx + 2, title: it.title, src: it.href })),
-    ]
-      .map(
-        (np) => `    <navPoint id="${np.id}" playOrder="${np.order}">
-      <navLabel><text>${escapeXml(np.title)}</text></navLabel>
-      <content src="${np.src}"/>
-    </navPoint>`
-      )
-      .join('\n');
+      `    <navPoint id="np-cover" playOrder="${playOrder++}">
+      <navLabel><text>Obálka</text></navLabel>
+      <content src="cover.xhtml"/>
+    </navPoint>`,
+      `    <navPoint id="np-toc" playOrder="${playOrder++}">
+      <navLabel><text>Obsah knihy</text></navLabel>
+      <content src="toc-page.xhtml"/>
+    </navPoint>`,
+      ...items.map((it, idx) => {
+        const chOrder = playOrder++;
+        const childPoints = it.verses
+          .map(
+            (v, vi) => `      <navPoint id="np-${idx + 1}-v-${vi + 1}" playOrder="${playOrder++}">
+        <navLabel><text>${escapeXml(v.title)}</text></navLabel>
+        <content src="${v.href}"/>
+      </navPoint>`
+          )
+          .join('\n');
+        return `    <navPoint id="np-ch-${idx + 1}" playOrder="${chOrder}">
+      <navLabel><text>${escapeXml(it.title)}</text></navLabel>
+      <content src="${it.href}"/>
+${childPoints}
+    </navPoint>`;
+      }),
+    ].join('\n');
 
     const ncxXml = `<?xml version="1.0" encoding="UTF-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
   <head>
     <meta name="dtb:uid" content="urn:sankara-cz:epub:${book.id}"/>
-    <meta name="dtb:depth" content="1"/>
+    <meta name="dtb:depth" content="2"/>
     <meta name="dtb:totalPageCount" content="0"/>
     <meta name="dtb:maxPageNumber" content="0"/>
   </head>
@@ -853,18 +1028,26 @@ ${navPoints}
     <dc:publisher>sankara.cz — Studijní knihovna advaita-védánty</dc:publisher>
     <dc:description>${escapeXml(book.subtitle)}</dc:description>
     <meta property="dcterms:modified">${modifiedIso}</meta>
+    <meta name="cover" content="cover-img"/>
   </metadata>
   <manifest>
     <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
     <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
     <item id="css" href="styles.css" media-type="text/css"/>
-    <item id="title" href="title.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-img" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+    <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
+    <item id="toc-page" href="toc-page.xhtml" media-type="application/xhtml+xml"/>
 ${manifestItems}
   </manifest>
   <spine toc="ncx">
-    <itemref idref="title"/>
+    <itemref idref="cover"/>
+    <itemref idref="toc-page"/>
 ${spineItems}
   </spine>
+  <guide>
+    <reference type="cover" title="Obálka" href="cover.xhtml"/>
+    <reference type="toc" title="Obsah" href="toc-page.xhtml"/>
+  </guide>
 </package>
 `;
     fs.writeFileSync(path.join(oebps, 'content.opf'), opfXml, 'utf8');
