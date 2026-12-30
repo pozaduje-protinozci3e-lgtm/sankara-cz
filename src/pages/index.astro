@@ -88,7 +88,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 615 stran</span>
+          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 696 stran</span>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -96,6 +96,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             type="search"
             name="q"
             autocomplete="off"
+            spellcheck="false"
             placeholder="Zadejte hledaný pojem, mantru nebo číslo verše (např. Tat tvam asi, adhyāsa, 2.47)..."
             aria-label="Hledat v textech knihovny"
           />
@@ -110,8 +111,14 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           <button type="button" class="search-chip" data-query="adhyāsa">adhyāsa</button>
           <button type="button" class="search-chip" data-query="jīvanmukti">jīvanmukti</button>
         </div>
-        <div id="search-status" class="search-status" aria-live="polite"></div>
-        <ul id="search-results" class="search-results" hidden></ul>
+        <div id="search-meta-bar" class="search-meta-bar" hidden>
+          <div id="search-status" class="search-status" aria-live="polite"></div>
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Vymazat výsledky">Vymazat ×</button>
+        </div>
+        <div id="search-scroll-wrap" class="search-scroll-wrap" hidden>
+          <ul id="search-results" class="search-results"></ul>
+          <div id="search-sentinel" class="search-sentinel" hidden></div>
+        </div>
       </section>
 
       <ContinueReading />
@@ -391,13 +398,117 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       (() => {
         const input = document.getElementById('site-search-input');
         const form = document.getElementById('site-search-form');
+        const metaBar = document.getElementById('search-meta-bar');
+        const clearBtn = document.getElementById('search-clear-btn');
+        const scrollWrap = document.getElementById('search-scroll-wrap');
         const resultsEl = document.getElementById('search-results');
+        const sentinelEl = document.getElementById('search-sentinel');
         const statusEl = document.getElementById('search-status');
-        if (!input || !form || !resultsEl || !statusEl) return;
+        if (!input || !form || !metaBar || !scrollWrap || !resultsEl || !sentinelEl || !statusEl) return;
 
+        const BATCH_SIZE = 15;
         let pagefind = null;
         let loadFailed = false;
         let debounceTimer = null;
+        let searchToken = 0;
+        let currentResults = [];
+        let loadedCount = 0;
+        let isLoadingMore = false;
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function pluralResults(n) {
+          if (n === 1) return 'výsledek';
+          if (n >= 2 && n <= 4) return 'výsledky';
+          return 'výsledků';
+        }
+
+        function getSectionBadge(url) {
+          const p = String(url || '').split('#')[0];
+          if (/^\/kapitola-|^\/bhagavadgita/.test(p)) return 'Bhagavadgítá';
+          if (p.startsWith('/brahmasutra/')) return 'Brahmasútra';
+          if (p.startsWith('/upanisady/')) return 'Upanišady';
+          if (p.startsWith('/prakarany/')) return 'Prakaraṇa-grantha';
+          if (p.startsWith('/stotry/')) return 'Stotry';
+          if (p.startsWith('/mahabharata/') || p.startsWith('/itihasa/')) return 'Itihása';
+          if (p.startsWith('/slovnik/')) return 'Slovník pojmů';
+          if (p.startsWith('/studijni-cesty/')) return 'Studijní cesty';
+          if (p.startsWith('/klenoty-vedanty/')) return 'Klenoty védánty';
+          if (p.startsWith('/mapa-vedomi/')) return 'Mapa vědomí';
+          if (p.startsWith('/platno-vedomi/')) return 'Plátno vědomí';
+          if (p.startsWith('/temata/')) return 'Tematický kompas';
+          if (p.startsWith('/vers-dne/')) return 'Verš dne';
+          if (p.startsWith('/otazky/')) return 'Otázky hledajících';
+          if (p.startsWith('/knihovna/')) return 'Knihovna';
+          if (p.startsWith('/pdf-soubory/')) return 'PDF & EPUB';
+          if (p.startsWith('/en/')) return 'English';
+          return 'sankara.cz';
+        }
+
+        function renderCard(item) {
+          const pageUrl = item.url || '/';
+          const title = escapeHtml(item.meta?.title || pageUrl);
+          const badge = escapeHtml(getSectionBadge(pageUrl));
+          const rawSubs = Array.isArray(item.sub_results) ? item.sub_results : [];
+
+          const seen = new Set();
+          const distinctSubs = [];
+          for (const s of rawSubs) {
+            if (!s || !s.url || seen.has(s.url)) continue;
+            seen.add(s.url);
+            distinctSubs.push(s);
+          }
+
+          const anchoredSubs = distinctSubs.filter((s) => s.url.includes('#') && s.title && s.title !== item.meta?.title);
+
+          if (anchoredSubs.length >= 2) {
+            const subHtml = anchoredSubs
+              .slice(0, 3)
+              .map((s) => {
+                const subUrl = escapeHtml(s.url);
+                const subTitle = escapeHtml(s.title);
+                const subExcerpt = s.excerpt || '';
+                return `<a class="search-sub-link" href="${subUrl}">
+                  <span class="search-sub-title">↳ ${subTitle}</span>
+                  ${subExcerpt ? `<span class="search-sub-excerpt">${subExcerpt}</span>` : ''}
+                </a>`;
+              })
+              .join('');
+
+            return `<li class="search-result-item search-result-grouped">
+              <a class="search-result-head" href="${escapeHtml(pageUrl)}">
+                <span class="search-result-title">${title}</span>
+                <span class="search-result-badge">${badge}</span>
+              </a>
+              <div class="search-sub-list">${subHtml}</div>
+            </li>`;
+          }
+
+          const best = anchoredSubs[0] || distinctSubs[0];
+          const url = escapeHtml(best?.url || pageUrl);
+          const excerpt = best?.excerpt || item.excerpt || '';
+          const subHeading =
+            best && best.url.includes('#') && best.title && best.title !== item.meta?.title
+              ? `<span class="search-result-subhead">${escapeHtml(best.title)}</span>`
+              : '';
+
+          return `<li class="search-result-item">
+            <a href="${url}">
+              <span class="search-result-top">
+                <span class="search-result-title">${title}</span>
+                <span class="search-result-badge">${badge}</span>
+              </span>
+              ${subHeading}
+              ${excerpt ? `<span class="search-result-excerpt">${excerpt}</span>` : ''}
+            </a>
+          </li>`;
+        }
 
         async function ensurePagefind() {
           if (pagefind) return pagefind;
@@ -413,49 +524,138 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           }
         }
 
-        async function runSearch(rawQuery) {
-          const query = rawQuery.trim();
-          if (!query) {
-            statusEl.textContent = '';
-            resultsEl.innerHTML = '';
-            resultsEl.hidden = true;
+        function updateStatus() {
+          const total = currentResults.length;
+          if (!total) return;
+          if (loadedCount < total) {
+            statusEl.textContent = `Nalezeno ${total} ${pluralResults(total)} · zobrazeno ${loadedCount} z ${total} (scrollujte níže pro další)`;
+          } else {
+            statusEl.textContent = `Nalezeno ${total} ${pluralResults(total)} · zobrazeno vše`;
+          }
+        }
+
+        async function loadNextBatch(token) {
+          if (isLoadingMore || token !== searchToken) return;
+          if (loadedCount >= currentResults.length) {
+            sentinelEl.hidden = currentResults.length === 0;
+            if (currentResults.length > 0) {
+              sentinelEl.className = 'search-sentinel is-done';
+              sentinelEl.textContent = `Zobrazeny všechny nalezené výsledky (${currentResults.length}).`;
+            }
             return;
           }
 
+          isLoadingMore = true;
+          sentinelEl.hidden = false;
+          sentinelEl.className = 'search-sentinel is-loading';
+          sentinelEl.textContent = 'Načítám další výsledky…';
+
+          const slice = currentResults.slice(loadedCount, loadedCount + BATCH_SIZE);
+          let items = [];
+          try {
+            items = await Promise.all(slice.map((r) => r.data()));
+          } catch {
+            isLoadingMore = false;
+            return;
+          }
+
+          if (token !== searchToken) {
+            isLoadingMore = false;
+            return;
+          }
+
+          resultsEl.insertAdjacentHTML('beforeend', items.map(renderCard).join(''));
+          loadedCount += items.length;
+          isLoadingMore = false;
+          updateStatus();
+
+          if (loadedCount >= currentResults.length) {
+            sentinelEl.className = 'search-sentinel is-done';
+            sentinelEl.textContent = `Zobrazeny všechny nalezené výsledky (${currentResults.length}).`;
+          } else {
+            sentinelEl.className = 'search-sentinel';
+            sentinelEl.textContent = 'Posuňte níže pro další výsledky…';
+            if (scrollWrap.scrollHeight <= scrollWrap.clientHeight + 80) {
+              loadNextBatch(token);
+            }
+          }
+        }
+
+        function clearSearch() {
+          searchToken += 1;
+          currentResults = [];
+          loadedCount = 0;
+          isLoadingMore = false;
+          statusEl.textContent = '';
+          resultsEl.innerHTML = '';
+          metaBar.hidden = true;
+          scrollWrap.hidden = true;
+          sentinelEl.hidden = true;
+        }
+
+        async function runSearch(rawQuery) {
+          const query = rawQuery.trim();
+          searchToken += 1;
+          const token = searchToken;
+
+          if (!query) {
+            clearSearch();
+            return;
+          }
+
+          currentResults = [];
+          loadedCount = 0;
+          isLoadingMore = false;
+          resultsEl.innerHTML = '';
+          sentinelEl.hidden = true;
+          scrollWrap.hidden = true;
+          scrollWrap.scrollTop = 0;
+          metaBar.hidden = false;
           statusEl.textContent = 'Vyhledávám…';
+
           const pf = await ensurePagefind();
+          if (token !== searchToken) return;
+
           if (!pf) {
-            statusEl.textContent = 'Vyhledávací index je dostupný v publikované verzi webu. Přejděte do 2. kapitoly a použijte vyhledávání v horní liště.';
-            resultsEl.hidden = true;
+            statusEl.textContent = 'Vyhledávací index je dostupný v publikované verzi webu (sankara.cz).';
             return;
           }
 
           const search = await pf.search(query);
-          if (!search.results.length) {
+          if (token !== searchToken) return;
+
+          if (!search || !search.results || !search.results.length) {
             statusEl.textContent = `Pro dotaz „${query}“ nebyl nalezen žádný výsledek.`;
-            resultsEl.innerHTML = '';
-            resultsEl.hidden = true;
             return;
           }
 
-          const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
-          statusEl.textContent = `Nalezeno ${search.results.length} ${search.results.length === 1 ? 'výsledek' : search.results.length < 5 ? 'výsledky' : 'výsledků'}:`;
-          resultsEl.innerHTML = top
-            .map((item) => {
-              const title = item.meta?.title || item.url;
-              const sub = item.sub_results?.[0];
-              const url = sub?.url || item.url;
-              const excerpt = sub?.excerpt || item.excerpt || '';
-              return `<li class="search-result-item">
-                <a href="${url}">
-                  <span class="search-result-title">${title}</span>
-                  <span class="search-result-excerpt">${excerpt}</span>
-                </a>
-              </li>`;
-            })
-            .join('');
-          resultsEl.hidden = false;
+          currentResults = search.results;
+          scrollWrap.hidden = false;
+          await loadNextBatch(token);
         }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting) && !scrollWrap.hidden && loadedCount < currentResults.length) {
+                loadNextBatch(searchToken);
+              }
+            },
+            { root: scrollWrap, rootMargin: '260px 0px' }
+          );
+          io.observe(sentinelEl);
+        }
+
+        scrollWrap.addEventListener(
+          'scroll',
+          () => {
+            if (scrollWrap.hidden || isLoadingMore || loadedCount >= currentResults.length) return;
+            if (scrollWrap.scrollTop + scrollWrap.clientHeight >= scrollWrap.scrollHeight - 280) {
+              loadNextBatch(searchToken);
+            }
+          },
+          { passive: true }
+        );
 
         input.addEventListener('focus', () => {
           ensurePagefind();
@@ -463,7 +663,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
         input.addEventListener('input', () => {
           clearTimeout(debounceTimer);
-          debounceTimer = setTimeout(() => runSearch(input.value), 160);
+          debounceTimer = setTimeout(() => runSearch(input.value), 140);
         });
 
         form.addEventListener('submit', (e) => {
@@ -475,7 +675,22 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
         input.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             input.value = '';
-            runSearch('');
+            clearSearch();
+          }
+        });
+
+        clearBtn?.addEventListener('click', () => {
+          input.value = '';
+          clearSearch();
+          input.focus();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            input.focus();
+            input.select();
           }
         });
 
@@ -948,58 +1163,210 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     background: var(--title);
   }
 
+  .search-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .search-meta-bar[hidden],
+  .search-scroll-wrap[hidden],
+  .search-sentinel[hidden] {
+    display: none;
+  }
+
   .search-status {
     font-family: var(--font-ui);
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-top: 10px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--heading);
     min-height: 0;
+  }
+
+  .search-clear-btn {
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .search-clear-btn:hover {
+    background: #efe2cb;
+    border-color: var(--accent);
+  }
+
+  .search-scroll-wrap {
+    margin-top: 10px;
+    max-height: min(64vh, 580px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 6px;
+  }
+
+  .search-scroll-wrap::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  .search-scroll-wrap::-webkit-scrollbar-track {
+    background: var(--paper-warm);
+    border-radius: 999px;
+  }
+
+  .search-scroll-wrap::-webkit-scrollbar-thumb {
+    background: #cfb796;
+    border-radius: 999px;
+    border: 2px solid var(--paper-warm);
   }
 
   .search-results {
     list-style: none;
-    margin: 10px 0 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
 
-  .search-results :global(.search-result-item a) {
+  .search-results :global(.search-result-item > a) {
     display: block;
-    padding: 11px 14px;
+    padding: 12px 15px;
     border: 1px solid var(--border-soft);
     border-left: 3px solid var(--accent);
-    border-radius: 5px;
+    border-radius: 6px;
     background: var(--paper-warm);
     text-decoration: none;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
-  .search-results :global(.search-result-item a:hover) {
+  .search-results :global(.search-result-item > a:hover) {
     background: var(--mula-bg);
+    border-color: var(--border);
   }
 
-  .search-results :global(.search-result-title) {
-    display: block;
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 0.96rem;
-    color: var(--title);
+  .search-results :global(.search-result-grouped) {
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    background: var(--paper-warm);
+    overflow: hidden;
+  }
+
+  .search-results :global(.search-result-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 11px 15px 8px;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px dashed var(--border-soft) !important;
+    background: transparent !important;
+    text-decoration: none;
+  }
+
+  .search-results :global(.search-result-head:hover) {
+    background: var(--mula-bg) !important;
+  }
+
+  .search-results :global(.search-result-top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
     margin-bottom: 4px;
   }
 
-  .search-results :global(.search-result-excerpt) {
+  .search-results :global(.search-result-title) {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--title);
+  }
+
+  .search-results :global(.search-result-badge) {
+    font-family: var(--font-ui);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--heading);
+    background: #efe2cb;
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+
+  .search-results :global(.search-result-subhead),
+  .search-results :global(.search-sub-title) {
     display: block;
-    font-size: 0.86rem;
-    line-height: 1.5;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green);
+    margin: 2px 0 3px;
+  }
+
+  .search-results :global(.search-result-excerpt),
+  .search-results :global(.search-sub-excerpt) {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.54;
     color: var(--muted);
+  }
+
+  .search-results :global(.search-sub-list) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-results :global(.search-sub-link) {
+    display: block;
+    padding: 8px 15px 9px 22px;
+    border-top: 1px solid var(--border-soft);
+    text-decoration: none;
+    transition: background-color 0.14s ease;
+  }
+
+  .search-results :global(.search-sub-link:first-child) {
+    border-top: none;
+  }
+
+  .search-results :global(.search-sub-link:hover) {
+    background: var(--mula-bg);
   }
 
   .search-results :global(mark) {
     background: #f3d7a3;
     color: var(--title);
-    padding: 0 2px;
-    border-radius: 2px;
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .search-sentinel {
+    text-align: center;
+    padding: 13px 6px 4px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .search-sentinel.is-loading {
+    color: var(--heading);
+    font-weight: 600;
   }
 
   /* Library */
@@ -1459,6 +1826,36 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   :root[data-theme='dark'] .search-results :global(mark) {
     background: #5a3f1f;
     color: #fde8c8;
+  }
+
+  :root[data-theme='dark'] .search-clear-btn {
+    background: #28211b;
+    border-color: #45382c;
+    color: #f1d6b8;
+  }
+
+  :root[data-theme='dark'] .search-clear-btn:hover {
+    background: #382e24;
+    border-color: #d48c46;
+  }
+
+  :root[data-theme='dark'] .search-scroll-wrap::-webkit-scrollbar-track {
+    background: #1d1814;
+  }
+
+  :root[data-theme='dark'] .search-scroll-wrap::-webkit-scrollbar-thumb {
+    background: #4b3c2f;
+    border-color: #1d1814;
+  }
+
+  :root[data-theme='dark'] .search-results :global(.search-result-badge) {
+    background: #352a20;
+    color: #e6ac72;
+  }
+
+  :root[data-theme='dark'] .search-results :global(.search-result-subhead),
+  :root[data-theme='dark'] .search-results :global(.search-sub-title) {
+    color: #79c7a3;
   }
 
   /* Průvodci studiem pod knihovnou */

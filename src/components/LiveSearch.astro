@@ -1,0 +1,1190 @@
+---
+interface Props {
+  variant?: 'starlight' | 'topbar';
+}
+
+const { variant = 'starlight' } = Astro.props;
+const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input';
+---
+
+<site-search class={`sankara-live-search sls-variant-${variant}`} data-pagefind-ignore>
+  <div class="sls-field" role="search" aria-label="Vyhledávání v textech knihovny">
+    <svg class="sls-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.8-3.8"></path>
+    </svg>
+    <input
+      id={inputId}
+      type="search"
+      class="sls-input"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Hledat v textech…"
+      aria-label="Hledat v textech knihovny"
+      aria-expanded="false"
+      aria-controls="sls-results-panel"
+    />
+    <button type="button" class="sls-clear" aria-label="Vymazat hledaný výraz" hidden>×</button>
+    <kbd class="sls-kbd" aria-hidden="true">⌘K</kbd>
+  </div>
+</site-search>
+
+<script is:inline>
+  (() => {
+    if (window.__sankaraLiveSearchInit) return;
+    window.__sankaraLiveSearchInit = true;
+
+    const BATCH_SIZE = 15;
+    const SUGGESTIONS = [
+      'Tat tvam asi',
+      'Ahaṃ brahmāsmi',
+      'neti neti',
+      'sthitaprajña',
+      'adhyāsa',
+      'jīvanmukti',
+      'sādhana-catuṣṭaya',
+    ];
+
+    const isApple = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent || '');
+
+    let pagefindPromise = null;
+    let pagefindFailed = false;
+
+    function ensurePagefind() {
+      if (pagefindFailed) return Promise.resolve(null);
+      if (!pagefindPromise) {
+        pagefindPromise = import('/pagefind/pagefind.js')
+          .then(async (mod) => {
+            await mod.init();
+            return mod;
+          })
+          .catch(() => {
+            pagefindFailed = true;
+            return null;
+          });
+      }
+      return pagefindPromise;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pluralResults(n) {
+      if (n === 1) return 'výsledek';
+      if (n >= 2 && n <= 4) return 'výsledky';
+      return 'výsledků';
+    }
+
+    function getSectionBadge(url) {
+      const p = String(url || '').split('#')[0];
+      if (/^\/kapitola-|^\/bhagavadgita/.test(p)) return 'Bhagavadgítá';
+      if (p.startsWith('/brahmasutra/')) return 'Brahmasútra';
+      if (p.startsWith('/upanisady/')) return 'Upanišady';
+      if (p.startsWith('/prakarany/')) return 'Prakaraṇa-grantha';
+      if (p.startsWith('/stotry/')) return 'Stotry';
+      if (p.startsWith('/mahabharata/') || p.startsWith('/itihasa/')) return 'Itihása';
+      if (p.startsWith('/slovnik/')) return 'Slovník pojmů';
+      if (p.startsWith('/studijni-cesty/')) return 'Studijní cesty';
+      if (p.startsWith('/klenoty-vedanty/')) return 'Klenoty védánty';
+      if (p.startsWith('/mapa-vedomi/')) return 'Mapa vědomí';
+      if (p.startsWith('/platno-vedomi/')) return 'Plátno vědomí';
+      if (p.startsWith('/temata/')) return 'Tematický kompas';
+      if (p.startsWith('/vers-dne/')) return 'Verš dne';
+      if (p.startsWith('/otazky/')) return 'Otázky hledajících';
+      if (p.startsWith('/knihovna/')) return 'Knihovna';
+      if (p.startsWith('/pdf-soubory/')) return 'PDF & EPUB';
+      if (p.startsWith('/en/')) return 'English';
+      return 'sankara.cz';
+    }
+
+    function renderResultCard(item) {
+      const pageUrl = item.url || '/';
+      const pageTitle = escapeHtml(item.meta?.title || pageUrl);
+      const badge = escapeHtml(getSectionBadge(pageUrl));
+      const rawSubs = Array.isArray(item.sub_results) ? item.sub_results : [];
+
+      const seenUrls = new Set();
+      const distinctSubs = [];
+      for (const s of rawSubs) {
+        if (!s || !s.url) continue;
+        if (seenUrls.has(s.url)) continue;
+        seenUrls.add(s.url);
+        distinctSubs.push(s);
+      }
+
+      const anchoredSubs = distinctSubs.filter((s) => s.url.includes('#') && s.title && s.title !== item.meta?.title);
+
+      if (anchoredSubs.length >= 2) {
+        const shownSubs = anchoredSubs.slice(0, 3);
+        const subHtml = shownSubs
+          .map((s) => {
+            const subUrl = escapeHtml(s.url);
+            const subTitle = escapeHtml(s.title);
+            const subExcerpt = s.excerpt || '';
+            return `<a class="sls-sub-link" href="${subUrl}">
+              <span class="sls-sub-title">↳ ${subTitle}</span>
+              ${subExcerpt ? `<span class="sls-sub-excerpt">${subExcerpt}</span>` : ''}
+            </a>`;
+          })
+          .join('');
+
+        return `<li class="sls-item sls-item-grouped">
+          <a class="sls-item-head" href="${escapeHtml(pageUrl)}">
+            <span class="sls-item-title">${pageTitle}</span>
+            <span class="sls-badge">${badge}</span>
+          </a>
+          <div class="sls-sub-list">${subHtml}</div>
+        </li>`;
+      }
+
+      const best = anchoredSubs[0] || distinctSubs[0];
+      const href = escapeHtml(best?.url || pageUrl);
+      const excerpt = best?.excerpt || item.excerpt || '';
+      const subHeading =
+        best && best.url.includes('#') && best.title && best.title !== item.meta?.title
+          ? `<span class="sls-item-subhead">${escapeHtml(best.title)}</span>`
+          : '';
+
+      return `<li class="sls-item">
+        <a class="sls-card-link" href="${href}">
+          <span class="sls-card-top">
+            <span class="sls-item-title">${pageTitle}</span>
+            <span class="sls-badge">${badge}</span>
+          </span>
+          ${subHeading}
+          ${excerpt ? `<span class="sls-item-excerpt">${excerpt}</span>` : ''}
+        </a>
+      </li>`;
+    }
+
+    const initWidget = () => {
+      const root = document.querySelector('site-search.sankara-live-search');
+      if (!root) return;
+
+      const input = root.querySelector('.sls-input');
+      const clearBtn = root.querySelector('.sls-clear');
+      const kbd = root.querySelector('.sls-kbd');
+      if (!input || !clearBtn) return;
+
+      if (kbd) {
+        kbd.textContent = isApple ? '⌘K' : 'Ctrl K';
+      }
+
+      // Create portaled backdrop + full-width scrollable results panel on document.body
+      const backdrop = document.createElement('div');
+      backdrop.className = 'sls-backdrop';
+      backdrop.hidden = true;
+      backdrop.setAttribute('data-pagefind-ignore', '');
+
+      const panel = document.createElement('div');
+      panel.id = 'sls-results-panel';
+      panel.className = 'sls-panel';
+      panel.hidden = true;
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-label', 'Výsledky vyhledávání');
+      panel.setAttribute('data-pagefind-ignore', '');
+
+      panel.innerHTML = `
+        <div class="sls-panel-head">
+          <div class="sls-status" aria-live="polite"></div>
+          <div class="sls-panel-actions">
+            <span class="sls-hint-keys">↑↓ výběr · Enter otevřít · Esc zavřít</span>
+            <button type="button" class="sls-close" aria-label="Zavřít výsledky vyhledávání">Zavřít ×</button>
+          </div>
+        </div>
+        <div class="sls-scroll-area">
+          <div class="sls-empty-prompt" hidden>
+            <p class="sls-empty-lead">Prohledávejte všech <strong>696 stran</strong> knihovny česky, v IAST i v dévanágarí. Výsledky se zobrazí ihned a lze jimi plynule scrollovat.</p>
+            <div class="sls-chips">
+              <span class="sls-chips-label">Vyzkoušejte:</span>
+              ${SUGGESTIONS.map((s) => `<button type="button" class="sls-chip" data-query="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}
+            </div>
+          </div>
+          <ul class="sls-list"></ul>
+          <div class="sls-sentinel" hidden></div>
+        </div>
+      `;
+
+      document.body.appendChild(backdrop);
+      document.body.appendChild(panel);
+
+      const statusEl = panel.querySelector('.sls-status');
+      const closeBtn = panel.querySelector('.sls-close');
+      const scrollArea = panel.querySelector('.sls-scroll-area');
+      const emptyPrompt = panel.querySelector('.sls-empty-prompt');
+      const listEl = panel.querySelector('.sls-list');
+      const sentinel = panel.querySelector('.sls-sentinel');
+
+      let isOpen = false;
+      let debounceTimer = null;
+      let searchToken = 0;
+      let currentResults = [];
+      let loadedCount = 0;
+      let isLoadingMore = false;
+      let activeIndex = -1;
+
+      function positionPanel() {
+        const headerEl = root.closest('header') || root;
+        const rect = headerEl.getBoundingClientRect();
+        const topEdge = Math.max(0, Math.round(rect.bottom));
+        backdrop.style.top = topEdge + 'px';
+        panel.style.top = topEdge + 8 + 'px';
+        panel.style.maxHeight = 'calc(100vh - ' + (topEdge + 24) + 'px)';
+      }
+
+      function syncFieldState() {
+        const hasValue = input.value.length > 0;
+        clearBtn.hidden = !hasValue;
+        if (kbd) kbd.hidden = hasValue;
+      }
+
+      function openPanel() {
+        positionPanel();
+        if (!isOpen) {
+          isOpen = true;
+          backdrop.hidden = false;
+          panel.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+          root.classList.add('is-open');
+        }
+        if (!input.value.trim()) {
+          showEmptyPrompt();
+        }
+      }
+
+      function closePanel() {
+        if (!isOpen) return;
+        isOpen = false;
+        backdrop.hidden = true;
+        panel.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        root.classList.remove('is-open');
+        activeIndex = -1;
+      }
+
+      function showEmptyPrompt() {
+        currentResults = [];
+        loadedCount = 0;
+        listEl.innerHTML = '';
+        sentinel.hidden = true;
+        emptyPrompt.hidden = false;
+        statusEl.textContent = 'Plnotextové vyhledávání v celé knihovně';
+      }
+
+      function updateStatus() {
+        const total = currentResults.length;
+        if (!total) return;
+        if (loadedCount < total) {
+          statusEl.textContent =
+            'Nalezeno ' +
+            total +
+            ' ' +
+            pluralResults(total) +
+            ' · zobrazeno ' +
+            loadedCount +
+            ' z ' +
+            total +
+            ' (scrollujte níže pro další)';
+        } else {
+          statusEl.textContent =
+            'Nalezeno ' + total + ' ' + pluralResults(total) + ' · zobrazeno vše';
+        }
+      }
+
+      async function loadNextBatch(token) {
+        if (isLoadingMore) return;
+        if (token !== searchToken) return;
+        if (loadedCount >= currentResults.length) {
+          sentinel.hidden = currentResults.length === 0;
+          if (currentResults.length > 0) {
+            sentinel.className = 'sls-sentinel is-done';
+            sentinel.textContent =
+              'Zobrazeny všechny nalezené výsledky (' + currentResults.length + ').';
+          }
+          return;
+        }
+
+        isLoadingMore = true;
+        sentinel.hidden = false;
+        sentinel.className = 'sls-sentinel is-loading';
+        sentinel.textContent = 'Načítám další výsledky…';
+
+        const slice = currentResults.slice(loadedCount, loadedCount + BATCH_SIZE);
+        let items = [];
+        try {
+          items = await Promise.all(slice.map((r) => r.data()));
+        } catch {
+          isLoadingMore = false;
+          return;
+        }
+
+        if (token !== searchToken) {
+          isLoadingMore = false;
+          return;
+        }
+
+        const html = items.map(renderResultCard).join('');
+        listEl.insertAdjacentHTML('beforeend', html);
+        loadedCount += items.length;
+        isLoadingMore = false;
+        updateStatus();
+
+        if (loadedCount >= currentResults.length) {
+          sentinel.className = 'sls-sentinel is-done';
+          sentinel.textContent =
+            'Zobrazeny všechny nalezené výsledky (' + currentResults.length + ').';
+        } else {
+          sentinel.className = 'sls-sentinel';
+          sentinel.textContent = 'Posuňte níže pro další výsledky…';
+          // If the viewport still isn't filled, keep loading automatically
+          if (scrollArea.scrollHeight <= scrollArea.clientHeight + 80) {
+            loadNextBatch(token);
+          }
+        }
+      }
+
+      async function runSearch(rawQuery) {
+        const query = rawQuery.trim();
+        searchToken += 1;
+        const token = searchToken;
+        activeIndex = -1;
+
+        if (!query) {
+          showEmptyPrompt();
+          return;
+        }
+
+        openPanel();
+        emptyPrompt.hidden = true;
+        currentResults = [];
+        loadedCount = 0;
+        isLoadingMore = false;
+        listEl.innerHTML = '';
+        sentinel.hidden = true;
+        scrollArea.scrollTop = 0;
+        statusEl.textContent = 'Vyhledávám…';
+
+        const pf = await ensurePagefind();
+        if (token !== searchToken) return;
+
+        if (!pf) {
+          statusEl.textContent =
+            'Vyhledávací index je dostupný v sestavené verzi webu (sankara.cz).';
+          return;
+        }
+
+        const search = await pf.search(query);
+        if (token !== searchToken) return;
+
+        if (!search || !search.results || !search.results.length) {
+          statusEl.textContent = 'Pro dotaz „' + query + '“ nebyl nalezen žádný výsledek.';
+          return;
+        }
+
+        currentResults = search.results;
+        await loadNextBatch(token);
+      }
+
+      function getNavLinks() {
+        return Array.from(listEl.querySelectorAll('a'));
+      }
+
+      function setActiveLink(nextIdx) {
+        const links = getNavLinks();
+        if (!links.length) {
+          activeIndex = -1;
+          return;
+        }
+        links.forEach((a) => a.classList.remove('is-kbd-active'));
+        activeIndex = ((nextIdx % links.length) + links.length) % links.length;
+        const el = links[activeIndex];
+        el.classList.add('is-kbd-active');
+        el.scrollIntoView({ block: 'nearest' });
+      }
+
+      // Infinite scroll via both IntersectionObserver and scroll listener
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting) && isOpen && loadedCount < currentResults.length) {
+              loadNextBatch(searchToken);
+            }
+          },
+          { root: scrollArea, rootMargin: '260px 0px' }
+        );
+        io.observe(sentinel);
+      }
+
+      scrollArea.addEventListener(
+        'scroll',
+        () => {
+          if (!isOpen || isLoadingMore || loadedCount >= currentResults.length) return;
+          if (scrollArea.scrollTop + scrollArea.clientHeight >= scrollArea.scrollHeight - 280) {
+            loadNextBatch(searchToken);
+          }
+        },
+        { passive: true }
+      );
+
+      input.addEventListener('focus', () => {
+        ensurePagefind();
+        openPanel();
+      });
+
+      input.addEventListener('click', () => {
+        openPanel();
+      });
+
+      input.addEventListener('input', () => {
+        syncFieldState();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runSearch(input.value), 140);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePanel();
+          input.blur();
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          if (!isOpen) openPanel();
+          const links = getNavLinks();
+          if (links.length) {
+            e.preventDefault();
+            setActiveLink(activeIndex + 1);
+          }
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          const links = getNavLinks();
+          if (links.length) {
+            e.preventDefault();
+            setActiveLink(activeIndex <= 0 ? links.length - 1 : activeIndex - 1);
+          }
+          return;
+        }
+        if (e.key === 'Enter') {
+          const links = getNavLinks();
+          if (activeIndex >= 0 && links[activeIndex]) {
+            e.preventDefault();
+            closePanel();
+            window.location.href = links[activeIndex].getAttribute('href') || '/';
+          } else {
+            e.preventDefault();
+            clearTimeout(debounceTimer);
+            runSearch(input.value);
+          }
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        syncFieldState();
+        searchToken += 1;
+        showEmptyPrompt();
+        input.focus();
+      });
+
+      closeBtn.addEventListener('click', () => {
+        closePanel();
+      });
+
+      backdrop.addEventListener('click', () => {
+        closePanel();
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (link) {
+          closePanel();
+        }
+      });
+
+      panel.querySelectorAll('.sls-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const q = chip.getAttribute('data-query') || '';
+          input.value = q;
+          syncFieldState();
+          input.focus();
+          clearTimeout(debounceTimer);
+          runSearch(q);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!isOpen) return;
+        if (root.contains(e.target) || panel.contains(e.target)) return;
+        closePanel();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          input.focus();
+          input.select();
+          openPanel();
+          return;
+        }
+        if (e.key === 'Escape' && isOpen) {
+          closePanel();
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          if (isOpen) positionPanel();
+        },
+        { passive: true }
+      );
+
+      syncFieldState();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initWidget);
+    } else {
+      initWidget();
+    }
+  })();
+</script>
+
+<style is:global>
+  site-search.sankara-live-search {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  site-search.sls-variant-starlight {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  site-search.sls-variant-topbar {
+    width: 210px;
+    flex-shrink: 0;
+    transition: width 0.2s ease;
+  }
+
+  site-search.sls-variant-topbar:focus-within,
+  site-search.sls-variant-topbar.is-open {
+    width: 260px;
+  }
+
+  .sls-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: var(--sl-color-bg, var(--paper, #fffdf9));
+    border: 1px solid var(--sl-color-hairline-shade, var(--border, #dfd0b8));
+    border-radius: 999px;
+    padding: 0 10px 0 12px;
+    height: 36px;
+    gap: 7px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  }
+
+  .sls-field:hover {
+    border-color: var(--sl-color-accent, var(--accent, #8b4513));
+  }
+
+  .sls-field:focus-within {
+    border-color: var(--sl-color-accent, var(--accent, #8b4513));
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.14);
+  }
+
+  .sls-icon {
+    flex-shrink: 0;
+    color: var(--sl-color-text-accent, var(--heading, #7c3f1d));
+    opacity: 0.85;
+  }
+
+  .sls-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--sl-color-text, var(--ink, #231d17));
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.85rem;
+    line-height: 1.25;
+    padding: 4px 0;
+    outline: none;
+  }
+
+  .sls-input::placeholder {
+    color: var(--sl-color-gray-3, var(--muted, #6e5c4c));
+    opacity: 0.88;
+  }
+
+  .sls-input::-webkit-search-cancel-button,
+  .sls-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .sls-clear {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: var(--sl-color-accent-low, #f4e8d4);
+    color: var(--sl-color-accent-high, #4a2511);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .sls-clear[hidden] {
+    display: none;
+  }
+
+  .sls-clear:hover {
+    background: var(--sl-color-hairline-shade, #e2d1b8);
+  }
+
+  .sls-kbd {
+    flex-shrink: 0;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-3, var(--muted, #6e5c4c));
+    background: var(--sl-color-bg-sidebar, var(--paper-warm, #fbf7ef));
+    border: 1px solid var(--sl-color-hairline-light, var(--border-soft, #e5d8c3));
+    border-radius: 5px;
+    padding: 2px 5px;
+    line-height: 1.1;
+    user-select: none;
+  }
+
+  .sls-kbd[hidden] {
+    display: none;
+  }
+
+  /* Portaled backdrop + full-reading-width scrollable results panel */
+  .sls-backdrop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(35, 29, 23, 0.34);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 950;
+  }
+
+  .sls-backdrop[hidden],
+  .sls-panel[hidden] {
+    display: none;
+  }
+
+  .sls-panel {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94vw, 920px);
+    max-height: min(76vh, 680px);
+    display: flex;
+    flex-direction: column;
+    background: #fffdf9;
+    border: 1px solid #d9c5a7;
+    border-radius: 12px;
+    box-shadow: 0 20px 54px rgba(42, 24, 12, 0.24), 0 4px 14px rgba(42, 24, 12, 0.1);
+    z-index: 960;
+    overflow: hidden;
+    font-family: var(--sl-font, var(--font-serif, 'Noto Serif', Georgia, serif));
+    color: #231d17;
+  }
+
+  .sls-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 11px 18px;
+    background: #faf3e6;
+    border-bottom: 1px solid #e6d6bc;
+    flex-shrink: 0;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+  }
+
+  .sls-status {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #5a351b;
+  }
+
+  .sls-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sls-hint-keys {
+    font-size: 0.72rem;
+    color: #7c6855;
+  }
+
+  .sls-close {
+    border: 1px solid #d9c5a7;
+    background: #fffdf9;
+    color: #4a2511;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .sls-close:hover {
+    background: #f3e4cb;
+    border-color: #8b4513;
+  }
+
+  .sls-scroll-area {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 18px 18px;
+  }
+
+  .sls-scroll-area::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  .sls-scroll-area::-webkit-scrollbar-track {
+    background: #f7efe2;
+  }
+
+  .sls-scroll-area::-webkit-scrollbar-thumb {
+    background: #cfb796;
+    border-radius: 999px;
+    border: 2px solid #f7efe2;
+  }
+
+  .sls-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: #a5855c;
+  }
+
+  .sls-empty-prompt {
+    padding: 6px 2px 4px;
+  }
+
+  .sls-empty-prompt[hidden] {
+    display: none;
+  }
+
+  .sls-empty-lead {
+    margin: 0 0 12px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #5c4b3b;
+  }
+
+  .sls-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+  }
+
+  .sls-chips-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #7c6855;
+    margin-right: 2px;
+  }
+
+  .sls-chip {
+    border: 1px solid #dfd0b8;
+    background: #fbf7ef;
+    color: #4a2511;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .sls-chip:hover {
+    background: #efe2cb;
+    border-color: #8b4513;
+    color: #7c3f1d;
+  }
+
+  .sls-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sls-item {
+    margin: 0;
+  }
+
+  .sls-card-link {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid #eadcc8;
+    border-left: 3px solid #8b4513;
+    border-radius: 7px;
+    background: #fbf7ef;
+    text-decoration: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .sls-card-link:hover,
+  .sls-card-link.is-kbd-active {
+    background: #f5ead8;
+    border-color: #c8a87e;
+    border-left-color: #6b2f0b;
+  }
+
+  .sls-card-top,
+  .sls-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+
+  .sls-item-grouped {
+    border: 1px solid #eadcc8;
+    border-left: 3px solid #8b4513;
+    border-radius: 7px;
+    background: #fbf7ef;
+    overflow: hidden;
+  }
+
+  .sls-item-head {
+    padding: 11px 16px 8px;
+    text-decoration: none;
+    border-bottom: 1px dashed #e6d6bc;
+    transition: background-color 0.14s ease;
+  }
+
+  .sls-item-head:hover,
+  .sls-item-head.is-kbd-active {
+    background: #f5ead8;
+  }
+
+  .sls-item-title {
+    font-family: var(--sl-font, var(--font-serif, 'Noto Serif', Georgia, serif));
+    font-size: 1rem;
+    font-weight: 700;
+    color: #4a2511;
+    line-height: 1.35;
+  }
+
+  .sls-badge {
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #7c3f1d;
+    background: #efe2cb;
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+
+  .sls-item-subhead {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1b5e43;
+  }
+
+  .sls-item-excerpt {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    line-height: 1.56;
+    color: #4b3d30;
+  }
+
+  .sls-sub-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sls-sub-link {
+    display: block;
+    padding: 8px 16px 9px 22px;
+    text-decoration: none;
+    border-top: 1px solid #f0e4d2;
+    transition: background-color 0.14s ease;
+  }
+
+  .sls-sub-link:first-child {
+    border-top: none;
+  }
+
+  .sls-sub-link:hover,
+  .sls-sub-link.is-kbd-active {
+    background: #f5ead8;
+  }
+
+  .sls-sub-title {
+    display: block;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1b5e43;
+    margin-bottom: 3px;
+  }
+
+  .sls-sub-excerpt {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.52;
+    color: #4b3d30;
+  }
+
+  .sls-panel mark {
+    background: #f3d7a3;
+    color: #3a1c0b;
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .sls-sentinel {
+    text-align: center;
+    padding: 14px 8px 4px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.8rem;
+    color: #7c6855;
+  }
+
+  .sls-sentinel[hidden] {
+    display: none;
+  }
+
+  .sls-sentinel.is-loading {
+    color: #7c3f1d;
+    font-weight: 600;
+  }
+
+  /* Dark theme */
+  :root[data-theme='dark'] .sls-field {
+    background: #221d18;
+    border-color: #45382c;
+  }
+
+  :root[data-theme='dark'] .sls-field:hover,
+  :root[data-theme='dark'] .sls-field:focus-within {
+    border-color: #d48c46;
+  }
+
+  :root[data-theme='dark'] .sls-field:focus-within {
+    box-shadow: 0 0 0 3px rgba(212, 140, 70, 0.22);
+  }
+
+  :root[data-theme='dark'] .sls-icon {
+    color: #e09f67;
+  }
+
+  :root[data-theme='dark'] .sls-input {
+    color: #efe6da;
+  }
+
+  :root[data-theme='dark'] .sls-input::placeholder {
+    color: #a99886;
+  }
+
+  :root[data-theme='dark'] .sls-clear {
+    background: #362c22;
+    color: #f3d5b5;
+  }
+
+  :root[data-theme='dark'] .sls-clear:hover {
+    background: #4a3c2e;
+  }
+
+  :root[data-theme='dark'] .sls-kbd {
+    background: #1a1612;
+    border-color: #3d3228;
+    color: #a99886;
+  }
+
+  :root[data-theme='dark'] .sls-backdrop {
+    background: rgba(8, 6, 4, 0.62);
+  }
+
+  :root[data-theme='dark'] .sls-panel {
+    background: #1b1713;
+    border-color: #43362a;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+    color: #e6e0d8;
+  }
+
+  :root[data-theme='dark'] .sls-panel-head {
+    background: #241e19;
+    border-bottom-color: #3a2f25;
+  }
+
+  :root[data-theme='dark'] .sls-status {
+    color: #f1d6b8;
+  }
+
+  :root[data-theme='dark'] .sls-hint-keys {
+    color: #a99886;
+  }
+
+  :root[data-theme='dark'] .sls-close {
+    background: #2e261f;
+    border-color: #4a3d31;
+    color: #f1d6b8;
+  }
+
+  :root[data-theme='dark'] .sls-close:hover {
+    background: #3c3127;
+    border-color: #d48c46;
+  }
+
+  :root[data-theme='dark'] .sls-scroll-area::-webkit-scrollbar-track {
+    background: #1e1915;
+  }
+
+  :root[data-theme='dark'] .sls-scroll-area::-webkit-scrollbar-thumb {
+    background: #4c3d30;
+    border-color: #1e1915;
+  }
+
+  :root[data-theme='dark'] .sls-empty-lead,
+  :root[data-theme='dark'] .sls-chips-label,
+  :root[data-theme='dark'] .sls-sentinel {
+    color: #b7a796;
+  }
+
+  :root[data-theme='dark'] .sls-chip {
+    background: #28211b;
+    border-color: #45382c;
+    color: #f1d6b8;
+  }
+
+  :root[data-theme='dark'] .sls-chip:hover {
+    background: #382e24;
+    border-color: #d48c46;
+    color: #fff2e0;
+  }
+
+  :root[data-theme='dark'] .sls-card-link,
+  :root[data-theme='dark'] .sls-item-grouped {
+    background: #231d18;
+    border-color: #3a2f25;
+    border-left-color: #d48c46;
+  }
+
+  :root[data-theme='dark'] .sls-card-link:hover,
+  :root[data-theme='dark'] .sls-card-link.is-kbd-active,
+  :root[data-theme='dark'] .sls-item-head:hover,
+  :root[data-theme='dark'] .sls-item-head.is-kbd-active,
+  :root[data-theme='dark'] .sls-sub-link:hover,
+  :root[data-theme='dark'] .sls-sub-link.is-kbd-active {
+    background: #2f2720;
+  }
+
+  :root[data-theme='dark'] .sls-item-head {
+    border-bottom-color: #3a2f25;
+  }
+
+  :root[data-theme='dark'] .sls-sub-link {
+    border-top-color: #332920;
+  }
+
+  :root[data-theme='dark'] .sls-item-title {
+    color: #f3d5b5;
+  }
+
+  :root[data-theme='dark'] .sls-badge {
+    background: #352a20;
+    color: #e6ac72;
+  }
+
+  :root[data-theme='dark'] .sls-item-subhead,
+  :root[data-theme='dark'] .sls-sub-title {
+    color: #79c7a3;
+  }
+
+  :root[data-theme='dark'] .sls-item-excerpt,
+  :root[data-theme='dark'] .sls-sub-excerpt {
+    color: #cfc3b4;
+  }
+
+  :root[data-theme='dark'] .sls-panel mark {
+    background: #5b3d17;
+    color: #fff2d8;
+  }
+
+  /* Responsive */
+  @media (max-width: 1160px) {
+    site-search.sls-variant-topbar {
+      width: 185px;
+    }
+    site-search.sls-variant-topbar:focus-within,
+    site-search.sls-variant-topbar.is-open {
+      width: 220px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    site-search.sls-variant-topbar,
+    site-search.sls-variant-topbar:focus-within,
+    site-search.sls-variant-topbar.is-open {
+      width: 100%;
+    }
+    .sls-hint-keys {
+      display: none;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    site-search.sls-variant-starlight {
+      width: 155px;
+      min-width: 110px;
+      flex: 1 1 130px;
+    }
+    site-search.sls-variant-starlight .sls-kbd {
+      display: none;
+    }
+    .sls-panel {
+      width: 96vw;
+      border-radius: 10px;
+    }
+    .sls-scroll-area {
+      padding: 12px 12px 16px;
+    }
+  }
+</style>

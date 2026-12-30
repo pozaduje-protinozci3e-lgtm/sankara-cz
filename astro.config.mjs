@@ -901,6 +901,9 @@ export default defineConfig({
         minHeadingLevel: 2,
         maxHeadingLevel: 2,
       },
+      components: {
+        Search: './src/components/LiveSearch.astro',
+      },
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         {
