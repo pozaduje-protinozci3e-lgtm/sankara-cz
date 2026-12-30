@@ -272,15 +272,22 @@ async function putFileWithRetry(url, buffer, headers, label, maxAttempts = 4) {
       });
       if (res.ok) return;
       const bodyText = await res.text().catch(() => '');
+      if (/appears to be spam/i.test(bodyText)) {
+        const err = new Error(`LIMIT ARCHIVE.ORG (HTTP ${res.status}): účet narazil na denní limit nových položek (cca 12/den).\n${bodyText.slice(0, 450)}`);
+        err.noRetry = true;
+        throw err;
+      }
       const retryable = res.status === 429 || res.status === 500 || res.status === 502 || res.status === 503 || res.status === 504;
       if (!retryable || attempt === maxAttempts) {
-        throw new Error(`HTTP ${res.status} při nahrávání ${label}: ${bodyText.slice(0, 400)}`);
+        const err = new Error(`HTTP ${res.status} při nahrávání ${label}: ${bodyText.slice(0, 400)}`);
+        err.noRetry = true;
+        throw err;
       }
       const waitMs = attempt * 6000;
       console.log(`    ⏳ Archive.org vrátil HTTP ${res.status}, zkouším znovu za ${waitMs / 1000} s (pokus ${attempt}/${maxAttempts})…`);
       await sleep(waitMs);
     } catch (err) {
-      if (attempt === maxAttempts) throw err;
+      if (err.noRetry || attempt === maxAttempts) throw err;
       const waitMs = attempt * 6000;
       console.log(`    ⏳ Síťová chyba (${err.message}), zkouším znovu za ${waitMs / 1000} s…`);
       await sleep(waitMs);
