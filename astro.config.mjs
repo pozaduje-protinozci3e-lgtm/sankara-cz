@@ -18,6 +18,14 @@ export default defineConfig({
       },
       head: [
         {
+          tag: 'link',
+          attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
+        },
+        {
+          tag: 'link',
+          attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=2' },
+        },
+        {
           tag: 'meta',
           attrs: { property: 'og:image', content: 'https://sankara.cz/images/og-sankara.png' },
         },
