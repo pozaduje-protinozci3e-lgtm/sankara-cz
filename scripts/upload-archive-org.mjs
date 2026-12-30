@@ -283,6 +283,7 @@ async function putFileWithRetry(url, buffer, headers, label, maxAttempts = 4) {
         method: 'PUT',
         headers,
         body: buffer,
+        signal: AbortSignal.timeout(600_000),
       });
       if (res.ok) return;
       const bodyText = await res.text().catch(() => '');
@@ -320,6 +321,10 @@ async function main() {
   const force = args.includes('--force');
   const uploadAll = args.includes('--all');
   const onlyArg = args.find((a) => a.startsWith('--only='));
+  const fromArg = args.find((a) => a.startsWith('--from='));
+  const toArg = args.find((a) => a.startsWith('--to='));
+  const fromIdx = fromArg ? Math.max(1, parseInt(fromArg.slice('--from='.length), 10) || 1) : 1;
+  const toIdx = toArg ? Math.max(fromIdx, parseInt(toArg.slice('--to='.length), 10) || BOOKS.length) : BOOKS.length;
 
   if (!dryRun && !uploadAll && !onlyArg) {
     console.log('Použití:');
@@ -343,6 +348,8 @@ async function main() {
       console.error(`Dostupná ID: ${BOOKS.map((b) => b.id).join(', ')}`);
       process.exit(1);
     }
+  } else if (fromIdx > 1 || toIdx < BOOKS.length) {
+    selectedBooks = BOOKS.slice(fromIdx - 1, toIdx);
   }
 
   const items = selectedBooks.map((b) => buildItemManifest(b, chapterMap));
