@@ -27,6 +27,7 @@ import { BOOKS } from './generate-epubs.mjs';
 import { CHAPTERS } from './generate-pdfs.mjs';
 
 const PDF_DIR = path.resolve('public/pdf');
+const COMPLETE_PDF_DIR = path.resolve('podklady/souborne-pdf');
 const EPUB_DIR = path.resolve('public/epub');
 const DIST_DIR = path.resolve('dist');
 const ENV_ARCHIVE_PATHS = [
@@ -166,6 +167,19 @@ function buildItemManifest(book, chapterMap) {
   const webUrl = `https://sankara.cz${webPath}`;
 
   const files = [];
+  // Pokud pro vícesvazkové dílo existuje souborné 1-svazkové PDF, zařaď jej jako hlavní PDF (online čtečka na Archive.org)
+  if (book.chapterIds.length > 1) {
+    const completeName = `${book.id}-kompletni.pdf`;
+    const completePath = path.join(COMPLETE_PDF_DIR, completeName);
+    if (fs.existsSync(completePath)) {
+      files.push({
+        localPath: completePath,
+        remoteName: completeName,
+        contentType: 'application/pdf',
+        size: fs.statSync(completePath).size,
+      });
+    }
+  }
   for (const chId of book.chapterIds) {
     const ch = chapterMap.get(chId);
     if (!ch) throw new Error(`Missing chapterId "${chId}" for book "${book.id}"`);
