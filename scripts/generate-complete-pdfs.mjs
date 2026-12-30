@@ -175,10 +175,53 @@ function extractDestinationPageNumbers(pdfPath) {
   return { destPageMap, totalPages: orderedPageObjs.length };
 }
 
+function safeDecode(str) {
+  try {
+    return decodeURIComponent(str);
+  } catch {
+    return str;
+  }
+}
+
+function registerInternalRoute(map, key, target) {
+  if (!key) return;
+  map.set(key, target);
+  const decoded = safeDecode(key);
+  if (decoded !== key) map.set(decoded, target);
+}
+
+function rewriteBodyLinks(html, internalMap) {
+  return html.replace(/href="(\/[^"]*)"/g, (full, rawHref) => {
+    const [rawPath, rawHash] = rawHref.split('#');
+    const normPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+    const candidates = rawHash !== undefined
+      ? [
+          `${normPath}#${rawHash}`,
+          `${normPath}#${safeDecode(rawHash)}`,
+          `${rawPath}#${rawHash}`,
+          `${rawPath}#${safeDecode(rawHash)}`,
+        ]
+      : [normPath, rawPath];
+
+    for (const key of candidates) {
+      const hit = internalMap.get(key);
+      if (hit) return `href="${hit}"`;
+    }
+    // Fallback: pokud cíl vede na stránku uvnitř téže knihy (jen bez přesné kotvy), skoč na začátek oddílu
+    if (rawHash !== undefined) {
+      const pageHit = internalMap.get(normPath) || internalMap.get(rawPath);
+      if (pageHit) return `href="${pageHit}"`;
+    }
+    return `href="https://sankara.cz${rawHref}"`;
+  });
+}
+
 function prepareCompleteBook(book, chapterMap) {
   const tocEntries = [];
+  const internalMap = new Map();
   let partCounter = 0;
-  const chaptersHtml = [];
+  let verseRefCounter = 0;
+  const rawChapters = [];
 
   book.chapterIds.forEach((chId, chIdx) => {
     const ch = chapterMap.get(chId);
@@ -192,6 +235,15 @@ function prepareCompleteBook(book, chapterMap) {
       isChapter: true,
     });
 
+    // Zaregistruj kořenovou cestu kapitoly (např. /kapitola-02/ nebo /brahmasutra/adhyaya-01/)
+    if (ch.parts.length > 0) {
+      const firstSlugParts = ch.parts[0].slug.split('/');
+      if (firstSlugParts.length >= 2) {
+        const chDir = `/${firstSlugParts.slice(0, -1).join('/')}/`;
+        if (!internalMap.has(chDir)) registerInternalRoute(internalMap, chDir, `#${chAnchor}`);
+      }
+    }
+
     const partsHtml = ch.parts
       .map((part, pIdx) => {
         partCounter++;
@@ -201,11 +253,38 @@ function prepareCompleteBook(book, chapterMap) {
           title: part.sectionTitle,
           isChapter: false,
         });
+        registerInternalRoute(internalMap, `/${part.slug}/`, `#${pAnchor}`);
+        registerInternalRoute(internalMap, `/${part.slug}`, `#${pAnchor}`);
 
         const htmlPath = path.join(DIST_DIR, part.slug, 'index.html');
         if (!fs.existsSync(htmlPath)) throw new Error(`Missing built page: ${htmlPath}`);
         const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
-        const content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
+        let content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
+
+        // Každý <h2> dostane unikátní interní PDF kotvu ref-v-N a přemapuje původní webové ID
+        const localIdMap = new Map();
+        content = content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, attrs, inner) => {
+          verseRefCounter++;
+          const refId = `ref-v-${verseRefCounter}`;
+          const origIdMatch = attrs.match(/\sid="([^"]+)"/);
+          if (origIdMatch) {
+            const origId = origIdMatch[1];
+            localIdMap.set(origId, `#${refId}`);
+            registerInternalRoute(internalMap, `/${part.slug}/#${origId}`, `#${refId}`);
+            registerInternalRoute(internalMap, `/${part.slug}#${origId}`, `#${refId}`);
+          }
+          const cleanedAttrs = attrs.replace(/\sid="[^"]*"/g, '');
+          return `<h2 id="${refId}"${cleanedAttrs}>${inner}</h2>`;
+        });
+
+        // Přemapuj případné odkazy uvnitř téže stránky (href="#puvodni-id")
+        if (localIdMap.size > 0) {
+          content = content.replace(/href="#([^"]+)"/g, (m, h) => {
+            const mapped = localIdMap.get(h) || localIdMap.get(safeDecode(h));
+            return mapped ? `href="${mapped}"` : m;
+          });
+        }
+
         const breakClass = pIdx === 0 ? 'chapter-part' : 'chapter-part chapter-part-break';
         return `<section class="${breakClass}">
           <div id="${pAnchor}" class="part-divider">${escapeHtml(part.sectionTitle)}</div>
@@ -215,7 +294,7 @@ function prepareCompleteBook(book, chapterMap) {
       .join('\n');
 
     const chBreak = chIdx === 0 ? '' : ' chapter-major-break';
-    chaptersHtml.push(`<article class="major-chapter${chBreak}">
+    rawChapters.push(`<article class="major-chapter${chBreak}">
       <header id="${chAnchor}" class="book-header">
         <p class="book-eyebrow">${escapeHtml(ch.eyebrow)}</p>
         <h1 class="book-title">${escapeHtml(ch.title)}</h1>
@@ -226,8 +305,11 @@ function prepareCompleteBook(book, chapterMap) {
     </article>`);
   });
 
+  // 2. průchod nad HTML: přepiš všechny relativní odkazy /... buď na lokální PDF kotvu (#...), nebo na živou https://sankara.cz/...
+  const bodyHtml = rewriteBodyLinks(rawChapters.join('\n'), internalMap);
+
   return {
-    bodyHtml: chaptersHtml.join('\n'),
+    bodyHtml,
     tocEntries,
   };
 }

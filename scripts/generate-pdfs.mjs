@@ -2112,52 +2112,111 @@ function extractDestinationPageNumbers(pdfPath, tocEntries) {
   return destPageMap;
 }
 
+function safeDecode(str) {
+  try {
+    return decodeURIComponent(str);
+  } catch {
+    return str;
+  }
+}
+
+function registerInternalRoute(map, key, target) {
+  if (!key) return;
+  map.set(key, target);
+  const decoded = safeDecode(key);
+  if (decoded !== key) map.set(decoded, target);
+}
+
+function rewriteBodyLinks(html, internalMap) {
+  return html.replace(/href="(\/[^"]*)"/g, (full, rawHref) => {
+    const [rawPath, rawHash] = rawHref.split('#');
+    const normPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+    const candidates = rawHash !== undefined
+      ? [
+          `${normPath}#${rawHash}`,
+          `${normPath}#${safeDecode(rawHash)}`,
+          `${rawPath}#${rawHash}`,
+          `${rawPath}#${safeDecode(rawHash)}`,
+        ]
+      : [normPath, rawPath];
+
+    for (const key of candidates) {
+      const hit = internalMap.get(key);
+      if (hit) return `href="${hit}"`;
+    }
+    if (rawHash !== undefined) {
+      const pageHit = internalMap.get(normPath) || internalMap.get(rawPath);
+      if (pageHit) return `href="${pageHit}"`;
+    }
+    return `href="https://sankara.cz${rawHref}"`;
+  });
+}
+
 function prepareChapterContent(chapter) {
   const tocEntries = [];
+  const internalMap = new Map();
   let verseIdx = 0;
   const multiPart = chapter.parts.length > 1;
 
-  const sectionsHtml = chapter.parts
-    .map((part, idx) => {
-      const htmlPath = path.join(DIST_DIR, part.slug, 'index.html');
-      if (!fs.existsSync(htmlPath)) {
-        throw new Error(`Missing built page: ${htmlPath}`);
-      }
-      const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
-      let content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
+  const rawSections = chapter.parts.map((part, idx) => {
+    const htmlPath = path.join(DIST_DIR, part.slug, 'index.html');
+    if (!fs.existsSync(htmlPath)) {
+      throw new Error(`Missing built page: ${htmlPath}`);
+    }
+    const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
+    let content = stripBannerAndAnchors(extractMarkdownContent(rawHtml));
 
-      const partId = `toc-p-${idx + 1}`;
-      if (multiPart) {
+    const partId = `toc-p-${idx + 1}`;
+    if (multiPart) {
+      tocEntries.push({
+        id: partId,
+        title: part.sectionTitle,
+        isPartHeader: true,
+      });
+    }
+    registerInternalRoute(internalMap, `/${part.slug}/`, `#${partId}`);
+    registerInternalRoute(internalMap, `/${part.slug}`, `#${partId}`);
+
+    // Přiřaď jednoznačné PDF kotvy všem <h2> (verše, mantry, sútry, oddíly = pravý panel „Na této stránce“)
+    const localIdMap = new Map();
+    content = content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, attrs, inner) => {
+      verseIdx++;
+      const anchorId = `toc-v-${verseIdx}`;
+      const origIdMatch = attrs.match(/\sid="([^"]+)"/);
+      if (origIdMatch) {
+        const origId = origIdMatch[1];
+        localIdMap.set(origId, `#${anchorId}`);
+        registerInternalRoute(internalMap, `/${part.slug}/#${origId}`, `#${anchorId}`);
+        registerInternalRoute(internalMap, `/${part.slug}#${origId}`, `#${anchorId}`);
+      }
+      const cleanTitle = stripTags(inner);
+      if (cleanTitle) {
         tocEntries.push({
-          id: partId,
-          title: part.sectionTitle,
-          isPartHeader: true,
+          id: anchorId,
+          title: cleanTitle,
+          isPartHeader: false,
         });
       }
+      const cleanedAttrs = attrs.replace(/\sid="[^"]*"/g, '');
+      return `<h2 id="${anchorId}"${cleanedAttrs}>${inner}</h2>`;
+    });
 
-      // Přiřaď jednoznačné PDF kotvy všem <h2> (verše, mantry, sútry, oddíly = pravý panel „Na této stránce“)
-      content = content.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, attrs, inner) => {
-        verseIdx++;
-        const anchorId = `toc-v-${verseIdx}`;
-        const cleanTitle = stripTags(inner);
-        if (cleanTitle) {
-          tocEntries.push({
-            id: anchorId,
-            title: cleanTitle,
-            isPartHeader: false,
-          });
-        }
-        const cleanedAttrs = attrs.replace(/\sid="[^"]*"/g, '');
-        return `<h2 id="${anchorId}"${cleanedAttrs}>${inner}</h2>`;
+    if (localIdMap.size > 0) {
+      content = content.replace(/href="#([^"]+)"/g, (m, h) => {
+        const mapped = localIdMap.get(h) || localIdMap.get(safeDecode(h));
+        return mapped ? `href="${mapped}"` : m;
       });
+    }
 
-      const breakClass = idx === 0 ? 'chapter-part' : 'chapter-part chapter-part-break';
-      return `<section class="${breakClass}">
+    const breakClass = idx === 0 ? 'chapter-part' : 'chapter-part chapter-part-break';
+    return `<section class="${breakClass}">
         <div id="${partId}" class="part-divider">${escapeHtmlText(part.sectionTitle)}</div>
         ${content}
       </section>`;
-    })
-    .join('\n');
+  });
+
+  // Přepiš odkazy v rámci téhož PDF na lokální kotvy (#toc-...) a ostatní na živou https://sankara.cz/...
+  const sectionsHtml = rewriteBodyLinks(rawSections.join('\n'), internalMap);
 
   return { sectionsHtml, tocEntries };
 }

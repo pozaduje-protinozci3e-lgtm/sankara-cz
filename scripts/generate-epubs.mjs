@@ -855,8 +855,16 @@ function generateBook(book, chapterMap, modifiedIso) {
 </section>`;
     fs.writeFileSync(path.join(oebps, 'cover.xhtml'), buildXhtmlDoc(`Obálka — ${book.title}`, coverBody), 'utf8');
 
-    // 5. Chapter XHTML files + extrakce všech <h2> veršů/oddílů pro klikatelný obsah
+    // 5. Chapter XHTML files + extrakce všech <h2> veršů/oddílů pro klikatelný obsah a interní vnitroknižní odkazy
     const items = [];
+    const internalEpubMap = new Map();
+    const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+    const regEpubRoute = (key, target) => {
+      if (!key) return;
+      internalEpubMap.set(key, target);
+      const dec = safeDecode(key);
+      if (dec !== key) internalEpubMap.set(dec, target);
+    };
     let partCounter = 0;
 
     for (const chId of book.chapterIds) {
@@ -870,32 +878,63 @@ function generateBook(book, chapterMap, modifiedIso) {
           throw new Error(`Missing built page: ${htmlPath}`);
         }
         const rawHtml = fs.readFileSync(htmlPath, 'utf8');
-        let cleaned = htmlToXhtml(extractMarkdownContent(rawHtml));
+        // Nejdřív zachyť původní <h2> ID před htmlToXhtml, aby vnitroknižní odkazy mířily na správné místo
+        const extracted = extractMarkdownContent(rawHtml);
+        const origIds = [...extracted.matchAll(/<h2\b[^>]*\sid="([^"]+)"[^>]*>/g)].map((m) => m[1]);
+        let cleaned = htmlToXhtml(extracted);
         const filename = `ch-${String(partCounter).padStart(3, '0')}.xhtml`;
         const groupPrefix = ch.footerLeft.replace(/\s*—\s*sankara\.cz\s*$/i, '').trim();
         const tocTitle = showGroupPrefix ? `${groupPrefix} — ${part.sectionTitle}` : part.sectionTitle;
 
+        regEpubRoute(`/${part.slug}/`, filename);
+        regEpubRoute(`/${part.slug}`, filename);
+
         const verses = [];
         let vIdx = 0;
         cleaned = cleaned.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, attrs, inner) => {
+          const origId = origIds[vIdx] || null;
           vIdx++;
           const vid = `v-${vIdx}`;
           const label = stripXmlTags(inner);
           if (label) {
             verses.push({ id: vid, href: `${filename}#${vid}`, title: label });
           }
+          if (origId) {
+            regEpubRoute(`/${part.slug}/#${origId}`, `${filename}#${vid}`);
+            regEpubRoute(`/${part.slug}#${origId}`, `${filename}#${vid}`);
+          }
           const cleanAttrs = attrs.replace(/\sid="[^"]*"/g, '');
           return `<h2 id="${vid}"${cleanAttrs}>${inner}</h2>`;
         });
 
-        const body = `<section epub:type="chapter">
-  <p class="chapter-eyebrow">${escapeXml(ch.eyebrow)}</p>
-  <h1>${escapeXml(tocTitle)}</h1>
-  ${cleaned}
-</section>`;
-        fs.writeFileSync(path.join(oebps, filename), buildXhtmlDoc(tocTitle, body), 'utf8');
-        items.push({ id: `ch${String(partCounter).padStart(3, '0')}`, href: filename, title: tocTitle, verses });
+        items.push({ id: `ch${String(partCounter).padStart(3, '0')}`, href: filename, title: tocTitle, eyebrow: ch.eyebrow, cleaned, verses });
       }
+    }
+
+    // 2. průchod nad všemi kapitolami EPUB: odkazy v rámci téže knihy přepiš z https://sankara.cz/... na lokální offline ch-NNN.xhtml#v-M
+    for (const it of items) {
+      const rewritten = it.cleaned.replace(/href="https:\/\/sankara\.cz(\/[^"]*)"/g, (full, rawHref) => {
+        const [rawPath, rawHash] = rawHref.split('#');
+        const normPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+        const candidates = rawHash !== undefined
+          ? [`${normPath}#${rawHash}`, `${normPath}#${safeDecode(rawHash)}`, `${rawPath}#${rawHash}`, `${rawPath}#${safeDecode(rawHash)}`]
+          : [normPath, rawPath];
+        for (const key of candidates) {
+          const hit = internalEpubMap.get(key);
+          if (hit) return `href="${hit}"`;
+        }
+        if (rawHash !== undefined) {
+          const pageHit = internalEpubMap.get(normPath) || internalEpubMap.get(rawPath);
+          if (pageHit) return `href="${pageHit}"`;
+        }
+        return full;
+      });
+      const body = `<section epub:type="chapter">
+  <p class="chapter-eyebrow">${escapeXml(it.eyebrow)}</p>
+  <h1>${escapeXml(it.title)}</h1>
+  ${rewritten}
+</section>`;
+      fs.writeFileSync(path.join(oebps, it.href), buildXhtmlDoc(it.title, body), 'utf8');
     }
 
     // 5b. STRANA 2: toc-page.xhtml (hlavička + kompletní klikatelný Obsah všech oddílů a veršů)
