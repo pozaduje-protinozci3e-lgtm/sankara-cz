@@ -26,6 +26,47 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     window.__sankaraEtymologyInit = true;
 
     const BATCH_SIZE = 25;
+    const PARTICLES = {
+      na: { w: 'na', d: 'न', t: 'ne, nikoli (zápor)', e: 'Základní nesklonná záporná částice (avyaya); před samohláskou často splývá (např. na + asataḥ → nāsataḥ).' },
+      ca: { w: 'ca', d: 'च', t: 'a, i, také (stojí za slovem, k němuž patří)', e: 'Připojovací částice (avyaya), klade se enkliticky za slovo.' },
+      tu: { w: 'tu', d: 'तु', t: 'avšak, ale, naproti tomu (zdůraznění rozdílu)', e: 'Odporovací a zdůrazňovací částice (avyaya).' },
+      hi: { w: 'hi', d: 'हि', t: 'neboť, zajisté, vskutku', e: 'Zdůvodňující a potvrzující částice (avyaya).' },
+      eva: { w: 'eva', d: 'एव', t: 'právě, jedině, vskutku, samotný', e: 'Zdůrazňovací částice (avadhāraṇa) — v advaitě klíčová (např. brahmaiva = jedině Brahman).' },
+      api: { w: 'api', d: 'अपि', t: 'také, i, dokonce, ačkoliv', e: 'Částice (avyaya), po -e/-o často s avagrahou jako ’pi (te ’pi).' },
+      pi: { w: '’pi (api)', d: 'ऽपि (अपि)', t: 'také, i, dokonce (po sandhi s avagrahou)', e: 'Částice api po pūrvarūpa-sandhi (-e/-o + api → -e ’pi).' },
+      iti: { w: 'iti', d: 'इति', t: 'tak, tolik, tímto (uzavírá přímou řeč, myšlenku či citaci)', e: 'Uvozovací a uzavírací částice (avyaya); např. neti neti = na + iti („nikoli takto“).' },
+      va: { w: 'vā', d: 'वा', t: 'nebo, anebo (stojí za slovem)', e: 'Vylučovací částice (avyaya).' },
+      yatha: { w: 'yathā', d: 'यथा', t: 'jak, jako, jakým způsobem, tak jako', e: 'Vztažné příslovce (avyaya) ze zájmena yad; tvoří dvojici s tathā („jak … tak“).' },
+      tatha: { w: 'tathā', d: 'तथा', t: 'tak, stejně tak, obdobně, rovněž', e: 'Ukazovací příslovce (avyaya) ze zájmena tad; odpovídá na yathā („jak … tak“).' },
+      tatra: { w: 'tatra', d: 'तत्र', t: 'tam, v tom případě, přitom, v této věci', e: 'Místní/kontextové příslovce (avyaya) ze zájmena tad + přípona -tra (význam 7. pádu).' },
+      atra: { w: 'atra', d: 'अत्र', t: 'zde, v tomto případě, v této věci', e: 'Místní příslovce (avyaya) ze zájmena a-/idam + přípona -tra.' },
+      yatra: { w: 'yatra', d: 'यत्र', t: 'kde, tam kde, v čemž', e: 'Vztažné místní příslovce ze zájmena yad + -tra.' },
+      yada: { w: 'yadā', d: 'यदा', t: 'když, kdykoli', e: 'Vztažné časové příslovce ze zájmena yad + -dā.' },
+      tada: { w: 'tadā', d: 'तदा', t: 'tehdy, v ten čas, pak', e: 'Časové příslovce ze zájmena tad + -dā.' },
+      atha: { w: 'atha', d: 'अथ', t: 'nyní, poté, dále (slavnostní začátek výkladu)', e: 'Uvozovací částice (maṅgala i následnost — např. athāto brahmajijñāsā v BS 1.1.1).' },
+      atah: { w: 'ataḥ', d: 'अतः', t: 'proto, odtud, z tohoto důvodu', e: 'Příslovce příčinné (5. pád / -tas) ze zájmena a-/idam.' },
+      tatah: { w: 'tataḥ', d: 'ततः', t: 'pak, poté, odtud, z toho', e: 'Příslovce ze zájmena tad + -tas (význam 5. pádu).' },
+      tasmat: { w: 'tasmāt', d: 'तस्मात्', t: 'proto, z toho důvodu', e: '5. pád j. č. (ablativ) ukazovacího zájmena tad.' },
+      asmin: { w: 'asmin', d: 'अस्मिन्', t: 'v tomto, při tomto', e: '7. pád j. č. (lokativ) ukazovacího zájmena idam („tento“); po -o často jako ’smin (dehino ’smin).' },
+      smin: { w: '’smin (asmin)', d: 'ऽस्मिन् (अस्मिन्)', t: 'v tomto, při tomto (po sandhi s avagrahou)', e: '7. pád j. č. (lokativ) ukazovacího zájmena idam po pūrvarūpa-sandhi (-o + asmin → -o ’smin).' },
+      ayam: { w: 'ayam', d: 'अयम्', t: 'tento, ten zde', e: '1. pád j. č. muž. rodu ukazovacího zájmena idam (např. ayam ātmā brahma).' },
+      yam: { w: '’yam (ayam) / yam', d: 'ऽयम् / यम्', t: 'tento (po sandhi -o ’yam) · koho, kterého (2. pád od yad)', e: 'V sandhi po -o jde o ukazovací zájmeno ayam (např. apekṣyo ’yam); samostatně 2. pád muž. rodu vztažného zájmena yad.' },
+      idam: { w: 'idam', d: 'इदम्', t: 'toto, tento (projevený svět / objekt)', e: '1./2. pád j. č. stř. rodu ukazovacího zájmena idam.' },
+      tat: { w: 'tat / tad', d: 'तत्', t: 'to, ono (v advaitě často označuje Brahman)', e: '1./2. pád j. č. stř. rodu zájmena tad (Tat tvam asi).' },
+      tad: { w: 'tad / tat', d: 'तद्', t: 'to, ono (znělý sandhi tvar od tat)', e: '1./2. pád j. č. stř. rodu zájmena tad.' },
+      sah: { w: 'saḥ / sa', d: 'सः', t: 'on, ten (před souhláskou ztrácí visargu → sa)', e: '1. pád j. č. muž. rodu ukazovacího zájmena tad.' },
+      sa: { w: 'sa (saḥ)', d: 'स (सः)', t: 'on, ten (sandhi tvar před souhláskou)', e: '1. pád j. č. muž. rodu ukazovacího zájmena tad (saḥ → sa).' },
+      yah: { w: 'yaḥ / yo', d: 'यः', t: 'kdo, který, jenž', e: '1. pád j. č. muž. rodu vztažného zájmena yad.' },
+      yo: { w: 'yo (yaḥ)', d: 'यो (यः)', t: 'kdo, který, jenž (sandhi tvar před znělou hláskou)', e: '1. pád j. č. muž. rodu vztažného zájmena yad (yaḥ → yo).' },
+      tvam: { w: 'tvam', d: 'त्वम्', t: 'ty', e: '1. pád j. č. osobního zájmena 2. os. yuṣmad (Tat tvam asi).' },
+      aham: { w: 'aham', d: 'अहम्', t: 'já', e: '1. pád j. č. osobního zájmena 1. os. asmad (Ahaṃ brahmāsmi, Śivo ’ham).' },
+      iva: { w: 'iva', d: 'इव', t: 'jako, jakoby, podobně jako', e: 'Přirovnávací částice (avyaya) — klíčová pro advaitová přirovnání (stojí za přirovnávaným slovem).' },
+      khalu: { w: 'khalu', d: 'खलु', t: 'vskutku, zajisté, opravdu', e: 'Potvrzovací částice (avyaya).' },
+      cet: { w: 'cet / ced', d: 'चेत्', t: 'jestliže, pokud', e: 'Podmínková spojka (avyaya).' },
+      ced: { w: 'ced / cet', d: 'चेद्', t: 'jestliže, pokud (znělý sandhi tvar)', e: 'Podmínková spojka (avyaya).' },
+      kim: { w: 'kim', d: 'किम्', t: 'co? jaký? zda?', e: 'Tázací zájmeno stř. rodu kim.' },
+    };
+
     const CHIPS = [
       { label: 'ātman', q: 'atman' },
       { label: '√muc', q: '√muc' },
@@ -82,9 +123,11 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             }));
             const words = (data.words || []).map((w) => {
               const ePlain = String(w.e || '').replace(/<[^>]+>/g, ' ');
+              const wn = norm(w.w);
               return {
                 ...w,
-                _w: norm(w.w),
+                _w: wn,
+                _clean: wn.replace(/[^a-z-]/g, ''),
                 _t: norm(w.t),
                 _e: norm(ePlain),
                 _r: (w.r || []).map(norm),
@@ -283,32 +326,55 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       let currentContextItems = [];
       let currentStemHint = '';
 
-      // Vytvoření kandidátních kmenů pro sandhi a pádové tvary ze šlók
-      function buildStemCandidates(rawWord) {
+      // Vytvoření vážených kandidátních kmenů pro sandhi a pádové tvary ze šlók
+      function getVerseCandidates(rawWord) {
         const clean = norm(rawWord).replace(/[^a-z]/g, '');
-        if (clean.length < 3) return [];
+        if (clean.length < 2) return [];
         const cands = [];
-        const add = (s) => {
-          if (s && s.length >= 3 && s !== clean && !cands.includes(s)) cands.push(s);
+        const add = (s, weight) => {
+          if (s && s.length >= 2 && !cands.some((c) => c.s === s)) cands.push({ s, weight });
         };
-        // Sandhi -o -> -a / -ah (bhavo -> bhava, atmabodho -> atmabodha)
+        add(clean, 100);
+        // -as kmeny v instrumentálu/dativu/ablativu pl. (tapobhiḥ -> tapas / tapaḥ)
+        if (/(obhih|obhyam|obhyah)$/.test(clean) && clean.length >= 7) {
+          const stem = clean.replace(/(obhih|obhyam|obhyah)$/, '');
+          add(stem + 'as', 98);
+          add(stem + 'ah', 96);
+        }
+        // Visarga sandhi (-s, -ś, -ṣ, -r -> -ḥ / kmen, např. dhīras -> dhīraḥ, prāptir -> prāptiḥ)
+        if (/[sr]$/.test(clean) && clean.length >= 4) {
+          add(clean.slice(0, -1) + 'h', 96);
+          add(clean.slice(0, -1), 94);
+        }
+        // Sandhi -o -> -aḥ / -a (např. dehino -> dehinaḥ, ātmabodho -> ātmabodhaḥ)
         if (clean.endsWith('o') && clean.length >= 4) {
-          add(clean.slice(0, -1) + 'a');
-          add(clean.slice(0, -1));
+          add(clean.slice(0, -1) + 'ah', 96);
+          add(clean.slice(0, -1) + 'a', 94);
+          add(clean.slice(0, -1), 88);
+        }
+        // Sandhi -mś/-ṃś -> -n (např. prajñāvādāmś -> prajñāvādān)
+        if (clean.endsWith('ms') && clean.length >= 5) {
+          add(clean.slice(0, -2) + 'n', 92);
+          add(clean.slice(0, -2), 86);
         }
         // Pádové koncovky od nejdelších po nejkratší
         const suffixes = [
           'ebhyah', 'abhyam', 'anam', 'inam', 'unam', 'asya', 'bhih', 'bhyam', 'esu', 'asu', 'isu', 'usu',
-          'ena', 'aya', 'ani', 'ini', 'am', 'an', 'ah', 'au', 'at', 'as', 'in', 'a', 'e', 'i', 'u', 'm', 's', 'h',
+          'ena', 'aya', 'ani', 'ini', 'am', 'an', 'ah', 'au', 'at', 'as', 'in', 'e', 'i', 'u', 'm', 's', 'h',
         ];
         for (const suf of suffixes) {
           if (clean.endsWith(suf) && clean.length - suf.length >= 3) {
             const base = clean.slice(0, -suf.length);
-            add(base);
-            if (!base.endsWith('a')) add(base + 'a');
+            add(base, 86);
+            if (!base.endsWith('a')) add(base + 'a', 84);
+            add(base + 'ah', 82);
           }
         }
         return cands;
+      }
+
+      function buildStemCandidates(rawWord) {
+        return getVerseCandidates(rawWord).slice(1).map((c) => c.s);
       }
 
       // Extrakce kontextového rozboru z nejbližšího Bloku 3 (.samasa-box) téhož verše
@@ -317,8 +383,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         let el = mulaBox.nextElementSibling;
         let samasaBox = null;
         let steps = 0;
-        while (el && steps < 14) {
-          if (el.matches('h2, .mula-box')) break;
+        while (el && steps < 80) {
+          if (el.matches('h2, .mula-box') || (el.classList && el.classList.contains('sl-heading-wrapper') && el.querySelector('h2'))) break;
           if (el.classList && el.classList.contains('samasa-box')) {
             samasaBox = el;
             break;
@@ -336,7 +402,6 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         const qRaw = String(clickedWord || '').trim();
         const qNorm = norm(qRaw).replace(/[^a-z]/g, '');
         const cands = buildStemCandidates(qRaw);
-        const isDeva = /[\u0900-\u097F]/.test(qRaw);
         const hits = [];
 
         samasaBox.querySelectorAll('li.samasa-head').forEach((li) => {
@@ -348,18 +413,11 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
           const headNorm = norm(head).replace(/[^a-z]/g, '');
           let matched = false;
-          if (isDeva && deva) {
-            const dClean = deva.replace(/[।॥\s\u0902\u0903\u094D]/g, '');
-            const qClean = qRaw.replace(/[।॥\s\u0902\u0903\u094D]/g, '');
-            if (qClean.length >= 2 && (dClean.includes(qClean) || qClean.includes(dClean))) matched = true;
-          } else if (qNorm.length >= 2 && headNorm) {
+          if (qNorm.length >= 2 && headNorm) {
             if (
               headNorm === qNorm ||
-              headNorm.startsWith(qNorm) ||
-              qNorm.startsWith(headNorm) ||
-              (qNorm.length >= 4 && headNorm.includes(qNorm)) ||
-              (headNorm.length >= 4 && qNorm.includes(headNorm)) ||
-              cands.some((c) => headNorm === c || headNorm.startsWith(c) || (c.length >= 4 && headNorm.includes(c)))
+              (qNorm.length >= 3 && (headNorm.startsWith(qNorm) || qNorm.startsWith(headNorm))) ||
+              cands.some((c) => headNorm === c || (c.length >= 4 && headNorm.startsWith(c)))
             ) {
               matched = true;
             }
@@ -380,7 +438,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         return hits;
       }
 
-      function renderContextCard(c) {
+      function renderContextCard(c, badgeText) {
         const rootsHtml = (c.r || [])
           .slice(0, 4)
           .map((r) => `<button type="button" class="ety-root-pill" data-ety-root="${escapeHtml(r)}" title="Vyhledat všechna slova z kořene ${escapeHtml(r)}">${escapeHtml(r)}</button>`)
@@ -393,7 +451,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             </div>
             <div class="ety-top-right">
               ${rootsHtml}
-              <span class="ety-badge ety-badge-verse">★ Z tohoto verše</span>
+              <span class="ety-badge ety-badge-verse">${escapeHtml(badgeText || '★ Z tohoto verše')}</span>
             </div>
           </div>
           ${c.t ? `<p class="ety-detail-row"><strong>Překlad:</strong> ${escapeHtml(c.t)}</p>` : ''}
@@ -461,10 +519,12 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         const html = slice
           .map((m) =>
             m.kind === 'verse'
-              ? renderContextCard(m.item)
-              : m.kind === 'glossary'
-                ? renderGlossaryCard(m.item)
-                : renderWordCard(m.item)
+              ? renderContextCard(m.item, '★ Z tohoto verše')
+              : m.kind === 'particle'
+                ? renderContextCard(m.item, 'Částice / zájmeno')
+                : m.kind === 'glossary'
+                  ? renderGlossaryCard(m.item)
+                  : renderWordCard(m.item)
           )
           .join('');
         listEl.insertAdjacentHTML('beforeend', html);
@@ -481,8 +541,83 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         }
       }
 
+      // Přesné vyhledávání pro kliknutí ze šlóky (bez falešných podřetězců uprostřed jiných slov!)
+      function searchVersePrecise(data, qRaw) {
+        const clean = norm(qRaw).replace(/[^a-z]/g, '');
+        const cands = getVerseCandidates(qRaw);
+        const scored = [];
+
+        if (PARTICLES[clean]) {
+          scored.push({ kind: 'particle', score: 2200, item: PARTICLES[clean] });
+        }
+
+        for (let i = 0; i < data.glossary.length; i++) {
+          const g = data.glossary[i];
+          let best = 0;
+          for (const c of cands) {
+            if (g._h === c.s || g._i === c.s || g._a.includes(c.s)) {
+              best = Math.max(best, 1100 + c.weight);
+            } else if (c.s.length >= 4 && (g._h.startsWith(c.s) || g._i.startsWith(c.s)) && Math.abs(g._h.length - c.s.length) <= 4) {
+              best = Math.max(best, 920 + c.weight - Math.abs(g._h.length - c.s.length) * 10);
+            }
+          }
+          if (best > 0) scored.push({ kind: 'glossary', score: best, item: g });
+        }
+
+        for (let i = 0; i < data.words.length; i++) {
+          const w = data.words[i];
+          const tokens = w._clean.split('-').filter(Boolean);
+          const full = w._clean.replace(/-/g, '');
+          let best = 0;
+          for (const c of cands) {
+            if (full === c.s) {
+              best = Math.max(best, 960 + c.weight);
+            } else if (tokens[0] === c.s) {
+              best = Math.max(best, 880 + c.weight - Math.min(40, full.length));
+            } else if (c.s.length >= 4 && full.startsWith(c.s) && full.length - c.s.length <= 4) {
+              best = Math.max(best, 810 + c.weight - (full.length - c.s.length) * 14);
+            }
+          }
+          if (best > 0) scored.push({ kind: 'word', score: best + Math.min(20, w.n || 1), item: w });
+        }
+
+        // Rozklad dlouhé složeniny (samāsa) na známé části (např. dehāntaraprāptir -> deha + antara + prāpti)
+        if (!scored.length && clean.length >= 9) {
+          const stemHits = [];
+          for (let i = 0; i < data.words.length; i++) {
+            const w = data.words[i];
+            const base = w._clean.replace(/-/g, '').replace(/(ebhyah|abhyam|anam|inam|unam|asya|bhih|ena)$/, '').replace(/[hmns]$/, '');
+            if (base.length >= 4 && base.length < clean.length) {
+              const pos = clean.indexOf(base);
+              if (pos !== -1) stemHits.push({ pos, len: base.length, w, n: w.n || 1 });
+            }
+          }
+          stemHits.sort((a, b) => b.len - a.len || b.n - a.n);
+          const chosen = [];
+          for (const h of stemHits) {
+            if (chosen.some((c) => !(h.pos + h.len <= c.pos + 1 || h.pos >= c.pos + c.len - 1))) continue;
+            chosen.push(h);
+            if (chosen.length >= 4) break;
+          }
+          chosen.sort((a, b) => a.pos - b.pos);
+          const covered = chosen.reduce((acc, c) => acc + c.len, 0);
+          if (chosen.length >= 2 && covered >= clean.length * 0.6 && chosen[0].pos <= 1) {
+            currentStemHint = 'rozložena složenina na ' + chosen.length + ' členy';
+            for (let k = 0; k < chosen.length; k++) {
+              scored.push({ kind: 'word', score: 900 - k * 20, item: chosen[k].w });
+            }
+          }
+        }
+
+        return scored;
+      }
+
       function searchInData(data, qRaw, qNorm, isRootQuery, rootClean) {
         const scored = [];
+        const clean = qNorm.replace(/[^a-z]/g, '');
+        if (!isRootQuery && PARTICLES[clean]) {
+          scored.push({ kind: 'particle', score: 1300, item: PARTICLES[clean] });
+        }
         for (let i = 0; i < data.glossary.length; i++) {
           const g = data.glossary[i];
           const sc = scoreGlossary(g, qNorm, qRaw, isRootQuery, rootClean);
@@ -496,7 +631,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         return scored;
       }
 
-      async function runLookup(raw, contextItems) {
+      async function runLookup(raw, contextItems, fromVerse) {
         const query = raw.trim();
         currentStemHint = '';
         if (Array.isArray(contextItems)) {
@@ -541,7 +676,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         const data = await ensureIndex();
         if (!data) {
           if (currentContextItems.length) {
-            currentMatches = currentContextItems.map((c) => ({ kind: 'verse', score: 2000, item: c }));
+            currentMatches = currentContextItems.map((c) => ({ kind: 'verse', score: 2500, item: c }));
             renderedCount = 0;
             appendNextBatch(query);
           } else {
@@ -555,62 +690,41 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           return;
         }
 
-        let scored = searchInData(data, qRaw, qNorm, isRootQuery, rootClean);
+        let scored = fromVerse && !isRootQuery
+          ? searchVersePrecise(data, qRaw)
+          : searchInData(data, qRaw, qNorm, isRootQuery, rootClean);
 
-        // Chytrý sandhi / pádový fallback, pokud přesný tvar v indexu není
-        if (!scored.length && !isRootQuery) {
-          const isDeva = /[\u0900-\u097F]/.test(qRaw);
-          if (isDeva) {
-            const trimmed = qRaw.replace(/[\u0902\u0903\u094D]+$/g, '');
-            for (let len = Math.min(trimmed.length - 1, 10); len >= 3; len--) {
-              const sub = trimmed.slice(0, len);
-              const alt = searchInData(data, sub, norm(sub), false, '');
-              if (alt.length) {
-                scored = alt;
-                currentStemHint = 'rozpoznán kmen „' + sub + '“';
-                break;
-              }
-            }
-          } else {
-            const cands = buildStemCandidates(qRaw);
-            for (const cand of cands) {
-              const alt = searchInData(data, cand, cand, false, '');
-              if (alt.length) {
-                scored = alt;
-                currentStemHint = 'rozpoznán kmen „' + cand + '“';
-                break;
-              }
-            }
-            // Dlouhé složeniny bez mezer (např. kṣīṇapāpānāṃ) -> shoda nejdelšího prefixu
-            if (!scored.length && qNorm.length >= 6) {
-              for (let len = Math.min(qNorm.length - 2, 10); len >= 4; len--) {
-                const sub = qNorm.slice(0, len);
-                const alt = searchInData(data, sub, sub, false, '');
-                if (alt.length) {
-                  scored = alt;
-                  currentStemHint = 'shoda složeniny „' + sub + '…“';
-                  break;
-                }
-              }
-            }
+        // Při ručním psaní bez výsledku zkus sandhi/pádový vyhledávač
+        if (!scored.length && !isRootQuery && !fromVerse) {
+          const alt = searchVersePrecise(data, qRaw);
+          if (alt.length) {
+            scored = alt;
+            if (!currentStemHint) currentStemHint = 'rozpoznán kmen / sandhi tvar';
           }
         }
 
         scored.sort((a, b) => b.score - a.score);
 
         // Kontextové rozbory přímo z aktuálního verše umístíme na první místa
-        const verseMatches = currentContextItems.map((c) => ({ kind: 'verse', score: 2500, item: c }));
+        const verseMatches = currentContextItems.map((c) => ({ kind: 'verse', score: 3000, item: c }));
         currentMatches = [...verseMatches, ...scored];
         renderedCount = 0;
 
         if (!currentMatches.length) {
           updateStatus(query);
+          listEl.innerHTML = `<li class="ety-card ety-card-miss">
+            <p class="ety-detail-row">Slovo <strong>${escapeHtml(query)}</strong> nemá v etymologickém indexu samostatné heslo (může jít o zřídkavý tvar nebo větný spoj).</p>
+            <div class="ety-card-foot">
+              <button type="button" class="ety-source-link ety-source-primary" data-ety-fulltext="${escapeHtml(query)}">Vyhledat „${escapeHtml(query)}“ fulltextem v knihovně →</button>
+              <a class="ety-source-link" href="/sanskrt/?q=${encodeURIComponent(qNorm.slice(0, 5))}#koreny">Hledat kořen v 1 017 dhātu →</a>
+            </div>
+          </li>`;
           return;
         }
         appendNextBatch(query);
       }
 
-      function openPanel(initialQuery, contextItems) {
+      function openPanel(initialQuery, contextItems, fromVerse) {
         positionPanel();
         isOpen = true;
         backdrop.hidden = false;
@@ -621,7 +735,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (typeof initialQuery === 'string' && initialQuery.trim()) {
           input.value = initialQuery.trim();
           syncClear();
-          runLookup(input.value, contextItems);
+          runLookup(input.value, contextItems, Boolean(fromVerse));
         } else if (!input.value.trim()) {
           showEmpty();
         }
@@ -641,10 +755,11 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       window.__openEtymologySearch = openPanel;
 
       // ======================================================================
-      // ŽIVÁ KLIKACÍ SANSKRTSKÁ SLOVA PŘÍMO V KAŽDÉ ŠLÓCE VŠECH 48 KNIH
+      // ŽIVÁ KLIKACÍ SLOVA V IAST PŘEPISU ŠLÓK VŠECH 48 KNIH
+      // (pouze IAST, kde jsou slova oddělena mezerami — nikoli slepené dévanágarí)
       // ======================================================================
       function enhanceClickableSanskritVerses() {
-        const containers = document.querySelectorAll('.mula-iast, .mula-devanagari, .colophon-iast, .colophon-deva');
+        const containers = document.querySelectorAll('.mula-iast, .colophon-iast');
         if (!containers.length) return;
 
         // Přidat nenápadný tip jednou na stránku k prvnímu .mula-box
@@ -653,15 +768,15 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           const tip = document.createElement('div');
           tip.className = 'skt-click-tip';
           tip.setAttribute('data-pagefind-ignore', '');
-          tip.innerHTML = '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné sanskrtské slovo ve verši pro okamžitý překlad a etymologii';
+          tip.innerHTML = '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu pro okamžitý překlad a etymologii';
           firstMula.insertBefore(tip, firstMula.firstChild);
         }
+
+        const wordRe = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+/g;
 
         containers.forEach((container) => {
           if (container.dataset.sktEnhanced) return;
           container.dataset.sktEnhanced = '1';
-          const isDeva = container.classList.contains('mula-devanagari') || container.classList.contains('colophon-deva');
-          const wordRe = isDeva ? /[\u0900-\u0963\u0970-\u097F]+/g : /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+/g;
 
           const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
           const textNodes = [];
@@ -710,14 +825,13 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       document.addEventListener('click', (e) => {
         const wordEl = e.target && e.target.closest ? e.target.closest('.skt-click-word') : null;
         if (!wordEl) return;
-        // Respektuj výběr textu uživatelem (když si chce zkopírovat verš)
         const sel = window.getSelection ? window.getSelection().toString() : '';
         if (sel && sel.trim().length > 0) return;
         const word = wordEl.getAttribute('data-skt-word') || wordEl.textContent.trim();
         if (!word) return;
         const mulaBox = wordEl.closest('.mula-box');
         const ctx = extractVerseSamasaContext(mulaBox, word);
-        openPanel(word, ctx);
+        openPanel(word, ctx, true);
       });
 
       document.addEventListener('keydown', (e) => {
@@ -729,7 +843,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (!word) return;
         const mulaBox = wordEl.closest('.mula-box');
         const ctx = extractVerseSamasaContext(mulaBox, word);
-        openPanel(word, ctx);
+        openPanel(word, ctx, true);
       });
 
       enhanceClickableSanskritVerses();
@@ -781,6 +895,18 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       backdrop.addEventListener('click', closePanel);
 
       panel.addEventListener('click', (e) => {
+        const ftBtn = e.target.closest('[data-ety-fulltext]');
+        if (ftBtn) {
+          const q = ftBtn.getAttribute('data-ety-fulltext') || '';
+          closePanel();
+          const inp = document.getElementById('sls-starlight-input') || document.getElementById('sls-topbar-input');
+          if (inp) {
+            inp.focus();
+            inp.value = q;
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          return;
+        }
         const chip = e.target.closest('[data-ety-query]');
         if (chip) {
           const q = chip.getAttribute('data-ety-query') || '';
