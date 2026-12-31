@@ -2320,6 +2320,7 @@ export default defineConfig({
             { label: 'Verš dne (60 rozjímání)', link: '/vers-dne/' },
             { label: 'Otázky hledajících (16 FAQ)', link: '/otazky/' },
             { label: 'Slovník pojmů (108 hesel)', link: '/slovnik/' },
+            { label: 'Sanskrt & Kořeny (108 dhātu)', link: '/sanskrt/' },
             { label: 'Moje oblíbené verše', link: '/oblibene/' },
           ],
         },

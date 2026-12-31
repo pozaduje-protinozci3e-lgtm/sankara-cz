@@ -1,0 +1,2788 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import rootsPart1 from '../data/sanskrt/roots-part1.json';
+import rootsPart2 from '../data/sanskrt/roots-part2.json';
+import rootsPart3 from '../data/sanskrt/roots-part3.json';
+import {
+  SANSKRIT_ALPHABET,
+  TEN_GANAS,
+  CASE_META,
+  DECLENSION_PATTERNS,
+  GUNA_VRDDHI,
+  SAMASA_TYPES,
+  TWENTY_UPASARGAS,
+  SANDHI_RULES,
+  iastToDeva,
+} from '../data/sanskrt/grammar-engine.mjs';
+
+interface PrefixEntry {
+  form: string;
+  deva: string;
+  meaning: string;
+}
+
+interface RootConj {
+  type: 'thematic' | 'athematic';
+  stem?: string;
+  voice?: 'P' | 'A' | 'U';
+  key?: string;
+  futStem: string;
+  passStem: string;
+}
+
+interface SanskritRoot {
+  id: string;
+  root: string;
+  deva: string;
+  letter: string;
+  gana: number[];
+  ganaLabel: string;
+  pada: string;
+  meaning: string;
+  pres3: string;
+  pres3Deva: string;
+  impf3: string;
+  perf3: string;
+  fut3: string;
+  pp: string;
+  ger: string;
+  inf: string;
+  caus: string;
+  desid: string;
+  pass: string;
+  conj: RootConj;
+  prefixes: PrefixEntry[];
+  vedanta: string;
+}
+
+const allRoots: SanskritRoot[] = [
+  ...(rootsPart1 as SanskritRoot[]),
+  ...(rootsPart2 as SanskritRoot[]),
+  ...(rootsPart3 as SanskritRoot[]),
+];
+
+function stripDiacritics(str: string): string {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const letterCounts = new Map<string, number>();
+const ganaCounts = new Map<number, number>();
+for (const r of allRoots) {
+  letterCounts.set(r.letter, (letterCounts.get(r.letter) || 0) + 1);
+  for (const g of r.gana) {
+    ganaCounts.set(g, (ganaCounts.get(g) || 0) + 1);
+  }
+}
+
+const padaLabelMap: Record<string, string> = {
+  P: 'Parasmaipada (P)',
+  A: 'Ātmanepada (A)',
+  U: 'Ubhayapada (P/A)',
+};
+
+// Kompaktní data pro klientský časovač (jen pole potřebná pro konjugaci a náhled)
+const clientRootsData = allRoots.map((r) => ({
+  id: r.id,
+  root: r.root,
+  deva: r.deva,
+  gana: r.gana,
+  ganaLabel: r.ganaLabel,
+  pada: r.pada,
+  meaning: r.meaning,
+  pres3: r.pres3,
+  impf3: r.impf3,
+  perf3: r.perf3,
+  fut3: r.fut3,
+  pp: r.pp,
+  conj: r.conj,
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LearningResource',
+      '@id': 'https://sankara.cz/sanskrt/#resource',
+      name: 'Sanskrtské kořeny (√dhātu) a mluvnice pro četbu advaita-védánty',
+      description:
+        'Interaktivní studijní průvodce sanskrtem pro čtenáře Šankarovy advaita-védánty: 108 klíčových slovesných kořenů (√dhātu) s předponami (upasarga), interaktivní časovač všech 10 slovesných tříd (gaṇa I–X), skloňovač jmen a zájmen (8 pádů × 16 vzorů včetně pravidla ṇatva) a interaktivní kalkulačka sandhi, guṇa/vṛddhi a složenin samāsa.',
+      url: 'https://sankara.cz/sanskrt/',
+      inLanguage: 'cs',
+      educationalLevel: 'Beginner to Advanced',
+      learningResourceType: 'Interactive Reference & Grammar Workbench',
+      about: ['Sanskrit grammar', 'Dhātupāṭha', 'Advaita Vedānta', 'Tiṅanta', 'Subanta', 'Sandhi'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Studijní cesty', item: 'https://sankara.cz/studijni-cesty/' },
+        { '@type': 'ListItem', position: 3, name: 'Sanskrt & Kořeny (108 dhātu)', item: 'https://sankara.cz/sanskrt/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sanskrtské kořeny (108 √dhātu), časovač sloves a skloňovač | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/sanskrt/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Interaktivní sanskrtská mluvnice pro studenty advaita-védánty: 108 slovesných kořenů (√dhātu) s předponami upasarga, živý časovač všech 10 tříd (gaṇa I–X), skloňovač 8 pádů s pravidlem ṇatva, sandhi kalkulačka, guṇa/vṛddhi a samāsa."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Sanskrtské kořeny (108 √dhātu) a mluvnice védánty | sankara.cz" />
+    <meta
+      property="og:description"
+      content="108 klíčových sanskrtských kořenů √dhātu s proměnami významů s předponami, interaktivní časovač všech 10 slovesných tříd, skloňovač 16 védántských vzorů a sandhi kalkulačka — vše propojeno s 48 knihami knihovny sankara.cz."
+    />
+    <meta property="og:url" content="https://sankara.cz/sanskrt/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t =
+            s === 'dark' || s === 'light'
+              ? s
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="sanskrt" />
+
+    <main class="container">
+      <StudySubnav active="sanskrt" />
+
+      <!-- Úvodní hlavička -->
+      <section class="hero-panel" aria-labelledby="sanskrt-heading">
+        <p class="eyebrow">Sanskrtská mluvnice a kořeny · Vyākaraṇa &amp; Dhātupāṭha</p>
+        <h1 id="sanskrt-heading">Sanskrtské kořeny (√dhātu) a mluvnice pro četbu védánty</h1>
+        <p class="hero-deva" lang="sa" translate="no">धातुपाठः · तिङन्तम् · सुबन्तम् · सन्धिः · समासः · उपसर्गाः</p>
+        <p class="hero-lead">
+          Kompletní studijní dílna sanskrtu v kontextu <strong>Šankarovy advaita-védánty</strong>. Na jednom místě zde najdete <strong>108 pilířových slovesných kořenů (√dhātu)</strong> s proměnami významů pomocí předpon, interaktivní <strong>časovač sloves všech 10 tříd (gaṇa I–X)</strong>, <strong>skloňovač 8 pádů</strong> s podporou vlastních slov i pravidla <em>ṇatva</em> a <strong>základy gramatiky (sandhi, guṇa/vṛddhi, samāsa, upasarga)</strong> — vše přímo propojené s živými výskyty ve všech 48 knihách knihovny.
+        </p>
+
+        <nav class="module-nav" aria-label="Čtyři oddíly sanskrtské mluvnice">
+          <a class="module-card" href="#koreny">
+            <span class="mc-num">01</span>
+            <span class="mc-title">Kořeny √dhātu (108)</span>
+            <span class="mc-sub">Kmeny, časy, předpony a živé výskyty v knihovně</span>
+          </a>
+          <a class="module-card" href="#casovac">
+            <span class="mc-num">02</span>
+            <span class="mc-title">Časovač sloves (Tiṅanta)</span>
+            <span class="mc-sub">Všech 10 tříd (gaṇa I–X) · 5 časů · P / A / Pasivum</span>
+          </a>
+          <a class="module-card" href="#sklonovac">
+            <span class="mc-num">03</span>
+            <span class="mc-title">Skloňovač jmen (Subanta)</span>
+            <span class="mc-sub">16 vzorů (ātman, brahman…) · 8 pádů · vlastní kmen</span>
+          </a>
+          <a class="module-card" href="#gramatika">
+            <span class="mc-num">04</span>
+            <span class="mc-title">Základy mluvnice</span>
+            <span class="mc-sub">Sandhi kalkulačka · Guṇa/Vṛddhi · Samāsa · 20 Upasarga</span>
+          </a>
+        </nav>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MODUL 1: 108 SANSKRTSKÝCH KOŘENŮ (√DHĀTU)                          -->
+      <!-- ================================================================== -->
+      <section class="section-block" id="koreny" aria-labelledby="koreny-heading">
+        <div class="section-head">
+          <p class="eyebrow">Oddíl 1 · Dhātupāṭha advaita-védánty</p>
+          <h2 id="koreny-heading">108 slovesných kořenů (<span lang="sa" translate="no">धातुः</span> · √dhātu)</h2>
+          <p class="section-lead">
+            Sanskrt vyrůstá ze slovesných kořenů (<em>dhātu</em>), z nichž pomocí stupňování samohlásek (<em>guṇa/vṛddhi</em>), předpon (<em>upasarga</em>) a přípon vznikají téměř všechna filosofická slova védánty. Těchto 108 kořenů pokrývá přes <strong>85 %</strong> všech slovních rozborů v našich 48 knihách.
+          </p>
+        </div>
+
+        <div class="roots-controls" data-pagefind-ignore>
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">√</span>
+              <input
+                type="search"
+                id="root-search"
+                class="search-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Hledejte kořen (budh, jna, kr), dévanágarí (बुध्), český význam (poznat, klam) nebo předponu (adhyasa, viveka)…"
+                aria-label="Filtrovat sanskrtské kořeny"
+              />
+              <button type="button" id="root-search-clear" class="search-clear" hidden aria-label="Vymazat filtr">×</button>
+            </div>
+            <div class="roots-meta-bar">
+              <span id="roots-count" class="roots-count">Zobrazeno <strong>108</strong> ze 108 kořenů</span>
+              <button type="button" id="roots-reset-all" class="btn-subtle" hidden>Zobrazit všech 108</button>
+            </div>
+          </div>
+
+          <!-- Tradiční sanskrtská abeceda -->
+          <div class="filter-group" aria-label="Filtr podle tradiční sanskrtské abecedy">
+            <span class="filter-label">Sanskrtská abeceda:</span>
+            <div class="alpha-strip" id="alpha-strip">
+              <button type="button" class="alpha-pill is-active" data-letter="all">Vše</button>
+              {SANSKRIT_ALPHABET.map((a) => {
+                const cnt = letterCounts.get(a.key) || 0;
+                return (
+                  <button
+                    type="button"
+                    class="alpha-pill"
+                    data-letter={a.key}
+                    title={`${a.deva} (${a.label}) — ${cnt} kořenů`}
+                  >
+                    <span class="ap-deva" lang="sa" translate="no">{a.deva}</span>
+                    <span class="ap-lat">{a.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- Filtr 10 slovesných tříd (gaṇa) -->
+          <div class="filter-group" aria-label="Filtr podle slovesné třídy (gaṇa)">
+            <span class="filter-label">Slovesná třída (gaṇa I–X):</span>
+            <div class="gana-strip" id="gana-strip">
+              <button type="button" class="gana-pill is-active" data-gana="all">Všech 10 tříd</button>
+              {TEN_GANAS.map((g) => (
+                <button
+                  type="button"
+                  class={`gana-pill ${g.group === 'tematická' ? 'is-them' : 'is-athem'}`}
+                  data-gana={String(g.num)}
+                  title={`${g.roman}. třída (${g.name}) — ${g.group}: ${g.rule}`}
+                >
+                  <strong>{g.roman}</strong> <span>{g.name}</span> <em class="gp-cnt">({ganaCounts.get(g.num) || 0})</em>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Mřížka 108 karet kořenů -->
+        <div class="roots-grid" id="roots-grid">
+          {allRoots.map((r) => {
+            const searchBlob = stripDiacritics(
+              [
+                r.root,
+                r.id,
+                r.deva,
+                r.meaning,
+                r.ganaLabel,
+                r.pres3,
+                r.impf3,
+                r.perf3,
+                r.fut3,
+                r.pp,
+                r.caus,
+                r.pass,
+                r.vedanta,
+                ...r.prefixes.map((p) => `${p.form} ${p.meaning}`),
+              ].join(' ')
+            );
+            return (
+              <article
+                class="root-card"
+                id={`root-${r.id}`}
+                data-root-id={r.id}
+                data-letter={r.letter}
+                data-ganas={r.gana.join(',')}
+                data-search={searchBlob}
+              >
+                <header class="rc-head">
+                  <div class="rc-title-wrap">
+                    <span class="rc-root">{r.root}</span>
+                    <span class="rc-deva" lang="sa" translate="no">{r.deva}</span>
+                  </div>
+                  <div class="rc-badges">
+                    <span class="rc-badge rc-gana" title="Slovesná třída (gaṇa)">{r.ganaLabel}</span>
+                    <span class="rc-badge rc-pada" title={padaLabelMap[r.pada] || r.pada}>{r.pada}</span>
+                  </div>
+                </header>
+
+                <p class="rc-meaning">{r.meaning}</p>
+
+                <div class="rc-pres-banner">
+                  <span class="rc-pres-lbl">Přítomný (Laṭ 3. os.):</span>
+                  <strong class="rc-pres-val">{r.pres3}</strong>
+                  <span class="rc-pres-deva" lang="sa" translate="no">{r.pres3Deva}</span>
+                </div>
+
+                <!-- Hlavní slovesné kmeny a tvary -->
+                <dl class="rc-stems">
+                  <div><dt>Imperf. (Laṅ)</dt><dd>{r.impf3}</dd></div>
+                  <div><dt>Perf. (Liṭ)</dt><dd>{r.perf3}</dd></div>
+                  <div><dt>Fut. (Lṛṭ)</dt><dd>{r.fut3}</dd></div>
+                  <div><dt>Příč. min. (-ta)</dt><dd>{r.pp}</dd></div>
+                  <div><dt>Gerund. (-tvā)</dt><dd>{r.ger}</dd></div>
+                  <div><dt>Infinitiv (-tum)</dt><dd>{r.inf}</dd></div>
+                  <div><dt>Kauzativ</dt><dd>{r.caus}</dd></div>
+                  <div><dt>Desiderativ</dt><dd>{r.desid}</dd></div>
+                  <div><dt>Pasivum (-ya-)</dt><dd>{r.pass}</dd></div>
+                </dl>
+
+                <!-- Proměny významu s předponami (Upasarga) -->
+                <div class="rc-prefixes">
+                  <div class="rc-sublabel">S předponami (upasarga) ve védántě:</div>
+                  <ul class="rc-prefix-list">
+                    {r.prefixes.map((p) => (
+                      <li>
+                        <span class="rc-pf-form">{p.form}</span>
+                        <span class="rc-pf-deva" lang="sa" translate="no">{p.deva}</span>
+                        <span class="rc-pf-sep">—</span>
+                        <span class="rc-pf-mean">{p.meaning}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <!-- Kontext advaita-védánty -->
+                <p class="rc-vedanta">
+                  <strong>V advaita-védántě:</strong> {r.vedanta}
+                </p>
+
+                <!-- Akční lišta karty -->
+                <footer class="rc-actions" data-pagefind-ignore>
+                  <button
+                    type="button"
+                    class="rc-btn rc-btn-conj"
+                    data-conj-root={r.id}
+                    title={`Otevřít kořen ${r.root} v interaktivním časovači sloves`}
+                  >
+                    Vyčasovat tento kořen ↓
+                  </button>
+                  <button
+                    type="button"
+                    class="rc-btn rc-btn-ety"
+                    data-ety-root-query={r.root}
+                    title={`Zobrazit všechna slova z kořene ${r.root} napříč 48 knihami`}
+                  >
+                    <span lang="sa" translate="no">अ</span> Výskyty v knihovně
+                  </button>
+                </footer>
+              </article>
+            );
+          })}
+        </div>
+
+        <p id="roots-empty" class="empty-msg" hidden>
+          Tomuto filtru neodpovídá žádný z 108 kořenů. Zkuste zrušit filtr abecedy či třídy, nebo klikněte na „Zobrazit všech 108“.
+        </p>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MODUL 2: INTERAKTIVNÍ ČASOVAČ SLOVES (TIṄANTA · 10 TŘÍD)           -->
+      <!-- ================================================================== -->
+      <section class="section-block" id="casovac" aria-labelledby="casovac-heading">
+        <div class="section-head">
+          <p class="eyebrow">Oddíl 2 · Tiṅanta · Všech 10 slovesných tříd (Daśa gaṇāḥ)</p>
+          <h2 id="casovac-heading">Interaktivní časovač sanskrtských sloves</h2>
+          <p class="section-lead">
+            Vyberte libovolný ze <strong>108 kořenů</strong> nebo klikněte na vzor některé z <strong>10 slovesných tříd</strong>. Přepínejte mezi přítomným časem (<em>Laṭ</em>), imperfektem (<em>Laṅ</em>), rozkazovacím způsobem (<em>Loṭ</em>), optativem (<em>Vidhiliṅ</em>) a budoucím časem (<em>Lṛṭ</em>) v činném rodě (<em>Parasmaipada</em>), středním rodě (<em>Ātmanepada</em>) i pasivu (<em>Karmaṇi</em>). Kmen a osobní koncovka jsou barevně odlišeny.
+          </p>
+        </div>
+
+        <div class="workbench-panel">
+          <!-- Rychlá volba vzorů 10 tříd -->
+          <div class="wb-quick-strip" aria-label="Vzory všech 10 slovesných tříd">
+            <span class="wb-strip-lbl">Rychlá volba 10 tříd:</span>
+            <div class="wb-chips" id="conj-gana-chips">
+              {TEN_GANAS.map((g) => (
+                <button
+                  type="button"
+                  class={`wb-chip ${g.rootId === 'bhu' ? 'is-active' : ''}`}
+                  data-quick-root={g.rootId}
+                  title={`${g.roman}. třída (${g.name} · ${g.group}): ${g.example}`}
+                >
+                  <strong>{g.roman}</strong> · {g.example.split(' → ')[0]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Ovládací panel časovače -->
+          <div class="wb-controls-grid">
+            <div class="wb-field">
+              <label for="conj-root-select" class="wb-label">Slovesný kořen (všech 108):</label>
+              <select id="conj-root-select" class="wb-select">
+                {allRoots.map((r) => (
+                  <option value={r.id} selected={r.id === 'bhu'}>
+                    {r.root} ({r.deva}) — {r.pres3} · {r.ganaLabel} · {r.meaning.slice(0, 48)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="wb-field">
+              <span class="wb-label">Čas / způsob (Lakāra):</span>
+              <div class="seg-group" id="conj-tense-group" role="group" aria-label="Volba času nebo způsobu">
+                <button type="button" class="seg-btn is-active" data-tense="lat">Laṭ <span>přítomný</span></button>
+                <button type="button" class="seg-btn" data-tense="lan">Laṅ <span>imperfektum</span></button>
+                <button type="button" class="seg-btn" data-tense="lot">Loṭ <span>imperativ</span></button>
+                <button type="button" class="seg-btn" data-tense="vidhilin">Vidhiliṅ <span>optativ</span></button>
+                <button type="button" class="seg-btn" data-tense="lrt">Lṛṭ <span>budoucí</span></button>
+              </div>
+            </div>
+
+            <div class="wb-field">
+              <span class="wb-label">Slovesný rod (Pada):</span>
+              <div class="seg-group" id="conj-voice-group" role="group" aria-label="Volba rodu">
+                <button type="button" class="seg-btn is-active" data-voice="P">Parasmaipada <span>činný (P)</span></button>
+                <button type="button" class="seg-btn" data-voice="A">Ātmanepada <span>střední (A)</span></button>
+                <button type="button" class="seg-btn" data-voice="PASS">Karmaṇi <span>pasivum -ya-</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info lišta vybraného slovesa -->
+          <div class="wb-info-bar" id="conj-info-bar">
+            <div class="wb-info-main">
+              <span class="wb-info-root" id="conj-info-root">√bhū</span>
+              <span class="wb-info-deva" id="conj-info-deva" lang="sa" translate="no">भू</span>
+              <span class="wb-info-gana" id="conj-info-gana">I (bhvādi) · tematická</span>
+              <span class="wb-info-mean" id="conj-info-mean">být, stávat se, vznikat, projevovat se</span>
+            </div>
+            <div class="wb-info-right">
+              <span class="wb-legend"><span class="stem-sample">kmen</span> + <span class="end-sample">koncovka</span></span>
+              <button type="button" class="rc-btn rc-btn-ety" id="conj-ety-btn">
+                <span lang="sa" translate="no">अ</span> Výskyty v knihovně
+              </button>
+            </div>
+          </div>
+
+          <p class="wb-note" id="conj-note"></p>
+
+          <!-- Tabulka časování 3×3 -->
+          <div class="table-scroll">
+            <table class="paradigm-table" aria-live="polite">
+              <thead>
+                <tr>
+                  <th scope="col">Osoba (Puruṣa)</th>
+                  <th scope="col">Jednotné číslo <span class="th-skt">Ekavacana</span></th>
+                  <th scope="col">Dvojné číslo <span class="th-skt">Dvivacana</span></th>
+                  <th scope="col">Množné číslo <span class="th-skt">Bahuvacana</span></th>
+                </tr>
+              </thead>
+              <tbody id="conj-tbody">
+                <!-- Naplní JS při načtení -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Přehled 10 slovesných tříd (klikací) -->
+          <details class="ref-details" open>
+            <summary>Přehled všech 10 slovesných tříd (Daśa gaṇāḥ) — kliknutím na třídu načtete její vzor</summary>
+            <div class="table-scroll">
+              <table class="ref-table gana-ref-table">
+                <thead>
+                  <tr>
+                    <th>Třída</th>
+                    <th>Název (Gaṇa)</th>
+                    <th>Skupina</th>
+                    <th>Tvoření přítomného kmene</th>
+                    <th>Příklad z védánty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TEN_GANAS.map((g) => (
+                    <tr class="clickable-row" data-load-root={g.rootId} title={`Načíst vzor ${g.roman}. třídy do časovače`}>
+                      <td><strong>{g.roman}</strong></td>
+                      <td><strong>{g.name}</strong> <span class="tbl-deva" lang="sa" translate="no">{g.deva}</span></td>
+                      <td>
+                        <span class={`grp-tag ${g.group === 'tematická' ? 'is-them' : 'is-athem'}`}>{g.group}</span>
+                      </td>
+                      <td>{g.rule}</td>
+                      <td class="tbl-ex">{g.example}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MODUL 3: INTERAKTIVNÍ SKLOŇOVAČ JMEN A ZÁJMEN (SUBANTA · 8 PÁDŮ)   -->
+      <!-- ================================================================== -->
+      <section class="section-block" id="sklonovac" aria-labelledby="sklonovac-heading">
+        <div class="section-head">
+          <p class="eyebrow">Oddíl 3 · Subanta · Všech 8 pádů (Aṣṭa vibhaktayaḥ)</p>
+          <h2 id="sklonovac-heading">Interaktivní skloňovač jmen a zájmen</h2>
+          <p class="section-lead">
+            Vyberte jeden ze <strong>16 pilířových vzorů advaita-védánty</strong> — včetně nepravidelných kmenů <strong>ātman</strong>, <strong>brahman</strong> a zájmen mahāvākyí (<em>aham</em>, <em>tvam</em>, <em>tad</em>). U pravidelných vzorů můžete zadat <strong>libovolné vlastní sanskrtské slovo</strong> a skloňovač automaticky uplatní i Pāṇiniho pravidlo <strong>ṇatva</strong> (změna <em>n → ṇ</em> po <em>r / ṛ / ṣ</em>, např. <em>śāstreṇa</em>, <em>īśvareṇa</em>).
+          </p>
+        </div>
+
+        <div class="workbench-panel">
+          <!-- Výběr vzoru (16 tlačítek) -->
+          <div class="wb-quick-strip" aria-label="16 vzorů skloňování">
+            <span class="wb-strip-lbl">Vyberte vzor skloňování:</span>
+            <div class="wb-chips" id="decl-pattern-chips">
+              {DECLENSION_PATTERNS.map((p) => (
+                <button
+                  type="button"
+                  class={`wb-chip ${p.id === 'a-m' ? 'is-active' : ''}`}
+                  data-pattern-id={p.id}
+                >
+                  <strong>{p.defaultWord}</strong> <span class="chip-sub">({p.stemEnd ? '-' + p.stemEnd + ' ' : ''}{p.gender === 'maskulinum' ? 'm.' : p.gender === 'neutrum' ? 'n.' : p.gender === 'femininum' ? 'f.' : 'záj.'})</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Vlastní kmen + příklady -->
+          <div class="decl-custom-bar" id="decl-custom-bar">
+            <div class="decl-input-group">
+              <label for="decl-custom-word" class="wb-label">Vlastní slovo podle vybraného vzoru (IAST):</label>
+              <div class="decl-input-row">
+                <input
+                  type="text"
+                  id="decl-custom-word"
+                  class="wb-text-input"
+                  value="deva"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="např. jīva, viveka, īśvara, śāstra…"
+                />
+                <button type="button" id="decl-reset-word" class="btn-subtle">Výchozí vzor</button>
+                <span id="decl-natva-badge" class="natva-badge" hidden title="Pāṇini 8.4.1–2: po r / ṛ / ṣ se koncové -n- mění na cerebrální -ṇ-">
+                  Pravidlo ṇatva aktivní (n → ṇ)
+                </span>
+              </div>
+            </div>
+            <div class="decl-examples" id="decl-examples-wrap">
+              <span class="wb-strip-lbl">Kliknutím vyzkoušejte:</span>
+              <div class="decl-ex-chips" id="decl-ex-chips"></div>
+            </div>
+          </div>
+
+          <!-- Info lišta skloňovaného slova -->
+          <div class="wb-info-bar">
+            <div class="wb-info-main">
+              <span class="wb-info-root" id="decl-info-title">deva (-a, mužský)</span>
+              <span class="wb-info-deva" id="decl-info-deva" lang="sa" translate="no">देव</span>
+            </div>
+            <span class="wb-legend"><span class="stem-sample">kmen</span> + <span class="end-sample">pádová koncovka</span></span>
+          </div>
+          <p class="wb-note" id="decl-info-note"></p>
+
+          <!-- Tabulka 8 pádů × 3 čísla -->
+          <div class="table-scroll">
+            <table class="paradigm-table decl-table" aria-live="polite">
+              <thead>
+                <tr>
+                  <th scope="col">Pád (Vibhakti)</th>
+                  <th scope="col">Jednotné <span class="th-skt">Ekavacana</span></th>
+                  <th scope="col">Dvojné <span class="th-skt">Dvivacana</span></th>
+                  <th scope="col">Množné <span class="th-skt">Bahuvacana</span></th>
+                  <th scope="col" class="col-hint">Význam v šlóce</th>
+                </tr>
+              </thead>
+              <tbody id="decl-tbody">
+                <!-- Naplní JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- MODUL 4: ZÁKLADY SANSKRTSKÉ GRAMATIKY (VYĀKARAṆA)                  -->
+      <!-- ================================================================== -->
+      <section class="section-block" id="gramatika" aria-labelledby="gramatika-heading">
+        <div class="section-head">
+          <p class="eyebrow">Oddíl 4 · Vyākaraṇa pro čtení šlók</p>
+          <h2 id="gramatika-heading">Základy sanskrtské gramatiky: Sandhi, Guṇa, Samāsa a Upasarga</h2>
+          <p class="section-lead">
+            Čtyři klíče, které promění zdánlivě neprostupný řádek sanskrtské šlóky v průzračnou větu: hláskové spojování (<em>sandhi</em>), stupňování kořenových samohlásek (<em>guṇa/vṛddhi</em>), čtení složenin (<em>samāsa</em>) a dvacet slovesných předpon (<em>upasarga</em>).
+          </p>
+        </div>
+
+        <!-- 4A. Interaktivní Sandhi kalkulačka -->
+        <div class="gram-card" id="sandhi">
+          <div class="gram-card-head">
+            <h3>4.1 Interaktivní Sandhi kalkulačka (<span lang="sa" translate="no">सन्धिः</span> — hláskové spojení)</h3>
+            <div class="seg-group" id="sandhi-mode-group">
+              <button type="button" class="seg-btn is-active" data-sandhi-mode="svara">Svara-sandhi <span>samohlásky</span></button>
+              <button type="button" class="seg-btn" data-sandhi-mode="visarga">Visarga-sandhi <span>koncové -ḥ</span></button>
+            </div>
+          </div>
+          <p class="gram-desc">
+            Zvolte zakončení prvního slova a počáteční hlásku druhého slova — kalkulačka ihned ukáže výsledné spojení podle Pāṇiniho mluvnice i autentický příklad z advaita-védánty.
+          </p>
+
+          <div class="sandhi-calc-grid">
+            <div class="wb-field">
+              <label for="sandhi-a" class="wb-label">Konec 1. slova:</label>
+              <select id="sandhi-a" class="wb-select"></select>
+            </div>
+            <div class="sandhi-plus" aria-hidden="true">+</div>
+            <div class="wb-field">
+              <label for="sandhi-b" class="wb-label">Začátek 2. slova:</label>
+              <select id="sandhi-b" class="wb-select"></select>
+            </div>
+            <div class="sandhi-arrow" aria-hidden="true">→</div>
+            <div class="sandhi-result-box" id="sandhi-result" aria-live="polite">
+              <div class="sr-top">
+                <span class="sr-formula" id="sr-formula">a / ā + i / ī → e</span>
+                <span class="sr-rule" id="sr-rule">Guṇa-sandhi (Pāṇ. 6.1.87)</span>
+              </div>
+              <div class="sr-example" id="sr-example">na + iti → neti · mahā + īśvara → maheśvara</div>
+              <div class="sr-deva" id="sr-deva" lang="sa" translate="no">न + इति → नेति</div>
+            </div>
+          </div>
+
+          <details class="ref-details">
+            <summary>Kompletní přehledové tabulky Svara-sandhi (14 pravidel) a Visarga-sandhi (8 pravidel)</summary>
+            <div class="sandhi-tables-wrap">
+              <div>
+                <h4 class="subtable-title">Samohláskové sandhi (Svara-sandhi)</h4>
+                <div class="table-scroll">
+                  <table class="ref-table">
+                    <thead>
+                      <tr><th>1. slovo</th><th>2. slovo</th><th>Výsledek</th><th>Pravidlo</th><th>Příklad z védánty</th></tr>
+                    </thead>
+                    <tbody>
+                      {SANDHI_RULES.svara.map((s) => (
+                        <tr>
+                          <td><strong>{s.a}</strong></td>
+                          <td><strong>{s.b}</strong></td>
+                          <td class="tbl-accent"><strong>{s.res}</strong></td>
+                          <td>{s.rule}</td>
+                          <td class="tbl-ex">{s.ex}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4 class="subtable-title">Visargové sandhi (Visarga-sandhi)</h4>
+                <div class="table-scroll">
+                  <table class="ref-table">
+                    <thead>
+                      <tr><th>Konec 1. slova</th><th>Začátek 2. slova</th><th>Výsledek</th><th>Pravidlo</th><th>Příklad z védánty</th></tr>
+                    </thead>
+                    <tbody>
+                      {SANDHI_RULES.visarga.map((s) => (
+                        <tr>
+                          <td><strong>{s.a}</strong></td>
+                          <td><strong>{s.b}</strong></td>
+                          <td class="tbl-accent"><strong>{s.res}</strong></td>
+                          <td>{s.rule}</td>
+                          <td class="tbl-ex">{s.ex}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 4B. Stupňování samohlásek (Guṇa & Vṛddhi) -->
+        <div class="gram-card" id="guna-vrddhi">
+          <h3>4.2 Stupňování samohlásek (<span lang="sa" translate="no">गुणः · वृद्धिः</span> — Guṇa a Vṛddhi)</h3>
+          <p class="gram-desc">
+            Z jednoho kořene vznikají různá slova zesílením jeho základní samohlásky na stupeň <strong>guṇa</strong> („kvalita“) nebo <strong>vṛddhi</strong> („vzrůst“). Znalost těchto pěti řádků okamžitě odhalí příbuznost slov jako <em>√vid → veda → vaidika</em> nebo <em>√budh → bodha → bauddha</em>.
+          </p>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Základní stupeň (kořen)</th>
+                  <th>1. zesílení · Guṇa</th>
+                  <th>2. zesílení · Vṛddhi</th>
+                  <th>Příklady odvozování v advaita-védántě</th>
+                </tr>
+              </thead>
+              <tbody>
+                {GUNA_VRDDHI.map((g) => (
+                  <tr>
+                    <td><strong>{g.base}</strong></td>
+                    <td class="tbl-accent"><strong>{g.guna}</strong></td>
+                    <td class="tbl-green"><strong>{g.vrddhi}</strong></td>
+                    <td class="tbl-ex">{g.example}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4C. Šest druhů složenin (Samāsa) -->
+        <div class="gram-card" id="samasa">
+          <h3>4.3 Šest druhů sanskrtských složenin (<span lang="sa" translate="no">समासः</span> — Samāsa)</h3>
+          <p class="gram-desc">
+            V komentářích Ádi Šankaráčárji i v upanišadových šlókách se slova často spojují do složenin (<em>samāsa</em>). Každý blok 3 v naší knihovně tyto složeniny rozkládá — zde je klíč k jejich šesti hlavním typům:
+          </p>
+          <div class="samasa-grid">
+            {SAMASA_TYPES.map((s) => (
+              <article class="samasa-card">
+                <header class="sc-head">
+                  <h4>{s.name}</h4>
+                  <span class="sc-deva" lang="sa" translate="no">{s.deva}</span>
+                </header>
+                <p class="sc-rule">{s.rule}</p>
+                <ul class="sc-examples">
+                  {s.examples.map((ex) => (
+                    <li>{ex}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- 4D. Dvacet slovesných předpon (Upasarga) -->
+        <div class="gram-card" id="upasarga">
+          <div class="gram-card-head">
+            <h3>4.4 Dvacet slovesných předpon (<span lang="sa" translate="no">उपसर्गाः</span> — Upasarga)</h3>
+            <input
+              type="search"
+              id="upasarga-filter"
+              class="wb-mini-search"
+              placeholder="Filtrovat předponu (adhi, vi, pra, upa…)"
+              aria-label="Filtrovat 20 předpon upasarga"
+            />
+          </div>
+          <p class="gram-desc">
+            Jak učí staré sanskrtské rčení: <em>„Předponou se význam kořene násilně mění v jiný“</em> (např. <em>√gam</em> = jít → <em>ā-gam</em> = přijít, <em>ava-gam</em> = porozumět, <em>adhi-gam</em> = dosáhnout). Zde je kompletní Pāṇiniho seznam všech dvaceti předpon s jejich klíčovými pojmy v advaita-védántě:
+          </p>
+          <div class="table-scroll">
+            <table class="ref-table" id="upasarga-table">
+              <thead>
+                <tr>
+                  <th>Předpona</th>
+                  <th>Dévanágarí</th>
+                  <th>Základní směrový význam</th>
+                  <th>Klíčové pojmy advaita-védánty</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TWENTY_UPASARGAS.map((u) => (
+                  <tr data-upa-search={stripDiacritics(`${u.pre} ${u.deva} ${u.sense} ${u.advaita}`)}>
+                    <td class="tbl-accent"><strong>{u.pre}</strong></td>
+                    <td class="tbl-deva" lang="sa" translate="no">{u.deva}</td>
+                    <td>{u.sense}</td>
+                    <td class="tbl-ex">{u.advaita}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Závěrečné propojení na Slovník a Etymologii -->
+      <section class="cta-panel" aria-label="Další studijní nástroje">
+        <div class="cta-text">
+          <h3>Chcete okamžitě ověřit libovolné slovo ze šlók v knihovně?</h3>
+          <p>
+            Kdykoliv při četbě 48 knih můžete kliknout na tlačítko <strong>अ Etymologie</strong> v horní liště — prohledá přes 11 500 unikátních sanskrtských slov a ukáže přesný rozbor i odkaz na konkrétní verš.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="cta-btn-primary" id="sanskrt-open-ety">
+            <span lang="sa" translate="no">अ</span> Otevřít kapesní etymologii
+          </button>
+          <a class="cta-btn-secondary" href="/slovnik/">Slovník 108 pojmů →</a>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+
+    <script
+      id="sanskrt-conj-data"
+      type="application/json"
+      set:html={JSON.stringify(clientRootsData).replace(/</g, '\\u003c')}
+    />
+
+    <script>
+      import {
+        ATHEMATIC_PARADIGMS,
+        DECLENSION_PATTERNS,
+        CASE_META,
+        TEN_GANAS,
+        iastToDeva,
+        conjugateThematic,
+      } from '../data/sanskrt/grammar-engine.mjs';
+
+      const dataEl = document.getElementById('sanskrt-conj-data');
+      const ROOTS = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+      const ROOT_MAP = new Map(ROOTS.map((r: any) => [r.id, r]));
+
+      function stripDiacritics(str: string): string {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      }
+
+      function escapeHtml(s: string): string {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ======================================================================
+      // 1. FILTROVÁNÍ 108 KOŘENŮ + PROPOJENÍ S ČASOVAČEM A ETYMOLOGIÍ
+      // ======================================================================
+      const rootCards = Array.from(document.querySelectorAll<HTMLElement>('.root-card'));
+      const searchInput = document.getElementById('root-search') as HTMLInputElement | null;
+      const searchClear = document.getElementById('root-search-clear') as HTMLButtonElement | null;
+      const rootsCount = document.getElementById('roots-count');
+      const rootsEmpty = document.getElementById('roots-empty');
+      const resetAllBtn = document.getElementById('roots-reset-all') as HTMLButtonElement | null;
+      const alphaBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#alpha-strip .alpha-pill'));
+      const ganaBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#gana-strip .gana-pill'));
+
+      let activeLetter = 'all';
+      let activeGana = 'all';
+      let activeQuery = '';
+
+      function applyRootFilters() {
+        const q = stripDiacritics(activeQuery.trim().replace(/^√\s*/, ''));
+        let shown = 0;
+
+        for (const card of rootCards) {
+          const letter = card.dataset.letter || '';
+          const ganas = (card.dataset.ganas || '').split(',');
+          const blob = card.dataset.search || '';
+
+          const okLetter = activeLetter === 'all' || letter === activeLetter;
+          const okGana = activeGana === 'all' || ganas.includes(activeGana);
+          const okQuery = !q || blob.includes(q);
+
+          const vis = okLetter && okGana && okQuery;
+          card.hidden = !vis;
+          if (vis) shown++;
+        }
+
+        if (rootsCount) {
+          rootsCount.innerHTML = `Zobrazeno <strong>${shown}</strong> ze ${rootCards.length} kořenů`;
+        }
+        if (rootsEmpty) rootsEmpty.hidden = shown > 0;
+        const isFiltered = activeLetter !== 'all' || activeGana !== 'all' || q.length > 0;
+        if (resetAllBtn) resetAllBtn.hidden = !isFiltered;
+        if (searchClear) searchClear.hidden = activeQuery.length === 0;
+      }
+
+      alphaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLetter = btn.dataset.letter || 'all';
+          alphaBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyRootFilters();
+        });
+      });
+
+      ganaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGana = btn.dataset.gana || 'all';
+          ganaBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyRootFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', () => {
+        activeQuery = searchInput.value;
+        applyRootFilters();
+      });
+
+      searchClear?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        activeQuery = '';
+        applyRootFilters();
+        searchInput?.focus();
+      });
+
+      resetAllBtn?.addEventListener('click', () => {
+        activeLetter = 'all';
+        activeGana = 'all';
+        activeQuery = '';
+        if (searchInput) searchInput.value = '';
+        alphaBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.letter === 'all'));
+        ganaBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.gana === 'all'));
+        applyRootFilters();
+      });
+
+      // Otevírání globálního kapesního okna Etymologie
+      function openEtymology(query: string) {
+        const fn = (window as any).__openEtymologySearch;
+        if (typeof fn === 'function') {
+          fn(query);
+        }
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('[data-ety-root-query]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.etyRootQuery || '';
+          openEtymology(q);
+        });
+      });
+
+      document.getElementById('sanskrt-open-ety')?.addEventListener('click', () => {
+        openEtymology('');
+      });
+
+      // ======================================================================
+      // 2. INTERAKTIVNÍ ČASOVAČ SLOVES (TIṄANTA)
+      // ======================================================================
+      const conjSelect = document.getElementById('conj-root-select') as HTMLSelectElement | null;
+      const conjTbody = document.getElementById('conj-tbody');
+      const conjInfoRoot = document.getElementById('conj-info-root');
+      const conjInfoDeva = document.getElementById('conj-info-deva');
+      const conjInfoGana = document.getElementById('conj-info-gana');
+      const conjInfoMean = document.getElementById('conj-info-mean');
+      const conjNote = document.getElementById('conj-note');
+      const conjEtyBtn = document.getElementById('conj-ety-btn');
+      const tenseBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#conj-tense-group .seg-btn'));
+      const voiceBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#conj-voice-group .seg-btn'));
+      const quickRootBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#conj-gana-chips .wb-chip'));
+
+      let conjRootId = 'bhu';
+      let conjTense = 'lat';
+      let conjVoice = 'P';
+
+      const PERSON_LABELS = [
+        { title: '3. osoba (on/ona/ono)', skt: 'Prathama-puruṣa' },
+        { title: '2. osoba (ty / vy dva / vy)', skt: 'Madhyama-puruṣa' },
+        { title: '1. osoba (já / my dva / my)', skt: 'Uttama-puruṣa' },
+      ];
+
+      function getAvailableVoices(root: any, tense: string): string[] {
+        const c = root.conj;
+        if (tense === 'lrt') {
+          if (root.pada === 'U') return ['P', 'A', 'PASS'];
+          if (root.pada === 'A') return ['A', 'P', 'PASS'];
+          return ['P', 'A', 'PASS'];
+        }
+        if (c.type === 'athematic') {
+          const p = (ATHEMATIC_PARADIGMS as any)[c.key];
+          const res: string[] = [];
+          if (p?.P) res.push('P');
+          if (p?.A) res.push('A');
+          res.push('PASS');
+          return res;
+        }
+        if (c.voice === 'U') return ['P', 'A', 'PASS'];
+        if (c.voice === 'A') return ['A', 'P', 'PASS'];
+        return ['P', 'A', 'PASS'];
+      }
+
+      function renderConjugator() {
+        const root = ROOT_MAP.get(conjRootId) || ROOTS[0];
+        if (!root || !conjTbody) return;
+
+        const avail = getAvailableVoices(root, conjTense);
+        if (!avail.includes(conjVoice)) {
+          conjVoice = avail[0];
+        }
+
+        // Sync UI buttons
+        if (conjSelect && conjSelect.value !== root.id) conjSelect.value = root.id;
+        tenseBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tense === conjTense));
+        voiceBtns.forEach((b) => {
+          const v = b.dataset.voice || '';
+          const enabled = avail.includes(v);
+          b.disabled = !enabled;
+          b.classList.toggle('is-active', v === conjVoice);
+          b.title = enabled ? '' : `Tento atematický kořen se v přítomném kmeni v tomto rodě běžně nečasuje.`;
+        });
+        quickRootBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.quickRoot === root.id));
+
+        // Update info bar
+        const primaryGana = TEN_GANAS.find((g) => g.num === root.gana[0]);
+        if (conjInfoRoot) conjInfoRoot.textContent = root.root;
+        if (conjInfoDeva) conjInfoDeva.textContent = root.deva;
+        if (conjInfoGana) {
+          conjInfoGana.textContent = `${root.ganaLabel}${primaryGana ? ' · ' + primaryGana.group : ''}`;
+        }
+        if (conjInfoMean) conjInfoMean.textContent = root.meaning;
+
+        // Compute 3x3 grid
+        let grid: any[] = [];
+        let noteText = '';
+        const c = root.conj;
+
+        if (conjVoice === 'PASS') {
+          const passTense = conjTense === 'lrt' ? 'lat' : conjTense;
+          grid = conjugateThematic(c.passStem, passTense, 'A');
+          noteText =
+            conjTense === 'lrt'
+              ? `Pasivum (Karmaṇi) se tvoří příponou -ya- + koncovkami Ātmanepada (zde zobrazen přítomný pasivní kmen „${c.passStem}-“).`
+              : `Trpný rod (Karmaṇi) se u všech 10 tříd tvoří jednotně: slabý kořen + pasivní kmen „${c.passStem}-“ + tematické koncovky Ātmanepada.`;
+        } else if (conjTense === 'lrt') {
+          const futVoice = conjVoice === 'A' ? 'A' : 'P';
+          grid = conjugateThematic(c.futStem, 'lat', futVoice);
+          noteText = `Budoucí čas (Lṛṭ) je ve všech 10 třídách tematický: budoucí kmen „${c.futStem}-“ + běžné přítomné koncovky (${futVoice === 'P' ? 'Parasmaipada' : 'Ātmanepada'}).`;
+        } else if (c.type === 'athematic') {
+          const paradigm = (ATHEMATIC_PARADIGMS as any)[c.key];
+          const voiceObj = paradigm?.[conjVoice] || paradigm?.P || paradigm?.A;
+          grid = voiceObj?.[conjTense] || [];
+          noteText = `Atematické časování (${root.ganaLabel}): koncovky se připojují k silnému či slabému kmeni bez tematické samohlásky -a-. Přítomný: ${root.pres3} · Perfektum: ${root.perf3} · Příčestí minulé: ${root.pp}.`;
+        } else {
+          grid = conjugateThematic(c.stem, conjTense, conjVoice);
+          const prefHint =
+            (root.pada === 'P' && conjVoice === 'A') || (root.pada === 'A' && conjVoice === 'P')
+              ? ` (Pozn.: u ${root.root} je primární rod ${root.pada === 'P' ? 'Parasmaipada' : 'Ātmanepada'}, druhý rod se však vyskytuje s předponami.)`
+              : '';
+          noteText = `Tematické časování (${root.ganaLabel}): přítomný kmen „${c.stem}-“ + pravidelné tematické koncovky.${prefHint}`;
+        }
+
+        if (conjNote) conjNote.textContent = noteText;
+
+        conjTbody.innerHTML = grid
+          .map((row: any[], idx: number) => {
+            const meta = PERSON_LABELS[idx];
+            const cells = row
+              .map(([stem, end]: [string, string]) => {
+                const full = `${stem}${end}`;
+                const deva = iastToDeva(full);
+                return `<td>
+                  <div class="cell-deva" lang="sa" translate="no">${escapeHtml(deva)}</div>
+                  <div class="cell-iast"><span class="stem-part">${escapeHtml(stem)}</span><span class="end-part">${escapeHtml(end)}</span></div>
+                </td>`;
+              })
+              .join('');
+            return `<tr>
+              <th scope="row">
+                <div class="row-title">${meta.title}</div>
+                <div class="row-skt">${meta.skt}</div>
+              </th>
+              ${cells}
+            </tr>`;
+          })
+          .join('');
+      }
+
+      conjSelect?.addEventListener('change', () => {
+        conjRootId = conjSelect.value;
+        const r = ROOT_MAP.get(conjRootId);
+        if (r) conjVoice = r.pada === 'A' ? 'A' : 'P';
+        renderConjugator();
+      });
+
+      tenseBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          conjTense = b.dataset.tense || 'lat';
+          renderConjugator();
+        });
+      });
+
+      voiceBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          if (b.disabled) return;
+          conjVoice = b.dataset.voice || 'P';
+          renderConjugator();
+        });
+      });
+
+      function jumpToConjugator(rootId: string) {
+        if (!ROOT_MAP.has(rootId)) return;
+        conjRootId = rootId;
+        const r = ROOT_MAP.get(rootId);
+        conjVoice = r?.pada === 'A' ? 'A' : 'P';
+        conjTense = 'lat';
+        renderConjugator();
+        document.getElementById('casovac')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      quickRootBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.quickRoot || 'bhu';
+          conjRootId = id;
+          const r = ROOT_MAP.get(id);
+          conjVoice = r?.pada === 'A' ? 'A' : 'P';
+          renderConjugator();
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-load-root]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const id = row.dataset.loadRoot || 'bhu';
+          conjRootId = id;
+          const r = ROOT_MAP.get(id);
+          conjVoice = r?.pada === 'A' ? 'A' : 'P';
+          renderConjugator();
+          document.getElementById('casovac')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-conj-root]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToConjugator(btn.dataset.conjRoot || 'bhu');
+        });
+      });
+
+      conjEtyBtn?.addEventListener('click', () => {
+        const r = ROOT_MAP.get(conjRootId);
+        if (r) openEtymology(r.root);
+      });
+
+      renderConjugator();
+
+      // ======================================================================
+      // 3. INTERAKTIVNÍ SKLOŇOVAČ JMEN A ZÁJMEN (SUBANTA · 8 PÁDŮ)
+      // ======================================================================
+      const declPatternBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#decl-pattern-chips .wb-chip'));
+      const declCustomBar = document.getElementById('decl-custom-bar');
+      const declCustomInput = document.getElementById('decl-custom-word') as HTMLInputElement | null;
+      const declResetBtn = document.getElementById('decl-reset-word') as HTMLButtonElement | null;
+      const declNatvaBadge = document.getElementById('decl-natva-badge');
+      const declExChips = document.getElementById('decl-ex-chips');
+      const declInfoTitle = document.getElementById('decl-info-title');
+      const declInfoDeva = document.getElementById('decl-info-deva');
+      const declInfoNote = document.getElementById('decl-info-note');
+      const declTbody = document.getElementById('decl-tbody');
+
+      let activePatternId = 'a-m';
+      let customWord = 'deva';
+
+      // Pāṇini 8.4.1–2 (ṇatva): po r / ṛ / ṝ / ṣ bez zásahu palatál, cerebrál či dentál se n mění na ṇ
+      function needsNatva(base: string): boolean {
+        const m = base.match(/.*[rṛṝṣ]([^rṛṝṣ]*)$/);
+        if (!m) return false;
+        return !/[cjñśṭḍṇtdnls]/.test(m[1]);
+      }
+
+      function extractStemBase(word: string, stemEnd: string): string {
+        const clean = word.trim().toLowerCase();
+        if (!clean) return '';
+        if (stemEnd && clean.endsWith(stemEnd) && clean.length > stemEnd.length) {
+          return clean.slice(0, -stemEnd.length);
+        }
+        return clean;
+      }
+
+      function renderDecliner() {
+        const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId) || DECLENSION_PATTERNS[0];
+        if (!pat || !declTbody) return;
+
+        declPatternBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.patternId === pat.id));
+
+        if (declCustomBar) declCustomBar.hidden = !pat.customizable;
+        if (declCustomInput && pat.customizable) {
+          if (declCustomInput.value !== customWord) declCustomInput.value = customWord;
+        }
+
+        // Example chips for customizable patterns
+        if (declExChips && pat.customizable) {
+          const exList = pat.examples
+            .split(',')
+            .map((s) => s.replace(/\s*\([^)]*\)/g, '').trim())
+            .filter(Boolean);
+          declExChips.innerHTML = exList
+            .map(
+              (w) =>
+                `<button type="button" class="mini-ex-chip ${w === customWord ? 'is-active' : ''}" data-ex-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`
+            )
+            .join('');
+          declExChips.querySelectorAll<HTMLButtonElement>('[data-ex-word]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              customWord = chip.dataset.exWord || pat.defaultWord;
+              if (declCustomInput) declCustomInput.value = customWord;
+              renderDecliner();
+            });
+          });
+        }
+
+        const effectiveWord = pat.customizable ? (customWord.trim() || pat.defaultWord) : pat.defaultWord;
+        const base = pat.customizable ? extractStemBase(effectiveWord, pat.stemEnd) : '';
+        const useNatva = pat.customizable && ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'ii-f', 'u-m'].includes(pat.id) && needsNatva(base);
+        const nChar = useNatva ? 'ṇ' : 'n';
+
+        if (declNatvaBadge) declNatvaBadge.hidden = !useNatva;
+
+        if (declInfoTitle) {
+          declInfoTitle.textContent = pat.customizable
+            ? `${effectiveWord} (vzor ${pat.label})`
+            : pat.label;
+        }
+        if (declInfoDeva) declInfoDeva.textContent = iastToDeva(effectiveWord);
+        if (declInfoNote) declInfoNote.textContent = pat.note;
+
+        const grid = pat.forms(base, nChar);
+        declTbody.innerHTML = grid
+          .map((row: any[], idx: number) => {
+            const cm = CASE_META[idx];
+            const cells = row
+              .map(([stem, end]: [string, string]) => {
+                if (stem === '—') {
+                  return `<td class="cell-empty">—</td>`;
+                }
+                const full = `${stem}${end}`;
+                const devaTarget = full.replace(/\s*\([^)]*\)/g, '').trim();
+                const deva = iastToDeva(devaTarget);
+                return `<td>
+                  <div class="cell-deva" lang="sa" translate="no">${escapeHtml(deva)}</div>
+                  <div class="cell-iast"><span class="stem-part">${escapeHtml(stem)}</span><span class="end-part">${escapeHtml(end)}</span></div>
+                </td>`;
+              })
+              .join('');
+            return `<tr>
+              <th scope="row">
+                <div class="row-title">${cm.cz}</div>
+                <div class="row-skt">${cm.skt}</div>
+              </th>
+              ${cells}
+              <td class="col-hint">${escapeHtml(cm.hint)}</td>
+            </tr>`;
+          })
+          .join('');
+      }
+
+      declPatternBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activePatternId = b.dataset.patternId || 'a-m';
+          const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId);
+          customWord = pat ? pat.defaultWord : 'deva';
+          renderDecliner();
+        });
+      });
+
+      declCustomInput?.addEventListener('input', () => {
+        customWord = declCustomInput.value;
+        renderDecliner();
+      });
+
+      declResetBtn?.addEventListener('click', () => {
+        const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId);
+        customWord = pat ? pat.defaultWord : 'deva';
+        if (declCustomInput) declCustomInput.value = customWord;
+        renderDecliner();
+      });
+
+      renderDecliner();
+
+      // ======================================================================
+      // 4. INTERAKTIVNÍ SANDHI KALKULAČKA & FILTR UPASARGA
+      // ======================================================================
+      const sandhiModeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#sandhi-mode-group .seg-btn'));
+      const sandhiA = document.getElementById('sandhi-a') as HTMLSelectElement | null;
+      const sandhiB = document.getElementById('sandhi-b') as HTMLSelectElement | null;
+      const srFormula = document.getElementById('sr-formula');
+      const srRule = document.getElementById('sr-rule');
+      const srExample = document.getElementById('sr-example');
+      const srDeva = document.getElementById('sr-deva');
+
+      let sandhiMode = 'svara';
+
+      const SVARA_A = [
+        { v: 'a', l: '-a / -ā' },
+        { v: 'i', l: '-i / -ī' },
+        { v: 'u', l: '-u / -ū' },
+        { v: 'r', l: '-ṛ' },
+        { v: 'e', l: '-e' },
+        { v: 'o', l: '-o' },
+        { v: 'ai', l: '-ai' },
+        { v: 'au', l: '-au' },
+      ];
+      const SVARA_B = [
+        { v: 'a', l: 'a-' },
+        { v: 'aa', l: 'ā-' },
+        { v: 'i', l: 'i- / ī-' },
+        { v: 'u', l: 'u- / ū-' },
+        { v: 'r', l: 'ṛ-' },
+        { v: 'e', l: 'e- / ai-' },
+        { v: 'o', l: 'o- / au-' },
+      ];
+
+      const VISARGA_A = [
+        { v: 'ah', l: '-aḥ (např. śivaḥ, jīvaḥ, manaḥ)' },
+        { v: 'aah', l: '-āḥ (např. devāḥ, guṇāḥ)' },
+        { v: 'ih', l: '-iḥ / -uḥ (např. muniḥ, guruḥ)' },
+      ];
+      const VISARGA_B = [
+        { v: 'a', l: 'a- (krátké a)' },
+        { v: 'vow', l: 'jiná samohláska (ā, i, u, e, o…)' },
+        { v: 'voiced', l: 'znělá souhláska (g, j, d, b, m, y, v, h…)' },
+        { v: 'r', l: 'r- (např. rāma, rūpa)' },
+        { v: 'c', l: 'c- / ch- (např. ca, cit)' },
+        { v: 't', l: 't- / th- (např. te, tu, tat)' },
+        { v: 'k', l: 'k- / kh- / p- / ph-' },
+        { v: 's', l: 'ś- / ṣ- / s-' },
+      ];
+
+      function computeSvara(a: string, b: string) {
+        const bText: Record<string, string> = { a: 'a', aa: 'ā', i: 'i/ī', u: 'u/ū', r: 'ṛ', e: 'e/ai', o: 'o/au' };
+        if (a === 'a') {
+          if (b === 'a' || b === 'aa') return { res: 'ā', rule: 'Savarṇa-dīrgha (splynutí stejnorodých)', ex: 'parama + ātman → paramātman · brahma + ānanda → brahmānanda', deva: 'परम + आत्मन् → परमात्मन्' };
+          if (b === 'i') return { res: 'e', rule: 'Guṇa-sandhi (Pāṇ. 6.1.87)', ex: 'na + iti → neti · mahā + īśvara → maheśvara', deva: 'न + इति → नेति' };
+          if (b === 'u') return { res: 'o', rule: 'Guṇa-sandhi (Pāṇ. 6.1.87)', ex: 'ātma + upadeśa → ātmopadeśa · parama + uttama → paramottama', deva: 'आत्म + उपदेश → आत्मोपदेश' };
+          if (b === 'r') return { res: 'ar', rule: 'Guṇa-sandhi (Pāṇ. 6.1.87)', ex: 'mahā + ṛṣi → maharṣi · brahma + ṛṣi → brahmarṣi', deva: 'महा + ऋषि → महर्षि' };
+          if (b === 'e') return { res: 'ai', rule: 'Vṛddhi-sandhi (Pāṇ. 6.1.88)', ex: 'brahma + eva → brahmaiva · na + eva → naiva', deva: 'ब्रह्म + एव → ब्रह्मैव' };
+          if (b === 'o') return { res: 'au', rule: 'Vṛddhi-sandhi (Pāṇ. 6.1.88)', ex: 'jñāna + ogha → jñānaugha · brahma + ojas → brahmaujas', deva: 'ज्ञान + ओघ → ज्ञानौघ' };
+        }
+        if (a === 'i') {
+          if (b === 'i') return { res: 'ī', rule: 'Savarṇa-dīrgha', ex: 'muni + īśvara → munīśvara · śrī + īśa → śrīśa', deva: 'मुनि + ईश्वर → मुनीश्वर' };
+          return { res: 'y + ' + bText[b], rule: 'Yaṇ-sandhi (Pāṇ. 6.1.77: i/ī → y)', ex: 'prati + akṣa → pratyakṣa · adhi + āsa → adhyāsa · iti + ādi → ityādi', deva: 'अधि + आस → अध्यास' };
+        }
+        if (a === 'u') {
+          if (b === 'u') return { res: 'ū', rule: 'Savarṇa-dīrgha', ex: 'guru + upadeśa → gurūpadeśa · sādhu + ukti → sādhūkti', deva: 'गुरु + उपदेश → गुरूपदेश' };
+          return { res: 'v + ' + bText[b], rule: 'Yaṇ-sandhi (Pāṇ. 6.1.77: u/ū → v)', ex: 'anu + aya → anvaya · khalu + idam → khalv idam · su + āgata → svāgata', deva: 'अनु + अय → अन्वय' };
+        }
+        if (a === 'r') {
+          if (b === 'r') return { res: 'ṝ', rule: 'Savarṇa-dīrgha', ex: 'pitṛ + ṛṇa → pitṝṇa', deva: 'पितृ + ऋण → पितॄण' };
+          return { res: 'r + ' + bText[b], rule: 'Yaṇ-sandhi (Pāṇ. 6.1.77: ṛ → r)', ex: 'mātṛ + ānanda → mātrānanda · kartṛ + artha → kartrartha', deva: 'मातृ + आनन्द → मात्रानन्द' };
+        }
+        if (a === 'e') {
+          if (b === 'a') return { res: "e ’ (avagraha ऽ)", rule: 'Pūrvarūpa-sandhi (Pāṇ. 6.1.109)', ex: 'te + api → te ’pi · amṛte + asmin → amṛte ’smin', deva: 'ते + अपि → ते ऽपि' };
+          return { res: 'a + ' + bText[b], rule: 'Ayādi-sandhi (e → ay → a před jinou samohl.)', ex: 'te + āhuḥ → ta āhuḥ · vane + iti → vana iti', deva: 'ते + आहुः → त आहुः' };
+        }
+        if (a === 'o') {
+          if (b === 'a') return { res: "o ’ (avagraha ऽ)", rule: 'Pūrvarūpa-sandhi (Pāṇ. 6.1.109)', ex: 'śivo + aham → śivo ’ham · so + aham → so ’ham', deva: 'शिवो + अहम् → शिवो ऽहम्' };
+          return { res: 'a / av + ' + bText[b], rule: 'Ayādi-sandhi (o → av → a mezi slovy)', ex: 'prabho + ihi → prabha ihi · go + īśa → gaveśa', deva: 'प्रभो + इहि → प्रभ इहि' };
+        }
+        if (a === 'ai') {
+          return { res: 'ā / āy + ' + bText[b], rule: 'Ayādi-sandhi (ai → āy; na konci slova -y často odpadá)', ex: 'tasmai + uktam → tasmā uktam · śriyai + astu → śriyā astu', deva: 'तस्मै + उक्तम् → तस्मा उक्तम्' };
+        }
+        return { res: 'āv + ' + bText[b], rule: 'Ayādi-sandhi (au → āv)', ex: 'dvau + api → dvāv api · gurau + eva → gurāv eva', deva: 'द्वौ + अपि → द्वावपि' };
+      }
+
+      function computeVisarga(a: string, b: string) {
+        if (b === 'c') return { res: '-ś c / -ś ch', rule: 'Palatalizace sykavky (Pāṇ. 8.3.34 + 8.4.40)', ex: 'manaḥ + ca → manaś ca · kaḥ + cit → kaścit', deva: 'मनः + च → मनश्च' };
+        if (b === 't') return { res: '-s t / -s th', rule: 'Dentální sykavka před t/th', ex: 'namaḥ + te → namas te · tataḥ + tu → tatas tu', deva: 'नमः + ते → नमस्ते' };
+        if (b === 'k') return { res: '-ḥ (beze změny)', rule: 'Zachování visargy před k/kh/p/ph', ex: 'antaḥ + karaṇa → antaḥkaraṇa · prātaḥ + smaraṇa', deva: 'अन्तः + करण → अन्तःकरण' };
+        if (b === 's') return { res: '-ḥ (nebo zdvojení sykavky)', rule: 'Před ś/ṣ/s visarga zůstává (nebo splývá)', ex: 'niḥ + saṅga → niḥsaṅga / nissaṅga · manaḥ + śānti', deva: 'निः + सङ्ग → निःसङ्ग' };
+
+        if (a === 'ah') {
+          if (b === 'a') return { res: "-o ’-", rule: 'Pāṇ. 6.1.113 (nejčastější v šlókách!)', ex: 'śivaḥ + aham → śivo ’ham · jīvaḥ + ayam → jīvo ’yam', deva: 'शिवः + अहम् → शिवो ऽहम्' };
+          if (b === 'vow') return { res: '-a + samohl.', rule: 'Zánik visargy před jinou samohláskou než a-', ex: 'kṛṣṇaḥ + uvāca → kṛṣṇa uvāca · arjunaḥ + uvāca → arjuna uvāca', deva: 'कृष्णः + उवाच → कृष्ण उवाच' };
+          return { res: '-o + znělá souhl.', rule: 'Znělá změna -aḥ → -o (Pāṇ. 6.1.114)', ex: 'jīvaḥ + brahma → jīvo brahma · manaḥ + nāśaḥ → mano-nāśaḥ', deva: 'जीवः + ब्रह्म → जीवो ब्रह्म' };
+        }
+        if (a === 'aah') {
+          return { res: '-ā + hláska', rule: 'Zánik visargy po dlouhém ā před samohláskou či znělou', ex: 'devāḥ + ūcuḥ → devā ūcuḥ · guṇāḥ + vartante → guṇā vartante', deva: 'गुणाः + वर्तन्ते → गुणा वर्तन्ते' };
+        }
+        // -iḥ / -uḥ
+        if (b === 'r') {
+          return { res: '-ī r- / -ū r-', rule: 'Zánik -r před r- s náhradním prodloužením samohlásky (Pāṇ. 8.3.14)', ex: 'niḥ + rūpa → nīrūpa · punar + ramate → punā ramate', deva: 'निः + रूप → नीरूप' };
+        }
+        return { res: '-ir / -ur', rule: 'Rotacismus (visarga po jiné samohlásce než a/ā → r)', ex: 'guruḥ + brahma → gurur brahma · muniḥ + uvāca → munir uvāca', deva: 'गुरुः + ब्रह्म → गुरुर्ब्रह्म' };
+      }
+
+      function populateSandhiSelects() {
+        if (!sandhiA || !sandhiB) return;
+        const listA = sandhiMode === 'svara' ? SVARA_A : VISARGA_A;
+        const listB = sandhiMode === 'svara' ? SVARA_B : VISARGA_B;
+        sandhiA.innerHTML = listA.map((o) => `<option value="${o.v}">${o.l}</option>`).join('');
+        sandhiB.innerHTML = listB.map((o) => `<option value="${o.v}">${o.l}</option>`).join('');
+        if (sandhiMode === 'svara') {
+          sandhiA.value = 'a';
+          sandhiB.value = 'i';
+        } else {
+          sandhiA.value = 'ah';
+          sandhiB.value = 'a';
+        }
+        renderSandhi();
+      }
+
+      function renderSandhi() {
+        if (!sandhiA || !sandhiB) return;
+        const aVal = sandhiA.value;
+        const bVal = sandhiB.value;
+        const aLbl = sandhiA.options[sandhiA.selectedIndex]?.text.split(' (')[0] || aVal;
+        const bLbl = sandhiB.options[sandhiB.selectedIndex]?.text.split(' (')[0] || bVal;
+        const out = sandhiMode === 'svara' ? computeSvara(aVal, bVal) : computeVisarga(aVal, bVal);
+
+        if (srFormula) srFormula.textContent = `${aLbl}  +  ${bLbl}  →  ${out.res}`;
+        if (srRule) srRule.textContent = out.rule;
+        if (srExample) srExample.textContent = out.ex;
+        if (srDeva) srDeva.textContent = out.deva;
+      }
+
+      sandhiModeBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          sandhiMode = b.dataset.sandhiMode || 'svara';
+          sandhiModeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+          populateSandhiSelects();
+        });
+      });
+      sandhiA?.addEventListener('change', renderSandhi);
+      sandhiB?.addEventListener('change', renderSandhi);
+      populateSandhiSelects();
+
+      // Filtr 20 předpon Upasarga
+      const upaFilter = document.getElementById('upasarga-filter') as HTMLInputElement | null;
+      const upaRows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#upasarga-table tbody tr'));
+      upaFilter?.addEventListener('input', () => {
+        const q = stripDiacritics(upaFilter.value.trim());
+        for (const row of upaRows) {
+          row.hidden = Boolean(q && !(row.dataset.upaSearch || '').includes(q));
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --accent-soft: #f4e8d4;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --green-soft: #e6f2ec;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  :global(:root[data-theme='dark']) {
+    --bg: #161310;
+    --paper: #1f1a16;
+    --paper-warm: #26201b;
+    --mula-bg: #2a221a;
+    --phil-bg: #1a251f;
+    --accent-soft: #31271e;
+    --ink: #ebe1d3;
+    --muted: #b8a793;
+    --title: #f4dfbe;
+    --heading: #dfa360;
+    --accent: #e09f56;
+    --green: #72c49c;
+    --green-soft: #1d3227;
+    --border: #3d3228;
+    --border-soft: #302820;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 28px 72px;
+  }
+
+  /* Hero */
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 10px;
+    padding: 28px 34px;
+    margin-bottom: 34px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.25;
+    color: var(--title);
+  }
+
+  .hero-deva {
+    margin: 0 0 14px;
+    font-family: var(--font-deva);
+    font-size: 1.05rem;
+    color: var(--heading);
+    opacity: 0.92;
+  }
+
+  .hero-lead {
+    margin: 0 0 22px;
+    font-size: 1.02rem;
+    max-width: 92ch;
+    color: var(--ink);
+  }
+
+  .module-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .module-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .module-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--heading);
+    background: var(--mula-bg);
+  }
+
+  .mc-num {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--green);
+  }
+
+  .mc-title {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .mc-sub {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  .section-block {
+    margin-bottom: 44px;
+    scroll-margin-top: 84px;
+  }
+
+  .section-head {
+    margin-bottom: 18px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    color: var(--title);
+    line-height: 1.25;
+  }
+
+  .section-lead {
+    margin: 0;
+    max-width: 90ch;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+
+  /* Roots controls */
+  .roots-controls {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1 1 360px;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--heading);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 10px 36px 10px 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .search-input:focus {
+    border-color: var(--heading);
+    box-shadow: 0 0 0 3px rgba(124, 63, 29, 0.14);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--title);
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .roots-meta-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .btn-subtle {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--heading);
+    cursor: pointer;
+  }
+
+  .btn-subtle:hover {
+    border-color: var(--heading);
+    background: var(--accent-soft);
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .filter-label {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .alpha-strip,
+  .gana-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .alpha-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .ap-deva {
+    font-family: var(--font-deva);
+    font-size: 0.92rem;
+    color: var(--heading);
+  }
+
+  .ap-lat {
+    font-weight: 600;
+  }
+
+  .alpha-pill:hover,
+  .gana-pill:hover {
+    border-color: var(--heading);
+    background: var(--mula-bg);
+  }
+
+  .alpha-pill.is-active,
+  .gana-pill.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #fff;
+  }
+
+  .alpha-pill.is-active .ap-deva,
+  .gana-pill.is-active .gp-cnt {
+    color: #fff7ea;
+  }
+
+  .gana-pill {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .gp-cnt {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Roots grid */
+  .roots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .root-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    box-shadow: 0 3px 12px rgba(74, 37, 17, 0.04);
+  }
+
+  .root-card[hidden] {
+    display: none;
+  }
+
+  .rc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 8px;
+  }
+
+  .rc-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .rc-root {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .rc-deva {
+    font-family: var(--font-deva);
+    font-size: 1.24rem;
+    color: var(--heading);
+  }
+
+  .rc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+
+  .rc-badge {
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .rc-gana {
+    background: var(--accent-soft);
+    color: var(--title);
+    border: 1px solid var(--border);
+  }
+
+  .rc-pada {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(27, 94, 67, 0.22);
+  }
+
+  .rc-meaning {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .rc-pres-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 0.9rem;
+  }
+
+  .rc-pres-lbl {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .rc-pres-val {
+    color: var(--title);
+  }
+
+  .rc-pres-deva {
+    font-family: var(--font-deva);
+    color: var(--heading);
+    font-size: 0.98rem;
+  }
+
+  .rc-stems {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 10px;
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 7px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+  }
+
+  .rc-stems dt {
+    font-family: var(--font-ui);
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .rc-stems dd {
+    margin: 1px 0 0;
+    font-size: 0.84rem;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .rc-prefixes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .rc-sublabel {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+  }
+
+  .rc-prefix-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.86rem;
+  }
+
+  .rc-prefix-list li {
+    line-height: 1.45;
+  }
+
+  .rc-pf-form {
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .rc-pf-deva {
+    font-family: var(--font-deva);
+    color: var(--heading);
+    margin-left: 5px;
+    font-size: 0.92rem;
+  }
+
+  .rc-pf-sep {
+    margin: 0 5px;
+    color: var(--muted);
+  }
+
+  .rc-pf-mean {
+    color: var(--ink);
+  }
+
+  .rc-vedanta {
+    margin: 0;
+    padding: 9px 12px;
+    border-left: 3px solid var(--green);
+    background: var(--phil-bg);
+    border-radius: 0 7px 7px 0;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .rc-actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rc-btn {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .rc-btn-conj {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    color: var(--title);
+  }
+
+  .rc-btn-conj:hover {
+    background: var(--accent-soft);
+    border-color: var(--heading);
+  }
+
+  .rc-btn-ety {
+    background: var(--green-soft);
+    border: 1px solid rgba(27, 94, 67, 0.3);
+    color: var(--green);
+  }
+
+  .rc-btn-ety:hover {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  .empty-msg {
+    text-align: center;
+    padding: 28px;
+    background: var(--paper);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: var(--font-ui);
+  }
+
+  /* Workbenches (Conjugator & Decliner) */
+  .workbench-panel,
+  .gram-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    box-shadow: 0 5px 18px rgba(74, 37, 17, 0.04);
+  }
+
+  .gram-card {
+    margin-bottom: 20px;
+  }
+
+  .gram-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    color: var(--title);
+  }
+
+  .gram-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .gram-card-head h3 {
+    margin: 0;
+  }
+
+  .gram-desc {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .wb-quick-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .wb-strip-lbl,
+  .wb-label {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .wb-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .wb-chip {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .wb-chip:hover {
+    border-color: var(--heading);
+    background: var(--mula-bg);
+  }
+
+  .wb-chip.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #fff;
+  }
+
+  .wb-chip.is-active .chip-sub {
+    color: rgba(255, 248, 236, 0.85);
+  }
+
+  .chip-sub {
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+
+  .wb-controls-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: end;
+  }
+
+  .wb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wb-select,
+  .wb-text-input,
+  .wb-mini-search {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  .wb-mini-search {
+    width: min(100%, 300px);
+  }
+
+  .wb-select:focus,
+  .wb-text-input:focus,
+  .wb-mini-search:focus {
+    border-color: var(--heading);
+  }
+
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .seg-btn {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .seg-btn span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .seg-btn:hover:not(:disabled) {
+    border-color: var(--heading);
+    background: var(--mula-bg);
+  }
+
+  .seg-btn.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #fff;
+  }
+
+  .seg-btn.is-active span {
+    color: rgba(255, 248, 236, 0.88);
+  }
+
+  .seg-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .wb-info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 16px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .wb-info-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+  }
+
+  .wb-info-root {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .wb-info-deva {
+    font-family: var(--font-deva);
+    font-size: 1.25rem;
+    color: var(--heading);
+  }
+
+  .wb-info-gana {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--heading);
+  }
+
+  .wb-info-mean {
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .wb-info-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wb-legend {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .stem-sample,
+  .stem-part {
+    color: var(--ink);
+  }
+
+  .end-sample,
+  .end-part {
+    color: var(--heading);
+    font-weight: 700;
+  }
+
+  .wb-note {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  /* Paradigm tables */
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .paradigm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .paradigm-table thead th {
+    background: var(--paper-warm);
+    border-bottom: 2px solid var(--border);
+    padding: 11px 14px;
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .th-skt {
+    display: block;
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .paradigm-table tbody th,
+  .paradigm-table tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+  }
+
+  .paradigm-table tbody tr:nth-child(even) {
+    background: rgba(124, 63, 29, 0.025);
+  }
+
+  .row-title {
+    font-family: var(--font-ui);
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .row-skt {
+    font-family: var(--font-ui);
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .cell-deva {
+    font-family: var(--font-deva);
+    font-size: 1.12rem;
+    color: var(--title);
+    line-height: 1.35;
+  }
+
+  .cell-iast {
+    font-size: 0.94rem;
+    line-height: 1.3;
+  }
+
+  .cell-empty {
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .col-hint {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--muted);
+    max-width: 290px;
+    line-height: 1.4;
+  }
+
+  /* Decliner custom input bar */
+  .decl-custom-bar {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .decl-custom-bar[hidden] {
+    display: none;
+  }
+
+  .decl-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 5px;
+  }
+
+  .decl-input-row .wb-text-input {
+    max-width: 280px;
+  }
+
+  .natva-badge {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(27, 94, 67, 0.28);
+  }
+
+  .decl-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .decl-ex-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mini-ex-chip {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--heading);
+    cursor: pointer;
+  }
+
+  .mini-ex-chip:hover,
+  .mini-ex-chip.is-active {
+    background: var(--heading);
+    color: #fff;
+    border-color: var(--heading);
+  }
+
+  /* Reference details & tables */
+  .ref-details {
+    margin-top: 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--paper-warm);
+  }
+
+  .ref-details summary {
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--heading);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.88rem;
+  }
+
+  .ref-table th {
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .ref-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+
+  .clickable-row {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+
+  .clickable-row:hover {
+    background: var(--mula-bg);
+  }
+
+  .tbl-deva {
+    font-family: var(--font-deva);
+    color: var(--heading);
+    font-size: 0.98rem;
+  }
+
+  .tbl-accent {
+    color: var(--heading);
+  }
+
+  .tbl-green {
+    color: var(--green);
+  }
+
+  .tbl-ex {
+    color: var(--ink);
+  }
+
+  .grp-tag {
+    font-family: var(--font-ui);
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .grp-tag.is-them {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .grp-tag.is-athem {
+    background: var(--accent-soft);
+    color: var(--title);
+  }
+
+  /* Sandhi calculator */
+  .sandhi-calc-grid {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.9fr) auto minmax(180px, 1.1fr) auto minmax(260px, 1.6fr);
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .sandhi-plus,
+  .sandhi-arrow {
+    font-family: var(--font-ui);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-align: center;
+    padding-top: 18px;
+  }
+
+  .sandhi-result-box {
+    background: var(--phil-bg);
+    border: 1px solid rgba(27, 94, 67, 0.3);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .sr-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+  }
+
+  .sr-formula {
+    font-family: var(--font-ui);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .sr-rule {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .sr-example {
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .sr-deva {
+    font-family: var(--font-deva);
+    font-size: 1.04rem;
+    color: var(--heading);
+  }
+
+  .sandhi-tables-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 12px;
+  }
+
+  .subtable-title {
+    margin: 6px 0 4px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    color: var(--title);
+  }
+
+  /* Samāsa grid */
+  .samasa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .samasa-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .sc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .sc-head h4 {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--title);
+  }
+
+  .sc-deva {
+    font-family: var(--font-deva);
+    font-size: 0.96rem;
+    color: var(--heading);
+  }
+
+  .sc-rule {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .sc-examples {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 0.84rem;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  /* Bottom CTA */
+  .cta-panel {
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--heading);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cta-text h3 {
+    margin: 0 0 5px;
+    font-size: 1.12rem;
+    color: var(--title);
+  }
+
+  .cta-text p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 64ch;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cta-btn-primary,
+  .cta-btn-secondary {
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .cta-btn-primary {
+    background: var(--heading);
+    color: #fff;
+    border: 1px solid var(--heading);
+  }
+
+  .cta-btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  .cta-btn-secondary {
+    background: var(--paper);
+    color: var(--title);
+    border: 1px solid var(--border);
+  }
+
+  .cta-btn-secondary:hover {
+    border-color: var(--heading);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .module-nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wb-controls-grid {
+      grid-template-columns: 1fr;
+    }
+    .sandhi-calc-grid {
+      grid-template-columns: 1fr;
+    }
+    .sandhi-plus,
+    .sandhi-arrow {
+      padding-top: 0;
+    }
+    .samasa-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .container {
+      padding: 18px 16px 56px;
+    }
+    .hero-panel,
+    .workbench-panel,
+    .gram-card {
+      padding: 18px 16px;
+    }
+    .roots-grid,
+    .samasa-grid,
+    .module-nav {
+      grid-template-columns: 1fr;
+    }
+    .rc-stems {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

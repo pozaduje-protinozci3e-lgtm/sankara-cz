@@ -243,7 +243,10 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         </div>
         <div class="ety-subbar">
           <div class="ety-status" aria-live="polite">Kapesní překladač a etymologie sanskrtských pojmů</div>
-          <a class="ety-all-link" href="/slovnik/">Otevřít celý Slovník pojmů (108) →</a>
+          <div class="ety-subbar-links">
+            <a class="ety-all-link" href="/sanskrt/">108 kořenů &amp; mluvnice →</a>
+            <a class="ety-all-link" href="/slovnik/">Slovník pojmů (108) →</a>
+          </div>
         </div>
         <div class="ety-scroll-area">
           <div class="ety-empty">
@@ -727,6 +730,13 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     font-size: 0.8rem;
     font-weight: 600;
     color: #5c4b3b;
+  }
+
+  .ety-subbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
   }
 
   .ety-all-link {

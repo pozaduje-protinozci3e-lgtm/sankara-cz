@@ -4,7 +4,7 @@ import LiveSearch from './LiveSearch.astro';
 import EtymologySearch from './EtymologySearch.astro';
 
 interface Props {
-  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'slovnik' | 'klenoty' | 'vers-dne' | 'otazky' | 'mapa' | 'platno' | 'temata' | 'oblibene';
+  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'slovnik' | 'sanskrt' | 'klenoty' | 'vers-dne' | 'otazky' | 'mapa' | 'platno' | 'temata' | 'oblibene';
 }
 
 const { active = 'home' } = Astro.props;
@@ -32,6 +32,7 @@ const isGuide =
         <a href="/knihovna/" class={active === 'knihovna' ? 'active' : undefined} aria-current={active === 'knihovna' ? 'page' : undefined}>Knihovna</a>
         <a href="/studijni-cesty/" class={isGuide ? 'active' : undefined} aria-current={active === 'studijni-cesty' ? 'page' : undefined}>Studijní cesty</a>
         <a href="/slovnik/" class={active === 'slovnik' ? 'active' : undefined} aria-current={active === 'slovnik' ? 'page' : undefined}>Slovník</a>
+        <a href="/sanskrt/" class={active === 'sanskrt' ? 'active' : undefined} aria-current={active === 'sanskrt' ? 'page' : undefined}>Sanskrt</a>
         <a href="/pdf-soubory/">PDF &amp; EPUB</a>
         <a href="/o-projektu/">O projektu</a>
         <a href="/sdilejte/">Sdílejte</a>

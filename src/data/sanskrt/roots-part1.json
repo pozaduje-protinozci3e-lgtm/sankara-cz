@@ -1,0 +1,2126 @@
+[
+  {
+    "id": "anj",
+    "root": "√añj",
+    "deva": "√अञ्ज्",
+    "letter": "a",
+    "gana": [7],
+    "ganaLabel": "VII (rudhādi)",
+    "pada": "P",
+    "meaning": "pomazat, zjevit, odhalit, učinit zřejmým",
+    "pres3": "anakti",
+    "pres3Deva": "अनक्ति",
+    "impf3": "ānak",
+    "perf3": "ānañja",
+    "fut3": "añjiṣyati",
+    "pp": "akta",
+    "ger": "aktvā",
+    "inf": "añjitum",
+    "caus": "añjayati",
+    "desid": "añjijiṣati",
+    "pass": "ajyate",
+    "conj": {
+      "type": "athematic",
+      "key": "anj",
+      "pada": "P",
+      "futStem": "añjiṣya",
+      "passStem": "ajya"
+    },
+    "prefixes": [
+      {
+        "pre": "abhi-vi-√añj",
+        "form": "abhivyakti",
+        "deva": "अभिव्यक्तिः",
+        "cz": "zjevení, projevení, vyvstání ze skrytosti",
+        "note": "Vyjadřuje projevení čistého vědomí v průzračné mysli i rozvinutí účinku z příčiny"
+      },
+      {
+        "pre": "vi-√añj",
+        "form": "vyañjaka",
+        "deva": "व्यञ्जकः",
+        "cz": "odhalující prostředek, zjevovatel",
+        "note": "V advaitě je intelekt (buddhi) toliko vyañjaka — nic nového netvoří, jen zjevuje vědomí"
+      },
+      {
+        "pre": "sam-√añj",
+        "form": "samañjasa",
+        "deva": "समञ्जसः",
+        "cz": "přiléhavý, bezrozporný, logicky ucelený",
+        "note": "Oblíbený Šankarův výraz v Brahmasútra-bhāṣyi pro soudržný výklad upanišad"
+      },
+      {
+        "pre": "abhi-√añj",
+        "form": "abhyañjana",
+        "deva": "अभ्यञ्जनम्",
+        "cz": "pomazání, zřetelné odhalení",
+        "note": "Původní význam rituálního i léčivého pomazání, obrazně pak ujasnění významu"
+      }
+    ],
+    "vedanta": "Z kořene √añj vyrůstají klíčové pojmy projevení (vyakti, abhivyakti), jimiž advaita vysvětluje, že duchovní praxe netvoří osvobození jako nový produkt, nýbrž pouze odhaluje odvěčně přítomnou skutečnost Já."
+  },
+  {
+    "id": "at",
+    "root": "√at",
+    "deva": "√अत्",
+    "letter": "a",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "neustále kráčet, putovat, nepřetržitě pronikat",
+    "pres3": "atati",
+    "pres3Deva": "अतति",
+    "impf3": "ātat",
+    "perf3": "āta",
+    "fut3": "atiṣyati",
+    "pp": "atita",
+    "ger": "atitvā",
+    "inf": "atitum",
+    "caus": "ātayati",
+    "desid": "atitiṣati",
+    "pass": "atyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "ata",
+      "pada": "P",
+      "futStem": "atiṣya",
+      "passStem": "atya"
+    },
+    "prefixes": [
+      {
+        "pre": "√at (nirukta)",
+        "form": "ātman",
+        "deva": "आत्मा",
+        "cz": "Já, nejvnitřnější a všudypřítomná podstata",
+        "note": "Tradiční etymologie (sātatye — neustálé trvání a pronikání), kterou cituje védántská tradice vedle √āp a √ad"
+      },
+      {
+        "pre": "√at (primární)",
+        "form": "atithi",
+        "deva": "अतिथिः",
+        "cz": "putující host, nenadálý příchozí",
+        "note": "V Taittirīya-upaniṣadě 1.11.2 stojí etický pokyn atithi-devo bhava — uctívej hosta jako Boha"
+      },
+      {
+        "pre": "sam-√at",
+        "form": "samatati",
+        "deva": "समतति",
+        "cz": "kráčí společně, souběžně proniká",
+        "note": "Vyjadřuje nepřetržitý společný postup či souvislé trvání"
+      },
+      {
+        "pre": "vi-√at",
+        "form": "vyatati",
+        "deva": "व्यतति",
+        "cz": "rozbíhá se do stran, prostupuje různými směry",
+        "note": "Klasický slovesný tvar zdůrazňující všesměrný pohyb a pronikání"
+      }
+    ],
+    "vedanta": "Kořen √at označuje nepřetržitý pohyb a stálost (sātatya) a v tradiční védántské etymologii (nirukta) stojí jako jeden z výkladových základů slova ātman — toho, jenž nepřetržitě trvá a proniká všemi stavy vědomí."
+  },
+  {
+    "id": "an",
+    "root": "√an",
+    "deva": "√अन्",
+    "letter": "a",
+    "gana": [2],
+    "ganaLabel": "II (adādi)",
+    "pada": "P",
+    "meaning": "dýchat, žít, oživovat",
+    "pres3": "aniti",
+    "pres3Deva": "अनिति",
+    "impf3": "ānīt",
+    "perf3": "āna",
+    "fut3": "aniṣyati",
+    "pp": "anita",
+    "ger": "anitvā",
+    "inf": "anitum",
+    "caus": "ānayati",
+    "desid": "aniniṣati",
+    "pass": "anyate",
+    "conj": {
+      "type": "athematic",
+      "key": "an",
+      "pada": "P",
+      "futStem": "aniṣya",
+      "passStem": "anya"
+    },
+    "prefixes": [
+      {
+        "pre": "pra-√an",
+        "form": "prāṇa",
+        "deva": "प्राणः",
+        "cz": "životní dech, vitální síla",
+        "note": "První z pěti dechů a podstata obalu prāṇamaya-kośa; v Kéna-upaniṣadě 1.9 „dech dechu“ (prāṇasya prāṇaḥ)"
+      },
+      {
+        "pre": "apa-√an",
+        "form": "apāna",
+        "deva": "अपानः",
+        "cz": "sestupný a vylučovací dech",
+        "note": "V Bhagavadgítě 4.29 symbolicky obětovaný spolu s pránou při ztišení mysli"
+      },
+      {
+        "pre": "sam-√an",
+        "form": "samāna",
+        "deva": "समानः",
+        "cz": "vyrovnávající a trávicí dech",
+        "note": "Rozvádí výživu v těle a v Praśna-upaniṣadě 4.4 udržuje rovnováhu mezi pránou a apánou"
+      },
+      {
+        "pre": "ud-√an",
+        "form": "udāna",
+        "deva": "उदानः",
+        "cz": "vzestupný dech",
+        "note": "Vede jemné tělo vzhůru při opouštění hrubého těla v okamžiku smrti (Praśna-upaniṣad 3.7)"
+      }
+    ],
+    "vedanta": "Z kořene √an pochází celá pětice vitálních energií (prāṇa, apāna, vyāna, udāna, samāna), přičemž Šankara v komentářích k upanišadám jasně rozlišuje oživující pránu od samotného Brahman — „dechu tohoto dechu“, díky němuž život vůbec dýchá."
+  },
+  {
+    "id": "arth",
+    "root": "√arth",
+    "deva": "√अर्थ्",
+    "letter": "a",
+    "gana": [10],
+    "ganaLabel": "X (curādi)",
+    "pada": "A",
+    "meaning": "žádat, usilovat o cíl, směřovat ke smyslu",
+    "pres3": "arthayate",
+    "pres3Deva": "अर्थयते",
+    "impf3": "ārthayata",
+    "perf3": "arthayāṃ cakre",
+    "fut3": "arthayiṣyate",
+    "pp": "arthita",
+    "ger": "arthayitvā",
+    "inf": "arthayitum",
+    "caus": "arthayate",
+    "desid": "artithiṣate",
+    "pass": "arthyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "arthaya",
+      "pada": "A",
+      "futStem": "arthayiṣya",
+      "passStem": "arthya"
+    },
+    "prefixes": [
+      {
+        "pre": "pra-√arth",
+        "form": "prārthanā",
+        "deva": "प्रार्थना",
+        "cz": "vroucná prosba, modlitba, zbožné vzývání",
+        "note": "Výraz pokorné oddanosti (bhakti) a prosby o milost a čistotu mysli"
+      },
+      {
+        "pre": "sam-√arth",
+        "form": "samartha",
+        "deva": "समर्थः",
+        "cz": "schopný, způsobilý, podložený smyslem",
+        "note": "Odtud samarthana — filosofické obhájení a doložení védántské teze"
+      },
+      {
+        "pre": "abhi-√arth",
+        "form": "abhyarthanā",
+        "deva": "अभ्यर्थना",
+        "cz": "snažná žádost, uctivé oslovení",
+        "note": "Používá se při uctivé žádosti žáka o předání nauky od učitele"
+      },
+      {
+        "pre": "nis-√arth",
+        "form": "nirarthaka",
+        "deva": "निरर्थकः",
+        "cz": "bezúčelný, prázdný, zbavený smyslu",
+        "note": "Častý Šankarův polemický termín vůči výkladům, které by učinily védské výroky bezvýznamnými"
+      }
+    ],
+    "vedanta": "Kořen √arth stojí v pozadí stěžejních pojmů artha (smysl, objekt, cíl), puruṣārtha (čtyři lidské cíle vrcholící osvobozením — mokṣa) i paramārtha (nejvyšší absolutní pravda), o jejíž odlišení od roviny konvenční (vyavahāra) opírá Šankara celou svou ontologii."
+  },
+  {
+    "id": "as-attain",
+    "root": "√aś",
+    "deva": "√अश्",
+    "letter": "a",
+    "gana": [5, 9],
+    "ganaLabel": "V (svādi) · IX (kryādi)",
+    "pada": "A",
+    "meaning": "dosáhnout, proniknout (V aśnute); jíst, zakoušet (IX aśnāti)",
+    "pres3": "aśnute / aśnāti",
+    "pres3Deva": "अश्नुते / अश्नाति",
+    "impf3": "āśnuta / āśnāt",
+    "perf3": "ānaśe / āśa",
+    "fut3": "aśiṣyate / aśiṣyati",
+    "pp": "aṣṭa / aśita",
+    "ger": "aṣṭvā / aśitvā",
+    "inf": "aṣṭum / aśitum",
+    "caus": "āśayati",
+    "desid": "aśiśiṣate",
+    "pass": "aśyate",
+    "conj": {
+      "type": "athematic",
+      "key": "as-attain",
+      "pada": "A",
+      "futStem": "aśiṣya",
+      "passStem": "aśya"
+    },
+    "prefixes": [
+      {
+        "pre": "sam-√aś",
+        "form": "samaśnute",
+        "deva": "समश्नुते",
+        "cz": "plně dosahuje, zcela naplňuje",
+        "note": "Srov. Taittirīya-upaniṣad 2.1.1: so ’śnute sarvān kāmān — znalec Brahman dosahuje veškerého naplnění"
+      },
+      {
+        "pre": "vi-√aś",
+        "form": "vyaśnute",
+        "deva": "व्यश्नुते",
+        "cz": "všude proniká, prostupuje celek",
+        "note": "Vyjadřuje všudypřítomnost vědomí i vyčerpávající dosah poznání"
+      },
+      {
+        "pre": "pra-√aś",
+        "form": "prāśana",
+        "deva": "प्राशनम्",
+        "cz": "pojídání, okoušení (IX. třída)",
+        "note": "V Muṇḍaka-upaniṣadě 3.1.1 stojí klíčový protiklad anaśnan („neokoušející“ svědek Īśvara) oproti džívovi"
+      },
+      {
+        "pre": "upa-√aś",
+        "form": "upaśnute",
+        "deva": "उपश्नुते",
+        "cz": "dospívá k, nabývá přímého podílu",
+        "note": "Klasický védský a upanišadový tvar pro dosažení duchovního plodu"
+      }
+    ],
+    "vedanta": "Oba významy kořene √aś se proslule setkávají v upanišadách: V. třída (aśnute) oslavuje naplnění v Brahman v Taittirīya-upaniṣadě, zatímco IX. třída (aśnāti) vykresluje v Muṇḍaka-upaniṣadě 3.1.1 obraz dvou ptáků na stromě — zakoušejícího džívy a „neokoušejícího“ (anaśnan) zářícího Svědka."
+  },
+  {
+    "id": "as",
+    "root": "√as",
+    "deva": "√अस्",
+    "letter": "a",
+    "gana": [2],
+    "ganaLabel": "II (adādi)",
+    "pada": "P",
+    "meaning": "být, existovat, jsoucně trvat",
+    "pres3": "asti",
+    "pres3Deva": "अस्ति",
+    "impf3": "āsīt",
+    "perf3": "āsa",
+    "fut3": "bhaviṣyati",
+    "pp": "bhūta",
+    "ger": "bhūtvā",
+    "inf": "bhavitum",
+    "caus": "bhāvayati",
+    "desid": "bubhūṣati",
+    "pass": "bhūyate",
+    "conj": {
+      "type": "athematic",
+      "key": "as",
+      "pada": "P",
+      "futStem": "bhaviṣya",
+      "passStem": "bhūya"
+    },
+    "prefixes": [
+      {
+        "pre": "√as (part. přít.)",
+        "form": "sat / satya",
+        "deva": "सत् / सत्यम्",
+        "cz": "čisté Bytí, nepomíjivá Skutečnost",
+        "note": "Základ definice satyaṃ jñānam anantaṃ brahma (Taitt. Up. 2.1.1) a trojice sat-cit-ānanda"
+      },
+      {
+        "pre": "su-√as",
+        "form": "svasti",
+        "deva": "स्वस्ति",
+        "cz": "zdárné bytí, mír, požehnání",
+        "note": "Vzniklé ze su + asti („kéž je dobře“); tradiční vzývání v úvodu šánti-manter"
+      },
+      {
+        "pre": "ati-√as",
+        "form": "atyasti",
+        "deva": "अत्यस्ति",
+        "cz": "přesahuje, převyšuje v bytí",
+        "note": "Ukazuje na transcendenci čirého Bytí nad všemi pomíjivými jevy"
+      },
+      {
+        "pre": "sam-√as",
+        "form": "samasti",
+        "deva": "समस्ति",
+        "cz": "spoluexistuje, je plně přítomen",
+        "note": "Výraz úplného trvání; z √as (asti) pochází i rozlišení āstika (uznávající védskou pravdu) a nāstika"
+      }
+    ],
+    "vedanta": "Nejzákladnější ontologický kořen sanskrtu: jeho tvary asmi („jsem“) a asi („jsi“) tvoří samotné jádro velkých výroků Ahaṃ brahmāsmi a Tat tvam asi, zatímco jeho přítomné příčestí sat pojmenovává nepodmíněné Bytí Brahman."
+  },
+  {
+    "id": "ap",
+    "root": "√āp",
+    "deva": "√आप्",
+    "letter": "ā",
+    "gana": [5],
+    "ganaLabel": "V (svādi)",
+    "pada": "P",
+    "meaning": "dosáhnout, získat, proniknout, prostoupit",
+    "pres3": "āpnoti",
+    "pres3Deva": "आप्नोति",
+    "impf3": "āpnot",
+    "perf3": "āpa",
+    "fut3": "āpsyati",
+    "pp": "āpta",
+    "ger": "āptvā",
+    "inf": "āptum",
+    "caus": "āpayati",
+    "desid": "īpsati",
+    "pass": "āpyate",
+    "conj": {
+      "type": "athematic",
+      "key": "ap",
+      "pada": "P",
+      "futStem": "āpsya",
+      "passStem": "āpya"
+    },
+    "prefixes": [
+      {
+        "pre": "pra-√āp",
+        "form": "prāpti",
+        "deva": "प्राप्तिः",
+        "cz": "dosažení, nabytí",
+        "note": "Šankara vysvětluje osvobození jako prāptasya prāptiḥ — „dosažení již dosaženého“, ztraceného jen zapomněním"
+      },
+      {
+        "pre": "vi-√āp",
+        "form": "vyāpti",
+        "deva": "व्याप्तिः",
+        "cz": "všudypřítomné proniknutí; nutná souvislost",
+        "note": "Jak všudypřítomnost Brahman (sarva-vyāpin), tak základ platného úsudku v indické logice"
+      },
+      {
+        "pre": "sam-√āp",
+        "form": "samāpti",
+        "deva": "समाप्तिः",
+        "cz": "dovršení, úplné naplnění",
+        "note": "Konečné naplnění cesty poznání, po němž již nezbývá nic k vykonání (kṛtakṛtyatā)"
+      },
+      {
+        "pre": "ava-√āp",
+        "form": "avāpti",
+        "deva": "अवाप्तिः",
+        "cz": "získání, uskutečnění cíle",
+        "note": "Srov. Bhagavadgítá 3.22: anavāptam avāptavyam — Pán nemá nic nedosaženého, čeho by musel dosahovat"
+      }
+    ],
+    "vedanta": "Kořen √āp vyjadřuje v advaitě dvojí podstatný rys: zaprvé všudypřítomné pronikání Brahman celým světem (vyāpti), zadruhé paradoxní povahu osvobození jakožto dosažení toho, co je odvěčně naše (prāptasya prāptiḥ)."
+  },
+  {
+    "id": "as-sit",
+    "root": "√ās",
+    "deva": "√आस्",
+    "letter": "ā",
+    "gana": [2],
+    "ganaLabel": "II (adādi)",
+    "pada": "A",
+    "meaning": "sedět, dlít, spočívat, setrvávat",
+    "pres3": "āste",
+    "pres3Deva": "आस्ते",
+    "impf3": "āsta",
+    "perf3": "āsāṃ cakre",
+    "fut3": "āsiṣyate",
+    "pp": "āsita",
+    "ger": "āsitvā",
+    "inf": "āsitum",
+    "caus": "āsayati",
+    "desid": "āsisiṣate",
+    "pass": "āsyate",
+    "conj": {
+      "type": "athematic",
+      "key": "as-sit",
+      "pada": "A",
+      "futStem": "āsiṣya",
+      "passStem": "āsya"
+    },
+    "prefixes": [
+      {
+        "pre": "upa-√ās",
+        "form": "upāsanā",
+        "deva": "उपासना",
+        "cz": "hluboká meditace, spočívání v blízkosti Boha",
+        "note": "Šankara definuje upāsanā jako nepřetržitý proud stejnorodých myšlenek k meditovanému objektu (BSB 4.1.7)"
+      },
+      {
+        "pre": "ud-√ās",
+        "form": "udāsīna",
+        "deva": "उदासीनः",
+        "cz": "sedící stranou, klidný nezúčastněný svědek",
+        "note": "V Bhagavadgítě 9.9 a 14.23 popis neulpívajícího postoje Pána i mudrce nad gunami"
+      },
+      {
+        "pre": "pari-upa-√ās",
+        "form": "paryupāsanā",
+        "deva": "पर्युपासना",
+        "cz": "celistvé a vytrvalé rozjímání či uctívání",
+        "note": "Klíčový výraz 12. kapitoly Bhagavadgíty pro kontemplaci osobního i neprojeveného Brahman"
+      },
+      {
+        "pre": "adhi-√ās",
+        "form": "adhyāsana",
+        "deva": "अध्यासनम्",
+        "cz": "spočívání nad, zaujetí svrchovaného sídla",
+        "note": "Nezaměňovat s adhyāsa (projekce z adhi-√as IV); zde označuje pevné trůnění v sobě samém"
+      }
+    ],
+    "vedanta": "Z kořene √ās vyrůstá jak kontemplativní praxe upāsanā (meditace očišťující a soustřeďující mysl na cestě k poznání), tak obraz nehybného, nezúčastněného svědka (udāsīna), který spočívá ve své vlastní přirozenosti."
+  },
+  {
+    "id": "i",
+    "root": "√i",
+    "deva": "√इ",
+    "letter": "i",
+    "gana": [2],
+    "ganaLabel": "II (adādi)",
+    "pada": "P",
+    "meaning": "jít, kráčet, dospět, přejít",
+    "pres3": "eti",
+    "pres3Deva": "एति",
+    "impf3": "ait",
+    "perf3": "iyāya",
+    "fut3": "eṣyati",
+    "pp": "ita",
+    "ger": "itvā",
+    "inf": "etum",
+    "caus": "āyayati",
+    "desid": "jigamiṣati",
+    "pass": "īyate",
+    "conj": {
+      "type": "athematic",
+      "key": "i",
+      "pada": "P",
+      "futStem": "eṣya",
+      "passStem": "īya"
+    },
+    "prefixes": [
+      {
+        "pre": "adhi-√i",
+        "form": "adhyayana",
+        "deva": "अध्ययनम्",
+        "cz": "studium Véd, pronikání do písem",
+        "note": "V Ātmanepadě adhīte („studuje“); první krok tradiční přípravy na védántské tázání"
+      },
+      {
+        "pre": "anu-√i",
+        "form": "anvaya",
+        "deva": "अन्वयः",
+        "cz": "souvislá přítomnost, logický soulad",
+        "note": "Základní člen Šankarovy metody rozlišování anvaya-vyatireka (zkoumání stálé přítomnosti Já a proměnlivosti ne-Já)"
+      },
+      {
+        "pre": "prati-√i",
+        "form": "pratyaya",
+        "deva": "प्रत्ययः",
+        "cz": "myšlenkový vjem, obsah vědomí, přesvědčení",
+        "note": "Ústřední pojem Šankarovy epistemologie v Upadéšasáhasrí (svědek pozoruje všechny pratyaye mysli)"
+      },
+      {
+        "pre": "ati-√i",
+        "form": "atīta",
+        "deva": "अतीतः",
+        "cz": "přesahující, za hranicí",
+        "note": "Tvoří klíčové složeniny guṇātīta (přesahující tři guny) a kālātīta (nadčasový)"
+      }
+    ],
+    "vedanta": "Přestože je kořen √i nejkratším kořenem sanskrtu, s předponami dává vzniknout pilířům Šankarovy filosofie poznání i praxe: studiu písem (adhyayana), obsahu mysli (pratyaya), metodě souladné přítomnosti (anvaya) a překročení podmíněnosti (atīta)."
+  },
+  {
+    "id": "is",
+    "root": "√iṣ",
+    "deva": "√इष्",
+    "letter": "i",
+    "gana": [6],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "chtít, přát si, vyhledávat, uznávat",
+    "pres3": "icchati",
+    "pres3Deva": "इच्छति",
+    "impf3": "aicchat",
+    "perf3": "iyeṣa",
+    "fut3": "eṣiṣyati",
+    "pp": "iṣṭa",
+    "ger": "iṣṭvā",
+    "inf": "eṣṭum",
+    "caus": "eṣayati",
+    "desid": "eṣiṣiṣati",
+    "pass": "iṣyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "iccha",
+      "pada": "P",
+      "futStem": "eṣiṣya",
+      "passStem": "iṣya"
+    },
+    "prefixes": [
+      {
+        "pre": "anu-√iṣ",
+        "form": "anveṣaṇa",
+        "deva": "अन्वेषणम्",
+        "cz": "hledání, vytrvalé pátrání",
+        "note": "V Chāndogya-upaniṣadě 8.7.1 pokyn so ’nveṣṭavyaḥ — „to Já má být hledáno a poznáno“"
+      },
+      {
+        "pre": "pari-√iṣ",
+        "form": "paryeṣaṇā",
+        "deva": "पर्येषणा",
+        "cz": "všestranné zkoumání, dychtivé hledání",
+        "note": "Zahrnuje jak světská pachtění (eṣaṇā-traya: touha po potomstvu, bohatství a světech), tak hledání pravdy"
+      },
+      {
+        "pre": "abhi-√iṣ",
+        "form": "abhīṣṭa",
+        "deva": "अभीष्टः",
+        "cz": "vytoužený, nejvýše žádaný",
+        "note": "Blízké pojmu iṣṭa-devatā — osobní zvolená podoba božství v oddané meditaci"
+      },
+      {
+        "pre": "pra-√iṣ",
+        "form": "preṣaṇa",
+        "deva": "प्रेषणम्",
+        "cz": "vyslání, podnícení (též √iṣ IV/IX)",
+        "note": "Slavná úvodní otázka Kéna-upaniṣady 1.1: keneṣitaṃ patati preṣitaṃ manaḥ — „kým vyslaná mysl letí k objektům?“"
+      }
+    ],
+    "vedanta": "Kořen √iṣ popisuje dynamiku lidské touhy (icchā, eṣaṇā), která v nevědomosti poutá člověka k vnějším objektům, avšak po zřeknutí se trojí světské touhy (eṣaṇā-traya) se proměňuje v čisté hledání Já (ātmānveṣaṇa)."
+  },
+  {
+    "id": "iks",
+    "root": "√īkṣ",
+    "deva": "√ईक्ष्",
+    "letter": "ī",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "hledět, nahlížet, zkoumat, zvažovat",
+    "pres3": "īkṣate",
+    "pres3Deva": "ईक्षते",
+    "impf3": "aikṣata",
+    "perf3": "īkṣāṃ cakre",
+    "fut3": "īkṣiṣyate",
+    "pp": "īkṣita",
+    "ger": "īkṣitvā",
+    "inf": "īkṣitum",
+    "caus": "īkṣayati",
+    "desid": "īcikṣiṣate",
+    "pass": "īkṣyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "īkṣa",
+      "pada": "A",
+      "futStem": "īkṣiṣya",
+      "passStem": "īkṣya"
+    },
+    "prefixes": [
+      {
+        "pre": "apa-√īkṣ",
+        "form": "apekṣā",
+        "deva": "अपेक्षा",
+        "cz": "závislost, ohled, vztažení k něčemu",
+        "note": "Brahman je nirapekṣa (zcela nezávislé), zatímco poznání objektů vyžaduje smysly a mysl"
+      },
+      {
+        "pre": "upa-√īkṣ",
+        "form": "upekṣā",
+        "deva": "उपेक्षा",
+        "cz": "vyrovnaný nadhled, klidné ponechání bez reakce",
+        "note": "Jedna ze čtyř ctností ztišení mysli vedle maitrī, karuṇā a muditā"
+      },
+      {
+        "pre": "pari-√īkṣ",
+        "form": "parīkṣā",
+        "deva": "परीक्षा",
+        "cz": "důkladné přezkoumání, kritická zkouška",
+        "note": "Muṇḍaka-upaniṣad 1.2.12: parīkṣya lokān karmacitān — po přezkoumání pomíjivosti světů vzešlých z činů nechť hledající nabude odpoutanosti"
+      },
+      {
+        "pre": "sam-√īkṣ",
+        "form": "samīkṣā",
+        "deva": "समीक्षा",
+        "cz": "jasný vhled, důsledné zvážení",
+        "note": "Srov. Brahmasútru 1.1.5 īkṣater nāśabdam — „tvůrčí zření“ (īkṣaṇa) dokazuje, že příčinou světa je vědomé Brahman, nikoli nevědomá prahmota"
+      }
+    ],
+    "vedanta": "V Brahmasútře 1.1.5 (īkṣater nāśabdam) užívá Šankara právě kořene √īkṣ („zřelo, pomyslelo“ z Chāndogya-upaniṣady 6.2.3: tad aikṣata bahu syām) jako rozhodujícího důkazu, že příčinou vesmíru je vědomé Brahman, nikoli nevědomá prakṛti školy sánkhja."
+  },
+  {
+    "id": "is-rule",
+    "root": "√īś",
+    "deva": "√ईश्",
+    "letter": "ī",
+    "gana": [2],
+    "ganaLabel": "II (adādi)",
+    "pada": "A",
+    "meaning": "vládnout, panovat, mít svrchovanou moc",
+    "pres3": "īṣṭe",
+    "pres3Deva": "ईष्टे",
+    "impf3": "aiṣṭa",
+    "perf3": "īśāṃ cakre",
+    "fut3": "īśiṣyate",
+    "pp": "īśita",
+    "ger": "īśitvā",
+    "inf": "īśitum",
+    "caus": "īśayati",
+    "desid": "īśiṣiṣate",
+    "pass": "īśyate",
+    "conj": {
+      "type": "athematic",
+      "key": "is-rule",
+      "pada": "A",
+      "futStem": "īśiṣya",
+      "passStem": "īśya"
+    },
+    "prefixes": [
+      {
+        "pre": "√īś (primární)",
+        "form": "īśvara",
+        "deva": "ईश्वरः",
+        "cz": "Pán vesmíru, saguṇa-brahman spojené s májou",
+        "note": "Stvořitel, udržovatel a rozpouštětel kosmu v Šankarově advaitě; v podstatě totožný s nirguṇa-brahman"
+      },
+      {
+        "pre": "adhi-√īś",
+        "form": "adhīśvara",
+        "deva": "अधीश्वरः",
+        "cz": "svrchovaný vládce, nejvyšší Pán",
+        "note": "Titul vševědoucího vnitřního vládce (antaryāmin) všech bytostí"
+      },
+      {
+        "pre": "nis-√īś",
+        "form": "nirīśvara",
+        "deva": "निरीश्वरः",
+        "cz": "bez osobního Pána",
+        "note": "Označení neteistické sánkhji (nirīśvara-sāṃkhya), s níž Šankara rozsáhle polemizuje v Brahmasútra-bhāṣyi"
+      },
+      {
+        "pre": "√īś (taddhita)",
+        "form": "aiśvarya",
+        "deva": "ऐश्वर्यम्",
+        "cz": "svrchovaná moc, božská důstojnost",
+        "note": "Jedna ze šesti vlastností Bhagavána (bhaga); Šankara ji uvádí v úvodu komentáře k Bhagavadgítě"
+      }
+    ],
+    "vedanta": "Z kořene √īś pochází jméno Īśvara (Pán vesmíru) i úvodní slovo Īśāvāsya-upaniṣady (īśā vāsyam idaṃ sarvam — „vše toto je prostoupeno Pánem“), které Šankara vykládá jako výzvu k nahlížení veškerého dění jako jediného Já."
+  },
+  {
+    "id": "r",
+    "root": "√ṛ",
+    "deva": "√ऋ",
+    "letter": "ṛ",
+    "gana": [3, 5, 1],
+    "ganaLabel": "III (juhotyādi) · V (svādi) · I (bhvādi)",
+    "pada": "P",
+    "meaning": "pohybovat se, směřovat, dosáhnout, odevzdat (kauz. arpayati)",
+    "pres3": "iyarti / ṛcchati",
+    "pres3Deva": "इयर्ति / ऋच्छति",
+    "impf3": "aiyar / ārcchat",
+    "perf3": "āra",
+    "fut3": "ariṣyati",
+    "pp": "ṛta",
+    "ger": "ṛtvā",
+    "inf": "artum",
+    "caus": "arpayati",
+    "desid": "aririṣati",
+    "pass": "aryate",
+    "conj": {
+      "type": "athematic",
+      "key": "r",
+      "pada": "P",
+      "futStem": "ariṣya",
+      "passStem": "arya"
+    },
+    "prefixes": [
+      {
+        "pre": "sam-√ṛ (kauz.)",
+        "form": "samarpaṇa",
+        "deva": "समर्पणम्",
+        "cz": "úplné odevzdání činů a mysli Pánu",
+        "note": "Jádro karma-jógy: īśvarārpaṇa-buddhi — konání bez sobeckého nároku jako oběť Īśvarovi"
+      },
+      {
+        "pre": "ā-√ṛ",
+        "form": "ārta",
+        "deva": "आर्तः",
+        "cz": "zasažený utrpením, strádající",
+        "note": "V Bhagavadgítě 7.16 první ze čtyř druhů oddaných, kteří se obracejí k Pánu"
+      },
+      {
+        "pre": "pra-√ṛ (kauz.)",
+        "form": "prārpaṇa",
+        "deva": "प्रार्पणम्",
+        "cz": "vložení, nasměrování a svěření",
+        "note": "Vyjadřuje vědomé vložení mysli a intelektu do nejvyššího cíle (srov. BG 8.7 mayy arpita-mano-buddhiḥ)"
+      },
+      {
+        "pre": "√ṛ (příčestí)",
+        "form": "ṛta",
+        "deva": "ऋतम्",
+        "cz": "věčný kosmický řád a nepřekročitelná pravda",
+        "note": "Védský pojem řádu provázaný se satyam (Taittirīya-upaniṣad 1.1.1: ṛtaṃ vadiṣyāmi, satyaṃ vadiṣyāmi)"
+      }
+    ],
+    "vedanta": "Kořen √ṛ propojuje védský pojem věčného řádu (ṛta) s kauzativním tvarem arpayati (vložit, odevzdat), z něhož vychází v Bhagavadgítě i u Šankary zásadní postoj odevzdání všech činů Pánu (īśvarārpaṇa) k očištění mysli."
+  },
+  {
+    "id": "kam",
+    "root": "√kam",
+    "deva": "√कम्",
+    "letter": "k",
+    "gana": [10, 1],
+    "ganaLabel": "X (curādi) · I (bhvādi)",
+    "pada": "A",
+    "meaning": "toužit, milovat, přát si",
+    "pres3": "kāmayate",
+    "pres3Deva": "कामयते",
+    "impf3": "akāmayata",
+    "perf3": "cakame",
+    "fut3": "kāmayiṣyate",
+    "pp": "kānta",
+    "ger": "kāmayitvā",
+    "inf": "kāmayitum",
+    "caus": "kāmayate",
+    "desid": "cikamiṣate",
+    "pass": "kamyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "kāmaya",
+      "pada": "A",
+      "futStem": "kāmayiṣya",
+      "passStem": "kamya"
+    },
+    "prefixes": [
+      {
+        "pre": "nis-√kam",
+        "form": "niṣkāma",
+        "deva": "निष्कामः",
+        "cz": "prostý sobecké touhy",
+        "note": "Základ nezištného jednání (niṣkāma-karma), které podle Šankary přináší čistotu mysli (citta-śuddhi)"
+      },
+      {
+        "pre": "abhi-√kam",
+        "form": "abhikāma",
+        "deva": "अभिकामः",
+        "cz": "dychtivě toužící, zaměřený žádostí",
+        "note": "Popisu stavu mysli, jež promítá vlastní naplnění do vnějších smyslových objektů"
+      },
+      {
+        "pre": "pra-√kam",
+        "form": "prakāma",
+        "deva": "प्रकामम्",
+        "cz": "hojně, podle libosti, vrchovatě",
+        "note": "Výraz plnosti uspokojení; pravá plnost však nastává teprve poznáním Já"
+      },
+      {
+        "pre": "√kam (primární)",
+        "form": "kāma",
+        "deva": "कामः",
+        "cz": "touha, žádostivost",
+        "note": "V Bṛhadāraṇyaka-upaniṣadě 4.4.5–7 je touha kořenem karmy; mudrc zbavený všech tužeb (akāma / āptakāma) dosahuje nesmrtelnosti zde a nyní"
+      }
+    ],
+    "vedanta": "Podle Bṛhadāraṇyaka-upaniṣady a Šankarova komentáře je kāma (touha z kořene √kam) bezprostředním plodem nevědomosti o vlastní plnosti; jakmile člověk pozná, že je sám zdrojem blaženosti, rozvazují se všechny uzly touhy v srdci (Kaṭha-upaniṣad 2.3.14)."
+  },
+  {
+    "id": "kas",
+    "root": "√kāś",
+    "deva": "√काश्",
+    "letter": "k",
+    "gana": [1, 4],
+    "ganaLabel": "I (bhvādi) · IV (divādi)",
+    "pada": "A",
+    "meaning": "zářit, svítit, vyjevovat se, jevit se",
+    "pres3": "kāśate",
+    "pres3Deva": "काशते",
+    "impf3": "akāśata",
+    "perf3": "cakāśe",
+    "fut3": "kāśiṣyate",
+    "pp": "kāśita",
+    "ger": "kāśitvā",
+    "inf": "kāśitum",
+    "caus": "kāśayati",
+    "desid": "cikāśiṣate",
+    "pass": "kāśyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "kāśa",
+      "pada": "A",
+      "futStem": "kāśiṣya",
+      "passStem": "kāśya"
+    },
+    "prefixes": [
+      {
+        "pre": "pra-√kāś",
+        "form": "prakāśa",
+        "deva": "प्रकाशः",
+        "cz": "světlo, jas, samoprosvětlení vědomí",
+        "note": "Jeden z pilířových přívlastků átmanu: svayam-prakāśa — samo o sobě zářící vědomí nepotřebující jiné světlo"
+      },
+      {
+        "pre": "ā-√kāś",
+        "form": "ākāśa",
+        "deva": "आकाशः",
+        "cz": "prostor, éter",
+        "note": "Nejslavnější advaitová metafora pro všudypřítomné, nedělitelné a neposkvrněné Brahman (ghaṭākāśa vs. mahākāśa)"
+      },
+      {
+        "pre": "sam-√kāś",
+        "form": "saṃkāśa",
+        "deva": "संकाशः",
+        "cz": "podobný, mající záři či vzhled čeho",
+        "note": "Častý druhý člen přirovnávacích složenin v hymnech a Bhagavadgítě"
+      },
+      {
+        "pre": "vi-√kāś",
+        "form": "vikāśa",
+        "deva": "विकाशः",
+        "cz": "rozjasnění, otevření, rozkvět",
+        "note": "Obraz rozvinutí vnitřního jasu a prosvětlení srdce poznáním"
+      }
+    ],
+    "vedanta": "Z kořene √kāś pocházejí dva zásadní symboly advaita-védánty: prakāśa (samozářící světlo vědomí, jež osvětluje mysl i svět) a ākāśa (všudypřítomný prostor, který zůstává nedotčen vším, co v něm vzniká a zaniká)."
+  },
+  {
+    "id": "kr",
+    "root": "√kṛ",
+    "deva": "√कृ",
+    "letter": "k",
+    "gana": [8],
+    "ganaLabel": "VIII (tanādi)",
+    "pada": "U",
+    "meaning": "činit, konat, tvořit, působit",
+    "pres3": "karoti / kurute",
+    "pres3Deva": "करोति / कुरुते",
+    "impf3": "akarot / akuruta",
+    "perf3": "cakāra / cakre",
+    "fut3": "kariṣyati / kariṣyate",
+    "pp": "kṛta",
+    "ger": "kṛtvā",
+    "inf": "kartum",
+    "caus": "kārayati",
+    "desid": "cikīrṣati",
+    "pass": "kriyate",
+    "conj": {
+      "type": "athematic",
+      "key": "kr",
+      "pada": "U",
+      "futStem": "kariṣya",
+      "passStem": "kriya"
+    },
+    "prefixes": [
+      {
+        "pre": "sam-√kṛ",
+        "form": "saṃskāra",
+        "deva": "संस्कारः",
+        "cz": "jemný mentální otisk minulých činů; očistný obřad",
+        "note": "Ovlivňuje sklony mysli napříč životy a očišťuje se poznáním a duchovní praxí"
+      },
+      {
+        "pre": "vi-√kṛ",
+        "form": "vikāra",
+        "deva": "विकारः",
+        "cz": "proměna, modifikace hmotné příčiny",
+        "note": "Chāndogya-upaniṣad 6.1.4: vācārambhaṇaṃ vikāro nāmadheyam — proměna je pouhým jménem, skutečný je jen podklad"
+      },
+      {
+        "pre": "adhi-√kṛ",
+        "form": "adhikāra",
+        "deva": "अधिकारः",
+        "cz": "způsobilost a zralost žáka ke studiu védánty",
+        "note": "První ze čtyř předběžných témat (anubandha-catuṣṭaya) v každém klasickém advaitovém traktátu"
+      },
+      {
+        "pre": "upa-√kṛ",
+        "form": "upakāra",
+        "deva": "उपकारः",
+        "cz": "pomocná služba, prospěch",
+        "note": "Srov. též klíčové deriváty z √kṛ: karman (čin), kartṛtva (pocit konatelství) a antaḥkaraṇa (vnitřní nástroj mysli)"
+      }
+    ],
+    "vedanta": "Kořen √kṛ je základním kamenem učení o činu (karman), konatelství (kartṛtva) i proměně (vikāra); Šankara proti škole mímámsá neochvějně dokazuje, že osvobození není výsledkem žádného konání (akārya), neboť Já je věčně nekonečné a nepodléhá činnosti."
+  },
+  {
+    "id": "klp",
+    "root": "√kḷp",
+    "deva": "√कॢप्",
+    "letter": "k",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "být uzpůsoben, utvářet, představovat si, promítat",
+    "pres3": "kalpate",
+    "pres3Deva": "कल्पते",
+    "impf3": "akalpata",
+    "perf3": "cakḷpe",
+    "fut3": "kalpiṣyate",
+    "pp": "kḷpta",
+    "ger": "kalpitvā",
+    "inf": "kalpitum",
+    "caus": "kalpayati",
+    "desid": "cikalpiṣate",
+    "pass": "kalpyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "kalpa",
+      "pada": "A",
+      "futStem": "kalpiṣya",
+      "passStem": "kalpya"
+    },
+    "prefixes": [
+      {
+        "pre": "vi-√kḷp",
+        "form": "vikalpa",
+        "deva": "विकल्पः",
+        "cz": "myšlenkové dělení, pojmová konstrukce, pochybnost",
+        "note": "Rozplynutím všech vikalp se odhaluje nedvojný stav nirvikalpa"
+      },
+      {
+        "pre": "sam-√kḷp",
+        "form": "saṃkalpa",
+        "deva": "संकल्पः",
+        "cz": "záměr, vůle, tvořivý myšlenkový popud",
+        "note": "V Bhagavadgítě 6.24 a védántě označuje kořen ulpívavého chtění, jež uvádí mysl do neklidu"
+      },
+      {
+        "pre": "pari-√kḷp",
+        "form": "parikalpanā",
+        "deva": "परिकल्पना",
+        "cz": "klamná projekce, umělý mentální výtvor",
+        "note": "Klíčový termín Gauḍapādovy Māṇḍūkya-kāriky i Šankary pro iluzorní připsání mnohosti nedvojnému Já"
+      },
+      {
+        "pre": "upa-√kḷp",
+        "form": "upakalpana",
+        "deva": "उपकल्पनम्",
+        "cz": "uspořádání, připravení, přizpůsobení",
+        "note": "Vedle prostého kalpanā (imaginární projekce hada na provaz) a kalpa (kosmický věk)"
+      }
+    ],
+    "vedanta": "Kořen √kḷp zachycuje samotný mechanismus klamné projekce mysli (kalpanā, vikalpa, parikalpanā): tak jako mysl v šeru promítne na provaz představu hada, vytváří v nevědomosti zdání mnohosti na neměnném podkladu Brahman."
+  },
+  {
+    "id": "kram",
+    "root": "√kram",
+    "deva": "√क्रम्",
+    "letter": "k",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "U",
+    "meaning": "kráčet, postupovat, překračovat, nastupovat",
+    "pres3": "krāmati / kramate",
+    "pres3Deva": "क्रामति / क्रमते",
+    "impf3": "akrāmat / akramata",
+    "perf3": "cakrāma / cakrame",
+    "fut3": "kramiṣyati",
+    "pp": "krānta",
+    "ger": "krāntvā",
+    "inf": "kramitum",
+    "caus": "kramayati",
+    "desid": "cikramiṣati",
+    "pass": "kramyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "krāma",
+      "pada": "P",
+      "futStem": "kramiṣya",
+      "passStem": "kramya"
+    },
+    "prefixes": [
+      {
+        "pre": "ud-√kram",
+        "form": "utkrānti",
+        "deva": "उत्क्रान्तिः",
+        "cz": "odchod prány a jemného těla při smrti",
+        "note": "V Brahmasútrách 4.2 Šankara ukazuje, že u znalce nirguṇa-brahman žádný odchod duše nenastává (na tasya prāṇā utkrāmanti)"
+      },
+      {
+        "pre": "upa-√kram",
+        "form": "upakrama",
+        "deva": "उपक्रमः",
+        "cz": "úvodní tvrzení textu, začátek rozpravy",
+        "note": "První ze šesti hermeneutických znaků (ṣaḍ-liṅga: upakrama-upasaṃhāra), jimiž Šankara ověřuje jednotný smysl upanišady"
+      },
+      {
+        "pre": "ati-√kram",
+        "form": "atikrama",
+        "deva": "अतिक्रमः",
+        "cz": "překročení, přestoupení hranic",
+        "note": "Používá se jak pro překročení světské podmíněnosti, tak pro porušení řádu dharmy"
+      },
+      {
+        "pre": "anu-√kram",
+        "form": "anukrama",
+        "deva": "अनुक्रमः",
+        "cz": "posloupnost, postupný řád",
+        "note": "Srov. krama-mukti — postupné osvobození cestou přes svět Brahmův oproti bezprostřednímu osvobození (sadyo-mukti)"
+      }
+    ],
+    "vedanta": "Z kořene √kram pocházejí důležité pojmy védántské exegeze (upakrama — úvod textu) i eschatologie: Šankara v Brahmasútra-bhāṣyi pečlivě odlišuje postupné osvobození (krama-mukti) s odchodem prán (utkrānti) od přímého poznání Brahman, které žádné putování nepotřebuje."
+  },
+  {
+    "id": "ksi",
+    "root": "√kṣi",
+    "deva": "√क्षि",
+    "letter": "k",
+    "gana": [1, 5, 9],
+    "ganaLabel": "I (bhvādi) · V (svādi) · IX (kryādi)",
+    "pada": "P",
+    "meaning": "ubývat, zanikat, ničit, rozplývat se",
+    "pres3": "kṣayati / kṣiṇoti",
+    "pres3Deva": "क्षयति / क्षिणोति",
+    "impf3": "akṣayat / akṣiṇot",
+    "perf3": "cikṣāya",
+    "fut3": "kṣeṣyati",
+    "pp": "kṣīṇa",
+    "ger": "kṣitvā",
+    "inf": "kṣetum",
+    "caus": "kṣapayati",
+    "desid": "cikṣīṣati",
+    "pass": "kṣīyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "kṣaya",
+      "pada": "P",
+      "futStem": "kṣeṣya",
+      "passStem": "kṣīya"
+    },
+    "prefixes": [
+      {
+        "pre": "pari-√kṣi",
+        "form": "parikṣaya",
+        "deva": "परिक्षयः",
+        "cz": "úplné vyčerpání, vyhasnutí",
+        "note": "Vyjadřuje konečné rozplynutí karmických sklonů a skrytých dojmů (vāsanā-parikṣaya)"
+      },
+      {
+        "pre": "apa-√kṣi",
+        "form": "apakṣaya",
+        "deva": "अपक्षयः",
+        "cz": "úbytek, chřadnutí",
+        "note": "Pátá ze šesti proměn smrtelného těla (ṣaḍ-bhāva-vikāra), jichž je věčný átman zcela prost"
+      },
+      {
+        "pre": "sam-√kṣi",
+        "form": "saṃkṣaya",
+        "deva": "संक्षयः",
+        "cz": "naprostý zánik, úplné rozplynutí",
+        "note": "Označuje jak kosmický zánik jevů, tak konečný zánik nevědomosti a utrpení"
+      },
+      {
+        "pre": "vi-√kṣi",
+        "form": "vikṣaya",
+        "deva": "विक्षयः",
+        "cz": "rozpad, vyprchání",
+        "note": "V pasivu (kṣīyate) proslulý výrok Muṇḍaka-upaniṣady 2.2.8: kṣīyante cāsya karmāṇi — spatřením Nejvyššího zanikají všechny karmy"
+      }
+    ],
+    "vedanta": "Pasivní tvar kṣīyate z Muṇḍaka-upaniṣady 2.2.8 („rozplývají se jeho karmy, když uzří Nejvyšší“) je pro Šankaru jedním z hlavních písemných dokladů, že pravé poznání spaluje karmu a rozpouští mentální sklony (vāsanā-kṣaya), zatímco Já samo je nezničitelné (akṣaya)."
+  },
+  {
+    "id": "khya",
+    "root": "√khyā",
+    "deva": "√ख्या",
+    "letter": "kh",
+    "gana": [2],
+    "ganaLabel": "II (adādi)",
+    "pada": "P",
+    "meaning": "vyprávět, nazývat, hlásat, jevit se v poznání",
+    "pres3": "khyāti",
+    "pres3Deva": "ख्याति",
+    "impf3": "akhyāt",
+    "perf3": "cakhyau",
+    "fut3": "khyāsyati",
+    "pp": "khyāta",
+    "ger": "khyātvā",
+    "inf": "khyātum",
+    "caus": "khyāpayati",
+    "desid": "cikhyāsati",
+    "pass": "khyāyate",
+    "conj": {
+      "type": "athematic",
+      "key": "khya",
+      "pada": "P",
+      "futStem": "khyāsya",
+      "passStem": "khyāya"
+    },
+    "prefixes": [
+      {
+        "pre": "vi-ā-√khyā",
+        "form": "vyākhyā",
+        "deva": "व्याख्या",
+        "cz": "podrobný výklad, komentář",
+        "note": "Tradiční označení učeného výkladu súter a upanišad; též vyākhyāna"
+      },
+      {
+        "pre": "sam-√khyā",
+        "form": "saṃkhyā",
+        "deva": "संख्या",
+        "cz": "počet, rozlišující výčet a uvážení",
+        "note": "Odtud název směru sāṃkhya i Šankarova rozjímavá metoda parisaṃkhyāna (Upadéšasáhasrí, próza 3)"
+      },
+      {
+        "pre": "ā-√khyā",
+        "form": "ākhyāna",
+        "deva": "आख्यानम्",
+        "cz": "vyprávění, posvátný příběh, pojmenování",
+        "note": "Upanišadové dialogy (např. Yājñavalkya a Maitreyī) sloužící k uvedení žáka do nejvyšší pravdy"
+      },
+      {
+        "pre": "pra-√khyā",
+        "form": "prakhyā",
+        "deva": "प्रख्या",
+        "cz": "jasnost, zřetelné prosvětlení",
+        "note": "Ze substantiva khyāti pak pochází celá debata indických škol o povaze omylu (khyāti-vāda), v níž advaita učí anirvacanīya-khyāti"
+      }
+    ],
+    "vedanta": "Kořen √khyā stojí v centru indické teorie poznání a omylu (khyāti-vāda): advaita formuluje nauku o nevypověditelném zjevení (anirvacanīya-khyāti), podle níž iluzorní had na provazu není ani absolutně skutečný, ani absolutně neexistující."
+  },
+  {
+    "id": "gam",
+    "root": "√gam",
+    "deva": "√गम्",
+    "letter": "g",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "jít, kráčet, dospět, dosáhnout, pochopit",
+    "pres3": "gacchati",
+    "pres3Deva": "गच्छति",
+    "impf3": "agacchat",
+    "perf3": "jagāma",
+    "fut3": "gamiṣyati",
+    "pp": "gata",
+    "ger": "gatvā",
+    "inf": "gantum",
+    "caus": "gamayati",
+    "desid": "jigamiṣati",
+    "pass": "gamyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "gaccha",
+      "pada": "P",
+      "futStem": "gamiṣya",
+      "passStem": "gamya"
+    },
+    "prefixes": [
+      {
+        "pre": "ava-√gam",
+        "form": "avagati",
+        "deva": "अवगतिः",
+        "cz": "plné pochopení, bezprostřední poznání",
+        "note": "Šankarův klíčový termín v Brahmasútra-bhāṣyi 1.1.1: zkoumání Brahman vrcholí v přímém pochopení (avagati-paryantam)"
+      },
+      {
+        "pre": "ā-√gam",
+        "form": "āgama",
+        "deva": "आगमः",
+        "cz": "posvátná tradice, zjevené písmo; příchod",
+        "note": "Jedno ze tří základních pramāṇ; v BG 2.14 āgamāpāyinaḥ označuje přicházející a odcházející smyslové vjemy"
+      },
+      {
+        "pre": "adhi-√gam",
+        "form": "adhigama",
+        "deva": "अधिगमः",
+        "cz": "dosažení, osvojení si poznání",
+        "note": "Vyjadřuje přímé nabytí smyslu písem i cíle duchovní cesty"
+      },
+      {
+        "pre": "sam-√gam",
+        "form": "saṃgama",
+        "deva": "संगमः",
+        "cz": "setkání, spojení, souběh",
+        "note": "Blízké pojmu satsaṅga — setkávání s pravdou a moudrými, které v Bhaja Govindam otevírá cestu k odpoutanosti"
+      }
+    ],
+    "vedanta": "Podle sanskrtského pravidla „všechny kořeny pohybu znamenají též poznání“ je √gam — obzvláště s předponou ava- (avagati) — pro Šankaru jedním z nejčastějších výrazů pro završující, nepochybné a bezprostřední poznání jednoty átmanu a Brahman."
+  },
+  {
+    "id": "grah",
+    "root": "√grah",
+    "deva": "√ग्रह्",
+    "letter": "g",
+    "gana": [9],
+    "ganaLabel": "IX (kryādi)",
+    "pada": "U",
+    "meaning": "uchopit, přijmout, pojmout myslí, vnímat",
+    "pres3": "gṛhṇāti / gṛhṇīte",
+    "pres3Deva": "गृह्णाति / गृह्णीते",
+    "impf3": "agṛhṇāt / agṛhṇīta",
+    "perf3": "jagrāha / jagṛhe",
+    "fut3": "grahīṣyati / grahīṣyate",
+    "pp": "gṛhīta",
+    "ger": "gṛhītvā",
+    "inf": "grahītum",
+    "caus": "grāhayati",
+    "desid": "jighṛkṣati",
+    "pass": "gṛhyate",
+    "conj": {
+      "type": "athematic",
+      "key": "grah",
+      "pada": "U",
+      "futStem": "grahīṣya",
+      "passStem": "gṛhya"
+    },
+    "prefixes": [
+      {
+        "pre": "ni-√grah",
+        "form": "nigraha",
+        "deva": "निग्रहः",
+        "cz": "ovládnutí, zkrocení smyslů a mysli",
+        "note": "Klasické pojmy indriya-nigraha a mano-nigraha (BG 6.34–35) jako nezbytná kázeň na cestě poznání"
+      },
+      {
+        "pre": "anu-√grah",
+        "form": "anugraha",
+        "deva": "अनुग्रहः",
+        "cz": "milost, laskavá přízeň",
+        "note": "Īśvarānugraha (milost Pána) a gurvanugraha (milost učitele) otevírají srdce k porozumění nedvojnosti"
+      },
+      {
+        "pre": "pari-√grah",
+        "form": "parigraha",
+        "deva": "परिग्रहः",
+        "cz": "hromadění, přivlastňování majetku",
+        "note": "Opakem je ctnost aparigraha — neulpívání a prostota životního stylu askety"
+      },
+      {
+        "pre": "sam-√grah",
+        "form": "saṃgraha",
+        "deva": "संग्रहः",
+        "cz": "souhrn, udržování pohromadě",
+        "note": "V Bhagavadgítě 3.20 lokasaṃgraha — nesobecké jednání mudrce pro udržení řádu a blaha světa"
+      }
+    ],
+    "vedanta": "Kořen √grah vyjadřuje v advaitě jak smyslové a mentální uchopení objektu (grahaṇa — odtud gṛhīta vs. agṛhīta), tak základní prvky duchovní cesty: ovládnutí mysli (nigraha), neulpívání (aparigraha) a milost Pána (anugraha)."
+  },
+  {
+    "id": "car",
+    "root": "√car",
+    "deva": "√चर्",
+    "letter": "c",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "pohybovat se, chodit, jednat, žít, praktikovat",
+    "pres3": "carati",
+    "pres3Deva": "चरति",
+    "impf3": "acarat",
+    "perf3": "cacāra",
+    "fut3": "cariṣyati",
+    "pp": "carita",
+    "ger": "caritvā",
+    "inf": "caritum",
+    "caus": "cārayati",
+    "desid": "cicariṣati",
+    "pass": "caryate",
+    "conj": {
+      "type": "thematic",
+      "stem": "cara",
+      "pada": "P",
+      "futStem": "cariṣya",
+      "passStem": "carya"
+    },
+    "prefixes": [
+      {
+        "pre": "vi-√car",
+        "form": "vicāra",
+        "deva": "विचारः",
+        "cz": "soustavné zkoumání, rozlišující tázání",
+        "note": "Jádro metody advaity: ātma-vicāra a vedānta-vicāra odstraňují nevědomost o pravém Já"
+      },
+      {
+        "pre": "ā-√car",
+        "form": "ācārya",
+        "deva": "आचार्यः",
+        "cz": "duchovní učitel, mistr tradice",
+        "note": "Ten, kdo sám upevňuje žáka ve správném jednání (ācāra) a smyslu písem; odtud titul Ādi Śaṅkarācārya"
+      },
+      {
+        "pre": "upa-√car",
+        "form": "upacāra",
+        "deva": "उपचारः",
+        "cz": "přenesený význam, metaforické připsání; pocta",
+        "note": "Důležitý nástroj Šankarovy exegeze tam, kde písma mluví o Brahman obrazně (upacārāt)"
+      },
+      {
+        "pre": "sam-√car",
+        "form": "saṃcāra",
+        "deva": "संचारः",
+        "cz": "pohyb, plynutí, procházení",
+        "note": "Vedle složeniny brahmacarya (život oddaný Brahman a sebeovládání)"
+      }
+    ],
+    "vedanta": "Z kořene √car vyrůstají dva nepostradatelné pojmy živé tradice advaity: ācārya (učitel, jenž poznanou pravdu ztělesňuje) a vicāra (pronikavé rozumové i kontemplativní zkoumání skutečnosti, bez něhož nelze překonat omyl ztotožnění s tělem)."
+  },
+  {
+    "id": "ci",
+    "root": "√ci",
+    "deva": "√चि",
+    "letter": "c",
+    "gana": [5],
+    "ganaLabel": "V (svādi)",
+    "pada": "U",
+    "meaning": "vršit, shromažďovat, skládat, vybírat",
+    "pres3": "cinoti / cinute",
+    "pres3Deva": "चिनोति / चिनुते",
+    "impf3": "acinot / acinuta",
+    "perf3": "cicāya / cicye",
+    "fut3": "ceṣyati / ceṣyate",
+    "pp": "cita",
+    "ger": "citvā",
+    "inf": "cetum",
+    "caus": "cāyayati",
+    "desid": "cicīṣati",
+    "pass": "cīyate",
+    "conj": {
+      "type": "athematic",
+      "key": "ci",
+      "pada": "U",
+      "futStem": "ceṣya",
+      "passStem": "cīya"
+    },
+    "prefixes": [
+      {
+        "pre": "niḥ-√ci",
+        "form": "niścaya",
+        "deva": "निश्चयः",
+        "cz": "pevné rozhodnutí, neotřesitelná jistota",
+        "note": "Hlavní funkce intelektu (buddhi): rozptyluje kolísání mysli a upevňuje jistotu poznání (jñāna-niścaya)"
+      },
+      {
+        "pre": "sam-√ci",
+        "form": "saṃcaya",
+        "deva": "संचयः",
+        "cz": "nahromadění, zásoba",
+        "note": "Odtud saṃcita-karma — nahromaděná zásoba minulých činů, kterou poznání Brahman zcela spaluje"
+      },
+      {
+        "pre": "upa-√ci",
+        "form": "upacaya",
+        "deva": "उपचयः",
+        "cz": "růst, přibývání",
+        "note": "V protikladu k apacaya (ubývání) označuje proměnlivost hmotné přírody, jíž Já nepodléhá"
+      },
+      {
+        "pre": "pari-√ci",
+        "form": "paricaya",
+        "deva": "परिचयः",
+        "cz": "důvěrná obeznámenost, stálý styk",
+        "note": "Stálá obeznámenost s písmem a vnitřním tichem upevňuje zakotvení v poznání"
+      }
+    ],
+    "vedanta": "Kořen √ci (vršit, shromažďovat — nutno rozlišovat od √cit „vědět“) dává védántě klíčové pojmy nahromaděné karmy (saṃcita-karma) i neotřesitelné jistoty intelektu (niścaya), která je završujícím znakem jasného vhledu do pravdy."
+  },
+  {
+    "id": "cit",
+    "root": "√cit",
+    "deva": "√चित्",
+    "letter": "c",
+    "gana": [1, 10],
+    "ganaLabel": "I (bhvādi) · X (curādi)",
+    "pada": "P",
+    "meaning": "vnímat, uvědomovat si, být vědomý, zářit poznáním",
+    "pres3": "cetati",
+    "pres3Deva": "चेतति",
+    "impf3": "acetat",
+    "perf3": "ciketa",
+    "fut3": "cetiṣyati",
+    "pp": "citta",
+    "ger": "cetitvā",
+    "inf": "cetitum",
+    "caus": "cetayati",
+    "desid": "cicitiṣati",
+    "pass": "cityate",
+    "conj": {
+      "type": "thematic",
+      "stem": "ceta",
+      "pada": "P",
+      "futStem": "cetiṣya",
+      "passStem": "citya"
+    },
+    "prefixes": [
+      {
+        "pre": "√cit (primární)",
+        "form": "cit / caitanya",
+        "deva": "चित् / चैतन्यम्",
+        "cz": "čisté Vědomí, podstata átmanu a Brahman",
+        "note": "Prostřední člen trojice sat-cit-ānanda; nepodmíněné vědomí, jež je svědkem všech stavů mysli (citta)"
+      },
+      {
+        "pre": "sam-√cit",
+        "form": "saṃcetanā",
+        "deva": "संचेतना",
+        "cz": "bdělé uvědomění, vědomé prožívání",
+        "note": "Též sacetana (vědomý, oduševnělý) oproti acetana (nevědomá hmota)"
+      },
+      {
+        "pre": "vi-√cit",
+        "form": "vicetas",
+        "deva": "विचेताः",
+        "cz": "bystrého vědomí, prozíravý, chápavý",
+        "note": "Upanišadové označení toho, kdo rozlišuje mezi věčným a pomíjivým"
+      },
+      {
+        "pre": "pra-√cit",
+        "form": "pracetas",
+        "deva": "प्रचेताः",
+        "cz": "moudrý, hluboce vědomý",
+        "note": "Védský a klasický epiteton moudrosti; z √cit též vyrůstá cidābhāsa — odlesk vědomí v intelektu"
+      }
+    ],
+    "vedanta": "Kořen √cit stojí v samém srdci advaita-védánty: označuje čisté Vědomí (cit, caitanya), které není pouhou vlastností mysli (citta), nýbrž samotnou věčnou, nedvojnou podstatou Já (cid-rūpa), díky níž mysl teprve nabývá odlesku vědomosti (cidābhāsa)."
+  },
+  {
+    "id": "cint",
+    "root": "√cint",
+    "deva": "√चिन्त्",
+    "letter": "c",
+    "gana": [10],
+    "ganaLabel": "X (curādi)",
+    "pada": "U",
+    "meaning": "přemýšlet, rozjímat, uvažovat, mít na mysli",
+    "pres3": "cintayati",
+    "pres3Deva": "चिन्तयति",
+    "impf3": "acintayat",
+    "perf3": "cintayām āsa",
+    "fut3": "cintayiṣyati",
+    "pp": "cintita",
+    "ger": "cintayitvā",
+    "inf": "cintayitum",
+    "caus": "cintayati",
+    "desid": "cicintayiṣati",
+    "pass": "cintyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "cintaya",
+      "pada": "P",
+      "futStem": "cintayiṣya",
+      "passStem": "cintya"
+    },
+    "prefixes": [
+      {
+        "pre": "anu-√cint",
+        "form": "anucintana",
+        "deva": "अनुचिन्तनम्",
+        "cz": "soustavné rozjímání, vracení mysli k pravdě",
+        "note": "V Bhagavadgítě 8.8 (paramaṃ puruṣaṃ divyaṃ yāti pārthānucintayan) vyjadřuje neochvějnou meditaci"
+      },
+      {
+        "pre": "sam-√cint",
+        "form": "saṃcintana",
+        "deva": "संचिन्तनम्",
+        "cz": "hluboké a celistvé promyšlení",
+        "note": "Upevňování porozumění ve fázi manana a nididhyāsana"
+      },
+      {
+        "pre": "pari-√cint",
+        "form": "paricintana",
+        "deva": "परिचिन्तनम्",
+        "cz": "všestranné rozjímání, kontemplace",
+        "note": "Srov. též niścinta (prostý starostí a znepokojivých myšlenek)"
+      },
+      {
+        "pre": "vi-√cint",
+        "form": "vicintana",
+        "deva": "विचिन्तनम्",
+        "cz": "rozlišující přemýšlení",
+        "note": "Vedle klíčového záporného tvaru acintya („nemyslitelný“) pro Brahman přesahující dosah pojmového myšlení"
+      }
+    ],
+    "vedanta": "Kořen √cint vymezuje rozjímavou práci mysli (cintana, anucintana), jež tříbí porozumění učení, a zároveň svým záporem acintya („neuchopitelný myšlením“) připomíná, že konečnou skutečnost Brahman nelze zredukovat na pouhý myšlenkový objekt."
+  },
+  {
+    "id": "chid",
+    "root": "√chid",
+    "deva": "√छिद्",
+    "letter": "ch",
+    "gana": [7],
+    "ganaLabel": "VII (rudhādi)",
+    "pada": "U",
+    "meaning": "protínat, odřezávat, rozdělovat, vymezovat",
+    "pres3": "chinatti / chintte",
+    "pres3Deva": "छिनत्ति / छिन्त्ते",
+    "impf3": "acchinat / acchintta",
+    "perf3": "ciccheda / cicchide",
+    "fut3": "chetsyati / chetsyate",
+    "pp": "chinna",
+    "ger": "chittvā",
+    "inf": "chettum",
+    "caus": "chedayati",
+    "desid": "cicchitsati",
+    "pass": "chidyate",
+    "conj": {
+      "type": "athematic",
+      "key": "chid",
+      "pada": "U",
+      "futStem": "chetsya",
+      "passStem": "chidya"
+    },
+    "prefixes": [
+      {
+        "pre": "ava-√chid",
+        "form": "avaccheda",
+        "deva": "अवच्छेदः",
+        "cz": "vymezení, omezení",
+        "note": "Základ slavné nauky avaccheda-vāda (Vācaspati Miśra): mysl zdánlivě „vymezuje“ nedělitelné vědomí jako džbán prostor"
+      },
+      {
+        "pre": "pari-√chid",
+        "form": "pariccheda",
+        "deva": "परिच्छेदः",
+        "cz": "ohraničení v prostoru, čase či podstatě",
+        "note": "V advaitě je Brahman deśa-kāla-vastu-pariccheda-śūnya — zcela prosté jakéhokoli omezení"
+      },
+      {
+        "pre": "ud-√chid",
+        "form": "uccheda",
+        "deva": "उच्छेदः",
+        "cz": "vykořenění, úplné přetětí",
+        "note": "Srov. Bhagavadgítá 4.42: chittvainam saṃśayam — „mečem poznání přetni tuto pochybnost v srdci“"
+      },
+      {
+        "pre": "vi-√chid",
+        "form": "viccheda",
+        "deva": "विच्छेदः",
+        "cz": "přerušení, rozdělení",
+        "note": "Opakem je avicchinna — nepřerušený proud vědomí i učitelské posloupnosti"
+      }
+    ],
+    "vedanta": "Z kořene √chid pocházejí zásadní metafyzické pojmy omezení (avaccheda, pariccheda), jimiž advaita objasňuje, že jediná neomezená skutečnost se jeví jako mnohost individuálních duší jen zdánlivým ohraničením ze strany mysli, a zároveň obraz „přetětí“ pochybností a pout poznáním."
+  },
+  {
+    "id": "jan",
+    "root": "√jan",
+    "deva": "√जन्",
+    "letter": "j",
+    "gana": [4],
+    "ganaLabel": "IV (divādi)",
+    "pada": "A",
+    "meaning": "rodit se, vznikat, vyvstávat",
+    "pres3": "jāyate",
+    "pres3Deva": "जायते",
+    "impf3": "ajāyata",
+    "perf3": "jajñe",
+    "fut3": "janiṣyate",
+    "pp": "jāta",
+    "ger": "janitvā",
+    "inf": "janitum",
+    "caus": "janayati",
+    "desid": "jijaniṣate",
+    "pass": "janyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "jāya",
+      "pada": "A",
+      "futStem": "janiṣya",
+      "passStem": "janya"
+    },
+    "prefixes": [
+      {
+        "pre": "√jan (se záporem)",
+        "form": "aja / ajāti",
+        "deva": "अजः / अजातिः",
+        "cz": "nezrozený / nauka o nezrozenosti",
+        "note": "Vrcholné učení Gauḍapādovy Māṇḍūkya-kāriky a Šankarova komentáře: na nejvyšší rovině nikdy nic nevzniklo ani nezaniká"
+      },
+      {
+        "pre": "pra-√jan",
+        "form": "prajā",
+        "deva": "प्रजा",
+        "cz": "stvořené bytosti, potomstvo",
+        "note": "Odtud Prajāpati — Pán tvorstva, jenž v Chāndogya-upaniṣadě 8.7–12 uděluje Indrovi postupné poučení o Já"
+      },
+      {
+        "pre": "sam-√jan",
+        "form": "saṃjāyate",
+        "deva": "संजायते",
+        "cz": "vyvstává, rodí se z něčeho",
+        "note": "Slavný řetězec spoutání v Bhagavadgítě 2.62: saṅgāt saṃjāyate kāmaḥ — z ulpívání se rodí touha"
+      },
+      {
+        "pre": "upa-√jan",
+        "form": "upajana",
+        "deva": "उपजनः",
+        "cz": "vznik, vyvstání jevu",
+        "note": "V advaitě se vznik (janma) týká pouze těla a mysli, nikoli Já (na jāyate mriyate vā — BG 2.20)"
+      }
+    ],
+    "vedanta": "Kořen √jan stojí v centru radikální ontologie advaity: zatímco v běžné zkušenosti vše podléhá zrození a smrti (janma-maraṇa), Já samo je nezrozené (aja) a z hlediska nejvyšší pravdy (ajāti-vāda) žádné skutečné oddělené stvoření nikdy nenastalo."
+  },
+  {
+    "id": "jiv",
+    "root": "√jīv",
+    "deva": "√जीव्",
+    "letter": "j",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "žít, zachovávat život, pobývat v těle",
+    "pres3": "jīvati",
+    "pres3Deva": "जीवति",
+    "impf3": "ajīvat",
+    "perf3": "jijīva",
+    "fut3": "jīviṣyati",
+    "pp": "jīvita",
+    "ger": "jīvitvā",
+    "inf": "jīvitum",
+    "caus": "jīvayati",
+    "desid": "jijīviṣati",
+    "pass": "jīvyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "jīva",
+      "pada": "P",
+      "futStem": "jīviṣya",
+      "passStem": "jīvya"
+    },
+    "prefixes": [
+      {
+        "pre": "√jīv (primární)",
+        "form": "jīva / jīvanmukta",
+        "deva": "जीवः / जीवन्मुक्तः",
+        "cz": "individuální bytost / zaživa osvobozený mudrc",
+        "note": "Jádro advaitového shrnutí: jīvo brahmaiva nāparaḥ — džíva není nic jiného než samo Brahman"
+      },
+      {
+        "pre": "upa-√jīv",
+        "form": "upajīvya",
+        "deva": "उपजीव्यः",
+        "cz": "základní opora, z níž něco žije a čerpá",
+        "note": "Důležitý pojem védántské metodologie: upajīvya-pramāṇa je zdroj poznání, na němž stojí jiný vývod"
+      },
+      {
+        "pre": "sam-√jīv",
+        "form": "saṃjīvana",
+        "deva": "संजीवनम्",
+        "cz": "oživení, probuzení k životu",
+        "note": "Obraz duchovního probuzení a obnovy životní síly"
+      },
+      {
+        "pre": "anu-√jīv",
+        "form": "anujīvin",
+        "deva": "अनुजीवी",
+        "cz": "žijící v závislosti na vyšším principu",
+        "note": "Připomíná, že smysly a mysl jsou závislé na světle vědomí (srov. BG 7.5 jīva-bhūtā)"
+      }
+    ],
+    "vedanta": "Z kořene √jīv pochází klíčový pojem jīva (individuální bytost — vědomí zdánlivě omezené tělem a myslí) i vrcholný ideál Šankarovy tradice jīvanmukti, tedy osvobození dosažené již během tohoto života rozpoznáním totožnosti jīva = Brahman."
+  },
+  {
+    "id": "jna",
+    "root": "√jñā",
+    "deva": "√ज्ञा",
+    "letter": "j",
+    "gana": [9],
+    "ganaLabel": "IX (kryādi)",
+    "pada": "U",
+    "meaning": "znát, poznat, uvědomit si, rozlišit",
+    "pres3": "jānāti / jānīte",
+    "pres3Deva": "जानाति / जानीते",
+    "impf3": "ajānāt / ajānīta",
+    "perf3": "jajñau / jajñe",
+    "fut3": "jñāsyati / jñāsyate",
+    "pp": "jñāta",
+    "ger": "jñātvā",
+    "inf": "jñātum",
+    "caus": "jñāpayati",
+    "desid": "jijñāsate",
+    "pass": "jñāyate",
+    "conj": {
+      "type": "athematic",
+      "key": "jna",
+      "pada": "U",
+      "futStem": "jñāsya",
+      "passStem": "jñāya"
+    },
+    "prefixes": [
+      {
+        "pre": "pra-√jñā",
+        "form": "prajñā / prajñāna",
+        "deva": "प्रज्ञा / प्रज्ञानम्",
+        "cz": "čistá moudrost, jasné uvědomění",
+        "note": "Mahāvākya Prajñānaṃ brahma (Aitaréja-upaniṣad 3.1.3) i ideál mudrce sthitaprajña (BG 2.54)"
+      },
+      {
+        "pre": "vi-√jñā",
+        "form": "vijñāna",
+        "deva": "विज्ञानम्",
+        "cz": "přímé uskutečněné poznání, rozlišující vhled",
+        "note": "Obal intelektu (vijñānamaya-kośa); v Bṛhadāraṇyaka-upaniṣadě 3.9.28 definice vijñānam ānandaṃ brahma"
+      },
+      {
+        "pre": "sam-√jñā",
+        "form": "saṃjñā",
+        "deva": "संज्ञा",
+        "cz": "vědomý vjem, pojem, označení",
+        "note": "Slavný výrok Jádžňavalkji (Bṛh. Up. 2.4.12): na pretya saṃjñāsti — v čisté jednotě již není dualistického vnímání"
+      },
+      {
+        "pre": "prati-abhi-√jñā",
+        "form": "pratyabhijñā",
+        "deva": "प्रत्यभिज्ञा",
+        "cz": "znovupoznání odvěčně přítomné skutečnosti",
+        "note": "Vedle desiderativa jijñāsā — „touha poznat Brahman“ v první Brahmasútře (athāto brahmajijñāsā)"
+      }
+    ],
+    "vedanta": "Ústřední kořen celé cesty poznání (jñāna-yoga): pro Ādi Šankaráčárju je jñāna (přímé poznání jednoty Já a Brahman) jediným bezprostředním prostředkem osvobození, neboť jedině poznání dokáže odstranit nevědomost (ajñāna)."
+  },
+  {
+    "id": "tan",
+    "root": "√tan",
+    "deva": "√तन्",
+    "letter": "t",
+    "gana": [8],
+    "ganaLabel": "VIII (tanādi)",
+    "pada": "U",
+    "meaning": "rozpínat, napínat, spřádat, rozšiřovat",
+    "pres3": "tanoti / tanute",
+    "pres3Deva": "तनोति / तनुते",
+    "impf3": "atanot / atanuta",
+    "perf3": "tatāna / tene",
+    "fut3": "taniṣyati / taniṣyate",
+    "pp": "tata",
+    "ger": "tatvā",
+    "inf": "tantum",
+    "caus": "tānayati",
+    "desid": "titaniṣati",
+    "pass": "tanyate",
+    "conj": {
+      "type": "athematic",
+      "key": "tan",
+      "pada": "U",
+      "futStem": "taniṣya",
+      "passStem": "tanya"
+    },
+    "prefixes": [
+      {
+        "pre": "sam-√tan",
+        "form": "saṃtāna",
+        "deva": "संतानः",
+        "cz": "nepřetržitý proud, posloupnost",
+        "note": "Označuje proud myšlenek (vṛtti-saṃtāna) i buddhistickou nauku o proudu okamžitých stavů, s níž Šankara polemizuje v BSB 2.2"
+      },
+      {
+        "pre": "vi-√tan",
+        "form": "vitāna",
+        "deva": "वितानम्",
+        "cz": "rozprostření, rozvinutí prostoru či oběti",
+        "note": "Srov. pasivní příčestí tata v Bhagavadgítě 2.17: avināśi tu tad viddhi yena sarvam idaṃ tatam („čím je vše toto protkáno“)"
+      },
+      {
+        "pre": "pra-√tan",
+        "form": "pratāna",
+        "deva": "प्रतानः",
+        "cz": "rozvětvování, rozšiřování",
+        "note": "Obraz rozrůstání myšlenkových a karmických větví v samsáře"
+      },
+      {
+        "pre": "√tan (primární)",
+        "form": "tantu / tantra",
+        "deva": "तन्तुः / तन्त्रम्",
+        "cz": "nit, osnova / soustava nauky",
+        "note": "Klasická védántská analogie vláken (tantu) a tkaniny (paṭa) ukazující, že účinek není oddělen od hmotné příčiny"
+      }
+    ],
+    "vedanta": "Kořen √tan dodává advaitě obraz tkaniva a všudypřítomného protkání (yena sarvam idaṃ tatam, BG 2.17): tak jako je tkanina protkána vlákny (tantu) a mimo ně nemá samostatné bytí, je veškerý jevový svět protkán jediným Brahman."
+  },
+  {
+    "id": "tap",
+    "root": "√tap",
+    "deva": "√तप्",
+    "letter": "t",
+    "gana": [1, 4],
+    "ganaLabel": "I (bhvādi) · IV (divādi)",
+    "pada": "P",
+    "meaning": "hřát, žhnout, očišťovat žárem, konat askezi",
+    "pres3": "tapati",
+    "pres3Deva": "तपति",
+    "impf3": "atapat",
+    "perf3": "tatāpa",
+    "fut3": "tapsyati",
+    "pp": "tapta",
+    "ger": "taptvā",
+    "inf": "taptum",
+    "caus": "tāpayati",
+    "desid": "titapsati",
+    "pass": "tapyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "tapa",
+      "pada": "P",
+      "futStem": "tapsya",
+      "passStem": "tapya"
+    },
+    "prefixes": [
+      {
+        "pre": "√tap (primární)",
+        "form": "tapas",
+        "deva": "तपः",
+        "cz": "duchovní žár, ukázněná askeze, jednobodovost",
+        "note": "V Muṇḍaka-upaniṣadě 1.1.9 je tapasem Brahman samotné poznání (yasya jñānamayaṃ tapaḥ); v BG 17.14–16 trojí tapas těla, řeči a mysli"
+      },
+      {
+        "pre": "sam-√tap",
+        "form": "saṃtāpa",
+        "deva": "संतापः",
+        "cz": "palčivé utrpení, žár soužení",
+        "note": "V indické tradici tāpa-traya — trojí utrpení (vnitřní, od bytostí a od přírodních sil), z něhož hledající touží po vysvobození"
+      },
+      {
+        "pre": "pari-√tap",
+        "form": "paritāpa",
+        "deva": "परितापः",
+        "cz": "hluboká úzkost, svíravá bolest mysli",
+        "note": "Popis existenciálního neklidu spoutaného džívy před nalezením míru v Já"
+      },
+      {
+        "pre": "anu-√tap",
+        "form": "anutāpa",
+        "deva": "अनुतापः",
+        "cz": "lítost, vnitřní pokání",
+        "note": "Zdravé morální zpytování vedoucí k nápravě a očištění srdce"
+      }
+    ],
+    "vedanta": "Kořen √tap zahrnuje jak žár trojího utrpení samsáry (tāpa-traya), tak očistný vnitřní žár askeze a soustředění (tapas), který Šankara chápe nikoli jako trýznění těla, nýbrž jako kázeň smyslů a jednobodové zaměření mysli k pravdě."
+  },
+  {
+    "id": "tr",
+    "root": "√tṝ",
+    "deva": "√तॄ",
+    "letter": "t",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "překročit, přeplout, přemoci, sestoupit",
+    "pres3": "tarati",
+    "pres3Deva": "तरति",
+    "impf3": "atarat",
+    "perf3": "tatāra",
+    "fut3": "tariṣyati",
+    "pp": "tīrṇa",
+    "ger": "tīrtvā",
+    "inf": "taritum",
+    "caus": "tārayati",
+    "desid": "titīrṣati",
+    "pass": "tīryate",
+    "conj": {
+      "type": "thematic",
+      "stem": "tara",
+      "pada": "P",
+      "futStem": "tariṣya",
+      "passStem": "tīrya"
+    },
+    "prefixes": [
+      {
+        "pre": "ava-√tṝ",
+        "form": "avatāra",
+        "deva": "अवतारः",
+        "cz": "sestoupení božství do světa",
+        "note": "Sestoupení Īśvary skrze vlastní máju k ochraně dharmy (BG 4.7–8); tradice uctívá samotného Šankaru jako avatára Šivy"
+      },
+      {
+        "pre": "ud-√tṝ",
+        "form": "uttara",
+        "deva": "उत्तरः",
+        "cz": "vyšší, následný, konečná odpověď",
+        "note": "Odtud Uttara-mīmāṃsā (védánta jako „vyšší zkoumání“) i uttīrṇa — ten, kdo přeplul oceán samsáry"
+      },
+      {
+        "pre": "nis-√tṝ",
+        "form": "nistāra",
+        "deva": "निस्तारः",
+        "cz": "převedení na druhý břeh, vysvobození",
+        "note": "Chāndogya-upaniṣad 7.1.3: tarati śokam ātmavit — „znalec Já překračuje veškerý zármutek“"
+      },
+      {
+        "pre": "vi-√tṝ",
+        "form": "vitaraṇa",
+        "deva": "वितरणम्",
+        "cz": "udílení, štědré rozdávání",
+        "note": "Ze stejného kořene pochází i tīrtha — brod a posvátné poutní místo (a jeden z deseti mnišských řádů daśanāmī)"
+      }
+    ],
+    "vedanta": "Z kořene √tṝ vzešel jeden z nejznámějších upanišadových příslibů, který Šankara s oblibou cituje — tarati śokam ātmavit („znalec Já překračuje zármutek“, Chānd. Up. 7.1.3) — a spolu s ním pojmy avatāra (božské sestoupení) i Uttara-mīmāṃsā."
+  },
+  {
+    "id": "tyaj",
+    "root": "√tyaj",
+    "deva": "√त्यज्",
+    "letter": "t",
+    "gana": [1],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "opustit, zanechat, vzdát se, zříci se",
+    "pres3": "tyajati",
+    "pres3Deva": "त्यजति",
+    "impf3": "atyajat",
+    "perf3": "tatyāja",
+    "fut3": "tyakṣyati",
+    "pp": "tyakta",
+    "ger": "tyaktvā",
+    "inf": "tyaktum",
+    "caus": "tyājayati",
+    "desid": "tityakṣati",
+    "pass": "tyajyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "tyaja",
+      "pada": "P",
+      "futStem": "tyakṣya",
+      "passStem": "tyajya"
+    },
+    "prefixes": [
+      {
+        "pre": "pari-√tyaj",
+        "form": "parityāga",
+        "deva": "परित्यागः",
+        "cz": "úplné zřeknutí se, odevzdané opuštění",
+        "note": "Vrcholný verš Bhagavadgíty 18.66: sarvadharmān parityajya mām ekaṃ śaraṇaṃ vraja"
+      },
+      {
+        "pre": "sam-√tyaj",
+        "form": "saṃtyāga",
+        "deva": "संत्यागः",
+        "cz": "celistvé zanechání ulpívání a sobeckých tužeb",
+        "note": "Opouštění ztotožnění s plody činů (karma-phala-tyāga) otevírá cestu k vnitřní svobodě"
+      },
+      {
+        "pre": "sam-pari-√tyaj",
+        "form": "saṃparityajya",
+        "deva": "संपरित्यज्य",
+        "cz": "zcela zanechav, odloživ bez výhrad",
+        "note": "Vyjadřuje radikální odpoutanost od všech vnějších opor"
+      },
+      {
+        "pre": "√tyaj (primární)",
+        "form": "tyāga",
+        "deva": "त्यागः",
+        "cz": "zřeknutí se, odříkání",
+        "note": "V 18. kapitole Bhagavadgíty Šankara detailně rozebírá vztah mezi tyāgou a saṃnyāsou; Kaivalya-upaniṣad 2: tyāgenaike amṛtatvam ānaśuḥ"
+      }
+    ],
+    "vedanta": "Kořen √tyaj je základem nauky o vnitřním zřeknutí (tyāga, parityāga): podle Šankarova komentáře k 18. kapitole Bhagavadgíty spočívá pravé zřeknutí v odložení pocitu sobeckého konatelství a nároku na plody, což vrcholí v úplném odříkání poznaného mudrce."
+  },
+  {
+    "id": "da",
+    "root": "√dā",
+    "deva": "√दा",
+    "letter": "d",
+    "gana": [3],
+    "ganaLabel": "III (juhotyādi)",
+    "pada": "U",
+    "meaning": "dávat, udílet, darovat, vkládat",
+    "pres3": "dadāti / datte",
+    "pres3Deva": "ददाति / दत्ते",
+    "impf3": "adadāt / adatta",
+    "perf3": "dadau / dade",
+    "fut3": "dāsyati / dāsyate",
+    "pp": "datta",
+    "ger": "dattvā",
+    "inf": "dātum",
+    "caus": "dāpayati",
+    "desid": "ditsati / ditsate",
+    "pass": "dīyate",
+    "conj": {
+      "type": "athematic",
+      "key": "da",
+      "pada": "U",
+      "futStem": "dāsya",
+      "passStem": "dīya"
+    },
+    "prefixes": [
+      {
+        "pre": "upa-ā-√dā",
+        "form": "upādāna",
+        "deva": "उपादानम्",
+        "cz": "hmotná příčina, podklad",
+        "note": "V advaitě je Brahman abhinna-nimittopādāna-kāraṇa — nedělenou účinnou i hmotnou příčinou celého vesmíru"
+      },
+      {
+        "pre": "sam-pra-√dā",
+        "form": "sampradāya",
+        "deva": "सम्प्रदायः",
+        "cz": "nepřerušená linie předávání učení",
+        "note": "Šankara v komentáři k BG 13.2 zdůrazňuje, že bez znalosti živé tradice (sampradāya) nestačí ani pouhá učenecká sečtělost"
+      },
+      {
+        "pre": "ā-√dā",
+        "form": "ādāna",
+        "deva": "आदानम्",
+        "cz": "přijetí, uchopení (v Ātmanepadě ādatte — bere si)",
+        "note": "V Bṛhadāraṇyaka-upaniṣadě popisuje stažení smyslů do prány při spánku i smrti"
+      },
+      {
+        "pre": "pra-√dā",
+        "form": "pradāna",
+        "deva": "प्रदानम्",
+        "cz": "štědré darování, předání",
+        "note": "Nejvyšším darem (dāna) je v indické tradici předání poznání osvobození (vidyā-pradāna)"
+      }
+    ],
+    "vedanta": "Z kořene √dā vznikají dva pilířové pojmy Šankarovy advaity: sampradāya (živá linie učitelů předávající klíč k upanišadám) a upādāna (hmotná příčina, jíž je samotné Brahman — nikoli vnější hmota nezávislá na Bohu)."
+  },
+  {
+    "id": "dis",
+    "root": "√diś",
+    "deva": "√दिश्",
+    "letter": "d",
+    "gana": [6],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "U",
+    "meaning": "ukazovat, poukazovat, učit, udílet pokyn",
+    "pres3": "diśati / diśate",
+    "pres3Deva": "दिशति / दिशते",
+    "impf3": "adiśat / adiśata",
+    "perf3": "dideśa / didiśe",
+    "fut3": "dekṣyati / dekṣyate",
+    "pp": "diṣṭa",
+    "ger": "diṣṭvā",
+    "inf": "deṣṭum",
+    "caus": "deśayati",
+    "desid": "didikṣati",
+    "pass": "diśyate",
+    "conj": {
+      "type": "thematic",
+      "stem": "diśa",
+      "pada": "U",
+      "futStem": "dekṣya",
+      "passStem": "diśya"
+    },
+    "prefixes": [
+      {
+        "pre": "upa-√diś",
+        "form": "upadeśa",
+        "deva": "उपदेशः",
+        "cz": "přímé duchovní poučení učitele žákovi",
+        "note": "Odtud název jediného jistě autentického samostatného traktátu Šankary — Upadeśasāhasrī („Tisíc poučení“)"
+      },
+      {
+        "pre": "ā-√diś",
+        "form": "ādeśa",
+        "deva": "आदेशः",
+        "cz": "pokyn, příkaz, přímé vymezení pravdy",
+        "note": "Slavný výrok Bṛhadāraṇyaka-upaniṣady 2.3.6: athāta ādeśo neti neti — „nyní tedy poučení: ani toto, ani toto“"
+      },
+      {
+        "pre": "nir-√diś",
+        "form": "nirdeśa",
+        "deva": "निर्देशः",
+        "cz": "přesné označení, výslovný poukaz v písmu",
+        "note": "V Brahmasútrách označuje přímé ukázání písma (śruti-nirdeśa) na nedvojnou podstatu Brahman"
+      },
+      {
+        "pre": "ud-√diś",
+        "form": "uddeśa",
+        "deva": "उद्देशः",
+        "cz": "vytčení tématu, zaměření k cíli",
+        "note": "První stupeň klasické scholastické metody výkladu (uddeśa — lakṣaṇa — parīkṣā)"
+      }
+    ],
+    "vedanta": "Kořen √diś vystihuje samotnou metodu advaita-védánty: slova učitele (upadeśa) a negativní poučení písem (ādeśa — neti neti) Brahman nedefinují jako vnější předmět, nýbrž na ně přímo poukazují jako na bezprostředně přítomné Já."
+  }
+]
