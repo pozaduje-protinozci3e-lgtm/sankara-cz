@@ -736,6 +736,20 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           { passive: true }
         );
 
+        resultsEl.addEventListener('click', (e) => {
+          const link = e.target && e.target.closest ? e.target.closest('a') : null;
+          if (!link) return;
+          const q = input.value.trim();
+          if (!q) return;
+          try {
+            const u = new URL(link.getAttribute('href') || '', window.location.origin);
+            if (u.origin === window.location.origin) {
+              u.searchParams.set('hl', q);
+              link.setAttribute('href', u.pathname + u.search + u.hash);
+            }
+          } catch {}
+        });
+
         input.addEventListener('focus', () => {
           ensurePagefind();
         }, { once: true });

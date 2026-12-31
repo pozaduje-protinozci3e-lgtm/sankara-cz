@@ -503,12 +503,216 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
         closePanel();
       });
 
+      // ======================================================================
+      // JEDNORÁZOVÉ TUČNÉ ZVÝRAZNĚNÍ HLEDANÉHO VÝRAZU PO PROKLIKU Z FULLTEXTU (?hl=...)
+      // ======================================================================
+      let hlBarEl = null;
+      let hlMarks = [];
+      let hlIdx = 0;
+
+      function clearOneTimeHighlights() {
+        if (hlBarEl) {
+          hlBarEl.remove();
+          hlBarEl = null;
+        }
+        hlMarks.forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+          parent.removeChild(mark);
+          parent.normalize();
+        });
+        hlMarks = [];
+        hlIdx = 0;
+      }
+
+      function stripDiacriticsWithMap(str) {
+        let normStr = '';
+        const map = [];
+        for (let i = 0; i < str.length; i++) {
+          const base = str[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+          for (let j = 0; j < base.length; j++) {
+            normStr += base[j];
+            map.push(i);
+          }
+        }
+        return { normStr, map };
+      }
+
+      function focusHighlight(index) {
+        if (!hlMarks.length) return;
+        hlMarks.forEach((m) => m.classList.remove('is-current'));
+        hlIdx = ((index % hlMarks.length) + hlMarks.length) % hlMarks.length;
+        const cur = hlMarks[hlIdx];
+        cur.classList.add('is-current');
+        cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const cntEl = hlBarEl && hlBarEl.querySelector('.shl-count');
+        if (cntEl) cntEl.textContent = (hlIdx + 1) + ' / ' + hlMarks.length;
+      }
+
+      function applyOneTimeHighlight(rawQuery, hashId) {
+        clearOneTimeHighlights();
+        const q = String(rawQuery || '').trim();
+        if (q.length < 2) return;
+
+        const container = document.querySelector('.sl-markdown-content') || document.querySelector('main');
+        if (!container) return;
+
+        const qNorm = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+        if (qNorm.length < 2) return;
+
+        const tryHighlightTerms = (terms) => {
+          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+          const nodes = [];
+          let n;
+          while ((n = walker.nextNode())) {
+            if (!n.nodeValue || !n.nodeValue.trim()) continue;
+            const pe = n.parentElement;
+            if (!pe || pe.closest('script, style, mark.sankara-hl-mark, .skt-click-tip, .reading-comfort-bar, .pdf-edition-banner, nav')) continue;
+            nodes.push(n);
+          }
+
+          for (const tn of nodes) {
+            const text = tn.nodeValue;
+            const { normStr, map } = stripDiacriticsWithMap(text);
+            const ranges = [];
+            for (const term of terms) {
+              let from = 0;
+              while (from < normStr.length) {
+                const pos = normStr.indexOf(term, from);
+                if (pos === -1) break;
+                const origStart = map[pos];
+                const origEnd = (map[pos + term.length - 1] ?? origStart) + 1;
+                ranges.push([origStart, origEnd]);
+                from = pos + term.length;
+              }
+            }
+            if (!ranges.length) continue;
+            ranges.sort((a, b) => a[0] - b[0]);
+            const merged = [];
+            for (const r of ranges) {
+              if (!merged.length || r[0] >= merged[merged.length - 1][1]) merged.push(r);
+              else if (r[1] > merged[merged.length - 1][1]) merged[merged.length - 1][1] = r[1];
+            }
+            const frag = document.createDocumentFragment();
+            let last = 0;
+            for (const [s, e] of merged) {
+              if (s > last) frag.appendChild(document.createTextNode(text.slice(last, s)));
+              const mark = document.createElement('mark');
+              mark.className = 'sankara-hl-mark';
+              mark.textContent = text.slice(s, e);
+              frag.appendChild(mark);
+              hlMarks.push(mark);
+              last = e;
+            }
+            if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+            tn.parentNode && tn.parentNode.replaceChild(frag, tn);
+          }
+        };
+
+        tryHighlightTerms([qNorm]);
+        // Pokud víceslovná fráze nenašla shodu jako celek, zvýrazníme jednotlivá slova (>= 3 znaky)
+        if (!hlMarks.length && qNorm.includes(' ')) {
+          const parts = qNorm.split(' ').filter((w) => w.length >= 3);
+          if (parts.length) tryHighlightTerms(parts);
+        }
+        // Zkus i bez posledního písmene (sandhi / pádová koncovka např. kaumāram -> kaumāra)
+        if (!hlMarks.length && qNorm.length >= 5) {
+          tryHighlightTerms([qNorm.slice(0, -1)]);
+        }
+
+        if (!hlMarks.length) return;
+
+        // Vytvoř diskrétní plovoucí lištu vpravo dole
+        hlBarEl = document.createElement('div');
+        hlBarEl.className = 'sankara-hl-bar';
+        hlBarEl.setAttribute('data-pagefind-ignore', '');
+        hlBarEl.setAttribute('role', 'status');
+        hlBarEl.innerHTML =
+          '<span class="shl-label">Hledáno: <strong>' + escapeHtml(q) + '</strong></span>' +
+          '<span class="shl-count">1 / ' + hlMarks.length + '</span>' +
+          (hlMarks.length > 1
+            ? '<button type="button" class="shl-btn" data-shl-nav="-1" title="Předchozí výskyt" aria-label="Předchozí výskyt">↑</button>' +
+              '<button type="button" class="shl-btn" data-shl-nav="1" title="Další výskyt" aria-label="Další výskyt">↓</button>'
+            : '') +
+          '<button type="button" class="shl-btn shl-close" data-shl-close title="Zrušit zvýraznění" aria-label="Zrušit zvýraznění">×</button>';
+        document.body.appendChild(hlBarEl);
+
+        hlBarEl.addEventListener('click', (ev) => {
+          const navBtn = ev.target.closest('[data-shl-nav]');
+          if (navBtn) {
+            focusHighlight(hlIdx + Number(navBtn.getAttribute('data-shl-nav')));
+            return;
+          }
+          if (ev.target.closest('[data-shl-close]')) {
+            clearOneTimeHighlights();
+          }
+        });
+
+        // Vyber první výskyt v blízkosti cílové kotvy (#...), jinak první na stránce
+        let startIdx = 0;
+        if (hashId) {
+          const anchor = document.getElementById(decodeURIComponent(hashId.replace(/^#/, '')));
+          if (anchor) {
+            const anchorTop = anchor.getBoundingClientRect().top + window.scrollY - 60;
+            const afterIdx = hlMarks.findIndex((m) => m.getBoundingClientRect().top + window.scrollY >= anchorTop);
+            if (afterIdx >= 0) startIdx = afterIdx;
+          }
+        }
+        setTimeout(() => focusHighlight(startIdx), 90);
+      }
+
+      function withHlParam(rawHref, query) {
+        if (!rawHref || !query) return rawHref;
+        try {
+          const u = new URL(rawHref, window.location.origin);
+          if (u.origin !== window.location.origin) return rawHref;
+          u.searchParams.set('hl', query);
+          return u.pathname + u.search + u.hash;
+        } catch {
+          return rawHref;
+        }
+      }
+
       listEl.addEventListener('click', (e) => {
         const link = e.target.closest('a');
-        if (link) {
-          closePanel();
+        if (!link) return;
+        const q = input.value.trim();
+        if (q) {
+          try {
+            const targetUrl = new URL(link.getAttribute('href') || '', window.location.origin);
+            // Pokud odkaz vede na STEJNOU stránku, rovnou zvýrazníme bez znovunačtení!
+            if (targetUrl.origin === window.location.origin && targetUrl.pathname === window.location.pathname) {
+              closePanel();
+              if (targetUrl.hash) {
+                window.location.hash = targetUrl.hash;
+              }
+              applyOneTimeHighlight(q, targetUrl.hash);
+              e.preventDefault();
+              return;
+            }
+            link.setAttribute('href', withHlParam(link.getAttribute('href'), q));
+          } catch {}
         }
+        closePanel();
       });
+
+      // Zpracování ?hl=... při příchodu z fulltextu (a okamžité vyčištění z adresního řádku)
+      (() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const hl = params.get('hl');
+          if (hl && hl.trim()) {
+            const curHash = window.location.hash;
+            params.delete('hl');
+            const qs = params.toString();
+            const cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + curHash;
+            window.history.replaceState(null, '', cleanUrl);
+            // Počkáme krátký tick po vykreslení a klikacích slovech
+            setTimeout(() => applyOneTimeHighlight(hl, curHash), 60);
+          }
+        } catch {}
+      })();
 
       panel.querySelectorAll('.sls-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
@@ -1151,6 +1355,106 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
   :root[data-theme='dark'] .sls-panel mark {
     background: #5b3d17;
     color: #fff2d8;
+  }
+
+  /* Jednorázové tučné zvýraznění hledaného slova v textu (?hl=...) */
+  mark.sankara-hl-mark {
+    background: #fde9b2;
+    color: #3a1a08;
+    font-weight: 700;
+    padding: 0 3px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(139, 69, 19, 0.25);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  mark.sankara-hl-mark.is-current {
+    background: #f6cf6e;
+    box-shadow: 0 0 0 2px #8b4513;
+  }
+
+  .sankara-hl-bar {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #fffdf8;
+    border: 1px solid #c9a97c;
+    box-shadow: 0 10px 28px rgba(42, 26, 14, 0.22);
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.8rem;
+    color: #3b2616;
+  }
+
+  .shl-label strong {
+    color: #7c3f1d;
+  }
+
+  .shl-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #1b5e43;
+    background: #e9f4ee;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .shl-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 999px;
+    border: 1px solid #d9c6ab;
+    background: #faf4e8;
+    color: #4a2511;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .shl-btn:hover {
+    background: #f0e1c7;
+    border-color: #8b4513;
+  }
+
+  :root[data-theme='dark'] mark.sankara-hl-mark {
+    background: #614217;
+    color: #fff3d6;
+    box-shadow: 0 0 0 1px rgba(224, 159, 86, 0.35);
+  }
+
+  :root[data-theme='dark'] mark.sankara-hl-mark.is-current {
+    background: #885a1c;
+    box-shadow: 0 0 0 2px #e5ad62;
+  }
+
+  :root[data-theme='dark'] .sankara-hl-bar {
+    background: #231d17;
+    border-color: #544230;
+    color: #ede2d4;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  :root[data-theme='dark'] .shl-label strong {
+    color: #ebb06d;
+  }
+
+  :root[data-theme='dark'] .shl-count {
+    background: #1d3328;
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .shl-btn {
+    background: #30271f;
+    border-color: #524234;
+    color: #f1dfbf;
   }
 
   /* Responsive */
