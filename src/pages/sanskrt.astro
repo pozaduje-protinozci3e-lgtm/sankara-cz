@@ -1645,6 +1645,51 @@ const jsonLd = {
           row.hidden = Boolean(q && !(row.dataset.upaSearch || '').includes(q));
         }
       });
+
+      // Hluboké odkazy z URL parametrů (?q=, ?root=, ?tense=, ?voice=, ?pattern=, ?word=, ?sandhi=)
+      (() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qParam = params.get('q');
+          if (qParam && searchInput) {
+            searchInput.value = qParam;
+            activeQuery = qParam;
+            applyRootFilters();
+          }
+
+          const rootParam = params.get('root');
+          const tenseParam = params.get('tense');
+          const voiceParam = params.get('voice');
+          if (rootParam && ROOT_MAP.has(rootParam)) {
+            conjRootId = rootParam;
+            const r = ROOT_MAP.get(rootParam);
+            conjVoice = r?.pada === 'A' ? 'A' : 'P';
+            if (tenseParam && ['lat', 'lan', 'lot', 'vidhilin', 'lrt'].includes(tenseParam)) {
+              conjTense = tenseParam;
+            }
+            if (voiceParam && ['P', 'A', 'PASS'].includes(voiceParam)) {
+              conjVoice = voiceParam;
+            }
+            renderConjugator();
+          }
+
+          const patParam = params.get('pattern');
+          const wordParam = params.get('word');
+          if (patParam && DECLENSION_PATTERNS.some((p) => p.id === patParam)) {
+            activePatternId = patParam;
+            const pat = DECLENSION_PATTERNS.find((p) => p.id === patParam);
+            customWord = wordParam || (pat ? pat.defaultWord : 'deva');
+            renderDecliner();
+          }
+
+          const sandhiParam = params.get('sandhi');
+          if (sandhiParam === 'visarga' || sandhiParam === 'svara') {
+            sandhiMode = sandhiParam;
+            sandhiModeBtns.forEach((x) => x.classList.toggle('is-active', x.dataset.sandhiMode === sandhiMode));
+            populateSandhiSelects();
+          }
+        } catch {}
+      })();
     </script>
   </body>
 </html>

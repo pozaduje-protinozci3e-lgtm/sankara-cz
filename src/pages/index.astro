@@ -194,7 +194,10 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <p class="section-eyebrow">Jedinečný studijní nástroj · zdarma a bez reklam</p>
             <h2 id="highlights-heading">Co vše Vám digitální knihovna sankara.cz nabízí</h2>
           </div>
-          <a class="all-books" href="/o-projektu/">Více o projektu →</a>
+          <div class="highlights-head-links">
+            <a class="all-books hl-tools-pill" href="/nastroje/">4 nástroje studia podrobně →</a>
+            <a class="all-books" href="/o-projektu/">Více o projektu →</a>
+          </div>
         </div>
 
         <div class="highlights-grid">
@@ -205,6 +208,13 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <span class="hl-link">Otevřít strom knihovny →</span>
           </a>
 
+          <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
+            <span class="hl-tag">698 stran · živé křížové odkazy</span>
+            <h3>Plnotextové vyhledávání &amp; konkordance</h3>
+            <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a tisíce živých prokliků mezi verši, sútrami a upanišadami.</p>
+            <span class="hl-link">Vyhledávat v celé knihovně →</span>
+          </a>
+
           <button type="button" class="hl-card hl-emerald" data-ety-open>
             <span class="hl-tag">108 hesel + 11 495 slov · √dhātu</span>
             <h3>Kapesní překlad &amp; etymologie</h3>
@@ -212,11 +222,18 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <span class="hl-link">Otevřít kapesní etymologii →</span>
           </button>
 
-          <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
-            <span class="hl-tag">696 stran · živé křížové odkazy</span>
-            <h3>Plnotextové vyhledávání &amp; konkordance</h3>
-            <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a tisíce živých prokliků mezi verši, sútrami a upanišadami.</p>
-            <span class="hl-link">Vyhledávat v celé knihovně →</span>
+          <a class="hl-card hl-teal" href="/slovnik/">
+            <span class="hl-tag">108 hesel · 6bodová metodika</span>
+            <h3>Slovník pojmů advaita-védánty</h3>
+            <p>Odborný výkladový slovník pilířových pojmů Šankarovy tradice (<em>Ātman, Brahman, Māyā, Adhyāsa, Mokṣa</em>) s mluvnicí, kořeny i citacemi z <em>Amarakoši</em>.</p>
+            <span class="hl-link">Otevřít Slovník pojmů →</span>
+          </a>
+
+          <a class="hl-card hl-plum" href="/sanskrt/">
+            <span class="hl-tag">108 √dhātu · 10 tříd · 8 pádů</span>
+            <h3>Studijní dílna sanskrtu</h3>
+            <p>108 kořenů s 435 překlady předpon, živý časovač všech 10 tříd s českým překladem, skloňovač 16 vzorů (<em>ṇatva</em>), <em>sandhi</em> kalkulačka, <em>samāsa</em> a <em>upasarga</em>.</p>
+            <span class="hl-link">Otevřít dílnu sanskrtu →</span>
           </a>
 
           <a class="hl-card hl-crimson" href="/stotry/">
@@ -1957,10 +1974,28 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     font-weight: 700;
   }
 
+  .highlights-head-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+
+  .hl-tools-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--mula-bg, #fbf4ea);
+    border: 1px solid var(--border, #dfd0b8);
+  }
+
+  .hl-tools-pill:hover {
+    border-color: var(--heading, #7c3f1d);
+  }
+
   .highlights-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
   }
 
   .hl-card {
@@ -1990,6 +2025,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   .hl-sienna { background: #fffdf8; border-top-color: #7c3f1d; }
   .hl-emerald { background: #f6fbf8; border-top-color: #1b5e43; }
   .hl-ochre { background: #fdfaf2; border-top-color: #9e6b24; }
+  .hl-teal { background: #f4faf9; border-top-color: #1f656e; }
+  .hl-plum { background: #fbf6fa; border-top-color: #6f3b63; }
   .hl-crimson { background: #fdf7f7; border-top-color: #8c2d3b; }
   .hl-indigo { background: #f6f7fc; border-top-color: #3d4b7c; }
   .hl-slate { background: #f7f9fa; border-top-color: #465d68; }
@@ -2006,6 +2043,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   .hl-sienna .hl-tag { color: #7c3f1d; }
   .hl-emerald .hl-tag { color: #1b5e43; }
   .hl-ochre .hl-tag { color: #8c5a14; }
+  .hl-teal .hl-tag { color: #1f656e; }
+  .hl-plum .hl-tag { color: #6f3b63; }
   .hl-crimson .hl-tag { color: #8c2d3b; }
   .hl-indigo .hl-tag { color: #3d4b7c; }
   .hl-slate .hl-tag { color: #405863; }
@@ -2035,6 +2074,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   }
 
   .hl-emerald .hl-link { color: #1b5e43; }
+  .hl-teal .hl-link { color: #1f656e; }
+  .hl-plum .hl-link { color: #6f3b63; }
   .hl-crimson .hl-link { color: #8c2d3b; }
   .hl-indigo .hl-link { color: #3d4b7c; }
   .hl-slate .hl-link { color: #3c5460; }
@@ -2048,6 +2089,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   :root[data-theme='dark'] .hl-sienna { background: #221c16; border-top-color: #d48c46; }
   :root[data-theme='dark'] .hl-emerald { background: #19231e; border-top-color: #6ab892; }
   :root[data-theme='dark'] .hl-ochre { background: #231e16; border-top-color: #d9a756; }
+  :root[data-theme='dark'] .hl-teal { background: #182325; border-top-color: #6ebac2; }
+  :root[data-theme='dark'] .hl-plum { background: #241b22; border-top-color: #c88db9; }
   :root[data-theme='dark'] .hl-crimson { background: #241a1c; border-top-color: #d67a86; }
   :root[data-theme='dark'] .hl-indigo { background: #1b1e28; border-top-color: #889ad6; }
   :root[data-theme='dark'] .hl-slate { background: #1b2124; border-top-color: #84a7b8; }
@@ -2058,6 +2101,10 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   :root[data-theme='dark'] .hl-emerald .hl-link { color: #8fd4b2; }
   :root[data-theme='dark'] .hl-ochre .hl-tag,
   :root[data-theme='dark'] .hl-ochre .hl-link { color: #ecc177; }
+  :root[data-theme='dark'] .hl-teal .hl-tag,
+  :root[data-theme='dark'] .hl-teal .hl-link { color: #8fd4dc; }
+  :root[data-theme='dark'] .hl-plum .hl-tag,
+  :root[data-theme='dark'] .hl-plum .hl-link { color: #dfa8d1; }
   :root[data-theme='dark'] .hl-crimson .hl-tag,
   :root[data-theme='dark'] .hl-crimson .hl-link { color: #eb98a3; }
   :root[data-theme='dark'] .hl-indigo .hl-tag,
@@ -2129,8 +2176,13 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     color: var(--heading);
   }
 
+  @media (max-width: 1120px) {
+    .highlights-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   @media (max-width: 980px) {
-    .highlights-grid,
     .guides-grid {
       grid-template-columns: repeat(2, 1fr);
     }

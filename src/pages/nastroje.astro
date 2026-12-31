@@ -1,0 +1,960 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LearningResource',
+      '@id': 'https://sankara.cz/nastroje/#resource',
+      name: 'Čtyři klíčové nástroje pro studium sanskrtských textů advaita-védánty',
+      description:
+        'Podrobný průvodce čtyřmi vzájemně propojenými studijními nástroji knihovny sankara.cz pro přesné čtení a výklad sanskrtských šlók v duchu Šankarovy advaita-védánty: Plnotextové vyhledávání (Fulltext), Kapesní překlad a etymologie (अ), Slovník 108 pojmů védánty a Studijní dílna sanskrtu (108 kořenů √dhātu, časovač 10 tříd, skloňovač 8 pádů a mluvnice).',
+      url: 'https://sankara.cz/nastroje/',
+      inLanguage: 'cs',
+      educationalLevel: 'Beginner to Advanced',
+      learningResourceType: 'Interactive Study Guide',
+      about: ['Advaita Vedānta', 'Sanskrit study tools', 'Dhātupāṭha', 'Vyākaraṇa', 'Śaṅkarācārya'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
+        { '@type': 'ListItem', position: 2, name: 'Studijní cesty', item: 'https://sankara.cz/studijni-cesty/' },
+        { '@type': 'ListItem', position: 3, name: '4 studijní nástroje', item: 'https://sankara.cz/nastroje/' },
+      ],
+    },
+  ],
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Čtyři nástroje pro studium sanskrtských textů védánty | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/nastroje/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="Podrobný interaktivní průvodce čtyřmi klíčovými nástroji knihovny sankara.cz: plnotextové vyhledávání, kapesní překlad a etymologie (अ), Slovník 108 pojmů advaita-védánty a kompletní studijní dílna sanskrtu (108 kořenů √dhātu, časovač, skloňovač, sandhi)."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="Čtyři nástroje pro studium sanskrtských textů | sankara.cz" />
+    <meta
+      property="og:description"
+      content="Jak správně číst a vykládat sanskrtské šlóky v duchu Ádi Šankaráčárji: Fulltext, Kapesní etymologie (अ), Slovník 108 pojmů a Studijní dílna sanskrtu s živými příklady."
+    />
+    <meta property="og:url" content="https://sankara.cz/nastroje/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t =
+            s === 'dark' || s === 'light'
+              ? s
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="nastroje" />
+
+    <main class="container">
+      <StudySubnav active="nastroje" />
+
+      <!-- Úvodní panel -->
+      <section class="hero-panel" aria-labelledby="nastroje-heading">
+        <p class="eyebrow">Studijní aparát knihovny sankara.cz · Čtyři pilíře četby sanskrtu</p>
+        <h1 id="nastroje-heading">Čtyři klíčové nástroje pro studium a správnou interpretaci sanskrtských textů</h1>
+        <p class="hero-deva" lang="sa" translate="no">अन्वेषणम् · व्युत्पत्तिः · कोषः · व्याकरणम्</p>
+        <p class="hero-lead">
+          Porozumět vzácným textům v sanskrtu v duchu <strong>Šankarovy advaita-védánty</strong> neznamená jen vyhledat izolované slovo v běžném slovníku. Tatáž slova (<em>māyā</em>, <em>adhyāsa</em>, <em>buddhi</em>, <em>dharma</em>, <em>bhāva</em>) nesou v rámci tradiční linie (<em>sampradāya</em>) přesný filosofický smysl, který vyrůstá ze slovesného kořene (<strong>√dhātu</strong>), předpony (<strong>upasarga</strong>), slovesného času, pádového vztahu i souvislosti s ostatními písmy.
+        </p>
+        <p class="hero-lead hero-lead-sub">
+          Proto na <strong>sankara.cz</strong> pracují ruku v ruce <strong>čtyři interaktivní nástroje</strong> — od rychlého fulltextového srovnání napříč 48 knihami až po kompletní mluvnickou dílnu sanskrtu. Každý příklad na této stránce je <strong>živý a klikací</strong>: můžete si ho hned vyzkoušet.
+        </p>
+
+        <nav class="pillar-jump" aria-label="Rychlý přehled čtyř nástrojů">
+          <a class="pj-card pj-ochre" href="#fulltext">
+            <span class="pj-num">01 · Fulltext</span>
+            <span class="pj-title">Plnotextové vyhledávání</span>
+            <span class="pj-sub">698 stran · čeština, IAST i dévanágarí</span>
+          </a>
+          <a class="pj-card pj-emerald" href="#etymologie">
+            <span class="pj-num">02 · Kapesní okno अ</span>
+            <span class="pj-title">Překlad &amp; etymologie</span>
+            <span class="pj-sub">11 495 slov · 14 039 rozborů · √dhātu</span>
+          </a>
+          <a class="pj-card pj-sienna" href="#slovnik">
+            <span class="pj-num">03 · Výkladový koṣa</span>
+            <span class="pj-title">Slovník 108 pojmů védánty</span>
+            <span class="pj-sub">6bodový vědecký výklad · Amarakośa</span>
+          </a>
+          <a class="pj-card pj-indigo" href="#sanskrt">
+            <span class="pj-num">04 · Mluvnická dílna</span>
+            <span class="pj-title">Sanskrt: kořeny, časy, pády</span>
+            <span class="pj-sub">108 √dhātu · 10 tříd · 8 pádů · sandhi</span>
+          </a>
+        </nav>
+
+        <div class="hero-foot-cta">
+          <a class="hero-practice-link" href="#praxe">↓ Rovnou k praktické ukázce: jak rozebrat jednu šlóku (Bhagavadgítá 2.16) všemi 4 nástroji za 60 sekund</a>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- NÁSTROJ 1: FULLTEXT                                                -->
+      <!-- ================================================================== -->
+      <section class="tool-box tb-ochre" id="fulltext" aria-labelledby="t1-heading">
+        <div class="tb-header">
+          <div>
+            <span class="tb-badge">Nástroj 1 z 4 · Anveṣaṇam (अन्वेषणम्)</span>
+            <h2 id="t1-heading">Plnotextové vyhledávání (Fulltext &amp; konkordance 48 děl)</h2>
+          </div>
+          <button type="button" class="tb-cta" data-try-fulltext="">Otevřít vyhledávání v horní liště →</button>
+        </div>
+
+        <p class="tb-lead">
+          Slouží k <strong>okamžitému srovnání souvislostí (samanvaya)</strong> napříč celou knihovnou. Zadáte-li jakýkoli pojem, verš, podobenství či sanskrtskou frázi, vyhledávač během zlomku vteřiny projde všech <strong>698 stran</strong> — včetně překladů, Šankarových komentářů (<em>bhāṣya</em>), rozborů <em>samāsa</em> i poznámek — a nabídne plynule scrollovatelný seznam všech shod s přímým odkazem na konkrétní verš.
+        </p>
+
+        <div class="tb-grid">
+          <div class="tb-col">
+            <h3>Proč je nezbytný pro správný výklad</h3>
+            <ul>
+              <li><strong>Ověření v celé tradici:</strong> Jedním dotazem vidíte, zda Šankara vysvětluje stejný pojem shodně v <em>Bhagavadgítě</em>, v <em>Bṛhadāraṇyaka-upaniṣadě</em> i v <em>Brahmasútře</em>.</li>
+              <li><strong>Bez ohledu na diakritiku i písmo:</strong> Můžete psát česky bez háčků (<em>adhjasa</em>), v IAST (<em>adhyāsa</em>, <em>tat tvam asi</em>) i přímo v písmu dévanágarí (<em>सत्यं ज्ञानम्</em>).</li>
+              <li><strong>Vždy po ruce:</strong> Stačí kliknout do vyhledávacího pole v horní liště (nebo stisknout <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>) odkudkoli na webu.</li>
+            </ul>
+          </div>
+          <div class="tb-col">
+            <h3>Vyzkoušejte živé příklady (kliknutím otevřete fulltext)</h3>
+            <p class="tb-try-hint">Každé tlačítko níže rovnou vyplní vyhledávací okno v horní liště a ukáže skutečné výsledky v knihovně:</p>
+            <div class="try-chips">
+              <button type="button" class="try-chip" data-try-fulltext="adhyāsa"><strong>adhyāsa</strong> <span>projekce na podklad</span></button>
+              <button type="button" class="try-chip" data-try-fulltext="Tat tvam asi"><strong>Tat tvam asi</strong> <span>Velký výrok</span></button>
+              <button type="button" class="try-chip" data-try-fulltext="lano a had"><strong>lano a had</strong> <span>podobenství iluze</span></button>
+              <button type="button" class="try-chip" data-try-fulltext="sādhana-catuṣṭaya"><strong>sādhana-catuṣṭaya</strong> <span>čtyři předpoklady</span></button>
+              <button type="button" class="try-chip" data-try-fulltext="सत्यं ज्ञानम्"><strong lang="sa" translate="no">सत्यं ज्ञानम्</strong> <span>hledání v dévanágarí</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- NÁSTROJ 2: KAPESNÍ PŘEKLAD + ETYMOLOGIE                            -->
+      <!-- ================================================================== -->
+      <section class="tool-box tb-emerald" id="etymologie" aria-labelledby="t2-heading">
+        <div class="tb-header">
+          <div>
+            <span class="tb-badge">Nástroj 2 z 4 · Vyutpattiḥ (व्युत्पत्तिः) · tlačítko अ v horní liště</span>
+            <h2 id="t2-heading">Kapesní překlad &amp; etymologie sanskrtských slov (<span lang="sa" translate="no">अ</span>)</h2>
+          </div>
+          <button type="button" class="tb-cta" data-try-ety="">Otevřít kapesní etymologii (अ) →</button>
+        </div>
+
+        <p class="tb-lead">
+          Narazíte-li během četby kterékoli z 48 knih na neznámé sanskrtské slovo nebo složeninu, nemusíte stránku opouštět. Jediným kliknutím na tlačítko <strong><span lang="sa" translate="no">अ</span> Etymologie</strong> v horní liště se nad textem otevře okamžitý vyhledávač pokrývající <strong>108 hesel Slovníku pojmů</strong> a <strong>11 495 unikátních sanskrtských slov</strong> (přes <strong>14 039 vědeckých rozborů</strong> ze všech veršů knihovny).
+        </p>
+
+        <div class="tb-grid">
+          <div class="tb-col">
+            <h3>Co odhalí na jediné kliknutí</h3>
+            <ul>
+              <li><strong>Překlad v kontextu verše:</strong> Okamžitě zobrazí český význam tak, jak slovo stojí v autentickém komentáři Ádi Šankaráčárji.</li>
+              <li><strong>Klikací kořeny √dhātu:</strong> U více než 10 700 slov najdete odhalený kořen (např. <code>√budh</code>, <code>√jñā</code>, <code>√dṛś</code>). Kliknutím na štítek kořene se vypíšou všechna příbuzná slova z téže rodiny napříč knihovnou.</li>
+              <li><strong>Přímý skok na verš:</strong> Každá karta nese odkazy na konkrétní kapitoly a šlóky, v nichž se slovo vyskytuje.</li>
+            </ul>
+          </div>
+          <div class="tb-col">
+            <h3>Vyzkoušejte živé příklady (okno se otevře přímo zde)</h3>
+            <p class="tb-try-hint">Klikněte na libovolný pojem nebo slovesný kořen — kapesní okno etymologie okamžitě ukáže jeho rozbor i výskyty:</p>
+            <div class="try-chips">
+              <button type="button" class="try-chip" data-try-ety="√budh"><strong>√budh</strong> <span>všechna slova z kořene probuzení</span></button>
+              <button type="button" class="try-chip" data-try-ety="adhyāsa"><strong>adhyāsa</strong> <span>překlad + rozbor adhi + √as</span></button>
+              <button type="button" class="try-chip" data-try-ety="sākṣin"><strong>sākṣin</strong> <span>Svědek — doslova „s očima“</span></button>
+              <button type="button" class="try-chip" data-try-ety="viveka"><strong>viveka</strong> <span>rozlišování (vi + √vic)</span></button>
+              <button type="button" class="try-chip" data-try-ety="pratyagātman"><strong>pratyagātman</strong> <span>vnitřní Já obrácené dovnitř</span></button>
+              <button type="button" class="try-chip" data-try-ety="√jñā"><strong>√jñā</strong> <span>rodina poznání (jñāna, prajñā, ajñāna)</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- NÁSTROJ 3: SLOVNÍK 108 POJMŮ VÉDÁNTY                               -->
+      <!-- ================================================================== -->
+      <section class="tool-box tb-sienna" id="slovnik" aria-labelledby="t3-heading">
+        <div class="tb-header">
+          <div>
+            <span class="tb-badge">Nástroj 3 z 4 · Vedānta-koṣaḥ (वेदान्तकोषः)</span>
+            <h2 id="t3-heading">Slovník 108 klíčových pojmů Šankarovy advaita-védánty</h2>
+          </div>
+          <a class="tb-cta" href="/slovnik/">Otevřít celý Slovník pojmů →</a>
+        </div>
+
+        <p class="tb-lead">
+          Zatímco kapesní etymologie slouží pro bleskový překlad tisíců jednotlivých slov ze šlók, <strong>Slovník pojmů</strong> jde do filosofické i filologické hloubky u <strong>108 nosných pilířů advaita-védánty</strong>. Každé heslo je zpracováno v jednotné <strong>šestibodové akademické struktuře</strong>, která chrání studenta před povrchními či západně zkreslenými překlady.
+        </p>
+
+        <div class="six-steps-strip" aria-label="Šestibodová struktura každého hesla">
+          <span><strong>1.</strong> Dévanágarí &amp; IAST</span>
+          <span><strong>2.</strong> Stručný český ekvivalent</span>
+          <span><strong>3.</strong> Filosofický kontext advaity</span>
+          <span><strong>4.</strong> Mluvnice (Vyākaraṇa)</span>
+          <span><strong>5.</strong> Etymologie (√dhātu)</span>
+          <span><strong>6.</strong> Klasický tezaurus Amarakośa</span>
+        </div>
+
+        <div class="tb-grid">
+          <div class="tb-col">
+            <h3>Kdy po něm sáhnout</h3>
+            <ul>
+              <li><strong>Při vyjasňování jemných rozdílů:</strong> Jak se liší <em>māyā</em> od <em>avidyā</em>, <em>vivarta</em> (zdánlivá proměna) od <em>pariṇāma</em> (skutečná proměna), nebo <em>manas</em> od <em>buddhi</em> a <em>ahaṅkāra</em>?</li>
+              <li><strong>Tematické studium:</strong> Pojmy lze filtrovat do 6 filosofických okruhů (<em>Skutečnost · Māyā &amp; Adhyāsa · Těla &amp; stavy · Poznání &amp; písma · Sādhana &amp; jóga · Karma &amp; Mokṣa</em>).</li>
+              <li><strong>Propojení do pramenů:</strong> Každé heslo má přímé odkazy na klíčová místa v <em>Upanišadách</em>, <em>Bhagavadgítě</em> i <em>Prakaranách</em>.</li>
+            </ul>
+          </div>
+          <div class="tb-col">
+            <h3>Vzorová hesla (kliknutím otevřete přímo ve Slovníku)</h3>
+            <p class="tb-try-hint">Podívejte se na šestibodový výklad některého z pilířových pojmů advaita-védánty:</p>
+            <div class="try-chips">
+              <a class="try-chip" href="/slovnik/#atman"><strong>Ātman</strong> <span lang="sa" translate="no">आत्मन्</span></a>
+              <a class="try-chip" href="/slovnik/#brahman"><strong>Brahman</strong> <span lang="sa" translate="no">ब्रह्मन्</span></a>
+              <a class="try-chip" href="/slovnik/#maya"><strong>Māyā</strong> <span lang="sa" translate="no">माया</span></a>
+              <a class="try-chip" href="/slovnik/#adhyasa"><strong>Adhyāsa</strong> <span lang="sa" translate="no">अध्यास</span></a>
+              <a class="try-chip" href="/slovnik/#saccidananda"><strong>Saccidānanda</strong> <span lang="sa" translate="no">सच्चिदानन्द</span></a>
+              <a class="try-chip" href="/slovnik/#jivanmukti"><strong>Jīvanmukti</strong> <span lang="sa" translate="no">जीवन्मुक्ति</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- NÁSTROJ 4: KOMPLETNÍ STUDIJNÍ DÍLNA SANSKRTU                       -->
+      <!-- ================================================================== -->
+      <section class="tool-box tb-indigo" id="sanskrt" aria-labelledby="t4-heading">
+        <div class="tb-header">
+          <div>
+            <span class="tb-badge">Nástroj 4 z 4 · Vyākaraṇa &amp; Dhātupāṭha (व्याकरणम् · धातुपाठः)</span>
+            <h2 id="t4-heading">Kompletní studijní dílna sanskrtu: kořeny, časovač, skloňovač a mluvnice</h2>
+          </div>
+          <a class="tb-cta" href="/sanskrt/">Otevřít Studijní dílnu sanskrtu →</a>
+        </div>
+
+        <p class="tb-lead">
+          Největší gramatický nástroj knihovny — navržený tak, aby student i učitel sanskrtu nemusel přepínat mezi několika zahraničními portály. Spojuje <strong>čtyři interaktivní moduly v češtině</strong>, kompletně zasazené do slovní zásoby a myšlení advaita-védánty:
+        </p>
+
+        <div class="workshop-4grid">
+          <div class="w4-item">
+            <h4>4.1 Databáze 108 kořenů (√dhātu)</h4>
+            <p>
+              Tradiční sanskrtská abeceda, filtr 10 tříd, hlavní kmeny (přítomný, imperfektum, perfektum, futurum, příčestí <em>-ta</em>, gerundium, infinitiv, kauzativ, pasivum) a <strong>435 slov s předponami (<em>upasarga</em>)</strong> přeložených ve 2–3 kontextových významech advaita-védánty.
+            </p>
+          </div>
+          <div class="w4-item">
+            <h4>4.2 Interaktivní časovač (Tiṅanta · 10 tříd)</h4>
+            <p>
+              Vyhledávání podle kořene i rychlá volba všech 10 slovesných tříd (<em>gaṇa</em> I–X). Přepíná 5 časů/způsobů (<em>Laṭ, Laṅ, Loṭ, Vidhiliṅ, Lṛṭ</em>) a 3 rody (<em>Parasmaipada, Ātmanepada, Karmaṇi</em> pasivum) — v dévanágarí, s barevně odlišeným kmenem/koncovkou a <strong>živým českým překladem vybraného času</strong>.
+            </p>
+          </div>
+          <div class="w4-item">
+            <h4>4.3 Interaktivní skloňovač (Subanta · 8 pádů)</h4>
+            <p>
+              <strong>16 pilířových vzorů védánty</strong> včetně nepravidelných kmenů <em>ātman</em>, <em>brahman</em> a zájmen mahāvākyí (<em>aham</em>, <em>tvam</em>, <em>tad</em>). U pravidelných vzorů zadáte <strong>libovolné vlastní slovo</strong> a skloňovač automaticky uplatní Pāṇiniho pravidlo <strong>ṇatva</strong> (<em>n → ṇ</em>, např. <em>śāstreṇa</em>).
+            </p>
+          </div>
+          <div class="w4-item">
+            <h4>4.4 Základy mluvnice pro četbu šlók</h4>
+            <p>
+              Interaktivní <strong>Sandhi kalkulačka</strong> (<em>Svara-sandhi</em> i <em>Visarga-sandhi</em>), tabulka stupňování samohlásek <strong>Guṇa &amp; Vṛddhi</strong>, <strong>6 druhů složenin (<em>Samāsa</em>)</strong> a filtrovatelný přehled všech <strong>20 slovesných předpon (<em>Upasarga</em>)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="tb-try-block">
+          <h3>Vyzkoušejte přímé skoky do dílny (otevřou nástroj přímo na daném slově)</h3>
+          <div class="try-chips">
+            <a class="try-chip" href="/sanskrt/?root=jna#casovac"><strong>Časovač: √jñā</strong> <span>IX. tř. · jānāti (poznává)</span></a>
+            <a class="try-chip" href="/sanskrt/?root=bhu&tense=vidhilin#casovac"><strong>Optativ: √bhū</strong> <span>bhavet (měl by být)</span></a>
+            <a class="try-chip" href="/sanskrt/?root=drs&voice=PASS#casovac"><strong>Pasivum: √dṛś</strong> <span>dṛśyate (je viděn)</span></a>
+            <a class="try-chip" href="/sanskrt/?pattern=atman#sklonovac"><strong>Skloňovač: ātman</strong> <span>všech 8 pádů Já</span></a>
+            <a class="try-chip" href="/sanskrt/?pattern=a-n&word=śāstra#sklonovac"><strong>Vlastní slovo: śāstra</strong> <span>pravidlo ṇatva → śāstreṇa</span></a>
+            <a class="try-chip" href="/sanskrt/?sandhi=visarga#sandhi"><strong>Sandhi kalkulačka</strong> <span>śivaḥ + aham → śivo ’ham</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PRAKTICKÁ UKÁZKA: 4 NÁSTROJE NA JEDNÉ ŠLÓCE ZA 60 SEKUND           -->
+      <!-- ================================================================== -->
+      <section class="practice-panel" id="praxe" aria-labelledby="praxe-heading">
+        <p class="eyebrow">Praktická ukázka · Jak všechny 4 nástroje spolupracují na jediné šlóce</p>
+        <h2 id="praxe-heading">Rozbor jednoho verše za 60 sekund: Bhagavadgítá 2.16</h2>
+
+        <blockquote class="sample-sloka">
+          <div class="ss-deva" lang="sa" translate="no">नासतो विद्यते भावो नाभावो विद्यते सतः ।</div>
+          <div class="ss-iast">nāsato vidyate bhāvo nābhāvo vidyate sataḥ |</div>
+          <div class="ss-cz">„Z neskutečného nevzniká bytí a ze Skutečného nikdy nevzniká nebytí.“</div>
+        </blockquote>
+
+        <ol class="practice-steps">
+          <li>
+            <div class="ps-num">Krok 1 · Mluvnice &amp; Sandhi</div>
+            <div class="ps-body">
+              <strong>Rozpojíme hláskové spoje a určíme sloveso:</strong> <em>nāsato</em> vzniklo ze slov <code>na + asataḥ</code> (<em>Svara-sandhi</em> <code>a + a → ā</code> a <em>Visarga-sandhi</em> <code>-aḥ + v → -o</code>). Sloveso <em>vidyate</em> je 3. os. j. č. od kořene <strong>√vid</strong> („nalézá se, existuje“).
+              <div class="ps-links">
+                <a href="/sanskrt/?sandhi=visarga#sandhi">Ověřit v Sandhi kalkulačce →</a>
+                <a href="/sanskrt/?root=vid&voice=PASS#casovac">Otevřít √vid (vidyate) v časovači →</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="ps-num">Krok 2 · Kapesní etymologie (अ)</div>
+            <div class="ps-body">
+              <strong>Zjistíme kořen klíčových slov:</strong> Slovo <em>bhāva</em> („bytí, jsoucnost“) pochází stupněm <em>vṛddhi</em> z kořene <strong>√bhū</strong> („být, stávat se“); <em>a-bhāva</em> je záporná složenina (<em>nañ-tatpuruṣa</em>) = „nebytí“.
+              <div class="ps-links">
+                <button type="button" class="ps-btn" data-try-ety="√bhū">Otevřít √bhū v kapesní etymologii (अ)</button>
+                <button type="button" class="ps-btn" data-try-ety="bhāva">Rozbor slova bhāva (अ)</button>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="ps-num">Krok 3 · Slovník pojmů védánty</div>
+            <div class="ps-body">
+              <strong>Ověříme filosofický význam v Šankarově tradici:</strong> V advaitě <em>Sat</em> neznamená jakoukoli dočasnou věc, nýbrž jedině to, co vytrvává ve všech třech časech bez proměny (<em>Saccidānanda · Brahman</em>), zatímco <em>asat</em> označuje proměnlivé jevy závislé na podkladu.
+              <div class="ps-links">
+                <a href="/slovnik/#saccidananda">Otevřít heslo Saccidānanda ve Slovníku →</a>
+                <a href="/slovnik/#brahman">Otevřít heslo Brahman →</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="ps-num">Krok 4 · Fulltext &amp; autentický komentář</div>
+            <div class="ps-body">
+              <strong>Přečteme Šankarovu bhāṣyu a porovnáme paralelní verše:</strong> Otevřeme si přímo slavný Šankarův komentář k <em>Bhagavadgítě 2.16</em> (kde rozlišuje skutečnou nádobu z hlíny a přechodný tvar) a fulltextem najdeme související pasáže v Upanišadách.
+              <div class="ps-links">
+                <a href="/kapitola-02/03-verse-11-20/#bhagavadgítá-216--ontologický-zákon-jsoucího-sat-a-nejsoucího-asat">Číst Bhagavadgítu 2.16 v knihovně →</a>
+                <button type="button" class="ps-btn" data-try-fulltext="nāsato vidyate">Hledat výskyty v celé knihovně</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <SiteFooter />
+
+    <script is:inline>
+      (() => {
+        // Živé otevření Kapesní etymologie (अ) s předvyplněným dotazem
+        document.querySelectorAll('[data-try-ety]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const q = btn.getAttribute('data-try-ety') || '';
+            if (typeof window.__openEtymologySearch === 'function') {
+              window.__openEtymologySearch(q);
+            }
+          });
+        });
+
+        // Živé otevření horního fulltextového vyhledávání s předvyplněným dotazem
+        document.querySelectorAll('[data-try-fulltext]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const q = btn.getAttribute('data-try-fulltext') || '';
+            const inp = document.getElementById('sls-topbar-input');
+            if (inp) {
+              inp.focus();
+              if (q) {
+                inp.value = q;
+                inp.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+            } else {
+              window.location.href = '/#vyhledavani';
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --accent-soft: #f4e8d4;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --green-soft: #e6f2ec;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  :global(:root[data-theme='dark']) {
+    --bg: #161310;
+    --paper: #1f1a16;
+    --paper-warm: #26201b;
+    --mula-bg: #2a221a;
+    --phil-bg: #1a251f;
+    --accent-soft: #31271e;
+    --ink: #ebe1d3;
+    --muted: #b8a793;
+    --title: #f4dfbe;
+    --heading: #dfa360;
+    --accent: #e09f56;
+    --green: #72c49c;
+    --green-soft: #1d3227;
+    --border: #3d3228;
+    --border-soft: #302820;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 28px 72px;
+  }
+
+  /* Hero */
+  .hero-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 10px;
+    padding: 28px 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .hero-panel h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    line-height: 1.25;
+    color: var(--title);
+  }
+
+  .hero-deva {
+    margin: 0 0 14px;
+    font-family: var(--font-deva);
+    font-size: 1.06rem;
+    color: var(--heading);
+  }
+
+  .hero-lead {
+    margin: 0 0 12px;
+    font-size: 1.01rem;
+    max-width: 92ch;
+    color: var(--ink);
+  }
+
+  .hero-lead-sub {
+    margin-bottom: 22px;
+    color: var(--muted);
+  }
+
+  .pillar-jump {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .pj-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    background: var(--paper-warm);
+    text-decoration: none;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .pj-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(74, 37, 17, 0.1);
+  }
+
+  .pj-ochre { background: #fdfaf2; border-top-color: #9e6b24; }
+  .pj-emerald { background: #f6fbf8; border-top-color: #1b5e43; }
+  .pj-sienna { background: #fffdf8; border-top-color: #7c3f1d; }
+  .pj-indigo { background: #f6f7fc; border-top-color: #3d4b7c; }
+
+  :global(:root[data-theme='dark']) .pj-ochre { background: #231e16; border-top-color: #d9a756; }
+  :global(:root[data-theme='dark']) .pj-emerald { background: #19231e; border-top-color: #6ab892; }
+  :global(:root[data-theme='dark']) .pj-sienna { background: #221c16; border-top-color: #d48c46; }
+  :global(:root[data-theme='dark']) .pj-indigo { background: #1b1e28; border-top-color: #889ad6; }
+
+  .pj-num {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--heading);
+  }
+
+  .pj-emerald .pj-num { color: var(--green); }
+  .pj-indigo .pj-num { color: #3d4b7c; }
+  :global(:root[data-theme='dark']) .pj-indigo .pj-num { color: #a7b7ec; }
+
+  .pj-title {
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .pj-sub {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .hero-foot-cta {
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .hero-practice-link {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  .hero-practice-link:hover {
+    text-decoration: underline;
+  }
+
+  /* 4 Tinted Tool Boxes */
+  .tool-box {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--heading);
+    border-radius: 10px;
+    padding: 26px 30px;
+    margin-bottom: 26px;
+    scroll-margin-top: 86px;
+    box-shadow: 0 5px 18px rgba(74, 37, 17, 0.05);
+  }
+
+  .tb-ochre { background: #fdfaf2; border-top-color: #9e6b24; }
+  .tb-emerald { background: #f6fbf8; border-top-color: #1b5e43; }
+  .tb-sienna { background: #fffdf8; border-top-color: #7c3f1d; }
+  .tb-indigo { background: #f6f7fc; border-top-color: #3d4b7c; }
+
+  :global(:root[data-theme='dark']) .tb-ochre { background: #211d16; border-top-color: #d9a756; }
+  :global(:root[data-theme='dark']) .tb-emerald { background: #17211c; border-top-color: #6ab892; }
+  :global(:root[data-theme='dark']) .tb-sienna { background: #201a15; border-top-color: #d48c46; }
+  :global(:root[data-theme='dark']) .tb-indigo { background: #191c25; border-top-color: #889ad6; }
+
+  .tb-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px 20px;
+    margin-bottom: 14px;
+  }
+
+  .tb-badge {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: var(--heading);
+  }
+
+  .tb-emerald .tb-badge { color: var(--green); }
+  .tb-indigo .tb-badge { color: #3d4b7c; }
+  :global(:root[data-theme='dark']) .tb-indigo .tb-badge { color: #a7b7ec; }
+
+  .tb-header h2 {
+    margin: 0;
+    font-size: clamp(1.32rem, 2.3vw, 1.65rem);
+    color: var(--title);
+    line-height: 1.25;
+  }
+
+  .tb-cta {
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--heading);
+    background: var(--heading);
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+
+  .tb-emerald .tb-cta { background: #1b5e43; border-color: #1b5e43; }
+  .tb-indigo .tb-cta { background: #3d4b7c; border-color: #3d4b7c; }
+  .tb-ochre .tb-cta { background: #8f5d1a; border-color: #8f5d1a; }
+
+  :global(:root[data-theme='dark']) .tb-cta {
+    background: #b56c2f;
+    border-color: #c98242;
+  }
+  :global(:root[data-theme='dark']) .tb-emerald .tb-cta {
+    background: #226b4d;
+    border-color: #3a8f6c;
+  }
+  :global(:root[data-theme='dark']) .tb-indigo .tb-cta {
+    background: #425491;
+    border-color: #6679ba;
+  }
+
+  .tb-cta:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .tb-lead {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+    color: var(--ink);
+    max-width: 90ch;
+  }
+
+  .tb-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .tb-col {
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .tb-col h3,
+  .tb-try-block h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .tb-col ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .tb-col kbd,
+  .tb-col code,
+  .ps-body code {
+    font-family: var(--font-ui);
+    font-size: 0.8em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    color: var(--title);
+  }
+
+  .tb-try-hint {
+    margin: 0 0 12px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .try-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .try-chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--title);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+  }
+
+  .try-chip span {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .try-chip:hover {
+    background: var(--accent-soft);
+    border-color: var(--heading);
+    transform: translateY(-1px);
+  }
+
+  .six-steps-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .six-steps-strip span {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--title);
+  }
+
+  .workshop-4grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .w4-item {
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 15px 17px;
+  }
+
+  .w4-item h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--title);
+  }
+
+  .w4-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .tb-try-block {
+    background: var(--paper);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  /* Practice section */
+  .practice-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--green);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    scroll-margin-top: 86px;
+    box-shadow: 0 6px 22px rgba(74, 37, 17, 0.05);
+  }
+
+  .practice-panel h2 {
+    margin: 0 0 16px;
+    font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+    color: var(--title);
+  }
+
+  .sample-sloka {
+    margin: 0 0 22px;
+    padding: 16px 20px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .ss-deva {
+    font-family: var(--font-deva);
+    font-size: 1.32rem;
+    color: var(--title);
+    margin-bottom: 4px;
+  }
+
+  .ss-iast {
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--heading);
+    margin-bottom: 6px;
+  }
+
+  .ss-cz {
+    font-size: 0.96rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .practice-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .practice-steps li {
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ps-num {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green);
+  }
+
+  .ps-body {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .ps-links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ps-links a,
+  .ps-btn {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--heading);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ps-links a:hover,
+  .ps-btn:hover {
+    border-color: var(--heading);
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 960px) {
+    .pillar-jump {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tb-grid,
+    .workshop-4grid,
+    .practice-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .container {
+      padding: 18px 16px 56px;
+    }
+    .hero-panel,
+    .tool-box,
+    .practice-panel {
+      padding: 18px 16px;
+    }
+    .pillar-jump {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

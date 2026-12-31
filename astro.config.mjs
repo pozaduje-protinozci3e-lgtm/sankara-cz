@@ -2313,6 +2313,7 @@ export default defineConfig({
           collapsed: false,
           items: [
             { label: 'Přehled cest (3 stupně)', link: '/studijni-cesty/' },
+            { label: '4 nástroje pro studium sanskrtu', link: '/nastroje/' },
             { label: 'Klenoty védánty (Mahāvākyas)', link: '/klenoty-vedanty/' },
             { label: 'Mapa vědomí (5 obalů)', link: '/mapa-vedomi/' },
             { label: 'Plátno vědomí (Kontemplace)', link: '/platno-vedomi/' },
