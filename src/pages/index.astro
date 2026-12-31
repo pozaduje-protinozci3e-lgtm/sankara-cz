@@ -188,6 +188,60 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
         </div>
       </section>
 
+      <section class="highlights-section" aria-labelledby="highlights-heading">
+        <div class="highlights-head">
+          <div>
+            <p class="section-eyebrow">Jedinečný studijní nástroj · zdarma a bez reklam</p>
+            <h2 id="highlights-heading">Co vše Vám digitální knihovna sankara.cz nabízí</h2>
+          </div>
+          <a class="all-books" href="/o-projektu/">Více o projektu →</a>
+        </div>
+
+        <div class="highlights-grid">
+          <a class="hl-card hl-sienna" href="/knihovna/">
+            <span class="hl-tag">4 větve · čistá sampradāya</span>
+            <h3>48 kompletních děl Ádi Šankaráčárji</h3>
+            <p>Celá <em>Prasthānatrayī</em> (Bhagavadgítá, Brahmasútra, 12 Upanišad), 16 <em>Prakaraṇa-grantha</em>, 2 <em>Itihāsa-bhāṣya</em> a 16 stoter v jediném nekomerčním archivu.</p>
+            <span class="hl-link">Otevřít strom knihovny →</span>
+          </a>
+
+          <button type="button" class="hl-card hl-emerald" data-ety-open>
+            <span class="hl-tag">108 hesel + 11 495 slov · √dhātu</span>
+            <h3>Kapesní překlad &amp; etymologie</h3>
+            <p>Okamžitý překlad a etymologický rozbor jakéhokoli sanskrtského slova na jediné kliknutí z každého verše — včetně klikacích kořenů <em>√dhātu</em>, <em>Vyākaraṇy</em> a <em>Amarakoši</em>.</p>
+            <span class="hl-link">Otevřít kapesní etymologii →</span>
+          </button>
+
+          <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
+            <span class="hl-tag">696 stran · živé křížové odkazy</span>
+            <h3>Plnotextové vyhledávání &amp; konkordance</h3>
+            <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a tisíce živých prokliků mezi verši, sútrami a upanišadami.</p>
+            <span class="hl-link">Vyhledávat v celé knihovně →</span>
+          </a>
+
+          <a class="hl-card hl-crimson" href="/stotry/">
+            <span class="hl-tag">Indické hlasy · plovoucí přehrávač</span>
+            <h3>Autentická sanskrtská recitace</h3>
+            <p>Tradiční indické recitace <em>Bhagavadgíty</em>, vybraných upanišad, prakaran i všech 16 stoter s přehrávačem, který hraje plynule i při listování mezi verši.</p>
+            <span class="hl-link">Poslechnout recitace a stotry →</span>
+          </a>
+
+          <a class="hl-card hl-indigo" href="/platno-vedomi/">
+            <span class="hl-tag">Plátno · Mapa vědomí · Sādhana</span>
+            <h3>Interaktivní kontemplace &amp; průvodci</h3>
+            <p>Živé <em>Plátno vědomí</em>, klikací <em>Mapa vědomí</em> pěti obalů (<em>pañca-kośa</em>), podrobný průvodce <em>Sādhana-catuṣṭaya</em>, <em>Klenoty védánty</em> i <em>Verš dne</em>.</p>
+            <span class="hl-link">Vstoupit do Plátna vědomí →</span>
+          </a>
+
+          <a class="hl-card hl-slate" href="/pdf-soubory/">
+            <span class="hl-tag">112 PDF + 48 EPUB · Archive.org</span>
+            <h3>Knižní edice zdarma ke stažení</h3>
+            <p>Typografické knihy s barevnými obálkami, klikatelným obsahem a chytrými odkazy — dělené i <strong>10 souborných svazků</strong> a e-knihy pro čtečky, trvale archivované.</p>
+            <span class="hl-link">Stáhnout PDF &amp; EPUB →</span>
+          </a>
+        </div>
+      </section>
+
       <Format4Box />
 
       <section class="library" id="knihovna">
@@ -706,6 +760,17 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             input.focus();
             clearTimeout(debounceTimer);
             runSearch(q);
+          });
+        });
+
+        document.querySelectorAll('[data-focus-search]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              input.focus();
+              input.select();
+            }, 220);
           });
         });
 
@@ -1870,6 +1935,136 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     color: #79c7a3;
   }
 
+  /* Přednosti knihovny — klikací okna před metodikou */
+  .highlights-section {
+    margin: 26px 0 28px;
+  }
+
+  .highlights-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    gap: 16px;
+  }
+
+  .highlights-head h2 {
+    font-size: 1.48rem;
+    color: var(--title);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .hl-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 8px;
+    padding: 17px 18px 15px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(74, 37, 17, 0.04);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  }
+
+  .hl-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 22px rgba(74, 37, 17, 0.1);
+  }
+
+  .hl-sienna { background: #fffdf8; border-top-color: #7c3f1d; }
+  .hl-emerald { background: #f6fbf8; border-top-color: #1b5e43; }
+  .hl-ochre { background: #fdfaf2; border-top-color: #9e6b24; }
+  .hl-crimson { background: #fdf7f7; border-top-color: #8c2d3b; }
+  .hl-indigo { background: #f6f7fc; border-top-color: #3d4b7c; }
+  .hl-slate { background: #f7f9fa; border-top-color: #465d68; }
+
+  .hl-tag {
+    font-family: var(--font-ui);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .hl-sienna .hl-tag { color: #7c3f1d; }
+  .hl-emerald .hl-tag { color: #1b5e43; }
+  .hl-ochre .hl-tag { color: #8c5a14; }
+  .hl-crimson .hl-tag { color: #8c2d3b; }
+  .hl-indigo .hl-tag { color: #3d4b7c; }
+  .hl-slate .hl-tag { color: #405863; }
+
+  .hl-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--title);
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  .hl-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.56;
+    color: var(--muted);
+  }
+
+  .hl-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  .hl-emerald .hl-link { color: #1b5e43; }
+  .hl-crimson .hl-link { color: #8c2d3b; }
+  .hl-indigo .hl-link { color: #3d4b7c; }
+  .hl-slate .hl-link { color: #3c5460; }
+
+  :root[data-theme='dark'] .hl-card {
+    background: #1f1b17;
+    border-color: #3a3026;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  :root[data-theme='dark'] .hl-sienna { background: #221c16; border-top-color: #d48c46; }
+  :root[data-theme='dark'] .hl-emerald { background: #19231e; border-top-color: #6ab892; }
+  :root[data-theme='dark'] .hl-ochre { background: #231e16; border-top-color: #d9a756; }
+  :root[data-theme='dark'] .hl-crimson { background: #241a1c; border-top-color: #d67a86; }
+  :root[data-theme='dark'] .hl-indigo { background: #1b1e28; border-top-color: #889ad6; }
+  :root[data-theme='dark'] .hl-slate { background: #1b2124; border-top-color: #84a7b8; }
+
+  :root[data-theme='dark'] .hl-sienna .hl-tag,
+  :root[data-theme='dark'] .hl-sienna .hl-link { color: #e6ac72; }
+  :root[data-theme='dark'] .hl-emerald .hl-tag,
+  :root[data-theme='dark'] .hl-emerald .hl-link { color: #8fd4b2; }
+  :root[data-theme='dark'] .hl-ochre .hl-tag,
+  :root[data-theme='dark'] .hl-ochre .hl-link { color: #ecc177; }
+  :root[data-theme='dark'] .hl-crimson .hl-tag,
+  :root[data-theme='dark'] .hl-crimson .hl-link { color: #eb98a3; }
+  :root[data-theme='dark'] .hl-indigo .hl-tag,
+  :root[data-theme='dark'] .hl-indigo .hl-link { color: #a7b7ec; }
+  :root[data-theme='dark'] .hl-slate .hl-tag,
+  :root[data-theme='dark'] .hl-slate .hl-link { color: #a0c0cf; }
+
   /* Průvodci studiem pod knihovnou */
   .guides-section {
     margin-top: 32px;
@@ -1935,12 +2130,14 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   }
 
   @media (max-width: 980px) {
+    .highlights-grid,
     .guides-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 580px) {
+    .highlights-grid,
     .guides-grid {
       grid-template-columns: 1fr;
     }
