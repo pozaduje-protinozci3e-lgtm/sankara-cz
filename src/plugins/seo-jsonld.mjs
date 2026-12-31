@@ -204,9 +204,10 @@ function markOverviewTables(html) {
       const isTopicsCol3 = !/^Stav$/i.test(ths[2]);
       if (isRangeCol2 && isTopicsCol3) cls = 'overview-table-3col';
     } else if (ths.length === 4) {
-      const isCol2Meta = /^(?:Rozsah|Véda|Verše|Oddíly|Mantry)/i.test(ths[1]);
+      const isCol2Meta = /^(?:Rozsah|Véda|Verše|Oddíly|Mantry)/i.test(ths[1]) && !/obsah/i.test(ths[1]);
+      const isCol3Wide = !/^Velikost$/i.test(ths[2]);
       const isCol4Status = /^(?:Stav|PDF)/i.test(ths[3]);
-      if (isCol2Meta && isCol4Status) cls = 'overview-table-4col';
+      if (isCol2Meta && isCol3Wide && isCol4Status) cls = 'overview-table-4col';
     }
     if (!cls) return full;
     if (new RegExp(`\\b${cls}\\b`).test(attrs)) return full;
