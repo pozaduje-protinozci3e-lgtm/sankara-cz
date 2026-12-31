@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LiveSearch from './LiveSearch.astro';
+import EtymologySearch from './EtymologySearch.astro';
 
 interface Props {
   active?: 'home' | 'knihovna' | 'studijni-cesty' | 'slovnik' | 'klenoty' | 'vers-dne' | 'otazky' | 'mapa' | 'platno' | 'temata' | 'oblibene';
@@ -26,6 +27,7 @@ const isGuide =
     </a>
     <div class="site-topbar-right">
       {active !== 'home' && <LiveSearch variant="topbar" />}
+      <EtymologySearch variant="topbar" />
       <nav class="site-top-links" aria-label="Hlavní navigace">
         <a href="/knihovna/" class={active === 'knihovna' ? 'active' : undefined} aria-current={active === 'knihovna' ? 'page' : undefined}>Knihovna</a>
         <a href="/studijni-cesty/" class={isGuide ? 'active' : undefined} aria-current={active === 'studijni-cesty' ? 'page' : undefined}>Studijní cesty</a>
@@ -154,13 +156,13 @@ const isGuide =
   }
 
   .site-topbar-inner {
-    max-width: 1260px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 12px 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   .site-brand-wrap {

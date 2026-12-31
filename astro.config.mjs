@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import scriptureLinksIntegration from './src/plugins/scripture-links.mjs';
 import seoJsonLdIntegration from './src/plugins/seo-jsonld.mjs';
+import etymologyIndexIntegration from './src/plugins/etymology-index.mjs';
 
 export default defineConfig({
   site: 'https://sankara.cz',
@@ -2338,5 +2339,6 @@ export default defineConfig({
     }),
     scriptureLinksIntegration(),
     seoJsonLdIntegration(),
+    etymologyIndexIntegration(),
   ],
 });

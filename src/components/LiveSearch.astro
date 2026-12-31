@@ -1,4 +1,6 @@
 ---
+import EtymologySearch from './EtymologySearch.astro';
+
 interface Props {
   variant?: 'starlight' | 'topbar';
 }
@@ -27,6 +29,7 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
     <button type="button" class="sls-clear" aria-label="Vymazat hledaný výraz" hidden>×</button>
     <kbd class="sls-kbd" aria-hidden="true">⌘K</kbd>
   </div>
+  {variant === 'starlight' && <EtymologySearch variant="starlight" />}
 </site-search>
 
 <script is:inline>
@@ -565,24 +568,26 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
 
   site-search.sls-variant-starlight {
     width: 100%;
-    max-width: 380px;
+    max-width: 500px;
   }
 
   site-search.sls-variant-topbar {
-    width: 210px;
+    width: 195px;
     flex-shrink: 0;
     transition: width 0.2s ease;
   }
 
   site-search.sls-variant-topbar:focus-within,
   site-search.sls-variant-topbar.is-open {
-    width: 260px;
+    width: 245px;
   }
 
   .sls-field {
     position: relative;
     display: flex;
     align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
     width: 100%;
     background: var(--sl-color-bg, var(--paper, #fffdf9));
     border: 1px solid var(--sl-color-hairline-shade, var(--border, #dfd0b8));

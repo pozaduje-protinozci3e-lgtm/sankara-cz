@@ -1,6 +1,7 @@
 ---
 import Format4Box from '../components/Format4Box.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import EtymologySearch from '../components/EtymologySearch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ContinueReading from '../components/ContinueReading.astro';
 import DailyVerseWidget from '../components/DailyVerseWidget.astro';
@@ -89,7 +90,10 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       <section class="search-panel" id="vyhledavani" aria-label="Vyhledávání v textech">
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
-          <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 696 stran</span>
+          <div class="search-header-right">
+            <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 696 stran</span>
+            <EtymologySearch variant="inline" label="Překlad & etymologie slov" />
+          </div>
         </div>
         <form class="search-form" id="site-search-form" role="search">
           <input
@@ -1107,9 +1111,16 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 16px;
+    align-items: center;
+    gap: 6px 14px;
     margin-bottom: 10px;
+  }
+
+  .search-header-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
   }
 
   .search-label {

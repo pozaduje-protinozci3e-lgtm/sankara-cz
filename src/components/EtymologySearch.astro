@@ -1,0 +1,1206 @@
+---
+interface Props {
+  variant?: 'starlight' | 'topbar' | 'inline';
+  label?: string;
+}
+
+const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
+---
+
+<button
+  type="button"
+  class={`ety-trigger ety-variant-${variant}`}
+  data-ety-open
+  aria-haspopup="dialog"
+  aria-label="Otevřít rychlý slovník překladu a etymologie sanskrtských slov"
+  title="Rychlý překlad slova a etymologie (⌘E / Ctrl+E)"
+  data-pagefind-ignore
+>
+  <span class="ety-glyph" aria-hidden="true" lang="sa" translate="no">अ</span>
+  <span class="ety-label">{label}</span>
+</button>
+
+<script is:inline>
+  (() => {
+    if (window.__sankaraEtymologyInit) return;
+    window.__sankaraEtymologyInit = true;
+
+    const BATCH_SIZE = 25;
+    const CHIPS = [
+      { label: 'ātman', q: 'atman' },
+      { label: '√muc', q: '√muc' },
+      { label: 'māyā', q: 'maya' },
+      { label: 'adhyāsa', q: 'adhyasa' },
+      { label: 'viveka', q: 'viveka' },
+      { label: 'vairāgya', q: 'vairagya' },
+      { label: 'sākṣin', q: 'saksin' },
+      { label: 'osvobození', q: 'osvobození' },
+    ];
+
+    function norm(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pluralHits(n) {
+      if (n === 1) return 'heslo';
+      if (n >= 2 && n <= 4) return 'hesla';
+      return 'hesel';
+    }
+
+    let indexPromise = null;
+    let indexData = null;
+
+    function ensureIndex() {
+      if (indexData) return Promise.resolve(indexData);
+      if (!indexPromise) {
+        indexPromise = fetch('/etymology-index.json')
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then((data) => {
+            // Precompute fast normalized search fields once in memory
+            const glossary = (data.glossary || []).map((g) => ({
+              ...g,
+              _h: norm(g.h),
+              _i: norm(g.i),
+              _a: (g.a || []).map(norm),
+              _t: norm(g.t),
+              _e: norm(g.e),
+              _r: (g.r || []).map(norm),
+            }));
+            const words = (data.words || []).map((w) => {
+              const ePlain = String(w.e || '').replace(/<[^>]+>/g, ' ');
+              return {
+                ...w,
+                _w: norm(w.w),
+                _t: norm(w.t),
+                _e: norm(ePlain),
+                _r: (w.r || []).map(norm),
+              };
+            });
+            indexData = { meta: data.meta || {}, glossary, words };
+            return indexData;
+          })
+          .catch(() => {
+            indexPromise = null;
+            return null;
+          });
+      }
+      return indexPromise;
+    }
+
+    function scoreGlossary(g, qNorm, qRaw, isRootQuery, rootClean) {
+      if (isRootQuery) {
+        if (g._r.some((r) => r === '√' + rootClean || r.slice(1) === rootClean)) return 980;
+        if (g._r.some((r) => r.includes(rootClean))) return 760;
+        if (g._e.includes('√' + rootClean)) return 640;
+        return 0;
+      }
+      if (g.d && g.d.includes(qRaw)) return 1000;
+      if (g._h === qNorm || g._i === qNorm || g._a.includes(qNorm)) return 990;
+      if (g._h.startsWith(qNorm) || g._i.startsWith(qNorm) || g._a.some((a) => a.startsWith(qNorm))) return 890;
+      if (g._h.includes(qNorm) || g._i.includes(qNorm) || g._a.some((a) => a.includes(qNorm))) return 780;
+      if (g._r.some((r) => r.slice(1) === qNorm)) return 750;
+      if (g._t.includes(qNorm)) return 680;
+      if (g._e.includes(qNorm)) return 520;
+      return 0;
+    }
+
+    function scoreWord(w, qNorm, qRaw, isRootQuery, rootClean) {
+      if (isRootQuery) {
+        if (w._r.some((r) => r === '√' + rootClean || r.slice(1) === rootClean)) return 880 + Math.min(40, w.n || 1);
+        if (w._r.some((r) => r.includes(rootClean))) return 660;
+        if (w._e.includes('√' + rootClean)) return 540;
+        return 0;
+      }
+      if (w.d && w.d.includes(qRaw)) return 920 + (w.d === qRaw ? 40 : 0);
+      if (w._w === qNorm) return 900 + Math.min(30, w.n || 1);
+      if (w._w.startsWith(qNorm)) return 800 - Math.min(60, w._w.length);
+      if (w._r.some((r) => r.slice(1) === qNorm)) return 720 + Math.min(20, w.n || 1);
+      if (w._w.includes(qNorm)) return 640 - Math.min(50, w._w.length);
+      if (w._t.includes(qNorm)) return 500 + (w._t.startsWith(qNorm) ? 60 : 0);
+      if (w._e.includes(qNorm)) return 360;
+      return 0;
+    }
+
+    function renderGlossaryCard(g) {
+      const rootsHtml = (g.r || [])
+        .slice(0, 4)
+        .map((r) => `<button type="button" class="ety-root-pill" data-ety-root="${escapeHtml(r)}" title="Vyhledat všechna slova z kořene ${escapeHtml(r)}">${escapeHtml(r)}</button>`)
+        .join('');
+
+      const extraDetails =
+        g.v || g.m
+          ? `<details class="ety-more">
+              <summary>Mluvnice (Vyākaraṇa) &amp; tezaurus Amarakośa</summary>
+              ${g.v ? `<p class="ety-detail-row"><strong>Vyākaraṇa:</strong> ${escapeHtml(g.v)}</p>` : ''}
+              ${g.m ? `<p class="ety-detail-row"><strong>Amarakośa:</strong> ${escapeHtml(g.m)}</p>` : ''}
+            </details>`
+          : '';
+
+      return `<li class="ety-card ety-card-glossary">
+        <div class="ety-card-top">
+          <div class="ety-word-line">
+            <span class="ety-headword">${escapeHtml(g.h)}</span>
+            <span class="ety-iast">${escapeHtml(g.i)}</span>
+            <span class="ety-deva" lang="sa" translate="no">${escapeHtml(g.d)}</span>
+          </div>
+          <div class="ety-top-right">
+            ${rootsHtml}
+            <span class="ety-badge ety-badge-glossary">Slovník pojmů</span>
+          </div>
+        </div>
+        <p class="ety-detail-row"><strong>Překlad:</strong> ${escapeHtml(g.t)}</p>
+        <p class="ety-detail-row"><strong>Etymologie:</strong> ${escapeHtml(g.e)}</p>
+        ${extraDetails}
+        <div class="ety-card-foot">
+          <a class="ety-source-link ety-source-primary" href="/slovnik/#${escapeHtml(g.id)}">Úplné heslo ve Slovníku pojmů →</a>
+        </div>
+      </li>`;
+    }
+
+    function renderWordCard(w) {
+      const rootsHtml = (w.r || [])
+        .slice(0, 4)
+        .map((r) => `<button type="button" class="ety-root-pill" data-ety-root="${escapeHtml(r)}" title="Vyhledat všechna slova z kořene ${escapeHtml(r)}">${escapeHtml(r)}</button>`)
+        .join('');
+
+      const countBadge =
+        w.n && w.n > 1
+          ? `<span class="ety-count-badge" title="Počet výskytů tohoto slova v knihovně">${w.n}× v knihovně</span>`
+          : '';
+
+      const extraLinks = Array.isArray(w.o) && w.o.length
+        ? w.o
+            .slice(0, 3)
+            .map(([label, href]) => `<a class="ety-source-link" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
+            .join('')
+        : '';
+
+      return `<li class="ety-card ety-card-word">
+        <div class="ety-card-top">
+          <div class="ety-word-line">
+            <span class="ety-headword">${escapeHtml(w.w)}</span>
+            ${w.d ? `<span class="ety-deva" lang="sa" translate="no">${escapeHtml(w.d)}</span>` : ''}
+          </div>
+          <div class="ety-top-right">
+            ${rootsHtml}
+            ${countBadge}
+          </div>
+        </div>
+        ${w.t ? `<p class="ety-detail-row"><strong>Překlad:</strong> ${escapeHtml(w.t)}</p>` : ''}
+        ${w.e ? `<p class="ety-detail-row"><strong>Etymologie:</strong> ${w.e}</p>` : ''}
+        <div class="ety-card-foot">
+          <span class="ety-foot-label">Výskyt:</span>
+          <a class="ety-source-link ety-source-primary" href="${escapeHtml(w.u)}">${escapeHtml(w.s)} →</a>
+          ${extraLinks}
+        </div>
+      </li>`;
+    }
+
+    const mount = () => {
+      const backdrop = document.createElement('div');
+      backdrop.className = 'ety-backdrop';
+      backdrop.hidden = true;
+      backdrop.setAttribute('data-pagefind-ignore', '');
+
+      const panel = document.createElement('div');
+      panel.id = 'ety-lookup-panel';
+      panel.className = 'ety-panel';
+      panel.hidden = true;
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-modal', 'true');
+      panel.setAttribute('aria-label', 'Rychlý překlad a etymologie sanskrtských slov');
+      panel.setAttribute('data-pagefind-ignore', '');
+
+      panel.innerHTML = `
+        <div class="ety-panel-top">
+          <div class="ety-input-wrap">
+            <span class="ety-input-glyph" aria-hidden="true" lang="sa" translate="no">अ</span>
+            <input
+              type="search"
+              class="ety-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Zadejte sanskrtské slovo, kořen √dhātu, dévanágarí nebo český překlad…"
+              aria-label="Vyhledat překlad slova a etymologii"
+            />
+            <button type="button" class="ety-clear" aria-label="Vymazat dotaz" hidden>×</button>
+          </div>
+          <button type="button" class="ety-close" aria-label="Zavřít okno etymologie">Zavřít ×</button>
+        </div>
+        <div class="ety-subbar">
+          <div class="ety-status" aria-live="polite">Kapesní překladač a etymologie sanskrtských pojmů</div>
+          <a class="ety-all-link" href="/slovnik/">Otevřít celý Slovník pojmů (108) →</a>
+        </div>
+        <div class="ety-scroll-area">
+          <div class="ety-empty">
+            <p class="ety-empty-lead">
+              Vyhledává v <strong>108 akademických heslech Slovníku pojmů</strong> a ve více než <strong>11 500 unikátních sanskrtských slovech</strong> (přes 14 000 rozborů) ze všech 48 knih knihovny. Funguje bez diakritiky, v IAST, dévanágarí, podle kořene <strong>√dhātu</strong> i česky.
+            </p>
+            <div class="ety-chips">
+              <span class="ety-chips-label">Vyzkoušejte:</span>
+              ${CHIPS.map((c) => `<button type="button" class="ety-chip" data-ety-query="${escapeHtml(c.q)}">${escapeHtml(c.label)}</button>`).join('')}
+            </div>
+          </div>
+          <ul class="ety-list"></ul>
+          <div class="ety-sentinel" hidden></div>
+        </div>
+      `;
+
+      document.body.appendChild(backdrop);
+      document.body.appendChild(panel);
+
+      const input = panel.querySelector('.ety-input');
+      const clearBtn = panel.querySelector('.ety-clear');
+      const closeBtn = panel.querySelector('.ety-close');
+      const statusEl = panel.querySelector('.ety-status');
+      const scrollArea = panel.querySelector('.ety-scroll-area');
+      const emptyEl = panel.querySelector('.ety-empty');
+      const listEl = panel.querySelector('.ety-list');
+      const sentinel = panel.querySelector('.ety-sentinel');
+
+      let isOpen = false;
+      let debounceTimer = null;
+      let currentMatches = [];
+      let renderedCount = 0;
+
+      function positionPanel() {
+        const headerEl = document.querySelector('header.site-topbar, header.header');
+        const topEdge = headerEl ? Math.max(0, Math.round(headerEl.getBoundingClientRect().bottom)) : 60;
+        backdrop.style.top = '0px';
+        panel.style.top = Math.min(82, topEdge + 10) + 'px';
+        panel.style.maxHeight = 'calc(100vh - ' + (Math.min(82, topEdge + 10) + 22) + 'px)';
+      }
+
+      function syncClear() {
+        clearBtn.hidden = input.value.length === 0;
+      }
+
+      function showEmpty() {
+        currentMatches = [];
+        renderedCount = 0;
+        listEl.innerHTML = '';
+        sentinel.hidden = true;
+        emptyEl.hidden = false;
+        if (indexData?.meta?.uniqueWords) {
+          statusEl.textContent =
+            'Připraveno ' +
+            indexData.meta.glossaryCount +
+            ' hesel Slovníku + ' +
+            indexData.meta.uniqueWords.toLocaleString('cs-CZ') +
+            ' slov z knihovny';
+        } else {
+          statusEl.textContent = 'Kapesní překladač a etymologie sanskrtských pojmů';
+        }
+      }
+
+      function updateStatus(query) {
+        const total = currentMatches.length;
+        if (!total) {
+          statusEl.textContent = 'Pro výraz „' + query + '“ nebylo nalezeno žádné slovo.';
+          return;
+        }
+        if (renderedCount < total) {
+          statusEl.textContent =
+            'Nalezeno ' +
+            total +
+            ' ' +
+            pluralHits(total) +
+            ' · zobrazeno ' +
+            renderedCount +
+            ' z ' +
+            total +
+            ' (scrollujte níže pro další)';
+        } else {
+          statusEl.textContent = 'Nalezeno ' + total + ' ' + pluralHits(total) + ' · zobrazeno vše';
+        }
+      }
+
+      function appendNextBatch(query) {
+        if (renderedCount >= currentMatches.length) return;
+        const slice = currentMatches.slice(renderedCount, renderedCount + BATCH_SIZE);
+        const html = slice
+          .map((m) => (m.kind === 'glossary' ? renderGlossaryCard(m.item) : renderWordCard(m.item)))
+          .join('');
+        listEl.insertAdjacentHTML('beforeend', html);
+        renderedCount += slice.length;
+        updateStatus(query);
+
+        sentinel.hidden = currentMatches.length === 0;
+        if (renderedCount >= currentMatches.length) {
+          sentinel.className = 'ety-sentinel is-done';
+          sentinel.textContent = 'Zobrazeny všechny nalezené záznamy (' + currentMatches.length + ').';
+        } else {
+          sentinel.className = 'ety-sentinel';
+          sentinel.textContent = 'Posuňte níže pro další záznamy…';
+        }
+      }
+
+      async function runLookup(raw) {
+        const query = raw.trim();
+        if (!query) {
+          showEmpty();
+          return;
+        }
+
+        emptyEl.hidden = true;
+        listEl.innerHTML = '';
+        sentinel.hidden = true;
+        scrollArea.scrollTop = 0;
+
+        if (!indexData) {
+          statusEl.textContent = 'Načítám etymologický index knihovny…';
+        }
+        const data = await ensureIndex();
+        if (!data) {
+          statusEl.textContent = 'Etymologický index je dostupný v sestavené verzi webu (sankara.cz).';
+          return;
+        }
+
+        const qRaw = query;
+        const isRootQuery = qRaw.startsWith('√');
+        const rootClean = norm(qRaw.replace(/^√\s*/, '')).replace(/[^a-z0-9]/g, '');
+        const qNorm = norm(qRaw);
+
+        if (isRootQuery && !rootClean) {
+          statusEl.textContent = 'Zadejte slovesný kořen za znakem √ (např. √muc, √budh, √jñā).';
+          return;
+        }
+
+        const scored = [];
+        for (let i = 0; i < data.glossary.length; i++) {
+          const g = data.glossary[i];
+          const sc = scoreGlossary(g, qNorm, qRaw, isRootQuery, rootClean);
+          if (sc > 0) scored.push({ kind: 'glossary', score: sc + 200, item: g });
+        }
+        for (let i = 0; i < data.words.length; i++) {
+          const w = data.words[i];
+          const sc = scoreWord(w, qNorm, qRaw, isRootQuery, rootClean);
+          if (sc > 0) scored.push({ kind: 'word', score: sc, item: w });
+        }
+
+        scored.sort((a, b) => b.score - a.score);
+        currentMatches = scored;
+        renderedCount = 0;
+
+        if (!scored.length) {
+          updateStatus(query);
+          return;
+        }
+        appendNextBatch(query);
+      }
+
+      function openPanel(initialQuery) {
+        positionPanel();
+        isOpen = true;
+        backdrop.hidden = false;
+        panel.hidden = false;
+        ensureIndex().then(() => {
+          if (isOpen && !input.value.trim()) showEmpty();
+        });
+        if (typeof initialQuery === 'string' && initialQuery.trim()) {
+          input.value = initialQuery.trim();
+          syncClear();
+          runLookup(input.value);
+        } else if (!input.value.trim()) {
+          showEmpty();
+        }
+        setTimeout(() => {
+          input.focus();
+          input.select();
+        }, 15);
+      }
+
+      function closePanel() {
+        if (!isOpen) return;
+        isOpen = false;
+        backdrop.hidden = true;
+        panel.hidden = true;
+      }
+
+      window.__openEtymologySearch = openPanel;
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting) && isOpen && renderedCount < currentMatches.length) {
+              appendNextBatch(input.value.trim());
+            }
+          },
+          { root: scrollArea, rootMargin: '260px 0px' }
+        );
+        io.observe(sentinel);
+      }
+
+      scrollArea.addEventListener(
+        'scroll',
+        () => {
+          if (!isOpen || renderedCount >= currentMatches.length) return;
+          if (scrollArea.scrollTop + scrollArea.clientHeight >= scrollArea.scrollHeight - 280) {
+            appendNextBatch(input.value.trim());
+          }
+        },
+        { passive: true }
+      );
+
+      input.addEventListener('input', () => {
+        syncClear();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runLookup(input.value), 120);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePanel();
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        syncClear();
+        showEmpty();
+        input.focus();
+      });
+
+      closeBtn.addEventListener('click', closePanel);
+      backdrop.addEventListener('click', closePanel);
+
+      panel.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-ety-query]');
+        if (chip) {
+          const q = chip.getAttribute('data-ety-query') || '';
+          input.value = q;
+          syncClear();
+          runLookup(q);
+          input.focus();
+          return;
+        }
+        const rootBtn = e.target.closest('[data-ety-root]');
+        if (rootBtn) {
+          const r = rootBtn.getAttribute('data-ety-root') || '';
+          input.value = r;
+          syncClear();
+          runLookup(r);
+          input.focus();
+          return;
+        }
+        if (e.target.closest('a')) {
+          closePanel();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-ety-open]');
+        if (trigger) {
+          e.preventDefault();
+          openPanel(trigger.getAttribute('data-ety-initial') || '');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          openPanel();
+          return;
+        }
+        if (e.key === 'Escape' && isOpen) {
+          closePanel();
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          if (isOpen) positionPanel();
+        },
+        { passive: true }
+      );
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mount);
+    } else {
+      mount();
+    }
+  })();
+</script>
+
+<style is:global>
+  .ety-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid #c7d9ce;
+    background: #f1f7f3;
+    color: #1b5e43;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .ety-trigger:hover {
+    background: #e3f0e8;
+    border-color: #1b5e43;
+    box-shadow: 0 2px 8px rgba(27, 94, 67, 0.12);
+  }
+
+  .ety-glyph {
+    font-family: var(--sl-font-deva, var(--font-deva, 'Noto Serif Devanagari', serif));
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #1b5e43;
+  }
+
+  .ety-variant-inline {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 0.76rem;
+  }
+
+  .ety-variant-starlight {
+    margin-left: 8px;
+  }
+
+  /* Portaled modal panel */
+  .ety-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 24, 18, 0.44);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 980;
+  }
+
+  .ety-backdrop[hidden],
+  .ety-panel[hidden] {
+    display: none;
+  }
+
+  .ety-panel {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94vw, 920px);
+    max-height: min(80vh, 720px);
+    display: flex;
+    flex-direction: column;
+    background: #fffdf9;
+    border: 1px solid #c9d8ce;
+    border-radius: 13px;
+    box-shadow: 0 24px 64px rgba(20, 38, 28, 0.28), 0 4px 14px rgba(20, 38, 28, 0.12);
+    z-index: 990;
+    overflow: hidden;
+    font-family: var(--sl-font, var(--font-serif, 'Noto Serif', Georgia, serif));
+    color: #231d17;
+  }
+
+  .ety-panel-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    background: #f2f8f4;
+    border-bottom: 1px solid #d4e3d9;
+    flex-shrink: 0;
+  }
+
+  .ety-input-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #ffffff;
+    border: 1.5px solid #b5cebe;
+    border-radius: 9px;
+    padding: 0 11px;
+    height: 42px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .ety-input-wrap:focus-within {
+    border-color: #1b5e43;
+    box-shadow: 0 0 0 3px rgba(27, 94, 67, 0.16);
+  }
+
+  .ety-input-glyph {
+    font-family: var(--sl-font-deva, var(--font-deva, 'Noto Serif Devanagari', serif));
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1b5e43;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .ety-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: #231d17;
+    font-family: var(--sl-font, var(--font-serif, 'Noto Serif', Georgia, serif));
+    font-size: 0.98rem;
+    outline: none;
+  }
+
+  .ety-input::-webkit-search-cancel-button,
+  .ety-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ety-clear {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #e2efe7;
+    color: #1b5e43;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ety-clear[hidden] {
+    display: none;
+  }
+
+  .ety-close {
+    flex-shrink: 0;
+    border: 1px solid #c3d6c9;
+    background: #ffffff;
+    color: #1b5e43;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .ety-close:hover {
+    background: #e2efe7;
+    border-color: #1b5e43;
+  }
+
+  .ety-subbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 9px 18px;
+    background: #faf6ee;
+    border-bottom: 1px solid #eadcc8;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    flex-shrink: 0;
+  }
+
+  .ety-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5c4b3b;
+  }
+
+  .ety-all-link {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1b5e43;
+    text-decoration: none;
+  }
+
+  .ety-all-link:hover {
+    text-decoration: underline;
+  }
+
+  .ety-scroll-area {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 15px 18px 20px;
+  }
+
+  .ety-scroll-area::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  .ety-scroll-area::-webkit-scrollbar-track {
+    background: #f5f0e6;
+  }
+
+  .ety-scroll-area::-webkit-scrollbar-thumb {
+    background: #b9cbbd;
+    border-radius: 999px;
+    border: 2px solid #f5f0e6;
+  }
+
+  .ety-empty[hidden],
+  .ety-sentinel[hidden] {
+    display: none;
+  }
+
+  .ety-empty-lead {
+    margin: 0 0 13px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.86rem;
+    line-height: 1.56;
+    color: #4f4032;
+  }
+
+  .ety-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+  }
+
+  .ety-chips-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #7c6855;
+  }
+
+  .ety-chip {
+    border: 1px solid #c9d9ce;
+    background: #f2f8f4;
+    color: #1b5e43;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .ety-chip:hover {
+    background: #dfeee5;
+    border-color: #1b5e43;
+  }
+
+  .ety-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .ety-card {
+    padding: 13px 16px;
+    border-radius: 8px;
+    border: 1px solid #e6dac6;
+    background: #fbf8f1;
+  }
+
+  .ety-card-glossary {
+    background: #fcf6ea;
+    border-color: #dfc9a6;
+    border-left: 4px solid #8b4513;
+  }
+
+  .ety-card-word {
+    border-left: 4px solid #1b5e43;
+  }
+
+  .ety-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+  }
+
+  .ety-word-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .ety-headword {
+    font-family: var(--sl-font, var(--font-serif, 'Noto Serif', Georgia, serif));
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #4a2511;
+  }
+
+  .ety-iast {
+    font-style: italic;
+    font-size: 0.92rem;
+    color: #7c3f1d;
+  }
+
+  .ety-deva {
+    font-family: var(--sl-font-deva, var(--font-deva, 'Noto Serif Devanagari', serif));
+    font-size: 1.06rem;
+    color: #1b5e43;
+    font-weight: 600;
+  }
+
+  .ety-top-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ety-root-pill {
+    border: 1px solid #bdd4c5;
+    background: #eaf4ee;
+    color: #17523a;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.13s ease, border-color 0.13s ease;
+  }
+
+  .ety-root-pill:hover {
+    background: #d5eadd;
+    border-color: #1b5e43;
+  }
+
+  .ety-badge-glossary {
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: #efe0c5;
+    color: #6b3410;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .ety-count-badge {
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #6f5d4c;
+    background: #efe6d6;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .ety-detail-row {
+    margin: 0 0 6px;
+    font-size: 0.92rem;
+    line-height: 1.56;
+    color: #2d241c;
+  }
+
+  .ety-detail-row strong {
+    color: #4a2511;
+  }
+
+  .ety-more {
+    margin: 8px 0 4px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: rgba(139, 69, 19, 0.05);
+    border: 1px dashed #d9c5a7;
+  }
+
+  .ety-more summary {
+    cursor: pointer;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #7c3f1d;
+    user-select: none;
+  }
+
+  .ety-more[open] summary {
+    margin-bottom: 7px;
+  }
+
+  .ety-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed #e6d8c3;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.76rem;
+  }
+
+  .ety-foot-label {
+    color: #7c6855;
+    font-weight: 600;
+  }
+
+  .ety-source-link {
+    color: #1b5e43;
+    font-weight: 600;
+    text-decoration: none;
+    background: #eef6f1;
+    border: 1px solid #cfe0d5;
+    padding: 2px 8px;
+    border-radius: 5px;
+    transition: background-color 0.13s ease, border-color 0.13s ease;
+  }
+
+  .ety-source-link:hover {
+    background: #dcece2;
+    border-color: #1b5e43;
+  }
+
+  .ety-source-primary {
+    font-weight: 700;
+  }
+
+  .ety-sentinel {
+    text-align: center;
+    padding: 14px 8px 4px;
+    font-family: var(--sl-font-ui, var(--font-ui, 'Inter', sans-serif));
+    font-size: 0.8rem;
+    color: #7c6855;
+  }
+
+  /* Dark mode */
+  :root[data-theme='dark'] .ety-trigger {
+    background: #1b2821;
+    border-color: #355445;
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ety-trigger:hover {
+    background: #22352b;
+    border-color: #6ab892;
+  }
+
+  :root[data-theme='dark'] .ety-glyph {
+    color: #9be0bd;
+  }
+
+  :root[data-theme='dark'] .ety-backdrop {
+    background: rgba(6, 5, 4, 0.68);
+  }
+
+  :root[data-theme='dark'] .ety-panel {
+    background: #1a1612;
+    border-color: #344a3e;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    color: #e6e0d8;
+  }
+
+  :root[data-theme='dark'] .ety-panel-top {
+    background: #1c2620;
+    border-bottom-color: #2f4539;
+  }
+
+  :root[data-theme='dark'] .ety-input-wrap {
+    background: #15120f;
+    border-color: #3d5a4b;
+  }
+
+  :root[data-theme='dark'] .ety-input-wrap:focus-within {
+    border-color: #79c7a3;
+    box-shadow: 0 0 0 3px rgba(121, 199, 163, 0.2);
+  }
+
+  :root[data-theme='dark'] .ety-input-glyph {
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ety-input {
+    color: #f0e8dc;
+  }
+
+  :root[data-theme='dark'] .ety-clear {
+    background: #283b31;
+    color: #9be0bd;
+  }
+
+  :root[data-theme='dark'] .ety-close {
+    background: #232d27;
+    border-color: #3b5346;
+    color: #9be0bd;
+  }
+
+  :root[data-theme='dark'] .ety-close:hover {
+    background: #2d3d34;
+    border-color: #79c7a3;
+  }
+
+  :root[data-theme='dark'] .ety-subbar {
+    background: #221d18;
+    border-bottom-color: #382e24;
+  }
+
+  :root[data-theme='dark'] .ety-status,
+  :root[data-theme='dark'] .ety-empty-lead,
+  :root[data-theme='dark'] .ety-chips-label,
+  :root[data-theme='dark'] .ety-foot-label,
+  :root[data-theme='dark'] .ety-sentinel {
+    color: #b7a796;
+  }
+
+  :root[data-theme='dark'] .ety-all-link {
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ety-scroll-area::-webkit-scrollbar-track {
+    background: #1d1915;
+  }
+
+  :root[data-theme='dark'] .ety-scroll-area::-webkit-scrollbar-thumb {
+    background: #3b5246;
+    border-color: #1d1915;
+  }
+
+  :root[data-theme='dark'] .ety-chip {
+    background: #1f2d25;
+    border-color: #355042;
+    color: #9be0bd;
+  }
+
+  :root[data-theme='dark'] .ety-chip:hover {
+    background: #293e33;
+    border-color: #79c7a3;
+  }
+
+  :root[data-theme='dark'] .ety-card {
+    background: #231e19;
+    border-color: #3a3026;
+  }
+
+  :root[data-theme='dark'] .ety-card-glossary {
+    background: #282018;
+    border-color: #4c3b29;
+    border-left-color: #d48c46;
+  }
+
+  :root[data-theme='dark'] .ety-card-word {
+    border-left-color: #6ab892;
+  }
+
+  :root[data-theme='dark'] .ety-headword {
+    color: #f3d5b5;
+  }
+
+  :root[data-theme='dark'] .ety-iast {
+    color: #e09f67;
+  }
+
+  :root[data-theme='dark'] .ety-deva {
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ety-root-pill {
+    background: #1f3128;
+    border-color: #375747;
+    color: #9be0bd;
+  }
+
+  :root[data-theme='dark'] .ety-root-pill:hover {
+    background: #294235;
+    border-color: #79c7a3;
+  }
+
+  :root[data-theme='dark'] .ety-badge-glossary {
+    background: #3b2d1f;
+    color: #f0c28e;
+  }
+
+  :root[data-theme='dark'] .ety-count-badge {
+    background: #302820;
+    color: #c2b29f;
+  }
+
+  :root[data-theme='dark'] .ety-detail-row {
+    color: #ded6cb;
+  }
+
+  :root[data-theme='dark'] .ety-detail-row strong {
+    color: #f3d5b5;
+  }
+
+  :root[data-theme='dark'] .ety-more {
+    background: rgba(212, 140, 70, 0.07);
+    border-color: #4a3b2c;
+  }
+
+  :root[data-theme='dark'] .ety-more summary {
+    color: #e09f67;
+  }
+
+  :root[data-theme='dark'] .ety-card-foot {
+    border-top-color: #382e24;
+  }
+
+  :root[data-theme='dark'] .ety-source-link {
+    background: #1d2b24;
+    border-color: #324c3f;
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ety-source-link:hover {
+    background: #263a30;
+    border-color: #79c7a3;
+  }
+
+  /* Responsive */
+  @media (max-width: 1120px) {
+    .ety-variant-topbar {
+      padding: 0 10px;
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .ety-variant-starlight .ety-label {
+      display: none;
+    }
+    .ety-variant-starlight {
+      padding: 0 10px;
+      margin-left: 6px;
+    }
+    .ety-panel {
+      width: 96vw;
+      border-radius: 10px;
+    }
+    .ety-panel-top {
+      padding: 10px 12px;
+    }
+    .ety-scroll-area {
+      padding: 12px 12px 16px;
+    }
+  }
+</style>
