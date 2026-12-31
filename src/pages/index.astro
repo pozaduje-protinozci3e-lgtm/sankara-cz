@@ -201,14 +201,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
         </div>
 
         <div class="highlights-grid">
-          <a class="hl-card hl-sienna" href="/knihovna/">
-            <span class="hl-tag">4 větve · čistá sampradāya</span>
-            <h3>48 kompletních děl Ádi Šankaráčárji</h3>
-            <p>Celá <em>Prasthānatrayī</em> (Bhagavadgítá, Brahmasútra, 12 Upanišad), 16 <em>Prakaraṇa-grantha</em>, 2 <em>Itihāsa-bhāṣya</em> a 16 stoter v jediném nekomerčním archivu.</p>
-            <span class="hl-link">Otevřít strom knihovny →</span>
-          </a>
-
           <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
+            <div class="hl-tool-pill">1. studijní nástroj</div>
             <span class="hl-tag">698 stran · živé křížové odkazy</span>
             <h3>Plnotextové vyhledávání &amp; konkordance</h3>
             <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a tisíce živých prokliků mezi verši, sútrami a upanišadami.</p>
@@ -216,6 +210,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           </a>
 
           <button type="button" class="hl-card hl-emerald" data-ety-open>
+            <div class="hl-tool-pill">2. studijní nástroj</div>
             <span class="hl-tag">108 hesel + 11 495 slov · √dhātu</span>
             <h3>Kapesní překlad &amp; etymologie</h3>
             <p>Okamžitý překlad a etymologický rozbor jakéhokoli sanskrtského slova na jediné kliknutí z každého verše — včetně klikacích kořenů <em>√dhātu</em>, <em>Vyākaraṇy</em> a <em>Amarakoši</em>.</p>
@@ -223,6 +218,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           </button>
 
           <a class="hl-card hl-teal" href="/slovnik/">
+            <div class="hl-tool-pill">3. studijní nástroj</div>
             <span class="hl-tag">108 hesel · 6bodová metodika</span>
             <h3>Slovník pojmů advaita-védánty</h3>
             <p>Odborný výkladový slovník pilířových pojmů Šankarovy tradice (<em>Ātman, Brahman, Māyā, Adhyāsa, Mokṣa</em>) s mluvnicí, kořeny i citacemi z <em>Amarakoši</em>.</p>
@@ -230,10 +226,25 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           </a>
 
           <a class="hl-card hl-plum" href="/sanskrt/">
+            <div class="hl-tool-pill">4. studijní nástroj</div>
             <span class="hl-tag">108 √dhātu · 10 tříd · 8 pádů</span>
             <h3>Studijní dílna sanskrtu</h3>
             <p>108 kořenů s 435 překlady předpon, živý časovač všech 10 tříd s českým překladem, skloňovač 16 vzorů (<em>ṇatva</em>), <em>sandhi</em> kalkulačka, <em>samāsa</em> a <em>upasarga</em>.</p>
             <span class="hl-link">Otevřít dílnu sanskrtu →</span>
+          </a>
+
+          <a class="hl-card hl-sienna" href="/knihovna/">
+            <span class="hl-tag">4 větve · čistá sampradāya</span>
+            <h3>48 kompletních děl Ádi Šankaráčárji</h3>
+            <p>Celá <em>Prasthānatrayī</em> (Bhagavadgítá, Brahmasútra, 12 Upanišad), 16 <em>Prakaraṇa-grantha</em>, 2 <em>Itihāsa-bhāṣya</em> a 16 stoter v jediném nekomerčním archivu.</p>
+            <span class="hl-link">Otevřít strom knihovny →</span>
+          </a>
+
+          <a class="hl-card hl-slate" href="/pdf-soubory/">
+            <span class="hl-tag">112 PDF + 48 EPUB · Archive.org</span>
+            <h3>Knižní edice zdarma ke stažení</h3>
+            <p>Typografické knihy s barevnými obálkami, klikatelným obsahem a chytrými odkazy — dělené i <strong>10 souborných svazků</strong> a e-knihy pro čtečky, trvale archivované.</p>
+            <span class="hl-link">Stáhnout PDF &amp; EPUB →</span>
           </a>
 
           <a class="hl-card hl-crimson" href="/stotry/">
@@ -248,13 +259,6 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <h3>Interaktivní kontemplace &amp; průvodci</h3>
             <p>Živé <em>Plátno vědomí</em>, klikací <em>Mapa vědomí</em> pěti obalů (<em>pañca-kośa</em>), podrobný průvodce <em>Sādhana-catuṣṭaya</em>, <em>Klenoty védánty</em> i <em>Verš dne</em>.</p>
             <span class="hl-link">Vstoupit do Plátna vědomí →</span>
-          </a>
-
-          <a class="hl-card hl-slate" href="/pdf-soubory/">
-            <span class="hl-tag">112 PDF + 48 EPUB · Archive.org</span>
-            <h3>Knižní edice zdarma ke stažení</h3>
-            <p>Typografické knihy s barevnými obálkami, klikatelným obsahem a chytrými odkazy — dělené i <strong>10 souborných svazků</strong> a e-knihy pro čtečky, trvale archivované.</p>
-            <span class="hl-link">Stáhnout PDF &amp; EPUB →</span>
           </a>
         </div>
       </section>
@@ -2030,6 +2034,32 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   .hl-crimson { background: #fdf7f7; border-top-color: #8c2d3b; }
   .hl-indigo { background: #f6f7fc; border-top-color: #3d4b7c; }
   .hl-slate { background: #f7f9fa; border-top-color: #465d68; }
+
+  .hl-tool-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 11px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    border: 1.5px solid currentColor;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--title);
+  }
+
+  .hl-ochre .hl-tool-pill { color: #7e4e10; border-color: #b47c2d; background: #fbf1dc; }
+  .hl-emerald .hl-tool-pill { color: #144d36; border-color: #2c7a59; background: #e2f3ea; }
+  .hl-teal .hl-tool-pill { color: #165159; border-color: #2e7c86; background: #dff1f3; }
+  .hl-plum .hl-tool-pill { color: #5b2c50; border-color: #8b507d; background: #f4e6f1; }
+
+  :root[data-theme='dark'] .hl-ochre .hl-tool-pill { color: #f3cc86; border-color: #c79546; background: rgba(217, 167, 86, 0.16); }
+  :root[data-theme='dark'] .hl-emerald .hl-tool-pill { color: #9ee0be; border-color: #5ca984; background: rgba(106, 184, 146, 0.16); }
+  :root[data-theme='dark'] .hl-teal .hl-tool-pill { color: #9de0e7; border-color: #5eaab3; background: rgba(110, 186, 194, 0.16); }
+  :root[data-theme='dark'] .hl-plum .hl-tool-pill { color: #e8b7dc; border-color: #b47aa6; background: rgba(200, 141, 185, 0.16); }
 
   .hl-tag {
     font-family: var(--font-ui);
