@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import rootsPart1 from '../data/sanskrt/roots-part1.json';
 import rootsPart2 from '../data/sanskrt/roots-part2.json';
 import rootsPart3 from '../data/sanskrt/roots-part3.json';
+import czechTenses from '../data/sanskrt/czech-tenses.json';
 import {
   SANSKRIT_ALPHABET,
   TEN_GANAS,
@@ -18,14 +19,17 @@ import {
 } from '../data/sanskrt/grammar-engine.mjs';
 
 interface PrefixEntry {
+  pre?: string;
   form: string;
   deva: string;
-  meaning: string;
+  cz: string;
+  note?: string;
 }
 
 interface RootConj {
   type: 'thematic' | 'athematic';
   stem?: string;
+  pada?: 'P' | 'A' | 'U';
   voice?: 'P' | 'A' | 'U';
   key?: string;
   futStem: string;
@@ -85,7 +89,7 @@ const padaLabelMap: Record<string, string> = {
   U: 'Ubhayapada (P/A)',
 };
 
-// Kompaktní data pro klientský časovač (jen pole potřebná pro konjugaci a náhled)
+// Kompaktní data pro klientský časovač (jen pole potřebná pro konjugaci a živý český překlad)
 const clientRootsData = allRoots.map((r) => ({
   id: r.id,
   root: r.root,
@@ -100,6 +104,7 @@ const clientRootsData = allRoots.map((r) => ({
   fut3: r.fut3,
   pp: r.pp,
   conj: r.conj,
+  czTenses: (czechTenses as Record<string, any>)[r.id] || null,
 }));
 
 const jsonLd = {
@@ -310,7 +315,7 @@ const jsonLd = {
                 r.caus,
                 r.pass,
                 r.vedanta,
-                ...r.prefixes.map((p) => `${p.form} ${p.meaning}`),
+                ...r.prefixes.map((p) => `${p.pre || ''} ${p.form} ${p.cz} ${p.note || ''}`),
               ].join(' ')
             );
             return (
@@ -356,14 +361,18 @@ const jsonLd = {
 
                 <!-- Proměny významu s předponami (Upasarga) -->
                 <div class="rc-prefixes">
-                  <div class="rc-sublabel">S předponami (upasarga) ve védántě:</div>
+                  <div class="rc-sublabel">S předponami (upasarga) v kontextu advaita-védánty:</div>
                   <ul class="rc-prefix-list">
                     {r.prefixes.map((p) => (
                       <li>
-                        <span class="rc-pf-form">{p.form}</span>
-                        <span class="rc-pf-deva" lang="sa" translate="no">{p.deva}</span>
-                        <span class="rc-pf-sep">—</span>
-                        <span class="rc-pf-mean">{p.meaning}</span>
+                        <div class="rc-pf-main">
+                          {p.pre && <span class="rc-pf-pre">{p.pre}</span>}
+                          <span class="rc-pf-form">{p.form}</span>
+                          <span class="rc-pf-deva" lang="sa" translate="no">{p.deva}</span>
+                          <span class="rc-pf-sep">—</span>
+                          <span class="rc-pf-mean">{p.cz}</span>
+                        </div>
+                        {p.note && <div class="rc-pf-note">{p.note}</div>}
                       </li>
                     ))}
                   </ul>
@@ -483,7 +492,10 @@ const jsonLd = {
             </div>
           </div>
 
-          <p class="wb-note" id="conj-note"></p>
+          <div class="wb-note-row">
+            <p class="wb-note" id="conj-note"></p>
+            <div class="wb-live-cz" id="conj-live-cz" aria-live="polite"></div>
+          </div>
 
           <!-- Tabulka časování 3×3 -->
           <div class="table-scroll">
@@ -973,6 +985,7 @@ const jsonLd = {
       const conjInfoGana = document.getElementById('conj-info-gana');
       const conjInfoMean = document.getElementById('conj-info-mean');
       const conjNote = document.getElementById('conj-note');
+      const conjLiveCz = document.getElementById('conj-live-cz');
       const conjEtyBtn = document.getElementById('conj-ety-btn');
       const tenseBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#conj-tense-group .seg-btn'));
       const voiceBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#conj-voice-group .seg-btn'));
@@ -990,9 +1003,9 @@ const jsonLd = {
 
       function getAvailableVoices(root: any, tense: string): string[] {
         const c = root.conj;
+        const primaryPada = c.pada || c.voice || root.pada || 'P';
         if (tense === 'lrt') {
-          if (root.pada === 'U') return ['P', 'A', 'PASS'];
-          if (root.pada === 'A') return ['A', 'P', 'PASS'];
+          if (primaryPada === 'A') return ['A', 'P', 'PASS'];
           return ['P', 'A', 'PASS'];
         }
         if (c.type === 'athematic') {
@@ -1003,9 +1016,37 @@ const jsonLd = {
           res.push('PASS');
           return res;
         }
-        if (c.voice === 'U') return ['P', 'A', 'PASS'];
-        if (c.voice === 'A') return ['A', 'P', 'PASS'];
+        if (primaryPada === 'A') return ['A', 'P', 'PASS'];
         return ['P', 'A', 'PASS'];
+      }
+
+      function buildLiveCzechTranslation(root: any, tense: string, voice: string): string {
+        const t = root.czTenses;
+        if (!t) return root.meaning;
+
+        if (voice === 'PASS') {
+          const effTense = tense === 'lrt' ? 'lat' : tense;
+          if (t.passImp) {
+            return t.passImp[effTense] || t.passImp.lat;
+          }
+          const base = t.pass || root.meaning;
+          if (effTense === 'lat') return `je ${base}`;
+          if (effTense === 'lan') return `byl(o) ${base}`;
+          if (effTense === 'lot') return `nechť je ${base}!`;
+          if (effTense === 'vidhilin') return `měl(o) by být ${base}`;
+          return `je ${base}`;
+        }
+
+        if (voice === 'A') {
+          if (tense === 'lat' && t.latA) return t.latA;
+          const base = t[tense] || t.lat;
+          // Pokud kořen není čistě atmanepadický, zdůrazníme odstín středního rodu
+          if (root.pada === 'P') return `${base} (pro sebe / niterně)`;
+          if (root.pada === 'U' && tense !== 'lat') return `${base} (pro sebe)`;
+          return base;
+        }
+
+        return t[tense] || t.lat;
       }
 
       function renderConjugator() {
@@ -1069,6 +1110,14 @@ const jsonLd = {
         }
 
         if (conjNote) conjNote.textContent = noteText;
+
+        if (conjLiveCz) {
+          const form3sg = grid?.[0]?.[0] ? `${grid[0][0][0]}${grid[0][0][1]}` : '';
+          const czText = buildLiveCzechTranslation(root, conjTense, conjVoice);
+          conjLiveCz.innerHTML = form3sg
+            ? `<span class="wb-cz-form">${escapeHtml(form3sg)}</span><span class="wb-cz-sep"> — </span><span class="wb-cz-text">${escapeHtml(czText)}</span>`
+            : `<span class="wb-cz-text">${escapeHtml(czText)}</span>`;
+        }
 
         conjTbody.innerHTML = grid
           .map((row: any[], idx: number) => {
@@ -1961,12 +2010,33 @@ const jsonLd = {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 7px;
     font-size: 0.86rem;
   }
 
   .rc-prefix-list li {
     line-height: 1.45;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+  }
+
+  .rc-pf-main {
+    display: block;
+  }
+
+  .rc-pf-pre {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: baseline;
   }
 
   .rc-pf-form {
@@ -1987,7 +2057,15 @@ const jsonLd = {
   }
 
   .rc-pf-mean {
+    font-weight: 600;
     color: var(--ink);
+  }
+
+  .rc-pf-note {
+    margin-top: 2px;
+    font-size: 0.79rem;
+    color: var(--muted);
+    line-height: 1.4;
   }
 
   .rc-vedanta {
@@ -2305,10 +2383,48 @@ const jsonLd = {
     font-weight: 700;
   }
 
+  .wb-note-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin: 0 0 14px;
+  }
+
   .wb-note {
     margin: 0 0 14px;
     font-size: 0.88rem;
     color: var(--muted);
+  }
+
+  .wb-note-row .wb-note {
+    margin: 0;
+    flex: 1 1 340px;
+  }
+
+  .wb-live-cz {
+    margin-left: auto;
+    text-align: right;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.35;
+  }
+
+  .wb-cz-form {
+    color: var(--heading);
+    font-style: italic;
+  }
+
+  .wb-cz-sep {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .wb-cz-text {
+    color: var(--green);
+    font-weight: 700;
   }
 
   /* Paradigm tables */
@@ -2783,6 +2899,10 @@ const jsonLd = {
     }
     .rc-stems {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wb-live-cz {
+      margin-left: 0;
+      text-align: left;
     }
   }
 </style>

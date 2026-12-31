@@ -4,7 +4,9 @@
     "root": "√rudh",
     "deva": "√रुध्",
     "letter": "r",
-    "gana": [7],
+    "gana": [
+      7
+    ],
     "ganaLabel": "VII (rudhādi)",
     "pada": "U",
     "meaning": "zadržovat, zamezovat, zastavovat, ztišovat",
@@ -63,7 +65,9 @@
     "root": "√ruh",
     "deva": "√रुह्",
     "letter": "r",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "růst, stoupat, vznikat, vzcházet",
@@ -97,7 +101,7 @@
         "pre": "adhi-ā-√ruh (kauz.)",
         "form": "adhyāropa",
         "deva": "अध्यारोपः",
-        "cz": "předběžné připsání",
+        "cz": "předběžné připsání, didaktické přisouzení jevů Brahman (před jejich odvoláním v apavádě), metodická projekce",
         "note": "První fáze klasické učitelské metody adhyāropa-apavāda, jež nejprve přijme svět jako projev Brahman, aby iluzi následně odvolala"
       },
       {
@@ -111,7 +115,7 @@
         "pre": "yoga + ā-√ruh",
         "form": "yogārūḍha",
         "deva": "योगारूढः",
-        "cz": "zakotvený v józe",
+        "cz": "zakotvený v józe, ten, jenž vystoupil na vrchol vnitřního klidu, neotřesitelný v sebeovládání (BG 6.4)",
         "note": "V Bhagavadgítě (6.3–4) mudrc odpoutaný od smyslových tužeb a činů, pro nějž je cestou ticho mysli (śama)"
       }
     ],
@@ -122,7 +126,9 @@
     "root": "√rūp",
     "deva": "√रूप्",
     "letter": "r",
-    "gana": [10],
+    "gana": [
+      10
+    ],
     "ganaLabel": "X (curādi)",
     "pada": "P",
     "meaning": "tvořit, znázorňovat, určovat, zkoumat",
@@ -156,7 +162,7 @@
         "pre": "nāma + √rūp",
         "form": "nāma-rūpa",
         "deva": "नामरूपम्",
-        "cz": "jméno a tvar",
+        "cz": "jméno a tvar, projevený svět jevů, proměnlivé určení vyvstávající na neproměnném Brahman",
         "note": "Celý mnohotvárný vesmír jako pouhá dočasná proměna (vikāra) nad neproměnným podkladem Sat-Cit-Ānanda"
       },
       {
@@ -181,7 +187,9 @@
     "root": "√lakṣ",
     "deva": "√लक्ष्",
     "letter": "l",
-    "gana": [10],
+    "gana": [
+      10
+    ],
     "ganaLabel": "X (curādi)",
     "pada": "P",
     "meaning": "značit, pozorovat, vymezovat, nepřímo poukazovat",
@@ -222,14 +230,14 @@
         "pre": "bhāga-tyāga-√lakṣ",
         "form": "bhāga-tyāga-lakṣaṇā",
         "deva": "भागत्यागलक्षणा",
-        "cz": "částečně opouštějící poukázání",
+        "cz": "částečně opouštějící poukázání, metoda výkladu mahāvākyí (odložit protikladná omezení, podržet čisté Vědomí)",
         "note": "Metoda výkladu výroku Tat tvam asi (též jahad-ajahal-lakṣaṇā): odkládá protikladné přívlastky Boha a jedince a ponechává jednotné vědomí"
       },
       {
         "pre": "upa-√lakṣ",
         "form": "upalakṣaṇa",
         "deva": "उपलक्षणम्",
-        "cz": "orientační ukazatel",
+        "cz": "orientační ukazatel, pomocný znak ukazující na to, co přesahuje definici (jako větev ukazující na srpek měsíce)",
         "note": "Nahodilý znak pomáhající určit předmět, aniž by patřil k jeho věčné podstatě"
       }
     ],
@@ -240,7 +248,9 @@
     "root": "√labh",
     "deva": "√लभ्",
     "letter": "l",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "A",
     "meaning": "získávat, dosahovat, nalézat, vnímat",
@@ -299,7 +309,9 @@
     "root": "√lī",
     "deva": "√ली",
     "letter": "l",
-    "gana": [4],
+    "gana": [
+      4
+    ],
     "ganaLabel": "IV (divādi)",
     "pada": "A",
     "meaning": "rozpouštět se, ponořovat se, lpět, splývat",
@@ -333,7 +345,7 @@
         "pre": "pra-√lī",
         "form": "pralaya",
         "deva": "प्रलयः",
-        "cz": "rozpuštění vesmíru",
+        "cz": "rozpuštění vesmíru, návrat projeveného světa do neprojevené příčiny, kosmické pohlcení",
         "note": "Kosmický návrat veškeré projevené mnohosti zpět do neprojeveného semene (avyakta), a dále úplné rozpuštění iluze v poznání (ātyantika-pralaya)"
       },
       {
@@ -358,7 +370,10 @@
     "root": "√lok",
     "deva": "√लोक्",
     "letter": "l",
-    "gana": [1, 10],
+    "gana": [
+      1,
+      10
+    ],
     "ganaLabel": "I (bhvādi) / X (curādi)",
     "pada": "A",
     "meaning": "hledět, pozorovat, spatřovat, vnímat",
@@ -417,7 +432,9 @@
     "root": "√vac",
     "deva": "√वच्",
     "letter": "v",
-    "gana": [2],
+    "gana": [
+      2
+    ],
     "ganaLabel": "II (adādi)",
     "pada": "P",
     "meaning": "mluvit, říkat, vyslovovat, vykládat",
@@ -458,14 +475,14 @@
         "pre": "mahā + √vac",
         "form": "mahāvākya",
         "deva": "महावाक्यम्",
-        "cz": "Velký výrok",
+        "cz": "Velký výrok upanišad, přímé prohlášení totožnosti Já a Brahman (např. Tat tvam asi)",
         "note": "Čtyři vrcholné výroky upanišad (Prajñānaṃ brahma, Ahaṃ brahmāsmi, Tat tvam asi, Ayam ātmā brahma) vyjadřující totožnost Já a Brahman"
       },
       {
         "pre": "√vac + vṛtti",
         "form": "Vākyavṛtti",
         "deva": "वाक्यवृत्तिः",
-        "cz": "Výklad Velkého výroku",
+        "cz": "Výklad Velkého výroku, Šankarův spis rozebírající smysl Tat tvam asi, soustředěný rozbor věty",
         "note": "Klasický advaitový spis připisovaný Ádi Šankaráčárjovi, jenž krok za krokem objasňuje význam slov „Tat“ a „tvam“"
       },
       {
@@ -483,7 +500,9 @@
     "root": "√vad",
     "deva": "√वद्",
     "letter": "v",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "mluvit, promlouvat, hlásat, diskutovat",
@@ -531,14 +550,14 @@
         "pre": "anu-√vad",
         "form": "anuvāda",
         "deva": "अनुवादः",
-        "cz": "zopakování již známého",
+        "cz": "zopakování již známého, navazující připomenutí, věta nepodávající nové poznání nýbrž odkazující na známé",
         "note": "V exegezi mímánsy a védánty odlišení pouhého odkazu na známou zkušenost od nového, védsky zjeveného sdělení"
       },
       {
         "pre": "advaita + √vad",
         "form": "advaita-vāda",
         "deva": "अद्वैतवादः",
-        "cz": "nauka o nedvojnosti",
+        "cz": "nauka o nedvojnosti, Šankarova filosofie jediné skutečnosti bez druhého, výklad ne-duality",
         "note": "Šankarova filosofie jednoty Brahman a ātman, v níž jediná skutečnost nemá nic druhého vedle sebe"
       }
     ],
@@ -549,7 +568,9 @@
     "root": "√vas",
     "deva": "√वस्",
     "letter": "v",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "přebývat, bydlet, sídlit, setrvávat",
@@ -590,7 +611,7 @@
         "pre": "sam-√vas",
         "form": "saṃvāsa",
         "deva": "संवासः",
-        "cz": "společné přebývání",
+        "cz": "společné přebývání, blízké soužití (např. žáka s učitelem), společenství moudrých",
         "note": "Blízké soužití s mudrci a duchovními hledači, jež očisťuje mysl od světských sklonů"
       },
       {
@@ -608,7 +629,9 @@
     "root": "√vic",
     "deva": "√विच्",
     "letter": "v",
-    "gana": [7],
+    "gana": [
+      7
+    ],
     "ganaLabel": "VII (rudhādi)",
     "pada": "P",
     "meaning": "oddělovat, třídit, prosévat, rozlišovat",
@@ -635,21 +658,21 @@
         "pre": "vi-√vic",
         "form": "viveka",
         "deva": "विवेकः",
-        "cz": "rozlišování",
+        "cz": "rozlišování skutečného od neskutečného, pronikavý soud rozumu, oddělení věčného Já od pomíjivého ne-Já",
         "note": "První pilíř čtvera předpokladů (sādhana-catuṣṭaya): schopnost jasně rozlišit věčnou skutečnost (nitya) od pomíjivého zdání (anitya)"
       },
       {
         "pre": "vi-√vic + cūḍāmaṇi",
         "form": "Vivekacūḍāmaṇi",
         "deva": "विवेकचूडामणिः",
-        "cz": "Klenot rozlišování (Vivekačúdámani)",
+        "cz": "Klenot rozlišování, vrcholná Šankarova prakarana o rozlišování Já a ne-Já, koruna moudrosti",
         "note": "Proslulý rozsáhlý úvodní spis advaita-védánty připisovaný Ádi Šankaráčárjovi"
       },
       {
         "pre": "dṛg-dṛśya + vi-√vic",
         "form": "Dṛg-dṛśya-viveka",
         "deva": "दृग्दृश्यविवेकः",
-        "cz": "Rozlišení Vidoucího a viděného",
+        "cz": "Rozlišení Vidoucího a viděného, traktát odlišující neproměnného Svědka (sākṣī) od veškerých objektů",
         "note": "Stručný, pronikavý traktát védánty systematicky oddělující neměnného svědka (dṛk) od všech objektů (dṛśya)"
       },
       {
@@ -667,7 +690,10 @@
     "root": "√vid",
     "deva": "√विद्",
     "letter": "v",
-    "gana": [2, 4],
+    "gana": [
+      2,
+      4
+    ],
     "ganaLabel": "II (adādi) / IV (divādi)",
     "pada": "P",
     "meaning": "znát, vědět (II); být, nacházet se (IV)",
@@ -715,7 +741,7 @@
         "pre": "√vid + anta",
         "form": "vedānta",
         "deva": "वेदान्तः",
-        "cz": "závěr a vrchol Véd",
+        "cz": "závěr a vrchol Véd, upanišady jako koruna poznání, nauka o jednotě Átmana a Brahman",
         "note": "Upanišady a na nich založená filosofie nedvojnosti, jež přivádí védskou cestu k jejímu cíli"
       },
       {
@@ -733,7 +759,9 @@
     "root": "√viś",
     "deva": "√विश्",
     "letter": "v",
-    "gana": [6],
+    "gana": [
+      6
+    ],
     "ganaLabel": "VI (tudādi)",
     "pada": "P",
     "meaning": "vstupovat, pronikat, ponořovat se",
@@ -792,7 +820,9 @@
     "root": "√vṛ",
     "deva": "√वृ",
     "letter": "v",
-    "gana": [5],
+    "gana": [
+      5
+    ],
     "ganaLabel": "V (svādi)",
     "pada": "U",
     "meaning": "zahalovat, přikrývat, obklopovat; (IX) volit",
@@ -851,7 +881,9 @@
     "root": "√vṛt",
     "deva": "√वृत्",
     "letter": "v",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "A",
     "meaning": "otáčet se, probíhat, působit, nastávat",
@@ -899,14 +931,14 @@
         "pre": "vi-√vṛt",
         "form": "vivarta",
         "deva": "विवर्तः",
-        "cz": "zdánlivá proměna",
+        "cz": "zdánlivá proměna, vyvstání iluze na nezměněném podkladu (lano → had), bezskutečnostní projev",
         "note": "Ústřední nauka advaity (vivarta-vāda): Brahman se jeví jako vesmír, aniž by se samo skutečně změnilo — jako provaz jevící se jako had"
       },
       {
         "pre": "an-ā-√vṛt",
         "form": "anāvṛtti",
         "deva": "अनावृत्तिः",
-        "cz": "nenávrat (do znovuzrozování)",
+        "cz": "nenávrat do znovuzrozování, konečné osvobození z koloběhu samsáry, trvalé spočinutí v Brahman (BS 4.4.22)",
         "note": "Závěrečný výrok Brahmasúter (4.4.22: anāvṛttiḥ śabdāt) stvrzující konečnou svobodu osvobozeného"
       }
     ],
@@ -917,7 +949,9 @@
     "root": "√śak",
     "deva": "√शक्",
     "letter": "ś",
-    "gana": [5],
+    "gana": [
+      5
+    ],
     "ganaLabel": "V (svādi)",
     "pada": "P",
     "meaning": "moci, být schopen, vládnout silou",
@@ -951,14 +985,14 @@
         "pre": "āvaraṇa + √śak",
         "form": "āvaraṇa-śakti",
         "deva": "आवरणशक्तिः",
-        "cz": "zahalující moc",
+        "cz": "zahalující moc nevědomosti, síla zakrývající pravou povahu Já, závoj máji",
         "note": "Aspekt māyi (spojený s tamas), který zakrývá pravou přirozenost Já a vyvolává zdání nevědomosti"
       },
       {
         "pre": "vikṣepa + √śak",
         "form": "vikṣepa-śakti",
         "deva": "विक्षेपशक्तिः",
-        "cz": "promítající moc",
+        "cz": "promítající moc nevědomosti, síla vytvářející rozmanitost světa a těla, rozptylující projekce mysli",
         "note": "Aspekt māyi (spojený s rajas), který na zahalený podklad Brahman promítá tělo, mysl a celý vesmír"
       },
       {
@@ -976,7 +1010,9 @@
     "root": "√śam",
     "deva": "√शम्",
     "letter": "ś",
-    "gana": [4],
+    "gana": [
+      4
+    ],
     "ganaLabel": "IV (divādi)",
     "pada": "P",
     "meaning": "utišovat se, uklidňovat se, uhasínat",
@@ -1035,7 +1071,9 @@
     "root": "√śās",
     "deva": "√शास्",
     "letter": "ś",
-    "gana": [2],
+    "gana": [
+      2
+    ],
     "ganaLabel": "II (adādi)",
     "pada": "P",
     "meaning": "poučovat, vést, kárně usměrňovat, vládnout",
@@ -1094,7 +1132,9 @@
     "root": "√śiṣ",
     "deva": "√शिष्",
     "letter": "ś",
-    "gana": [7],
+    "gana": [
+      7
+    ],
     "ganaLabel": "VII (rudhādi)",
     "pada": "P",
     "meaning": "ponechávat, zbývat, odlišovat, vymezovat",
@@ -1153,7 +1193,9 @@
     "root": "√śī",
     "deva": "√शी",
     "letter": "ś",
-    "gana": [2],
+    "gana": [
+      2
+    ],
     "ganaLabel": "II (adādi)",
     "pada": "A",
     "meaning": "ležet, spočívat, spát, dřímat",
@@ -1212,7 +1254,9 @@
     "root": "√śuc",
     "deva": "√शुच्",
     "letter": "ś",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "trápit se, rmoutit se, hořet žalem; zářit čistotou",
@@ -1246,14 +1290,14 @@
         "pre": "√śuc + moha",
         "form": "śokamoha",
         "deva": "शोकमोहौ",
-        "cz": "zármutek a zaslepení",
+        "cz": "zármutek a zaslepení, dvojice utrpení pramenící z nevědomosti, bolest a klam (překonané poznáním v Īśā 7)",
         "note": "Dvojice, jíž Šankara v úvodu k Bhagavadgítě označuje za kořen saṃsāry, jejž poznání jednoty plně rozptyluje (Īśopaniṣad 7)"
       },
       {
         "pre": "a-√śuc",
         "form": "aśoka",
         "deva": "अशोकः",
-        "cz": "prostý zármutku",
+        "cz": "prostý zármutku, za dosahem smutku a úzkosti, nerušený vnitřní mír Já",
         "note": "Přívlastek osvobozeného mudrce i samotného Brahman přesahujícího žal a pomíjivost"
       },
       {
@@ -1271,7 +1315,9 @@
     "root": "√śudh",
     "deva": "√शुध्",
     "letter": "ś",
-    "gana": [4],
+    "gana": [
+      4
+    ],
     "ganaLabel": "IV (divādi)",
     "pada": "P",
     "meaning": "čistit se, projasňovat se, být ryzí",
@@ -1312,7 +1358,7 @@
         "pre": "antaḥkaraṇa + √śudh",
         "form": "antaḥkaraṇa-śuddhi",
         "deva": "अन्तःकरणशुद्धिः",
-        "cz": "očista vnitřního orgánu (mysli)",
+        "cz": "očista vnitřního orgánu (mysli), projasnění srdce a intelektu nesobeckým jednáním, nezbytná půda pro poznání",
         "note": "Hlavní účel nesobeckého jednání (karma-yoga) podle Šankary: očistit mysl od touhy a hněvu, aby dozrála pro poznání"
       },
       {
@@ -1330,7 +1376,9 @@
     "root": "√śri",
     "deva": "√श्रि",
     "letter": "ś",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "U",
     "meaning": "opírat se, uchylovat se, spočívat v, přimykat se",
@@ -1389,7 +1437,9 @@
     "root": "√śru",
     "deva": "√श्रु",
     "letter": "ś",
-    "gana": [5],
+    "gana": [
+      5
+    ],
     "ganaLabel": "V (svādi)",
     "pada": "P",
     "meaning": "slyšet, naslouchat, učit se z ústní tradice",
@@ -1423,7 +1473,7 @@
         "pre": "√śru",
         "form": "śravaṇa",
         "deva": "श्रवणम्",
-        "cz": "naslouchání",
+        "cz": "pozorné naslouchání písmům, systematické studium upanišad u učitele, první pilíř cesty poznání",
         "note": "První a hlavní ze tří kroků poznávání Já (śravaṇa, manana, nididhyāsana z Bṛhadāraṇyakopaniṣady 2.4.5)"
       },
       {
@@ -1437,7 +1487,7 @@
         "pre": "phala + √śru",
         "form": "phala-śruti",
         "deva": "फलश्रुतिः",
-        "cz": "závěrečné zaslíbení plodu",
+        "cz": "závěrečné zaslíbení plodu, vyslechnutí duchovního užitku studia, povzbuzení k vytrvalosti",
         "note": "Závěrečná část hymnů a spisů védánty shrnující duchovní plod jejich studia a rozjímání"
       }
     ],
@@ -1448,7 +1498,9 @@
     "root": "√sañj",
     "deva": "√सञ्ज्",
     "letter": "s",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "ulpívat, přilnout, připoutávat se, věšet se",
@@ -1489,7 +1541,7 @@
         "pre": "niḥ-√sañj",
         "form": "niḥsaṅga",
         "deva": "निःसङ्गः",
-        "cz": "prostý připoutanosti",
+        "cz": "prostý připoutanosti, zcela odpoutaný a svobodný, nedotčený světskými pouty (jako lotos vodou)",
         "note": "Krok k neotřesitelné svobodě v Šankarově Bhaja Govindam: z odpoutanosti (niḥsaṅgatva) roste konec klamu a osvobození zaživa"
       },
       {
@@ -1507,7 +1559,9 @@
     "root": "√sad",
     "deva": "√सद्",
     "letter": "s",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "sedět, usedat, klesat, uvolňovat se, ničit",
@@ -1534,7 +1588,7 @@
         "pre": "upa-ni-√sad",
         "form": "upaniṣad",
         "deva": "उपनिषद्",
-        "cz": "upanišada („usednutí u nohou učitele“)",
+        "cz": "upanišada („usednutí u nohou učitele“), tajné učení rozpouštějící nevědomost, poznání přivádějící k Brahman",
         "note": "Šankara v úvodech ke komentářům vykládá upa-ni-√sad jako vědění, jež „přivádí k Brahman a uvolňuje či ničí nevědomost“"
       },
       {
@@ -1566,7 +1620,10 @@
     "root": "√sādh",
     "deva": "√साध्",
     "letter": "s",
-    "gana": [5, 10],
+    "gana": [
+      5,
+      10
+    ],
     "ganaLabel": "V (svādi) / X (curādi)",
     "pada": "P",
     "meaning": "dosahovat cíle, dovršovat, uskutečňovat, prokazovat",
@@ -1600,7 +1657,7 @@
         "pre": "√sādh + catuṣṭaya",
         "form": "sādhana-catuṣṭaya",
         "deva": "साधनचतुष्टयम्",
-        "cz": "čtvero předpokladů žáka",
+        "cz": "čtvero předpokladů žáka, čtyři pilíře duchovní zralosti (rozlišování, nelpění, šest ctností, touha po svobodě)",
         "note": "Šankarova klasická čtveřice z Brahmasútra-bhášji 1.1.1: viveka, vairāgya, śamādi-ṣaṭka a mumukṣutva"
       },
       {
@@ -1625,7 +1682,9 @@
     "root": "√sidh",
     "deva": "√सिध्",
     "letter": "s",
-    "gana": [4],
+    "gana": [
+      4
+    ],
     "ganaLabel": "IV (divādi)",
     "pada": "P",
     "meaning": "dařit se, dovršovat se, být prokázán; (I) odhánět, popírat",
@@ -1673,7 +1732,7 @@
         "pre": "naiṣkarmya + √sidh",
         "form": "Naiṣkarmyasiddhi",
         "deva": "नैष्कर्म्यसिद्धिः",
-        "cz": "Dosažení stavu za činy",
+        "cz": "Dosažení stavu za činy, Sureśvarovo klíčové dílo dokazující, že jen poznání osvobozuje, uskutečnění bezčinnosti Já",
         "note": "Významné dílo Šankarova přímého žáka Suréšvary dokazující, že osvobození plyne výhradně z poznání bez příměsi činů"
       },
       {
@@ -1691,7 +1750,9 @@
     "root": "√sṛ",
     "deva": "√सृ",
     "letter": "s",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "plynout, běžet, putovat, rozprostírat se",
@@ -1718,7 +1779,7 @@
         "pre": "sam-√sṛ",
         "form": "saṃsāra",
         "deva": "संसारः",
-        "cz": "koloběh zrození a smrtí",
+        "cz": "koloběh zrození a smrtí, neustálé putování neklidné mysli, svět proměnlivosti a utrpení",
         "note": "Doslova „neustálé plynutí a putování“ bytosti (jīva) v kruhu nevědomosti, touhy a činů, jež končí poznáním Já"
       },
       {
@@ -1750,7 +1811,9 @@
     "root": "√sṛj",
     "deva": "√सृज्",
     "letter": "s",
-    "gana": [6],
+    "gana": [
+      6
+    ],
     "ganaLabel": "VI (tudādi)",
     "pada": "P",
     "meaning": "vypouštět, vysílat, tvořit, zanechávat",
@@ -1809,7 +1872,9 @@
     "root": "√sthā",
     "deva": "√स्था",
     "letter": "s",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "stát, spočívat, setrvávat",
@@ -1857,14 +1922,14 @@
         "pre": "ava-√sthā",
         "form": "avasthā",
         "deva": "अवस्था",
-        "cz": "stav vědomí",
+        "cz": "stav vědomí (bdění, sen, hluboký spánek), proměnlivá poloha mysli, dočasný stav zakoušený svědkem",
         "note": "Trojice stavů (avasthā-traya: bdění, sen, hluboký spánek), které přicházejí a odcházejí před neměnným svědkem"
       },
       {
         "pre": "kūṭa + √sthā",
         "form": "kūṭastha",
         "deva": "कूटस्थः",
-        "cz": "nehybný jako kovadlina",
+        "cz": "nehybný jako kovadlina, věčně neproměnný Svědek, neměnné vědomí uprostřed všech změn",
         "note": "Neměnné vědomí (ātman), jež bez jakékoli proměny nese všechny změny těla a mysli"
       }
     ],
@@ -1875,7 +1940,9 @@
     "root": "√smṛ",
     "deva": "√स्मृ",
     "letter": "s",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "P",
     "meaning": "pomnět, vzpomínat, pamatovat si, tradovat",
@@ -1909,14 +1976,14 @@
         "pre": "vi-√smṛ",
         "form": "vismṛti",
         "deva": "विस्मृतिः",
-        "cz": "zapomnění",
+        "cz": "zapomnění pravé podstaty, zastření paměti nevědomostí, ztráta jasného rozpomínání",
         "note": "Zapomnění na vlastní pravou podstatu (ātma-vismṛti), jež vede ke ztotožnění s omezeným egem"
       },
       {
         "pre": "prātaḥ + √smṛ",
         "form": "Prātaḥ-smaraṇa",
         "deva": "प्रातःस्मरणम्",
-        "cz": "Ranní rozpomínání",
+        "cz": "Ranní rozpomínání, Šankarův hymnus pro úsvit, každodenní upamatování se na pravé Já",
         "note": "Známý třísloký Šankarův hymnus (Prātaḥ-smaraṇa-stotram) oslavující svítání vědomí Já za trojicí stavů"
       },
       {
@@ -1934,7 +2001,9 @@
     "root": "√svap",
     "deva": "√स्वप्",
     "letter": "s",
-    "gana": [2],
+    "gana": [
+      2
+    ],
     "ganaLabel": "II (adādi)",
     "pada": "P",
     "meaning": "spát, usínat, dřímat",
@@ -1968,14 +2037,14 @@
         "pre": "su-√svap",
         "form": "suṣupti",
         "deva": "सुषुप्तिः",
-        "cz": "hluboký bezesný spánek",
+        "cz": "hluboký bezesný spánek, stav klidu bez myšlenek i utrpení, třetí stav vědomí (Māṇḍūkya 5)",
         "note": "Třetí stav vědomí (Prājña), v němž ustává činnost mysli i mnohost, avšak neměnný svědek (sākṣin) zůstává přítomen"
       },
       {
         "pre": "pra-√svap",
         "form": "prasupta",
         "deva": "प्रसुप्तः",
-        "cz": "hluboce spící",
+        "cz": "hluboce spící, dřímající v nevědomosti, zcela ponořený do spánku",
         "note": "Obraz bytosti dřímající v bezpočátečním snu māyi před probuzením do nedvojnosti (Māṇḍūkyakārikā 1.16)"
       }
     ],
@@ -1986,7 +2055,9 @@
     "root": "√han",
     "deva": "√हन्",
     "letter": "h",
-    "gana": [2],
+    "gana": [
+      2
+    ],
     "ganaLabel": "II (adādi)",
     "pada": "P",
     "meaning": "bít, zabíjet, ničit, rušit, mařit",
@@ -2013,7 +2084,7 @@
         "pre": "a-√hiṃs (z √han)",
         "form": "ahiṃsā",
         "deva": "अहिंसा",
-        "cz": "neubližování",
+        "cz": "neubližování žádným bytostem, nenásilí v myšlenkách, slovech i činech, plod vhledu do jednoty Já",
         "note": "Základní etická ctnost duchovní cesty (z historického deziderativu kořene √han); zakotvena v poznání jednoty Já ve všech bytostech"
       },
       {
@@ -2045,7 +2116,9 @@
     "root": "√hā",
     "deva": "√हा",
     "letter": "h",
-    "gana": [3],
+    "gana": [
+      3
+    ],
     "ganaLabel": "III (juhotyādi)",
     "pada": "P",
     "meaning": "opouštět, zanechávat, odkládat, vzdávat se",
@@ -2104,7 +2177,9 @@
     "root": "√hṛ",
     "deva": "√हृ",
     "letter": "h",
-    "gana": [1],
+    "gana": [
+      1
+    ],
     "ganaLabel": "I (bhvādi)",
     "pada": "U",
     "meaning": "brát, nést, odnášet, přitahovat, jednat",
@@ -2138,7 +2213,7 @@
         "pre": "prati-ā-√hṛ",
         "form": "pratyāhāra",
         "deva": "प्रत्याहारः",
-        "cz": "stažení smyslů dovnitř",
+        "cz": "stažení smyslů dovnitř, odvrácení pozornosti od vnějších objektů, vnitřní sebrání mysli",
         "note": "Odvrácení smyslů od rozptylujících vnějších objektů k tichému nitru jako příprava na hluboké rozjímání"
       },
       {
@@ -2159,7 +2234,7 @@
         "pre": "vi-ava-√hṛ",
         "form": "vyāvahārika",
         "deva": "व्यावहारिकः",
-        "cz": "empirická (relativní) rovina reality",
+        "cz": "empirická (relativní) rovina reality, svět každodenního jednání a zkušenosti, rovina platná do probuzení poznání",
         "note": "Prostřední ze tří úrovní skutečnosti v advaitě (prātibhāsika, vyāvahārika, pāramārthika): plně funkční v běžném životě, ale překonaná absolutním poznáním Brahman"
       }
     ],

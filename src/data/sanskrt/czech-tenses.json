@@ -1,0 +1,892 @@
+{
+  "anj": {
+    "lat": "zjevuje, odhaluje, pomazává",
+    "lan": "zjevoval, odhaloval",
+    "lot": "nechť zjeví! kéž odhalí!",
+    "vidhilin": "měl by zjevit / kéž by odhalil",
+    "lrt": "zjeví, odhalí",
+    "pass": "zjevován(o), odhalován(o)"
+  },
+  "at": {
+    "lat": "neustále kráčí, putuje, proniká",
+    "lan": "neustále kráčel, putoval",
+    "lot": "nechť kráčí! kéž proniká!",
+    "vidhilin": "měl by kráčet / kéž by pronikal",
+    "lrt": "bude kráčet, pronikne",
+    "passImp": { "lat": "putuje se, kráčí se", "lan": "putovalo se", "lot": "nechť se putuje!", "vidhilin": "mělo by se putovat" }
+  },
+  "an": {
+    "lat": "dýchá, žije, oživuje",
+    "lan": "dýchal, žil",
+    "lot": "nechť dýchá! kéž žije!",
+    "vidhilin": "měl by dýchat / kéž by žil",
+    "lrt": "bude dýchat, bude žít",
+    "passImp": { "lat": "dýchá se, žije se", "lan": "dýchalo se", "lot": "nechť se dýchá!", "vidhilin": "mělo by se dýchat" }
+  },
+  "arth": {
+    "lat": "usiluje o cíl, žádá, směřuje ke smyslu",
+    "lan": "usiloval o cíl, žádal",
+    "lot": "nechť usiluje! kéž žádá!",
+    "vidhilin": "měl by usilovat / kéž by žádal",
+    "lrt": "bude usilovat, požádá",
+    "pass": "žádán(o), zamýšlen(o)"
+  },
+  "as-attain": {
+    "lat": "dosahuje, proniká, zakouší",
+    "lan": "dosahoval, pronikal",
+    "lot": "nechť dosáhne! kéž pronikne!",
+    "vidhilin": "měl by dosáhnout / kéž by pronikl",
+    "lrt": "dosáhne, pronikne",
+    "pass": "dosahován(o), pronikán(o)"
+  },
+  "as": {
+    "lat": "jest, existuje, trvá",
+    "lan": "byl, existoval",
+    "lot": "nechť jest! staň se!",
+    "vidhilin": "měl by být / kéž by byl",
+    "lrt": "bude, nastane",
+    "passImp": { "lat": "jest (neosobně), bývá se", "lan": "bylo se", "lot": "nechť se bývá!", "vidhilin": "mělo by se být" }
+  },
+  "ap": {
+    "lat": "dosahuje, získává, prostupuje",
+    "lan": "dosahoval, získával",
+    "lot": "nechť dosáhne! kéž získá!",
+    "vidhilin": "měl by dosáhnout / kéž by získal",
+    "lrt": "dosáhne, získá",
+    "pass": "dosahován(o), získáván(o)"
+  },
+  "as-sit": {
+    "lat": "sedí, dlí, spočívá",
+    "lan": "seděl, spočíval",
+    "lot": "nechť sedí! kéž spočívá!",
+    "vidhilin": "měl by spočívat / kéž by dlel",
+    "lrt": "bude sedět, spočine",
+    "passImp": { "lat": "sedí se, spočívá se", "lan": "spočívalo se", "lot": "nechť se spočívá!", "vidhilin": "mělo by se spočívat" }
+  },
+  "i": {
+    "lat": "jde, kráčí, dospívá",
+    "lan": "šel, kráčel, dospíval",
+    "lot": "nechť jde! kéž dospěje!",
+    "vidhilin": "měl by jít / kéž by dospěl",
+    "lrt": "půjde, dospěje",
+    "pass": "docházen(o), poznáván(o)"
+  },
+  "is": {
+    "lat": "chce, přeje si, uznává",
+    "lan": "chtěl, přál si",
+    "lot": "nechť si přeje! kéž žádá!",
+    "vidhilin": "měl by si přát / kéž by chtěl",
+    "lrt": "bude chtít, vyžádá si",
+    "pass": "žádán(o), uznáván(o)"
+  },
+  "iks": {
+    "lat": "hledí, nahlíží, zkoumá",
+    "lan": "hleděl, nahlížel, zkoumal",
+    "lot": "nechť hledí! kéž nahlédne!",
+    "vidhilin": "měl by nahlížet / kéž by zkoumal",
+    "lrt": "pohlédne, prozkoumá",
+    "pass": "nahlížen(o), pozorován(o)"
+  },
+  "is-rule": {
+    "lat": "vládne, panuje, má svrchovanou moc",
+    "lan": "vládl, panoval",
+    "lot": "nechť vládne! kéž panuje!",
+    "vidhilin": "měl by vládnout / kéž by panoval",
+    "lrt": "bude vládnout, opanuje",
+    "pass": "ovládán(o), řízen(o)"
+  },
+  "r": {
+    "lat": "pohybuje se, směřuje, povstává",
+    "lan": "pohyboval se, směřoval",
+    "lot": "nechť směřuje! kéž povstane!",
+    "vidhilin": "měl by směřovat / kéž by dosáhl",
+    "lrt": "pohne se, dosáhne",
+    "pass": "dosahován(o), uváděn(o) v pohyb"
+  },
+  "kam": {
+    "lat": "touží, miluje, přeje si",
+    "lan": "toužil, miloval",
+    "lot": "nechť touží! kéž si přeje!",
+    "vidhilin": "měl by toužit / kéž by miloval",
+    "lrt": "zatouží, bude si přát",
+    "pass": "žádán(o), milován(o)"
+  },
+  "kas": {
+    "lat": "září, svítí, vyjevuje se",
+    "lan": "zářil, vyjevoval se",
+    "lot": "nechť září! kéž se vyjeví!",
+    "vidhilin": "měl by zářit / kéž by se vyjevil",
+    "lrt": "zazáří, vyjeví se",
+    "passImp": { "lat": "září se, vyjevuje se", "lan": "zářilo se", "lot": "nechť se vyjevuje!", "vidhilin": "mělo by se vyjevovat" }
+  },
+  "kr": {
+    "lat": "činí, koná, tvoří",
+    "latA": "činí (pro sebe), uskutečňuje",
+    "lan": "činil, konal, tvořil",
+    "lot": "nechť činí! kéž vykoná!",
+    "vidhilin": "měl by činit / kéž by vykonal",
+    "lrt": "učiní, vykoná, stvoří",
+    "pass": "činěn(o), konán(o), tvořen(o)"
+  },
+  "klp": {
+    "lat": "je uzpůsoben, utváří, představuje si",
+    "lan": "byl uzpůsoben, utvářel",
+    "lot": "nechť je uzpůsoben! kéž slouží!",
+    "vidhilin": "měl by být uzpůsoben / kéž by sloužil",
+    "lrt": "bude uzpůsoben, utvoří",
+    "pass": "utvářen(o), promítán(o)"
+  },
+  "kram": {
+    "lat": "kráčí, postupuje, překračuje",
+    "latA": "vykračuje (pro sebe), rozvíjí se",
+    "lan": "kráčel, postupoval",
+    "lot": "nechť kráčí! kéž překročí!",
+    "vidhilin": "měl by kráčet / kéž by překročil",
+    "lrt": "vykročí, překročí",
+    "pass": "překračován(o), procházen(o)"
+  },
+  "ksi": {
+    "lat": "ubývá, zaniká, rozplývá se",
+    "lan": "ubýval, zanikal",
+    "lot": "nechť zanikne! kéž se rozplyne!",
+    "vidhilin": "měl by zaniknout / kéž by se rozplynul",
+    "lrt": "ubude, zanikne",
+    "pass": "ničen(o), rozpouštěn(o)"
+  },
+  "khya": {
+    "lat": "vypravuje, nazývá, hlásá",
+    "lan": "vypravoval, nazýval",
+    "lot": "nechť hlásá! kéž vyjeví!",
+    "vidhilin": "měl by hlásat / kéž by nazval",
+    "lrt": "vyhlásí, nazve",
+    "pass": "nazýván(o), vyjevován(o)"
+  },
+  "gam": {
+    "lat": "jde, dospívá, chápe",
+    "lan": "šel, dospíval, chápal",
+    "lot": "nechť jde! kéž dospěje!",
+    "vidhilin": "měl by jít / kéž by dospěl",
+    "lrt": "půjde, dospěje, pochopí",
+    "pass": "docházen(o), chápán(o)"
+  },
+  "grah": {
+    "lat": "uchopuje, přijímá, pojímá myslí",
+    "latA": "uchopuje (pro sebe), osvojuje si",
+    "lan": "uchopoval, pojímal",
+    "lot": "nechť uchopí! kéž pojme!",
+    "vidhilin": "měl by uchopit / kéž by pojal",
+    "lrt": "uchopí, přijme, pojme",
+    "pass": "uchopován(o), pojímán(o)"
+  },
+  "car": {
+    "lat": "pohybuje se, jedná, praktikuje",
+    "lan": "pohyboval se, jednal",
+    "lot": "nechť jedná! kéž praktikuje!",
+    "vidhilin": "měl by jednat / kéž by praktikoval",
+    "lrt": "bude jednat, projde",
+    "pass": "vykonáván(o), procházen(o)"
+  },
+  "ci": {
+    "lat": "shromažďuje, skládá, vybírá",
+    "latA": "shromažďuje (pro sebe), vrší",
+    "lan": "shromažďoval, skládal",
+    "lot": "nechť shromáždí! kéž vybere!",
+    "vidhilin": "měl by shromažďovat / kéž by vybral",
+    "lrt": "shromáždí, vybere",
+    "pass": "shromažďován(o), vybírán(o)"
+  },
+  "cit": {
+    "lat": "vnímá, uvědomuje si, září vědomím",
+    "lan": "vnímal, uvědomoval si",
+    "lot": "nechť vnímá! kéž si uvědomí!",
+    "vidhilin": "měl by vnímat / kéž by si uvědomil",
+    "lrt": "uvědomí si, zazáří vědomím",
+    "pass": "uvědomován(o), poznáván(o)"
+  },
+  "cint": {
+    "lat": "přemýšlí, rozjímá, uvažuje",
+    "latA": "rozjímá (v sobě), hloubá",
+    "lan": "přemýšlel, rozjímal",
+    "lot": "nechť rozjímá! kéž uvažuje!",
+    "vidhilin": "měl by rozjímat / kéž by uvažoval",
+    "lrt": "bude rozjímat, promyslí",
+    "pass": "promýšlen(o), rozjímán(o)"
+  },
+  "chid": {
+    "lat": "protíná, odsekává, vymezuje",
+    "latA": "protíná (pro sebe), odděluje si",
+    "lan": "protínal, odsekával",
+    "lot": "nechť protne! kéž odsekne!",
+    "vidhilin": "měl by protnout / kéž by odsekl",
+    "lrt": "protne, odsekne, vymezí",
+    "pass": "protínán(o), odsekáván(o)"
+  },
+  "jan": {
+    "lat": "rodí se, vzniká, vyvstává",
+    "lan": "rodil se, vznikal",
+    "lot": "nechť se zrodí! kéž vyvstane!",
+    "vidhilin": "měl by vzniknout / kéž by se zrodil",
+    "lrt": "zrodí se, vznikne",
+    "passImp": { "lat": "rodí se, vzniká se", "lan": "rodilo se, vznikalo se", "lot": "nechť se rodí!", "vidhilin": "mělo by se rodit" }
+  },
+  "jiv": {
+    "lat": "žije, přetrvává v těle",
+    "lan": "žil, přetrvával",
+    "lot": "nechť žije! kéž přetrvá!",
+    "vidhilin": "měl by žít / kéž by žil",
+    "lrt": "bude žít, přežije",
+    "passImp": { "lat": "žije se", "lan": "žilo se", "lot": "nechť se žije!", "vidhilin": "mělo by se žít" }
+  },
+  "jna": {
+    "lat": "poznává, ví, rozlišuje",
+    "latA": "poznává (pro sebe / niterně)",
+    "lan": "poznával, věděl",
+    "lot": "nechť pozná! kéž ví!",
+    "vidhilin": "měl by poznat / kéž by věděl",
+    "lrt": "pozná, bude vědět",
+    "pass": "poznáván(o), věděn(o)"
+  },
+  "tan": {
+    "lat": "rozpíná, napíná, rozšiřuje",
+    "latA": "rozpíná (pro sebe), spřádá",
+    "lan": "rozpínal, napínal",
+    "lot": "nechť rozepne! kéž rozšíří!",
+    "vidhilin": "měl by rozpínat / kéž by rozšířil",
+    "lrt": "rozepne, rozšíří",
+    "pass": "rozpínán(o), rozšiřován(o)"
+  },
+  "tap": {
+    "lat": "hřeje, žhne, koná askezi",
+    "lan": "hřál, žhnul, konal askezi",
+    "lot": "nechť žhne! kéž koná askezi!",
+    "vidhilin": "měl by žhnout / kéž by očišťoval",
+    "lrt": "bude hřát, očistí žárem",
+    "pass": "očišťován(o) žárem, sužován(o)"
+  },
+  "tr": {
+    "lat": "překračuje, přeplouvá, přemáhá",
+    "lan": "překračoval, přeplouval",
+    "lot": "nechť překročí! kéž přepluje!",
+    "vidhilin": "měl by překročit / kéž by přeplul",
+    "lrt": "překročí, přepluje",
+    "pass": "překračován(o), přeplouván(o)"
+  },
+  "tyaj": {
+    "lat": "opouští, zanechává, zříká se",
+    "lan": "opouštěl, zanechával",
+    "lot": "nechť opustí! kéž zanechá!",
+    "vidhilin": "měl by opustit / kéž by zanechal",
+    "lrt": "opustí, zanechá, vzdá se",
+    "pass": "opouštěn(o), zanecháván(o)"
+  },
+  "da": {
+    "lat": "dává, udílí, daruje",
+    "latA": "dává (ze sebe), přijímá (s ā-)",
+    "lan": "dával, udílel",
+    "lot": "nechť dá! kéž udělí!",
+    "vidhilin": "měl by dát / kéž by udělil",
+    "lrt": "dá, udělí, daruje",
+    "pass": "dáván(o), udílen(o)"
+  },
+  "dis": {
+    "lat": "ukazuje, učí, udílí pokyn",
+    "latA": "ukazuje (pro sebe), poukazuje",
+    "lan": "ukazoval, učil",
+    "lot": "nechť ukáže! kéž poučí!",
+    "vidhilin": "měl by ukázat / kéž by poučil",
+    "lrt": "ukáže, poučí",
+    "pass": "ukazován(o), vyučován(o)"
+  },
+  "dih": {
+    "lat": "potírá, obaluje, hromadí",
+    "latA": "obaluje si, hromadí (pro sebe)",
+    "lan": "potíral, obaloval",
+    "lot": "nechť obalí! kéž potře!",
+    "vidhilin": "měl by obalit / kéž by potřel",
+    "lrt": "potře, obalí",
+    "pass": "obalován(o), potírán(o)"
+  },
+  "dip": {
+    "lat": "svítí, září, vzplává",
+    "lan": "svítil, zářil",
+    "lot": "nechť září! kéž vzplane!",
+    "vidhilin": "měl by zářit / kéž by vzplál",
+    "lrt": "zazáří, vzplane",
+    "passImp": { "lat": "září se, svítí se", "lan": "zářilo se", "lot": "nechť se září!", "vidhilin": "mělo by se zářit" }
+  },
+  "drs": {
+    "lat": "vidí, zří, nazírá",
+    "lan": "viděl, zřel, nazíral",
+    "lot": "nechť vidí! kéž uzří!",
+    "vidhilin": "měl by vidět / kéž by uzřel",
+    "lrt": "uvidí, uzří",
+    "pass": "viděn(o), nazírán(o)"
+  },
+  "dha": {
+    "lat": "klade, vkládá, ustanovuje",
+    "latA": "vkládá (si), přijímá na sebe",
+    "lan": "kladl, vkládal",
+    "lot": "nechť položí! kéž ustanoví!",
+    "vidhilin": "měl by vložit / kéž by ustanovil",
+    "lrt": "položí, vloží, ustanoví",
+    "pass": "kladen(o), ustanovován(o)"
+  },
+  "dhi": {
+    "lat": "myslí, rozjímá, nazírá intelektem",
+    "lan": "myslel, rozjímal",
+    "lot": "nechť rozjímá! kéž nazírá!",
+    "vidhilin": "měl by rozjímat / kéž by nazíral",
+    "lrt": "bude rozjímat, promyslí",
+    "pass": "rozjímán(o), nazírán(o)"
+  },
+  "dhr": {
+    "lat": "drží, podpírá, udržuje",
+    "latA": "udržuje si, setrvává pevně",
+    "lan": "držel, podpíral",
+    "lot": "nechť drží! kéž udrží!",
+    "vidhilin": "měl by držet / kéž by udržel",
+    "lrt": "udrží, podepře",
+    "pass": "držen(o), podpírán(o)"
+  },
+  "dhyai": {
+    "lat": "rozjímá, medituje, hluboce uvažuje",
+    "lan": "rozjímal, meditoval",
+    "lot": "nechť medituje! kéž rozjímá!",
+    "vidhilin": "měl by meditovat / kéž by rozjímal",
+    "lrt": "bude meditovat, rozjímá",
+    "pass": "meditován(o), rozjímán(o)"
+  },
+  "nand": {
+    "lat": "raduje se, těší se, prožívá blaho",
+    "lan": "radoval se, těšil se",
+    "lot": "nechť se raduje! kéž prožívá blaho!",
+    "vidhilin": "měl by se radovat / kéž by se těšil",
+    "lrt": "zaraduje se, bude se těšit",
+    "passImp": { "lat": "raduje se (neosobně)", "lan": "radovalo se", "lot": "nechť se raduje!", "vidhilin": "mělo by se radovat" }
+  },
+  "nas": {
+    "lat": "hyne, zaniká, mizí",
+    "lan": "hynul, zanikal",
+    "lot": "nechť zanikne! kéž zmizí!",
+    "vidhilin": "měl by zaniknout / kéž by zmizel",
+    "lrt": "zhyne, zanikne",
+    "passImp": { "lat": "zaniká se, mizí se", "lan": "zanikalo se", "lot": "nechť se zaniká!", "vidhilin": "mělo by se zanikat" }
+  },
+  "ni": {
+    "lat": "vede, přivádí, vyvozuje",
+    "latA": "vede (pro sebe), uvádí si",
+    "lan": "vedl, přiváděl",
+    "lot": "nechť vede! kéž přivede!",
+    "vidhilin": "měl by vést / kéž by přivedl",
+    "lrt": "povede, přivede",
+    "pass": "veden(o), přiváděn(o)"
+  },
+  "pad": {
+    "lat": "jde, dospívá, nastává",
+    "lan": "šel, dospíval, nastával",
+    "lot": "nechť dospěje! kéž nastane!",
+    "vidhilin": "měl by dospět / kéž by nastal",
+    "lrt": "dospěje, nastane",
+    "pass": "dosahován(o), dospíváno k"
+  },
+  "pa": {
+    "lat": "pije, vstřebává (I) · chrání (II)",
+    "lan": "pil, vstřebával",
+    "lot": "nechť pije! kéž vstřebá!",
+    "vidhilin": "měl by pít / kéž by vstřebal",
+    "lrt": "vypije, vstřebá",
+    "pass": "pit(o), vstřebáván(o)"
+  },
+  "pr": {
+    "lat": "plní, naplňuje, završuje",
+    "lan": "plnil, naplňoval",
+    "lot": "nechť naplní! kéž završí!",
+    "vidhilin": "měl by naplnit / kéž by završil",
+    "lrt": "naplní, završí",
+    "pass": "naplňován(o), završován(o)"
+  },
+  "bandh": {
+    "lat": "váže, poutá, připoutává",
+    "lan": "vázal, poutal",
+    "lot": "nechť sváže! kéž spoutá!",
+    "vidhilin": "měl by vázat / kéž by spoutal",
+    "lrt": "sváže, spoutá",
+    "pass": "vázán(o), poután(o)"
+  },
+  "badh": {
+    "lat": "ruší, vyvrací, popírá zdání",
+    "lan": "rušil, vyvracel",
+    "lot": "nechť zruší! kéž vyvrátí!",
+    "vidhilin": "měl by vyvrátit / kéž by zrušil",
+    "lrt": "zruší, vyvrátí",
+    "pass": "rušen(o), vyvracen(o)"
+  },
+  "budh": {
+    "lat": "probouzí se, poznává, uvědomuje si",
+    "latA": "probouzí se (v nitru), dochází vhledu",
+    "lan": "probouzel se, poznával",
+    "lot": "nechť se probudí! kéž pozná!",
+    "vidhilin": "měl by poznat / kéž by se probudil",
+    "lrt": "probudí se, pozná",
+    "pass": "poznáván(o), probouzen(o)"
+  },
+  "brh": {
+    "lat": "roste, mohutní, rozpíná se",
+    "lan": "rostl, mohutněl",
+    "lot": "nechť roste! kéž mohutní!",
+    "vidhilin": "měl by růst / kéž by mohutněl",
+    "lrt": "poroste, zmohutní",
+    "passImp": { "lat": "roste se, mohutní se", "lan": "rostlo se", "lot": "nechť se roste!", "vidhilin": "mělo by se růst" }
+  },
+  "bhaj": {
+    "lat": "uctívá, sdílí, oddává se",
+    "latA": "podílí se, niterně se oddává",
+    "lan": "uctíval, oddával se",
+    "lot": "nechť uctívá! kéž se oddá!",
+    "vidhilin": "měl by uctívat / kéž by se oddal",
+    "lrt": "bude uctívat, oddá se",
+    "pass": "uctíván(o), sdílen(o)"
+  },
+  "bha": {
+    "lat": "září, svítí, jeví se",
+    "lan": "zářil, svítil",
+    "lot": "nechť září! kéž svítí!",
+    "vidhilin": "měl by zářit / kéž by svítil",
+    "lrt": "zazáří, posvítí",
+    "passImp": { "lat": "září se, svítí se", "lan": "zářilo se", "lot": "nechť se září!", "vidhilin": "mělo by se zářit" }
+  },
+  "bhas": {
+    "lat": "září, zrcadlí se, jeví se",
+    "lan": "zářil, jevil se",
+    "lot": "nechť září! kéž se zrcadlí!",
+    "vidhilin": "měl by zářit / kéž by se jevil",
+    "lrt": "zazáří, objeví se",
+    "passImp": { "lat": "jeví se, září se", "lan": "jevilo se", "lot": "nechť se jeví!", "vidhilin": "mělo by se jevit" }
+  },
+  "bhid": {
+    "lat": "štěpí, dělí, rozlišuje",
+    "latA": "štěpí se, odděluje (pro sebe)",
+    "lan": "štěpil, dělil",
+    "lot": "nechť rozštěpí! kéž rozliší!",
+    "vidhilin": "měl by rozlišit / kéž by rozštěpil",
+    "lrt": "rozštěpí, rozdělí",
+    "pass": "štěpen(o), dělen(o)"
+  },
+  "bhi": {
+    "lat": "bojí se, strachuje se",
+    "lan": "bál se, strachoval se",
+    "lot": "nechť se bojí!",
+    "vidhilin": "měl by se bát / kéž by se nebál",
+    "lrt": "bude se bát",
+    "passImp": { "lat": "bojí se (neosobně)", "lan": "bálo se", "lot": "nechť se bojí!", "vidhilin": "mělo by se bát" }
+  },
+  "bhuj": {
+    "lat": "chrání, řídí (P) · prožívá, jí (A)",
+    "latA": "prožívá, zakouší, jí",
+    "lan": "prožíval, chránil",
+    "lot": "nechť prožívá! kéž chrání!",
+    "vidhilin": "měl by prožívat / kéž by zakusil",
+    "lrt": "prožije, zakusí, ochrání",
+    "pass": "prožíván(o), zakoušen(o)"
+  },
+  "bhu": {
+    "lat": "je, stává se, vzniká",
+    "lan": "byl, stával se, vznikal",
+    "lot": "nechť je! kéž se stane!",
+    "vidhilin": "měl by být / kéž by se stal",
+    "lrt": "bude, stane se, vznikne",
+    "passImp": { "lat": "bývá se, děje se", "lan": "bývalo se, dělo se", "lot": "nechť se děje!", "vidhilin": "mělo by se dít" }
+  },
+  "bhram": {
+    "lat": "bloudí, krouží, klame se",
+    "lan": "bloudil, klamal se",
+    "lot": "nechť bloudí! kéž krouží!",
+    "vidhilin": "měl by bloudit / kéž by nebloudil",
+    "lrt": "bude bloudit, zabloudí",
+    "passImp": { "lat": "bloudí se", "lan": "bloudilo se", "lot": "nechť se bloudí!", "vidhilin": "mělo by se bloudit" }
+  },
+  "man": {
+    "lat": "myslí, uvažuje, míní",
+    "lan": "myslel, uvažoval, mínil",
+    "lot": "nechť uvažuje! kéž si uvědomí!",
+    "vidhilin": "měl by uvažovat / kéž by pochopil",
+    "lrt": "bude myslet, usoudí",
+    "pass": "považován(o), pokládán(o)"
+  },
+  "ma": {
+    "lat": "měří, vymezuje, poznává",
+    "latA": "vymezuje si, utváří",
+    "lan": "měřil, vymezoval",
+    "lot": "nechť měří! kéž vymezí!",
+    "vidhilin": "měl by měřit / kéž by vymezil",
+    "lrt": "změří, vymezí",
+    "pass": "měřen(o), vymezován(o)"
+  },
+  "muc": {
+    "lat": "uvolňuje, osvobozuje, propouští",
+    "latA": "osvobozuje se, odpoutává se",
+    "lan": "uvolňoval, osvobozoval",
+    "lot": "nechť osvobodí! kéž uvolní!",
+    "vidhilin": "měl by osvobodit / kéž by uvolnil",
+    "lrt": "osvobodí, uvolní",
+    "pass": "osvobozován(o), uvolňován(o)"
+  },
+  "muh": {
+    "lat": "mate se, je omámen, bloudí",
+    "lan": "mátl se, byl omámen",
+    "lot": "nechť se mate!",
+    "vidhilin": "měl by se mást / kéž by nebyl omámen",
+    "lrt": "zmate se, bude omámen",
+    "passImp": { "lat": "mate se, bloudí se", "lan": "mátlo se", "lot": "nechť se mate!", "vidhilin": "mělo by se mást" }
+  },
+  "mr": {
+    "lat": "umírá, zaniká",
+    "lan": "umíral, zanikal",
+    "lot": "nechť zemře!",
+    "vidhilin": "měl by zemřít / kéž by zanikl",
+    "lrt": "zemře, zanikne",
+    "passImp": { "lat": "umírá se", "lan": "umíralo se", "lot": "nechť se umírá!", "vidhilin": "mělo by se umírat" }
+  },
+  "yat": {
+    "lat": "usiluje, snaží se, ovládá se",
+    "lan": "usiloval, snažil se",
+    "lot": "nechť usiluje! kéž se snaží!",
+    "vidhilin": "měl by usilovat / kéž by se snažil",
+    "lrt": "bude usilovat, vynasnaží se",
+    "passImp": { "lat": "usiluje se", "lan": "usilovalo se", "lot": "nechť se usiluje!", "vidhilin": "mělo by se usilovat" }
+  },
+  "yam": {
+    "lat": "krotí, ovládá, usměrňuje",
+    "lan": "krotil, ovládal",
+    "lot": "nechť krotí! kéž ovládne!",
+    "vidhilin": "měl by krotit / kéž by ovládl",
+    "lrt": "zkrotí, ovládne",
+    "pass": "krocen(o), ovládán(o)"
+  },
+  "yuj": {
+    "lat": "spojuje, zapřahá, sjednocuje",
+    "latA": "sjednocuje se, soustřeďuje se",
+    "lan": "spojoval, sjednocoval",
+    "lot": "nechť spojí! kéž sjednotí!",
+    "vidhilin": "měl by spojit / kéž by sjednotil",
+    "lrt": "spojí, sjednotí",
+    "pass": "spojován(o), sjednocován(o)"
+  },
+  "ranj": {
+    "lat": "barví, obarvuje, vzplává vášní",
+    "latA": "přilíná, nechává se obarvit",
+    "lan": "barvil, vzplával vášní",
+    "lot": "nechť obarví! kéž přilne!",
+    "vidhilin": "měl by barvit / kéž by se radoval",
+    "lrt": "obarví, přilne",
+    "pass": "obarvován(o), zabarvován(o)"
+  },
+  "rabh": {
+    "lat": "uchopuje, započíná, zahajuje",
+    "lan": "uchopoval, započínal",
+    "lot": "nechť započne! kéž zahájí!",
+    "vidhilin": "měl by započít / kéž by zahájil",
+    "lrt": "započne, zahájí",
+    "pass": "započínán(o), uchopován(o)"
+  },
+  "ram": {
+    "lat": "těší se, spočívá v radosti, utišuje se",
+    "lan": "těšil se, spočíval v radosti",
+    "lot": "nechť se těší! kéž spočine v radosti!",
+    "vidhilin": "měl by se těšit / kéž by se utišil",
+    "lrt": "bude se těšit, utiší se",
+    "passImp": { "lat": "spočívá se v radosti", "lan": "spočívalo se v radosti", "lot": "nechť se spočívá v radosti!", "vidhilin": "mělo by se spočívat v radosti" }
+  },
+  "rudh": {
+    "lat": "zadržuje, zastavuje, ztišuje",
+    "latA": "zadržuje si, utišuje v sobě",
+    "lan": "zadržoval, zastavoval",
+    "lot": "nechť zadrží! kéž ztiší!",
+    "vidhilin": "měl by zadržet / kéž by ztišil",
+    "lrt": "zadrží, zastaví",
+    "pass": "zadržován(o), ztišován(o)"
+  },
+  "ruh": {
+    "lat": "roste, stoupá, vzchází",
+    "lan": "rostl, stoupal",
+    "lot": "nechť roste! kéž vystoupí!",
+    "vidhilin": "měl by růst / kéž by vystoupil",
+    "lrt": "poroste, vystoupí",
+    "pass": "vystupován(o), překonáván(o)"
+  },
+  "rup": {
+    "lat": "tvoří, znázorňuje, zkoumá",
+    "lan": "tvořil, znázorňoval",
+    "lot": "nechť znázorní! kéž prozkoumá!",
+    "vidhilin": "měl by zkoumat / kéž by znázornil",
+    "lrt": "znázorní, prozkoumá",
+    "pass": "znázorňován(o), zkoumán(o)"
+  },
+  "laks": {
+    "lat": "pozoruje, vymezuje, nepřímo ukazuje",
+    "lan": "pozoroval, vymezoval",
+    "lot": "nechť pozoruje! kéž vymezí!",
+    "vidhilin": "měl by pozorovat / kéž by vymezil",
+    "lrt": "postřehne, vymezí",
+    "pass": "pozorován(o), nepřímo označován(o)"
+  },
+  "labh": {
+    "lat": "získává, dosahuje, nalézá",
+    "lan": "získával, dosahoval",
+    "lot": "nechť získá! kéž nalezne!",
+    "vidhilin": "měl by získat / kéž by nalezl",
+    "lrt": "získá, dosáhne, nalezne",
+    "pass": "získáván(o), nalézán(o)"
+  },
+  "li": {
+    "lat": "rozpouští se, ponořuje se, splývá",
+    "lan": "rozpouštěl se, splýval",
+    "lot": "nechť se rozplyne! kéž splyne!",
+    "vidhilin": "měl by se rozplynout / kéž by splynul",
+    "lrt": "rozplyne se, splyne",
+    "passImp": { "lat": "rozpouští se, splývá se", "lan": "rozpouštělo se", "lot": "nechť se splývá!", "vidhilin": "mělo by se splývat" }
+  },
+  "lok": {
+    "lat": "hledí, pozoruje, spatřuje",
+    "lan": "hleděl, spatřoval",
+    "lot": "nechť hledí! kéž spatří!",
+    "vidhilin": "měl by hledět / kéž by spatřil",
+    "lrt": "pohlédne, spatří",
+    "pass": "spatřován(o), pozorován(o)"
+  },
+  "vac": {
+    "lat": "mluví, říká, vykládá",
+    "lan": "mluvil, říkal",
+    "lot": "nechť promluví! kéž vyloží!",
+    "vidhilin": "měl by říci / kéž by vyložil",
+    "lrt": "řekne, vyloží",
+    "pass": "říkán(o), vykládán(o)"
+  },
+  "vad": {
+    "lat": "mluví, promlouvá, hlásá",
+    "lan": "mluvil, promlouval",
+    "lot": "nechť promluví! kéž hlásá!",
+    "vidhilin": "měl by promluvit / kéž by hlásal",
+    "lrt": "promluví, vyhlásí",
+    "pass": "vyslovován(o), hlásán(o)"
+  },
+  "vas": {
+    "lat": "přebývá, sídlí, setrvává",
+    "lan": "přebýval, sídlil",
+    "lot": "nechť přebývá! kéž setrvá!",
+    "vidhilin": "měl by přebývat / kéž by setrval",
+    "lrt": "bude přebývat, setrvá",
+    "pass": "obýván(o)"
+  },
+  "vic": {
+    "lat": "odděluje, třídí, rozlišuje",
+    "lan": "odděloval, rozlišoval",
+    "lot": "nechť rozliší! kéž oddělí!",
+    "vidhilin": "měl by rozlišit / kéž by oddělil",
+    "lrt": "rozliší, oddělí",
+    "pass": "oddělován(o), rozlišován(o)"
+  },
+  "vid": {
+    "lat": "zná, ví (II) · nalézá se (IV)",
+    "lan": "znal, věděl",
+    "lot": "nechť ví! kéž pozná!",
+    "vidhilin": "měl by vědět / kéž by poznal",
+    "lrt": "bude vědět, pozná",
+    "pass": "znám(o), nacházen(o) („existuje“)"
+  },
+  "vis": {
+    "lat": "vstupuje, proniká, ponořuje se",
+    "lan": "vstupoval, pronikal",
+    "lot": "nechť vstoupí! kéž pronikne!",
+    "vidhilin": "měl by vstoupit / kéž by pronikl",
+    "lrt": "vstoupí, pronikne",
+    "pass": "pronikán(o), vstupováno do"
+  },
+  "vr": {
+    "lat": "zahaluje, přikrývá, obklopuje",
+    "latA": "zahaluje si, volí (IX)",
+    "lan": "zahaloval, přikrýval",
+    "lot": "nechť zahalí! kéž přikryje!",
+    "vidhilin": "měl by zahalit / kéž by přikryl",
+    "lrt": "zahalí, přikryje",
+    "pass": "zahalován(o), přikrýván(o)"
+  },
+  "vrt": {
+    "lat": "otáčí se, probíhá, působí",
+    "lan": "otáčel se, probíhal",
+    "lot": "nechť probíhá! kéž působí!",
+    "vidhilin": "měl by probíhat / kéž by působil",
+    "lrt": "bude probíhat, nastane",
+    "passImp": { "lat": "probíhá se, jedná se", "lan": "probíhalo se", "lot": "nechť se probíhá!", "vidhilin": "mělo by se probíhat" }
+  },
+  "sak": {
+    "lat": "může, je schopen, dokáže",
+    "lan": "mohl, byl schopen",
+    "lot": "nechť dokáže! kéž je schopen!",
+    "vidhilin": "měl by být schopen / kéž by dokázal",
+    "lrt": "bude moci, dokáže",
+    "pass": "možný/proveditelný (je možno)"
+  },
+  "sam": {
+    "lat": "utišuje se, uklidňuje se, uhasíná",
+    "lan": "utišoval se, uhasínal",
+    "lot": "nechť se utiší! kéž uhasne!",
+    "vidhilin": "měl by se utišit / kéž by se uklidnil",
+    "lrt": "utiší se, uhasne",
+    "passImp": { "lat": "utišuje se, klidní se", "lan": "utišovalo se", "lot": "nechť se utišuje!", "vidhilin": "mělo by se utišovat" }
+  },
+  "sas": {
+    "lat": "poučuje, vede, usměrňuje",
+    "lan": "poučoval, vedl",
+    "lot": "nechť poučí! kéž vede!",
+    "vidhilin": "měl by poučovat / kéž by vedl",
+    "lrt": "poučí, povede",
+    "pass": "poučován(o), veden(o)"
+  },
+  "sis": {
+    "lat": "ponechává, odlišuje, vymezuje",
+    "lan": "ponechával, vymezoval",
+    "lot": "nechť ponechá! kéž vymezí!",
+    "vidhilin": "měl by ponechat / kéž by vymezil",
+    "lrt": "ponechá, vymezí",
+    "pass": "ponecháván(o), zbývá"
+  },
+  "si": {
+    "lat": "leží, spočívá, spí",
+    "lan": "ležel, spočíval, spal",
+    "lot": "nechť spočívá! kéž spí!",
+    "vidhilin": "měl by spočívat / kéž by spal",
+    "lrt": "bude ležet, spočine",
+    "passImp": { "lat": "leží se, spočívá se", "lan": "leželo se", "lot": "nechť se spočívá!", "vidhilin": "mělo by se spočívat" }
+  },
+  "suc": {
+    "lat": "trápí se, rmoutí se, želí",
+    "lan": "trápil se, rmoutil se",
+    "lot": "nechť se rmoutí! (mā śucaḥ = nermuť se!)",
+    "vidhilin": "měl by želet / kéž by se nermoutil",
+    "lrt": "bude se trápit",
+    "pass": "oplakáván(o), oželeno"
+  },
+  "sudh": {
+    "lat": "čistí se, projasňuje se, je ryzí",
+    "lan": "čistil se, projasňoval se",
+    "lot": "nechť se očistí! kéž se projasní!",
+    "vidhilin": "měl by se očistit / kéž by byl ryzí",
+    "lrt": "očistí se, projasní se",
+    "passImp": { "lat": "čistí se, projasňuje se", "lan": "čistilo se", "lot": "nechť se čistí!", "vidhilin": "mělo by se čistit" }
+  },
+  "sri": {
+    "lat": "opírá se, uchyluje se, spočívá v",
+    "latA": "uchyluje se (k útočišti), přimyká se",
+    "lan": "opíral se, uchyloval se",
+    "lot": "nechť se uchýlí! kéž se opře!",
+    "vidhilin": "měl by se uchýlit / kéž by spočíval v",
+    "lrt": "uchýlí se, opře se",
+    "pass": "vyhledáván(o) jako útočiště"
+  },
+  "sru": {
+    "lat": "slyší, naslouchá, učí se ze śruti",
+    "lan": "slyšel, naslouchal",
+    "lot": "nechť slyší! kéž naslouchá!",
+    "vidhilin": "měl by naslouchat / kéž by slyšel",
+    "lrt": "uslyší, vyslechne",
+    "pass": "slyšen(o), zjevován(o) v písmu"
+  },
+  "sanj": {
+    "lat": "ulpívá, přilíná, připoutává se",
+    "lan": "ulpíval, připoutával se",
+    "lot": "nechť ulpívá!",
+    "vidhilin": "měl by ulpívat / kéž by neulpíval",
+    "lrt": "přilne, připoutá se",
+    "pass": "připoutáván(o), lpí se"
+  },
+  "sad": {
+    "lat": "sedí, usedá, klesá",
+    "lan": "seděl, usedal, klesal",
+    "lot": "nechť usedne! kéž sedí!",
+    "vidhilin": "měl by usednout / kéž by seděl",
+    "lrt": "usedne, poklesne",
+    "passImp": { "lat": "sedí se, usedá se", "lan": "sedělo se", "lot": "nechť se usedá!", "vidhilin": "mělo by se usedat" }
+  },
+  "sadh": {
+    "lat": "dosahuje cíle, dovršuje, uskutečňuje",
+    "lan": "dosahoval cíle, dovršoval",
+    "lot": "nechť dovrší! kéž uskuteční!",
+    "vidhilin": "měl by dovršit / kéž by uskutečnil",
+    "lrt": "dovrší, uskuteční",
+    "pass": "dovršován(o), uskutečňován(o)"
+  },
+  "sidh": {
+    "lat": "daří se, dovršuje se, prokazuje se",
+    "lan": "dařil se, dovršoval se",
+    "lot": "nechť se dovrší! kéž se prokáže!",
+    "vidhilin": "měl by se dovršit / kéž by se prokázal",
+    "lrt": "zdaří se, prokáže se",
+    "passImp": { "lat": "daří se, dovršuje se", "lan": "dařilo se", "lot": "nechť se daří!", "vidhilin": "mělo by se dařit" }
+  },
+  "sr": {
+    "lat": "plyne, běží, putuje",
+    "lan": "plynul, běžel, putoval",
+    "lot": "nechť plyne! kéž putuje!",
+    "vidhilin": "měl by plynout / kéž by putoval",
+    "lrt": "poplyne, bude putovat",
+    "pass": "procházen(o), plyne se"
+  },
+  "srj": {
+    "lat": "vypouští, vysílá, tvoří",
+    "lan": "vypouštěl, tvořil",
+    "lot": "nechť vypustí! kéž tvoří!",
+    "vidhilin": "měl by tvořit / kéž by vyslal",
+    "lrt": "vypustí, stvoří",
+    "pass": "tvořen(o), vysílán(o)"
+  },
+  "stha": {
+    "lat": "stojí, spočívá, setrvává",
+    "lan": "stál, spočíval, setrvával",
+    "lot": "nechť stojí! kéž setrvá!",
+    "vidhilin": "měl by stát / kéž by setrval",
+    "lrt": "bude stát, setrvá",
+    "passImp": { "lat": "stojí se, setrvává se", "lan": "stálo se", "lot": "nechť se setrvává!", "vidhilin": "mělo by se setrvávat" }
+  },
+  "smr": {
+    "lat": "pomní, vzpomíná, pamatuje si",
+    "lan": "vzpomínal, pamatoval si",
+    "lot": "nechť vzpomíná! kéž pamatuje!",
+    "vidhilin": "měl by vzpomínat / kéž by pamatoval",
+    "lrt": "vzpomene si, bude pamatovat",
+    "pass": "připomínán(o), tradován(o)"
+  },
+  "svap": {
+    "lat": "spí, usíná, dřímá",
+    "lan": "spal, usínal",
+    "lot": "nechť spí! kéž usne!",
+    "vidhilin": "měl by spát / kéž by usnul",
+    "lrt": "bude spát, usne",
+    "passImp": { "lat": "spí se", "lan": "spalo se", "lot": "nechť se spí!", "vidhilin": "mělo by se spát" }
+  },
+  "han": {
+    "lat": "bije, ničí, ruší, maří",
+    "lan": "bil, ničil, rušil",
+    "lot": "nechť zničí! kéž zruší!",
+    "vidhilin": "měl by zničit / kéž by zrušil",
+    "lrt": "zničí, zruší, zmaří",
+    "pass": "ničen(o), rušen(o)"
+  },
+  "ha": {
+    "lat": "opouští, zanechává, odkládá",
+    "lan": "opouštěl, zanechával",
+    "lot": "nechť opustí! kéž odloží!",
+    "vidhilin": "měl by opustit / kéž by zanechal",
+    "lrt": "opustí, zanechá, odloží",
+    "pass": "opouštěn(o), zanecháván(o)"
+  },
+  "hr": {
+    "lat": "bere, odnáší, přitahuje",
+    "latA": "bere si, odnáší (pro sebe)",
+    "lan": "bral, odnášel",
+    "lot": "nechť vezme! kéž odnese!",
+    "vidhilin": "měl by vzít / kéž by odnesl",
+    "lrt": "vezme, odnese",
+    "pass": "brán(o), odnášen(o)"
+  }
+}
