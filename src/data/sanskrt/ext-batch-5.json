@@ -1,0 +1,3152 @@
+[
+  {
+    "id": "ext-pis-adorn",
+    "root": "√piś",
+    "deva": "√पिश्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "zdobit, utvářet, vyřezávat, krášlit",
+    "pres3": "piṃśati",
+    "pp": "piśita",
+    "fut3": "peśiṣyati",
+    "pass": "piśyate",
+    "caus": "peśayati",
+    "derived": "peśala (jemný, půvabný), piśuna (pomlouvačný; apaiśuna — prostota pomluvy), piśāca (démon)",
+    "libCount": 3,
+    "conj": {
+      "type": "thematic",
+      "stem": "piṃśa",
+      "pada": "P",
+      "futStem": "peśiṣya",
+      "passStem": "piśya"
+    }
+  },
+  {
+    "id": "ext-pish-crush",
+    "root": "√piṣ",
+    "deva": "√पिष्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      7
+    ],
+    "ganaLabel": "VII (rudhādi)",
+    "pada": "P",
+    "meaning": "drtit, mlít, rozemílat, tříštit",
+    "pres3": "pinaṣṭi",
+    "pp": "piṣṭa",
+    "fut3": "pekṣyati",
+    "pass": "piṣyate",
+    "caus": "peṣayati",
+    "derived": "piṣṭa (rozemletý, mouka — bahutaṇḍulapiṣṭavat), āpeṣa (rozmačkání), peṣaṇa (mletí, drcení)",
+    "libCount": 4,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "pinaṣ",
+      "weak": "piṃṣ",
+      "pres3s": "pinaṣṭi",
+      "pada": "P",
+      "futStem": "pekṣya",
+      "passStem": "piṣya"
+    }
+  },
+  {
+    "id": "ext-pis-go",
+    "root": "√pis",
+    "deva": "√पिस्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "kráčet, pohybovat se, rozpínat se",
+    "pres3": "pesati",
+    "pp": "pisita",
+    "fut3": "pesiṣyati",
+    "pass": "pisyate",
+    "caus": "pesayati",
+    "derived": "pesa (pohyb, krok), pesana (kráčení, postup)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "pesa",
+      "pada": "P",
+      "futStem": "pesiṣya",
+      "passStem": "pisya"
+    }
+  },
+  {
+    "id": "ext-pii",
+    "root": "√pī",
+    "deva": "√पी",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1,
+      4
+    ],
+    "ganaLabel": "I (bhvādi), IV (divādi)",
+    "pada": "A",
+    "meaning": "bobtnat, překypovat, naplňovat se, tučnět",
+    "pres3": "payate",
+    "pp": "pīna",
+    "fut3": "peṣyate",
+    "pass": "pīyate",
+    "caus": "pāyayati",
+    "derived": "payas (mléko, voda, míza), pāyasa (mléčný pokrm — gośakṛtpāyasīkriyā), pīna (plný, bujný)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "paya",
+      "pada": "A",
+      "futStem": "peṣya",
+      "passStem": "pīya"
+    }
+  },
+  {
+    "id": "ext-pid",
+    "root": "√pīḍ",
+    "deva": "√पीड्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "tisknout, trápit, sužovat, utlačovat",
+    "pres3": "pīḍayati",
+    "pp": "pīḍita",
+    "fut3": "pīḍayiṣyati",
+    "pass": "pīḍyate",
+    "caus": "pīḍayati",
+    "derived": "pīḍā (bolest, soužení), pīḍana (stlačování — ghrāṇapīḍana), pīḍyamāna (sužovaný — kṣudhayā pīḍyamānaḥ)",
+    "libCount": 6,
+    "conj": {
+      "type": "thematic",
+      "stem": "pīḍaya",
+      "pada": "P",
+      "futStem": "pīḍayiṣya",
+      "passStem": "pīḍya"
+    }
+  },
+  {
+    "id": "ext-piy",
+    "root": "√pīy",
+    "deva": "√पीय्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "hanět, potupovat, pohrdat, vysmívat se",
+    "pres3": "pīyati",
+    "pp": "pīyita",
+    "fut3": "pīyiṣyati",
+    "pass": "pīyyate",
+    "caus": "pīyayati",
+    "derived": "pīyaka (hanobitel, posměváček), pīyu (utrhač), pīyūṣa (nektar, tradičně spojováno též s √pī — pīyūṣaraśmi)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "pīya",
+      "pada": "P",
+      "futStem": "pīyiṣya",
+      "passStem": "pīyya"
+    }
+  },
+  {
+    "id": "ext-punj",
+    "root": "√puñj",
+    "deva": "√पुञ्ज्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "hromadit, shlukovat, vršit, stlačovat",
+    "pres3": "puñjayati",
+    "pp": "puñjita",
+    "fut3": "puñjayiṣyati",
+    "pass": "puñjyate",
+    "caus": "puñjayati",
+    "derived": "puñja (hromada, shluk, množství — guñjāpuñjādi), puñjita (nahromaděný, zhuštěný)",
+    "libCount": 2,
+    "conj": {
+      "type": "thematic",
+      "stem": "puñjaya",
+      "pada": "P",
+      "futStem": "puñjayiṣya",
+      "passStem": "puñjya"
+    }
+  },
+  {
+    "id": "ext-put",
+    "root": "√puṭ",
+    "deva": "√पुट्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      6,
+      10
+    ],
+    "ganaLabel": "VI (tudādi), X (curādi)",
+    "pada": "P",
+    "meaning": "obalovat, svinovat, objímat, tlouci",
+    "pres3": "puṭati",
+    "pp": "puṭita",
+    "fut3": "puṭiṣyati",
+    "pass": "puṭyate",
+    "caus": "poṭayati",
+    "derived": "puṭa (záhyb, dutina, kornout), saṃpuṭa (uzavřená schránka, sepjaté dlaně), añjalipuṭa (miska z dlaní)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "puṭa",
+      "pada": "P",
+      "futStem": "puṭiṣya",
+      "passStem": "puṭya"
+    }
+  },
+  {
+    "id": "ext-pun",
+    "root": "√puṇ",
+    "deva": "√पुण्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "jednat ctnostně, prospívat, být čistý",
+    "pres3": "puṇati",
+    "pp": "puṇita",
+    "fut3": "poṇiṣyati",
+    "pass": "puṇyate",
+    "caus": "poṇayati",
+    "derived": "puṇya (zásluha, ctnostný, čistý — puṇyatama), puṇyapāka (dozrání záslužných činů)",
+    "libCount": 4,
+    "conj": {
+      "type": "thematic",
+      "stem": "puṇa",
+      "pada": "P",
+      "futStem": "poṇiṣya",
+      "passStem": "puṇya"
+    }
+  },
+  {
+    "id": "ext-puth",
+    "root": "√puth",
+    "deva": "√पुथ्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      10,
+      4
+    ],
+    "ganaLabel": "X (curādi), IV (divādi)",
+    "pada": "P",
+    "meaning": "drtit, bít, poškozovat, zraňovat",
+    "pres3": "pothayati",
+    "pp": "pothita",
+    "fut3": "pothayiṣyati",
+    "pass": "pothyate",
+    "caus": "pothayati",
+    "derived": "pothana (bití, drcení), nipothayati (rozdrtí, sráží k zemi)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "pothaya",
+      "pada": "P",
+      "futStem": "pothayiṣya",
+      "passStem": "pothya"
+    }
+  },
+  {
+    "id": "ext-pus",
+    "root": "√puṣ",
+    "deva": "√पुष्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      4,
+      9
+    ],
+    "ganaLabel": "IV (divādi), IX (kryādi)",
+    "pada": "P",
+    "meaning": "vzkvétat, prospívat, živit, pěstovat",
+    "pres3": "puṣyati",
+    "pp": "puṣṭa",
+    "fut3": "pokṣyati",
+    "pass": "puṣyate",
+    "caus": "poṣayati",
+    "derived": "puṣṭi (výživa, hojnost, rozkvět), poṣaṇa (živení), puṣṇāti (živí — dehaṃ puṣṇāti)",
+    "libCount": 12,
+    "conj": {
+      "type": "thematic",
+      "stem": "puṣya",
+      "pada": "P",
+      "futStem": "pokṣya",
+      "passStem": "puṣya"
+    }
+  },
+  {
+    "id": "ext-pusp",
+    "root": "√puṣp",
+    "deva": "√पुष्प्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      4
+    ],
+    "ganaLabel": "IV (divādi)",
+    "pada": "P",
+    "meaning": "kvést, rozvíjet se, rozpukat",
+    "pres3": "puṣpyati",
+    "pp": "puṣpita",
+    "fut3": "puṣpiṣyati",
+    "pass": "puṣpyate",
+    "caus": "puṣpayati",
+    "derived": "puṣpa (květ — vedāntavākyapuṣpa, mandārapuṣpa), puṣpita (rozkvetlý), puṣpaka (nebeský vůz)",
+    "libCount": 3,
+    "conj": {
+      "type": "thematic",
+      "stem": "puṣpya",
+      "pada": "P",
+      "futStem": "puṣpiṣya",
+      "passStem": "puṣpya"
+    }
+  },
+  {
+    "id": "ext-pu",
+    "root": "√pū",
+    "deva": "√पू",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      9,
+      1
+    ],
+    "ganaLabel": "IX (kryādi), I (bhvādi)",
+    "pada": "U",
+    "meaning": "čistit, očišťovat, tříbit, projasňovat",
+    "pres3": "punāti",
+    "pp": "pūta",
+    "fut3": "paviṣyati",
+    "pass": "pūyate",
+    "caus": "pāvayati",
+    "derived": "pavitra (čistý, posvátný), pūta (očištěný — nitya-pūtastha), pāvana (očistný), pavana (vítr)",
+    "libCount": 27,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "pu",
+      "pada": "U",
+      "futStem": "paviṣya",
+      "passStem": "pūya"
+    }
+  },
+  {
+    "id": "ext-puj",
+    "root": "√pūj",
+    "deva": "√पूज्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "U",
+    "meaning": "uctívat, ctít, vzdávat poctu, velebit",
+    "pres3": "pūjayati",
+    "pp": "pūjita",
+    "fut3": "pūjayiṣyati",
+    "pass": "pūjyate",
+    "caus": "pūjayati",
+    "derived": "pūjā (uctívání, bohoslužba — mānasapūjā), pūjya (ctihodný — bhagavatpūjyapāda), pūjana (pocta)",
+    "libCount": 7,
+    "conj": {
+      "type": "thematic",
+      "stem": "pūjaya",
+      "pada": "U",
+      "futStem": "pūjayiṣya",
+      "passStem": "pūjya"
+    }
+  },
+  {
+    "id": "ext-puy",
+    "root": "√pūy",
+    "deva": "√पूय्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "hnít, zahnívat, zapáchat, rozkládat se",
+    "pres3": "pūyate",
+    "pp": "pūta",
+    "fut3": "pūyiṣyate",
+    "pass": "pūyyate",
+    "caus": "pūyayati",
+    "derived": "pūti (hniloba, zápach — pūtigandhasampūrṇa), pūya (hnis), pūtika (páchnoucí)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "pūya",
+      "pada": "A",
+      "futStem": "pūyiṣya",
+      "passStem": "pūyya"
+    }
+  },
+  {
+    "id": "ext-pur",
+    "root": "√pūr",
+    "deva": "√पूर्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      4,
+      10
+    ],
+    "ganaLabel": "IV (divādi), X (curādi)",
+    "pada": "A",
+    "meaning": "plnit se, naplňovat, dovršovat, sytit",
+    "pres3": "pūryate",
+    "pp": "pūrṇa",
+    "fut3": "pūriṣyate",
+    "pass": "pūryate",
+    "caus": "pūrayati",
+    "derived": "pūrṇa (plný, dokonalý), paripūrṇa (zcela naplněný), pūraṇa (naplnění, doplnění)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "pūrya",
+      "pada": "A",
+      "futStem": "pūriṣya",
+      "passStem": "pūrya"
+    }
+  },
+  {
+    "id": "ext-pr",
+    "root": "√pṛ",
+    "deva": "√पृ",
+    "letter": "p",
+    "aliases": [
+      "pṛṇ",
+      "pūr"
+    ],
+    "gana": [
+      3,
+      9
+    ],
+    "ganaLabel": "III (juhotyādi), IX (kryādi)",
+    "pada": "P",
+    "meaning": "naplňovat, dovršovat, převádět přes, překračovat",
+    "pres3": "piparti",
+    "pp": "pūrṇa",
+    "fut3": "pariṣyati",
+    "pass": "pūryate",
+    "caus": "pūrayati",
+    "derived": "pāra (druhý břeh — apāra, nekonečný), pūrva (prvotní — anicchāpūrvaka), pūrṇa (úplný)",
+    "libCount": 29,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "pipar",
+      "weak": "pipṛ",
+      "pres3s": "piparti",
+      "pada": "P",
+      "futStem": "pariṣya",
+      "passStem": "pūrya"
+    }
+  },
+  {
+    "id": "ext-prc",
+    "root": "√pṛc",
+    "deva": "√पृच्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      7
+    ],
+    "ganaLabel": "VII (rudhādi)",
+    "pada": "P",
+    "meaning": "mísit, spojovat, stýkat se, naplňovat",
+    "pres3": "pṛṇakti",
+    "pp": "pṛkta",
+    "fut3": "parciṣyati",
+    "pass": "pṛcyate",
+    "caus": "parcayati",
+    "derived": "samparka (styk, dotek, spojení — kāmasamparka), saṃpṛkta (promísený, spojený), apṛkta (nesmíšený)",
+    "libCount": 3,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "pṛṇac",
+      "weak": "pṛñc",
+      "pres3s": "pṛṇakti",
+      "pada": "P",
+      "futStem": "parciṣya",
+      "passStem": "pṛcya"
+    }
+  },
+  {
+    "id": "ext-prn",
+    "root": "√pṛṇ",
+    "deva": "√पृण्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "plnit, štědře obdarovávat, udílet, těšit",
+    "pres3": "pṛṇati",
+    "pp": "pūrṇa",
+    "fut3": "pṛṇiṣyati",
+    "pass": "pṛṇyate",
+    "caus": "pṛṇayati",
+    "derived": "pṛṇat (štědrý dárce), āpṛṇati (naplňuje), pṛṇana (naplňování, obdarování)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "pṛṇa",
+      "pada": "P",
+      "futStem": "pṛṇiṣya",
+      "passStem": "pṛṇya"
+    }
+  },
+  {
+    "id": "ext-prt",
+    "root": "√pṛt",
+    "deva": "√पृत्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi) / denom.",
+    "pada": "P",
+    "meaning": "bojovat, zápasit, útočit",
+    "pres3": "pṛtanyati",
+    "pp": "pṛtanyita",
+    "fut3": "pṛtanyiṣyati",
+    "pass": "pṛtanyate",
+    "caus": "pṛtanyayati",
+    "derived": "pṛtanā (vojsko, bitva), pṛtanyu (nepřítel, útočník), pṛtsuti (bojový nápor)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "pṛtanya",
+      "pada": "P",
+      "futStem": "pṛtanyiṣya",
+      "passStem": "pṛtanya"
+    }
+  },
+  {
+    "id": "ext-prth",
+    "root": "√pṛth",
+    "deva": "√पृथ्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "rozprostírat, oddělovat, rozhazovat, šířit",
+    "pres3": "parthayati",
+    "pp": "parthita",
+    "fut3": "parthayiṣyati",
+    "pass": "parthyate",
+    "caus": "parthayati",
+    "derived": "pṛthak (zvlášť, odděleně), pṛthaktva (oddělenost, různost), pṛthivī (země, rozlehlá)",
+    "libCount": 4,
+    "conj": {
+      "type": "thematic",
+      "stem": "parthaya",
+      "pada": "P",
+      "futStem": "parthayiṣya",
+      "passStem": "parthya"
+    }
+  },
+  {
+    "id": "ext-prs",
+    "root": "√pṛś",
+    "deva": "√पृश्",
+    "letter": "p",
+    "aliases": [
+      "pṛṣ ( ?)"
+    ],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "dotýkat se, přimykat se, kropit, postřikovat",
+    "pres3": "parṣati",
+    "pp": "pṛṣṭa",
+    "fut3": "parṣiṣyati",
+    "pass": "pṛśyate",
+    "caus": "parśayati",
+    "derived": "pṛśana (něžný dotek, přitulení), pṛṣata (kapka, skvrna), pṛṣat (kropenatý)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "parṣa",
+      "pada": "P",
+      "futStem": "parṣiṣya",
+      "passStem": "pṛśya"
+    }
+  },
+  {
+    "id": "ext-pel",
+    "root": "√pel",
+    "deva": "√पेल्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "pohybovat se, chvět se, kráčet, plynout",
+    "pres3": "pelati",
+    "pp": "pelita",
+    "fut3": "peliṣyati",
+    "pass": "pelyate",
+    "caus": "pelayati",
+    "derived": "pelava (jemný, křehký, delikátní), pelana (pohyb, kolébání)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "pela",
+      "pada": "P",
+      "futStem": "peliṣya",
+      "passStem": "pelya"
+    }
+  },
+  {
+    "id": "ext-pya",
+    "root": "√pyā",
+    "deva": "√प्या",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1,
+      4
+    ],
+    "ganaLabel": "I (bhvādi), IV (divādi)",
+    "pada": "A",
+    "meaning": "bobtnat, naplňovat se, překypovat, posilovat se",
+    "pres3": "pyāyate",
+    "pp": "pīna",
+    "fut3": "pyāyiṣyate",
+    "pass": "pyāyyate",
+    "caus": "pyāyayati",
+    "derived": "āpyāyana (posílení, osvěžení), āpyāyita (nasycený, posílený), pīna (plný, bujný)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "pyāya",
+      "pada": "A",
+      "futStem": "pyāyiṣya",
+      "passStem": "pyāyya"
+    }
+  },
+  {
+    "id": "ext-prach",
+    "root": "√prach",
+    "deva": "√प्रछ्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "ptát se, tázat se, dotazovat se, zkoumat",
+    "pres3": "pṛcchati",
+    "pp": "pṛṣṭa",
+    "fut3": "prakṣyati",
+    "pass": "pṛcchyate",
+    "caus": "pracchayati",
+    "derived": "praśna (otázka, tázání), paripṛcchati (důkladně se vyptává), papraccha (tázal se)",
+    "libCount": 10,
+    "conj": {
+      "type": "thematic",
+      "stem": "pṛccha",
+      "pada": "P",
+      "futStem": "prakṣya",
+      "passStem": "pṛcchya"
+    }
+  },
+  {
+    "id": "ext-prath",
+    "root": "√prath",
+    "deva": "√प्रथ्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "rozprostírat se, šířit se, proslavit se, vyvstávat",
+    "pres3": "prathate",
+    "pp": "prathita",
+    "fut3": "prathiṣyate",
+    "pass": "prathyate",
+    "caus": "prathayati",
+    "derived": "prathā (šíření, zjevování — anyathā-prathā), prathita (proslulý), pṛthu (široký, rozlehlý)",
+    "libCount": 21,
+    "conj": {
+      "type": "thematic",
+      "stem": "pratha",
+      "pada": "A",
+      "futStem": "prathiṣya",
+      "passStem": "prathya"
+    }
+  },
+  {
+    "id": "ext-pra",
+    "root": "√prā",
+    "deva": "√प्रा",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      2
+    ],
+    "ganaLabel": "II (adādi)",
+    "pada": "P",
+    "meaning": "naplňovat, plnit, doplňovat",
+    "pres3": "prāti",
+    "pp": "prāta",
+    "fut3": "prāsyati",
+    "pass": "prāyate",
+    "caus": "prāpayati",
+    "derived": "prāta (naplněný), āprāta (zcela naplněný), prāṇa (plnost, naplnění)",
+    "libCount": 0,
+    "conj": {
+      "type": "athematic-aa",
+      "stem": "prā",
+      "pada": "P",
+      "futStem": "prāsya",
+      "passStem": "prāya"
+    }
+  },
+  {
+    "id": "ext-pri",
+    "root": "√prī",
+    "deva": "√प्री",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      9,
+      4
+    ],
+    "ganaLabel": "IX (kryādi), IV (divādi)",
+    "pada": "U",
+    "meaning": "těšit, radovat, milovat, uspokojovat",
+    "pres3": "prīṇāti",
+    "pp": "prīta",
+    "fut3": "preṣyati",
+    "pass": "prīyate",
+    "caus": "prīṇayati",
+    "derived": "priya (milý, drahý — asti bhāti priyam, atipriya), prīti (radost, láska), preman (hluboká náklonnost)",
+    "libCount": 25,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "prī",
+      "pada": "U",
+      "futStem": "preṣya",
+      "passStem": "prīya"
+    }
+  },
+  {
+    "id": "ext-pru",
+    "root": "√pru",
+    "deva": "√प्रु",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "skákat, poskakovat, vznášet se, plout",
+    "pres3": "pravate",
+    "pp": "pruta",
+    "fut3": "proṣyate",
+    "pass": "prūyate",
+    "caus": "prāvayati",
+    "derived": "prava (skok, pohyb kupředu), pruta (vyskočivší), prāvaṇa (sklon, spád)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "prava",
+      "pada": "A",
+      "futStem": "proṣya",
+      "passStem": "prūya"
+    }
+  },
+  {
+    "id": "ext-pruth",
+    "root": "√pruth",
+    "deva": "√प्रुथ्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "frkat, supět, odfrkovat, zmáhat",
+    "pres3": "prothati",
+    "pp": "pruthita",
+    "fut3": "prothiṣyati",
+    "pass": "pruthyate",
+    "caus": "prothayati",
+    "derived": "protha (nozdra, čenich koně), prothana (frkání, supění)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "protha",
+      "pada": "P",
+      "futStem": "prothiṣya",
+      "passStem": "pruthya"
+    }
+  },
+  {
+    "id": "ext-prus",
+    "root": "√pruṣ",
+    "deva": "√प्रुष्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      9,
+      5
+    ],
+    "ganaLabel": "IX (kryādi), V (svādi)",
+    "pada": "P",
+    "meaning": "kropit, stříkat, rozprašovat, pokrývat kapkami",
+    "pres3": "pruṣṇāti",
+    "pp": "pruṣita",
+    "fut3": "proṣiṣyati",
+    "pass": "pruṣyate",
+    "caus": "proṣayati",
+    "derived": "vipruṣ (krůpěj, jiskra), pruṣva (kapka, jinovatka), pruṣita (pokropený)",
+    "libCount": 0,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "pruṣ",
+      "pada": "P",
+      "futStem": "proṣiṣya",
+      "passStem": "pruṣya"
+    }
+  },
+  {
+    "id": "ext-pli",
+    "root": "√plī ( ?)",
+    "deva": "√प्ली ( ?)",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      9
+    ],
+    "ganaLabel": "IX (kryādi)",
+    "pada": "P",
+    "meaning": "jít, kráčet, posouvat se",
+    "pres3": "plīnāti",
+    "pp": "plīta",
+    "fut3": "pleṣyati",
+    "pass": "plīyate",
+    "caus": "plāyayati",
+    "derived": "plīhan (slezina — tradičně spojováno s kořenem), plīna (posouvající se)",
+    "libCount": 0,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "plī",
+      "pada": "P",
+      "futStem": "pleṣya",
+      "passStem": "plīya"
+    }
+  },
+  {
+    "id": "ext-plu",
+    "root": "√plu",
+    "deva": "√प्लु",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "plout, plavit se, vznášet se, zaplavovat",
+    "pres3": "plavate",
+    "pp": "pluta",
+    "fut3": "ploṣyate",
+    "pass": "plūyate",
+    "caus": "plāvayati",
+    "derived": "plava (vor, člun — brahmavidyāplava), āpluta (ponořený, zaplavený), plāvayitṛ (převozník)",
+    "libCount": 5,
+    "conj": {
+      "type": "thematic",
+      "stem": "plava",
+      "pada": "A",
+      "futStem": "ploṣya",
+      "passStem": "plūya"
+    }
+  },
+  {
+    "id": "ext-plus",
+    "root": "√pluṣ",
+    "deva": "√प्लुष्",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      1,
+      4
+    ],
+    "ganaLabel": "I (bhvādi), IV (divādi)",
+    "pada": "P",
+    "meaning": "pálit, sežehnout, ožehovat, spalovat",
+    "pres3": "ploṣati",
+    "pp": "pluṣṭa",
+    "fut3": "ploṣiṣyati",
+    "pass": "pluṣyate",
+    "caus": "ploṣayati",
+    "derived": "pluṣṭa (sežehnutý — samyag-jñāna-śikhi-pluṣṭa), ploṣa (spálení, žár), vipluṣṭa (popálený)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "ploṣa",
+      "pada": "P",
+      "futStem": "ploṣiṣya",
+      "passStem": "pluṣya"
+    }
+  },
+  {
+    "id": "ext-psa",
+    "root": "√psā",
+    "deva": "√प्सा",
+    "letter": "p",
+    "aliases": [],
+    "gana": [
+      2
+    ],
+    "ganaLabel": "II (adādi)",
+    "pada": "P",
+    "meaning": "žvýkat, pojídat, hltat, pohlcovat",
+    "pres3": "psāti",
+    "pp": "psāta",
+    "fut3": "psāsyati",
+    "pass": "psāyate",
+    "caus": "psāpayati",
+    "derived": "psāta (pozřený, vyhladovělý), psāna (požívání pokrmu), saṃpsāta (zcela pohlcený)",
+    "libCount": 0,
+    "conj": {
+      "type": "athematic-aa",
+      "stem": "psā",
+      "pada": "P",
+      "futStem": "psāsya",
+      "passStem": "psāya"
+    }
+  },
+  {
+    "id": "ext-phakk",
+    "root": "√phakk",
+    "deva": "√फक्क्",
+    "letter": "ph",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "plížit se, nadouvat se, jednat klamně, rozpínat se",
+    "pres3": "phakkati",
+    "pp": "phakkita",
+    "fut3": "phakkiṣyati",
+    "pass": "phakkyate",
+    "caus": "phakkayati",
+    "derived": "phakkikā (klamný úsudek, teze k rozboru v traktátech), phakka (chromý, neduživý)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "phakka",
+      "pada": "P",
+      "futStem": "phakkiṣya",
+      "passStem": "phakkya"
+    }
+  },
+  {
+    "id": "ext-phan",
+    "root": "√phaṇ",
+    "deva": "√फण्",
+    "letter": "ph",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "pohybovat se, sbírat pěnu, kypět, roztahovat se",
+    "pres3": "phaṇati",
+    "pp": "phaṇita",
+    "fut3": "phaṇiṣyati",
+    "pass": "phaṇyate",
+    "caus": "phāṇayati",
+    "derived": "phaṇa (kápě kobry), phāṇita (zahuštěná třtinová šťáva), phaṇin (had, kobra)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "phaṇa",
+      "pada": "P",
+      "futStem": "phaṇiṣya",
+      "passStem": "phaṇya"
+    }
+  },
+  {
+    "id": "ext-phar",
+    "root": "√phar",
+    "deva": "√फर्",
+    "letter": "ph",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "rozptylovat, rozhazovat, vířit, hýbat se",
+    "pres3": "pharati",
+    "pp": "pharita",
+    "fut3": "phariṣyati",
+    "pass": "pharyate",
+    "caus": "phārayati",
+    "derived": "parpharat (rozmetávající), phāra (rozšířený, rozprostřený), phara (štít)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "phara",
+      "pada": "P",
+      "futStem": "phariṣya",
+      "passStem": "pharya"
+    }
+  },
+  {
+    "id": "ext-phal",
+    "root": "√phal",
+    "deva": "√फल्",
+    "letter": "ph",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "nést plody, dozrávat, přinášet výsledek, pukat",
+    "pres3": "phalati",
+    "pp": "phalita",
+    "fut3": "phaliṣyati",
+    "pass": "phalyate",
+    "caus": "phālayati",
+    "derived": "phala (plod, výsledek činu — kriyāphala, aphalavattva), saphala (úspěšný), niṣphala (nezištný, bezplodný)",
+    "libCount": 45,
+    "conj": {
+      "type": "thematic",
+      "stem": "phala",
+      "pada": "P",
+      "futStem": "phaliṣya",
+      "passStem": "phalya"
+    }
+  },
+  {
+    "id": "ext-bamh",
+    "root": "√baṃh",
+    "deva": "√बंह्",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "sílit, růst, zhušťovat se, upevňovat se",
+    "pres3": "baṃhate",
+    "pp": "bāḍha",
+    "fut3": "baṃhiṣyate",
+    "pass": "baṃhyate",
+    "caus": "baṃhayati",
+    "derived": "bahu (mnohý, hojný — bahujanman), bāḍham (zajisté, silně), baṃhiṣṭha (nejmohutnější)",
+    "libCount": 11,
+    "conj": {
+      "type": "thematic",
+      "stem": "baṃha",
+      "pada": "A",
+      "futStem": "baṃhiṣya",
+      "passStem": "baṃhya"
+    }
+  },
+  {
+    "id": "ext-bal",
+    "root": "√bal",
+    "deva": "√बल्",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "žít, dýchat, být silný, shromažďovat",
+    "pres3": "balati",
+    "pp": "balita",
+    "fut3": "baliṣyati",
+    "pass": "balyate",
+    "caus": "bālayati",
+    "derived": "bala (síla, moc — balāt, násilím), balavat (mocný), bali (obětní dar — balibhuj, vrána)",
+    "libCount": 14,
+    "conj": {
+      "type": "thematic",
+      "stem": "bala",
+      "pada": "P",
+      "futStem": "baliṣya",
+      "passStem": "balya"
+    }
+  },
+  {
+    "id": "ext-bah",
+    "root": "√bāh",
+    "deva": "√बाह्",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "usilovat, namáhat se, tlačit, rozpínat",
+    "pres3": "bāhate",
+    "pp": "bāhita",
+    "fut3": "bāhiṣyate",
+    "pass": "bāhyate",
+    "caus": "bāhayati",
+    "derived": "bāhu (paže — bāhuja, kšatrija zrozený z paží), bāḍham (pevně, zajisté), bāhana (úsilí)",
+    "libCount": 6,
+    "conj": {
+      "type": "thematic",
+      "stem": "bāha",
+      "pada": "A",
+      "futStem": "bāhiṣya",
+      "passStem": "bāhya"
+    }
+  },
+  {
+    "id": "ext-bi",
+    "root": "√bi",
+    "deva": "√बि",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "utvářet obraz, zrcadlit se, vyobrazovat",
+    "pres3": "bayati",
+    "pp": "bita",
+    "fut3": "beṣyati",
+    "pass": "bīyate",
+    "caus": "bāyayati",
+    "derived": "bimba (kotouč, vzor, předloha odrazu), pratibimba (odraz v zrcadle či mysli)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "baya",
+      "pada": "P",
+      "futStem": "beṣya",
+      "passStem": "bīya"
+    }
+  },
+  {
+    "id": "ext-bimb",
+    "root": "√bimb",
+    "deva": "√बिम्ब्",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "odrážet se, zrcadlit se, zobrazovat se, tvořit obraz",
+    "pres3": "bimbati",
+    "pp": "bimbita",
+    "fut3": "bimbiṣyati",
+    "pass": "bimbyate",
+    "caus": "bimbayati",
+    "derived": "pratibimbati (odráží se), pratibimba (odraz — ústřední přirovnání advaita-védánty), bimbita (zobrazený)",
+    "libCount": 4,
+    "conj": {
+      "type": "thematic",
+      "stem": "bimba",
+      "pada": "P",
+      "futStem": "bimbiṣya",
+      "passStem": "bimbya"
+    }
+  },
+  {
+    "id": "ext-bul",
+    "root": "√bul",
+    "deva": "√बुल्",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "ponořovat, potápět, nořit se",
+    "pres3": "bolayati",
+    "pp": "bulita",
+    "fut3": "bolayiṣyati",
+    "pass": "bulyate",
+    "caus": "bolayati",
+    "derived": "bolana (ponoření, potápění), saṃbolita (ponořený)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bolaya",
+      "pada": "P",
+      "futStem": "bolayiṣya",
+      "passStem": "bulya"
+    }
+  },
+  {
+    "id": "ext-brmh",
+    "root": "√bṛṃh",
+    "deva": "√बृंह्",
+    "letter": "b",
+    "aliases": [
+      "vṛṃh"
+    ],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "růst, sílit, mohutnět, troubit (o slonu)",
+    "pres3": "bṛṃhati",
+    "pp": "bṛṃhita",
+    "fut3": "bṛṃhiṣyati",
+    "pass": "bṛṃhyate",
+    "caus": "bṛṃhayati",
+    "derived": "bṛṃhaṇa (posilování, vyživování), upabṛṃhaṇa (rozšíření a výklad védského učení), bṛṃhita (zesílený)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bṛṃha",
+      "pada": "P",
+      "futStem": "bṛṃhiṣya",
+      "passStem": "bṛṃhya"
+    }
+  },
+  {
+    "id": "ext-bru",
+    "root": "√brū",
+    "deva": "√ब्रू",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      2
+    ],
+    "ganaLabel": "II (adādi)",
+    "pada": "U",
+    "meaning": "mluvit, říkat, vykládat, prohlašovat",
+    "pres3": "bravīti",
+    "pp": "ukta",
+    "fut3": "vakṣyati",
+    "pass": "ucyate",
+    "caus": "vācayati",
+    "derived": "prabravīti (hlásá, učí — śrutiḥ prabravīti), brūte (praví), abravīt (řekl)",
+    "libCount": 4,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "bravī",
+      "weak": "brū",
+      "pres3s": "bravīti",
+      "pada": "U",
+      "futStem": "vakṣya",
+      "passStem": "ucya"
+    }
+  },
+  {
+    "id": "ext-bli",
+    "root": "√blī",
+    "deva": "√ब्ली",
+    "letter": "b",
+    "aliases": [],
+    "gana": [
+      9
+    ],
+    "ganaLabel": "IX (kryādi)",
+    "pada": "P",
+    "meaning": "tisknout dolů, stlačovat, drtit, klesat",
+    "pres3": "blīnāti",
+    "pp": "blīna",
+    "fut3": "bleṣyati",
+    "pass": "blīyate",
+    "caus": "blāyayati",
+    "derived": "blīna (stlačený, zhroucený), prablīna (potlačený, sražený)",
+    "libCount": 0,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "blī",
+      "pada": "P",
+      "futStem": "bleṣya",
+      "passStem": "blīya"
+    }
+  },
+  {
+    "id": "ext-bhaks",
+    "root": "√bhakṣ",
+    "deva": "√भक्ष्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      10,
+      1
+    ],
+    "ganaLabel": "X (curādi), I (bhvādi)",
+    "pada": "U",
+    "meaning": "jíst, pojídat, konzumovat, stravovat",
+    "pres3": "bhakṣayati",
+    "pp": "bhakṣita",
+    "fut3": "bhakṣayiṣyati",
+    "pass": "bhakṣyate",
+    "caus": "bhakṣayati",
+    "derived": "bhakṣaṇa (požívání — aśuci-bhakṣaṇa, mṛdbhakṣaṇa), bhakṣya (pokrm, poživatelný), bhakṣaka (jedlík)",
+    "libCount": 6,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhakṣaya",
+      "pada": "U",
+      "futStem": "bhakṣayiṣya",
+      "passStem": "bhakṣya"
+    }
+  },
+  {
+    "id": "ext-bhanj",
+    "root": "√bhañj",
+    "deva": "√भञ्ज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      7
+    ],
+    "ganaLabel": "VII (rudhādi)",
+    "pada": "P",
+    "meaning": "lámat, tříštit, rozbíjet, porážet",
+    "pres3": "bhanakti",
+    "pp": "bhagna",
+    "fut3": "bhaṅkṣyati",
+    "pass": "bhajyate",
+    "caus": "bhañjayati",
+    "derived": "bhaṅga (zlom, rozbití, vlna — bhaṅgagarva), bhagna (zlomený), bhaṅgura (pomíjivý; abhaṅgura — trvalý)",
+    "libCount": 7,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "bhanaj",
+      "weak": "bhañj",
+      "pres3s": "bhanakti",
+      "pada": "P",
+      "futStem": "bhaṅkṣya",
+      "passStem": "bhajya"
+    }
+  },
+  {
+    "id": "ext-bhat",
+    "root": "√bhaṭ",
+    "deva": "√भट्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "živit, udržovat, najímat, mluvit",
+    "pres3": "bhaṭati",
+    "pp": "bhaṭita",
+    "fut3": "bhaṭiṣyati",
+    "pass": "bhaṭyate",
+    "caus": "bhāṭayati",
+    "derived": "bhaṭa (žoldnéř, bojovník), bhaṭṭa (učenec, mistr — čestný titul), bhāṭaka (mzda, nájem)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhaṭa",
+      "pada": "P",
+      "futStem": "bhaṭiṣya",
+      "passStem": "bhaṭya"
+    }
+  },
+  {
+    "id": "ext-bhan-speak",
+    "root": "√bhaṇ",
+    "deva": "√भण्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "mluvit, říkat, vyprávět, hlásat",
+    "pres3": "bhaṇati",
+    "pp": "bhaṇita",
+    "fut3": "bhaṇiṣyati",
+    "pass": "bhaṇyate",
+    "caus": "bhāṇayati",
+    "derived": "bhaṇiti (výrok, způsob vyjadřování), bhaṇyate (říká se), bhāṇa (monologické drama)",
+    "libCount": 3,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhaṇa",
+      "pada": "P",
+      "futStem": "bhaṇiṣya",
+      "passStem": "bhaṇya"
+    }
+  },
+  {
+    "id": "ext-bhan-sound",
+    "root": "√bhan",
+    "deva": "√भन्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "znít, ozývat se, mluvit, ohlašovat",
+    "pres3": "bhanati",
+    "pp": "bhanita",
+    "fut3": "bhaniṣyati",
+    "pass": "bhanyate",
+    "caus": "bhānayati",
+    "derived": "bhanana (ozývání se, promluva), ābhanati (rozeznívá se)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhana",
+      "pada": "P",
+      "futStem": "bhaniṣya",
+      "passStem": "bhanya"
+    }
+  },
+  {
+    "id": "ext-bhand",
+    "root": "√bhand",
+    "deva": "√भन्द्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "přijímat chválu, zářit, prospívat, být oslavován",
+    "pres3": "bhandate",
+    "pp": "bhandita",
+    "fut3": "bhandiṣyate",
+    "pass": "bhandyate",
+    "caus": "bhandayati",
+    "derived": "bhandana (chvála, jásot), bhandiṣṭha (nejvíce opěvovaný), bhadra (příznivý, blažený)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhanda",
+      "pada": "A",
+      "futStem": "bhandiṣya",
+      "passStem": "bhandya"
+    }
+  },
+  {
+    "id": "ext-bharts",
+    "root": "√bharts",
+    "deva": "√भर्त्स्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "U",
+    "meaning": "kárat, hrozit, nadávat, zastrašovat",
+    "pres3": "bhartsayati",
+    "pp": "bhartsita",
+    "fut3": "bhartsayiṣyati",
+    "pass": "bhartsyate",
+    "caus": "bhartsayati",
+    "derived": "bhartsana (kárání, hrozba), nirbhartsana (ostré pokárání, zahanbení), bhartsita (pokáraný)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhartsaya",
+      "pada": "U",
+      "futStem": "bhartsayiṣya",
+      "passStem": "bhartsya"
+    }
+  },
+  {
+    "id": "ext-bharv",
+    "root": "√bharv",
+    "deva": "√भर्व्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "žvýkat, pojídat, ničit, zraňovat",
+    "pres3": "bharvati",
+    "pp": "bharvita",
+    "fut3": "bharviṣyati",
+    "pass": "bharvyate",
+    "caus": "bharvayati",
+    "derived": "bharvaṇa (žvýkání, požírání), bharvaka (ničitel)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bharva",
+      "pada": "P",
+      "futStem": "bharviṣya",
+      "passStem": "bharvya"
+    }
+  },
+  {
+    "id": "ext-bhal",
+    "root": "√bhal",
+    "deva": "√भल्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      10,
+      1
+    ],
+    "ganaLabel": "X (curādi), I (bhvādi)",
+    "pada": "A",
+    "meaning": "vnímat, pozorovat, spatřovat, vysvětlovat",
+    "pres3": "bhālayate",
+    "pp": "bhālita",
+    "fut3": "bhālayiṣyate",
+    "pass": "bhālyate",
+    "caus": "bhālayati",
+    "derived": "nibhālana (pozorování, nazírání), saṃbhālana (pečlivé sledování), bhāla (čelo, jas)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhālaya",
+      "pada": "A",
+      "futStem": "bhālayiṣya",
+      "passStem": "bhālya"
+    }
+  },
+  {
+    "id": "ext-bhash-bark",
+    "root": "√bhaṣ",
+    "deva": "√भष्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "štěkat, vrčet, hanět, křičet",
+    "pres3": "bhaṣati",
+    "pp": "bhaṣita",
+    "fut3": "bhaṣiṣyati",
+    "pass": "bhaṣyate",
+    "caus": "bhāṣayati",
+    "derived": "bhaṣa (štěkající pes), bhaṣaṇa (štěkot), abhibhaṣati (štěká na někoho)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhaṣa",
+      "pada": "P",
+      "futStem": "bhaṣiṣya",
+      "passStem": "bhaṣya"
+    }
+  },
+  {
+    "id": "ext-bhas-ash",
+    "root": "√bhas",
+    "deva": "√भस्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      3
+    ],
+    "ganaLabel": "III (juhotyādi)",
+    "pada": "P",
+    "meaning": "drtit, žvýkat, stravovat, obracet v popel",
+    "pres3": "babhasti",
+    "pp": "bhasita",
+    "fut3": "bhasiṣyati",
+    "pass": "bhasyate",
+    "caus": "bhāsayati",
+    "derived": "bhasman (popel — bhasmī-bhūta, obrácený v popel), bhasmasāt (v popel), bhasita (posvátný popel)",
+    "libCount": 3,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "babhas",
+      "weak": "baps",
+      "pres3s": "babhasti",
+      "pada": "P",
+      "futStem": "bhasiṣya",
+      "passStem": "bhasya"
+    }
+  },
+  {
+    "id": "ext-bham",
+    "root": "√bhām",
+    "deva": "√भाम्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "hněvat se, rozčilovat se, být rozlícený",
+    "pres3": "bhāmate",
+    "pp": "bhāmita",
+    "fut3": "bhāmiṣyate",
+    "pass": "bhāmyate",
+    "caus": "bhāmayati",
+    "derived": "bhāma (hněv, prudkost; též záře), bhāmita (rozhněvaný), bhāminī (vášnivá, hrdá žena)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhāma",
+      "pada": "A",
+      "futStem": "bhāmiṣya",
+      "passStem": "bhāmya"
+    }
+  },
+  {
+    "id": "ext-bhash-speak",
+    "root": "√bhāṣ",
+    "deva": "√भाष्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "mluvit, rozmlouvat, vykládat, komentovat",
+    "pres3": "bhāṣate",
+    "pp": "bhāṣita",
+    "fut3": "bhāṣiṣyate",
+    "pass": "bhāṣyate",
+    "caus": "bhāṣayati",
+    "derived": "bhāṣā (jazyk, řeč), bhāṣya (komentář — např. Brahmasūtrabhāṣya), paribhāṣā (definice, výkladové pravidlo)",
+    "libCount": 10,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhāṣa",
+      "pada": "A",
+      "futStem": "bhāṣiṣya",
+      "passStem": "bhāṣya"
+    }
+  },
+  {
+    "id": "ext-bhiks",
+    "root": "√bhikṣ",
+    "deva": "√भिक्ष्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "žebrat, prosit o almužnu, vyprošovat",
+    "pres3": "bhikṣate",
+    "pp": "bhikṣita",
+    "fut3": "bhikṣiṣyate",
+    "pass": "bhikṣyate",
+    "caus": "bhikṣayati",
+    "derived": "bhikṣā (almužna — bhikṣauṣadha, bhikṣāvastra), bhikṣu (žebravý mnich, asketa), bhikṣuka (žebrák)",
+    "libCount": 9,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhikṣa",
+      "pada": "A",
+      "futStem": "bhikṣiṣya",
+      "passStem": "bhikṣya"
+    }
+  },
+  {
+    "id": "ext-bhisaj",
+    "root": "√bhiṣaj",
+    "deva": "√भिषज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      2
+    ],
+    "ganaLabel": "II (adādi) / denom.",
+    "pada": "P",
+    "meaning": "léčit, uzdravovat, hojit",
+    "pres3": "bhiṣakti",
+    "pp": "bhiṣajita",
+    "fut3": "bhiṣajiṣyati",
+    "pass": "bhiṣajyate",
+    "caus": "bhiṣajayati",
+    "derived": "bheṣaja (lék, léčivo — jñānavirāgabheṣaja), bhiṣaj (lékař), bhaiṣajya (léčba, lék)",
+    "libCount": 1,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "bhiṣaj",
+      "weak": "bhiṣaj",
+      "pres3s": "bhiṣakti",
+      "pada": "P",
+      "futStem": "bhiṣajiṣya",
+      "passStem": "bhiṣajya"
+    }
+  },
+  {
+    "id": "ext-bhur",
+    "root": "√bhur",
+    "deva": "√भुर्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "chvět se, třepat se, kmitat, rychle se hýbat",
+    "pres3": "bhurati",
+    "pp": "bhurita",
+    "fut3": "bhuriṣyati",
+    "pass": "bhuryate",
+    "caus": "bhorayati",
+    "derived": "bhuraṇa (neklidný, hbitý), bhuraṇyu (čiperný, kmitající), bhurij (paže, rameno)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhura",
+      "pada": "P",
+      "futStem": "bhuriṣya",
+      "passStem": "bhurya"
+    }
+  },
+  {
+    "id": "ext-bhuraj",
+    "root": "√bhuraj",
+    "deva": "√भुरज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "vřít, kypět, bublat, péct",
+    "pres3": "bhurajati",
+    "pp": "bhurajita",
+    "fut3": "bhurajiṣyati",
+    "pass": "bhurajyate",
+    "caus": "bhurajayati",
+    "derived": "bhurajant (vroucí, kypící), bharjana (pražení — příbuzné ke kořeni √bhrajj)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhuraja",
+      "pada": "P",
+      "futStem": "bhurajiṣya",
+      "passStem": "bhurajya"
+    }
+  },
+  {
+    "id": "ext-bhus",
+    "root": "√bhūṣ",
+    "deva": "√भूष्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "zdobit, krášlit, pečovat o, zvelebovat",
+    "pres3": "bhūṣati",
+    "pp": "bhūṣita",
+    "fut3": "bhūṣiṣyati",
+    "pass": "bhūṣyate",
+    "caus": "bhūṣayati",
+    "derived": "bhūṣaṇa (ozdoba, šperk), vibhūṣaṇa (okrasa), bhūṣita (ozdobený)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhūṣa",
+      "pada": "P",
+      "futStem": "bhūṣiṣya",
+      "passStem": "bhūṣya"
+    }
+  },
+  {
+    "id": "ext-bhr",
+    "root": "√bhṛ",
+    "deva": "√भृ",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      3,
+      1
+    ],
+    "ganaLabel": "III (juhotyādi), I (bhvādi)",
+    "pada": "U",
+    "meaning": "nést, udržovat, živit, podporovat",
+    "pres3": "bibharti",
+    "pp": "bhṛta",
+    "fut3": "bhariṣyati",
+    "pass": "bhriyate",
+    "caus": "bhārayati",
+    "derived": "bhara (plnost, tíha — advaitānandabhara), bhartṛ (udržovatel, manžel), bhṛti (výživa, podpora)",
+    "libCount": 31,
+    "conj": {
+      "type": "athematic-sw",
+      "strong": "bibhar",
+      "weak": "bibhṛ",
+      "pres3s": "bibharti",
+      "pada": "U",
+      "futStem": "bhariṣya",
+      "passStem": "bhriya"
+    }
+  },
+  {
+    "id": "ext-bhrj",
+    "root": "√bhṛj",
+    "deva": "√भृज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "U",
+    "meaning": "pražit, opékat, smažit, spalovat",
+    "pres3": "bhṛjjati",
+    "pp": "bhṛṣṭa",
+    "fut3": "bharkṣyati",
+    "pass": "bhṛjjyate",
+    "caus": "bharjayati",
+    "derived": "bhṛṣṭa (upražený — saṃbhṛṣṭabījavat, jako upražené semeno bez klíčivosti), bharjana (pražení)",
+    "libCount": 2,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhṛjja",
+      "pada": "U",
+      "futStem": "bharkṣya",
+      "passStem": "bhṛjjya"
+    }
+  },
+  {
+    "id": "ext-bhrjj",
+    "root": "√bhṛjj",
+    "deva": "√भृज्ज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "U",
+    "meaning": "pražit, opékat, smažit, zneplodňovat žárem",
+    "pres3": "bhṛjjati",
+    "pp": "bhṛṣṭa",
+    "fut3": "bharkṣyati",
+    "pass": "bhṛjjyate",
+    "caus": "bharjayati",
+    "derived": "bharjita (upražený — bharjitabījavat), bhṛṣṭa (spálený, upražený), bharjana (opékání)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhṛjja",
+      "pada": "U",
+      "futStem": "bharkṣya",
+      "passStem": "bhṛjjya"
+    }
+  },
+  {
+    "id": "ext-bhyas",
+    "root": "√bhyas",
+    "deva": "√भ्यस्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "bát se, chvět se strachy, třást se",
+    "pres3": "bhyasate",
+    "pp": "bhyasta",
+    "fut3": "bhyasiṣyate",
+    "pass": "bhyasyate",
+    "caus": "bhyāsayati",
+    "derived": "abhyasa (nebojácný), bhyasana (třes strachem, úzkost)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhyasa",
+      "pada": "A",
+      "futStem": "bhyasiṣya",
+      "passStem": "bhyasya"
+    }
+  },
+  {
+    "id": "ext-bhrams",
+    "root": "√bhraṃś",
+    "deva": "√भ्रंश्",
+    "letter": "bh",
+    "aliases": [
+      "bhraś"
+    ],
+    "gana": [
+      4,
+      1
+    ],
+    "ganaLabel": "IV (divādi), I (bhvādi)",
+    "pada": "P",
+    "meaning": "padat, klesat, odpadat, odchylovat se",
+    "pres3": "bhraśyati",
+    "pp": "bhraṣṭa",
+    "fut3": "bhraṃśiṣyati",
+    "pass": "bhraśyate",
+    "caus": "bhraṃśayati",
+    "derived": "bhraṃśa (pád, pokles — svarūpa-vibhraṃśa), bhraṣṭa (padlý — rājyabhraṣṭa), apabhraṃśa (pokleslá řeč)",
+    "libCount": 4,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhraśya",
+      "pada": "P",
+      "futStem": "bhraṃśiṣya",
+      "passStem": "bhraśya"
+    }
+  },
+  {
+    "id": "ext-bhrajj",
+    "root": "√bhrajj",
+    "deva": "√भ्रज्ज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "U",
+    "meaning": "pražit, opékat, smažit, spalovat",
+    "pres3": "bhṛjjati",
+    "pp": "bhṛṣṭa",
+    "fut3": "bharkṣyati",
+    "pass": "bhṛjjyate",
+    "caus": "bharjayati",
+    "derived": "bharjita (upražený — bharjitabījavat), saṃbhṛṣṭa (zcela upražený — saṃbhṛṣṭabījavat), bhrāṣṭra (pánev)",
+    "libCount": 3,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhṛjja",
+      "pada": "U",
+      "futStem": "bharkṣya",
+      "passStem": "bhṛjjya"
+    }
+  },
+  {
+    "id": "ext-bhraj",
+    "root": "√bhrāj",
+    "deva": "√भ्राज्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "zářit, třpytit se, lesknout se, planout",
+    "pres3": "bhrājate",
+    "pp": "bhrājita",
+    "fut3": "bhrājiṣyate",
+    "pass": "bhrājyate",
+    "caus": "bhrājayati",
+    "derived": "bhrājas (jas, třpyt), vibhrāj (jasně zářící), bhrājiṣṇu (skvoucí se, oslnivý)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhrāja",
+      "pada": "A",
+      "futStem": "bhrājiṣya",
+      "passStem": "bhrājya"
+    }
+  },
+  {
+    "id": "ext-bhri",
+    "root": "√bhrī",
+    "deva": "√भ्री",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      9
+    ],
+    "ganaLabel": "IX (kryādi)",
+    "pada": "P",
+    "meaning": "zraňovat, ničit, bát se, udržovat",
+    "pres3": "bhrīṇāti",
+    "pp": "bhrīta",
+    "fut3": "bhreṣyati",
+    "pass": "bhrīyate",
+    "caus": "bhrāyayati",
+    "derived": "abhrīṇa (nezraněný, nepoškozený), bhrīti (ohrožení, strach)",
+    "libCount": 0,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "bhrī",
+      "pada": "P",
+      "futStem": "bhreṣya",
+      "passStem": "bhrīya"
+    }
+  },
+  {
+    "id": "ext-bhres",
+    "root": "√bhreṣ",
+    "deva": "√भ्रेष्",
+    "letter": "bh",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "U",
+    "meaning": "vrávorat, klopýtat, uchylovat se, selhávat",
+    "pres3": "bhreṣati",
+    "pp": "bhreṣita",
+    "fut3": "bhreṣiṣyati",
+    "pass": "bhreṣyate",
+    "caus": "bhreṣayati",
+    "derived": "bhreṣa (klopýtnutí, chyba v obřadu), abhreṣa (neomylnost, bezchybný postup)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "bhreṣa",
+      "pada": "U",
+      "futStem": "bhreṣiṣya",
+      "passStem": "bhreṣya"
+    }
+  },
+  {
+    "id": "ext-mamh",
+    "root": "√maṃh",
+    "deva": "√मंह्",
+    "letter": "m",
+    "aliases": [
+      "mah"
+    ],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "štědře obdarovávat, zvětšovat, velebit, růst",
+    "pres3": "maṃhate",
+    "pp": "maṃhita",
+    "fut3": "maṃhiṣyate",
+    "pass": "maṃhyate",
+    "caus": "maṃhayati",
+    "derived": "maṃhiṣṭha (nejštědřejší), maṃhanā (štědrost, hojný dar), magha (bohatství, odměna)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "maṃha",
+      "pada": "A",
+      "futStem": "maṃhiṣya",
+      "passStem": "maṃhya"
+    }
+  },
+  {
+    "id": "ext-mang",
+    "root": "√maṅg",
+    "deva": "√मङ्ग्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "prospívat, přinášet štěstí, zdobit, kráčet",
+    "pres3": "maṅgate",
+    "pp": "maṅgita",
+    "fut3": "maṅgiṣyate",
+    "pass": "maṅgyate",
+    "caus": "maṅgayati",
+    "derived": "maṅgala (příznivost, požehnání, štěstí — atimaṅgala), maṅgalācaraṇa (úvodní požehnání spisu)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "maṅga",
+      "pada": "A",
+      "futStem": "maṅgiṣya",
+      "passStem": "maṅgya"
+    }
+  },
+  {
+    "id": "ext-majj",
+    "root": "√majj",
+    "deva": "√मज्ज्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "ponořovat se, potápět se, tonout, pohružovat se",
+    "pres3": "majjati",
+    "pp": "magna",
+    "fut3": "maṅkṣyati",
+    "pass": "majjyate",
+    "caus": "majjayati",
+    "derived": "majjana (ponoření — citi majjana), magna (ponořený — gaṅgāmagna), nimajjana (úplné pohroužení)",
+    "libCount": 5,
+    "conj": {
+      "type": "thematic",
+      "stem": "majja",
+      "pada": "P",
+      "futStem": "maṅkṣya",
+      "passStem": "majjya"
+    }
+  },
+  {
+    "id": "ext-manc",
+    "root": "√mañc",
+    "deva": "√मञ्च्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "držet, podpírat, vyvyšovat, ctít",
+    "pres3": "mañcate",
+    "pp": "mañcita",
+    "fut3": "mañciṣyate",
+    "pass": "mañcyate",
+    "caus": "mañcayati",
+    "derived": "mañca (vyvýšené lůžko, pódium), mañcaka (lehátko, sedátko)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "mañca",
+      "pada": "A",
+      "futStem": "mañciṣya",
+      "passStem": "mañcya"
+    }
+  },
+  {
+    "id": "ext-man-sound",
+    "root": "√maṇ",
+    "deva": "√मण्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "zvučet, šelestit, mumlat, třpytit se",
+    "pres3": "maṇati",
+    "pp": "maṇita",
+    "fut3": "maṇiṣyati",
+    "pass": "maṇyate",
+    "caus": "māṇayati",
+    "derived": "maṇi (drahokam, klenot — např. cintāmaṇi), maṇita (tichý zvuk, vzdech)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "maṇa",
+      "pada": "P",
+      "futStem": "maṇiṣya",
+      "passStem": "maṇya"
+    }
+  },
+  {
+    "id": "ext-mant",
+    "root": "√maṇṭ",
+    "deva": "√मण्ट्",
+    "letter": "m",
+    "aliases": [
+      "?"
+    ],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "rozbíjet, otřásat, vířit",
+    "pres3": "maṇṭayati",
+    "pp": "maṇṭita",
+    "fut3": "maṇṭayiṣyati",
+    "pass": "maṇṭyate",
+    "caus": "maṇṭayati",
+    "derived": "maṇṭana (otřásání, víření), maṇṭita (otřesený)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "maṇṭaya",
+      "pada": "P",
+      "futStem": "maṇṭayiṣya",
+      "passStem": "maṇṭya"
+    }
+  },
+  {
+    "id": "ext-mand",
+    "root": "√maṇḍ",
+    "deva": "√मण्ड्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "zdobit, obklopovat, krášlit, rozdělovat",
+    "pres3": "maṇḍati",
+    "pp": "maṇḍita",
+    "fut3": "maṇḍiṣyati",
+    "pass": "maṇḍyate",
+    "caus": "maṇḍayati",
+    "derived": "maṇḍala (kruh, okruh, záře — abhramaṇḍala, dīpaprabhāmaṇḍala), maṇḍana (ozdoba), maṇḍita (ozdobený)",
+    "libCount": 3,
+    "conj": {
+      "type": "thematic",
+      "stem": "maṇḍa",
+      "pada": "P",
+      "futStem": "maṇḍiṣya",
+      "passStem": "maṇḍya"
+    }
+  },
+  {
+    "id": "ext-math",
+    "root": "√math",
+    "deva": "√मथ्",
+    "letter": "m",
+    "aliases": [
+      "manth"
+    ],
+    "gana": [
+      9,
+      1
+    ],
+    "ganaLabel": "IX (kryādi), I (bhvādi)",
+    "pada": "P",
+    "meaning": "stloukat, vířit, rozdělávat oheň třením, rozrušovat",
+    "pres3": "mathnāti",
+    "pp": "mathita",
+    "fut3": "mathiṣyati",
+    "pass": "mathyate",
+    "caus": "māthayati",
+    "derived": "mathana (tření, stloukání — dhyānamathana), pramāthin (bouřlivý, strhující), manthara (pomalý, těžkopádný)",
+    "libCount": 5,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "math",
+      "pada": "P",
+      "futStem": "mathiṣya",
+      "passStem": "mathya"
+    }
+  },
+  {
+    "id": "ext-mad",
+    "root": "√mad",
+    "deva": "√मद्",
+    "letter": "m",
+    "aliases": [
+      "mand"
+    ],
+    "gana": [
+      4,
+      1
+    ],
+    "ganaLabel": "IV (divādi), I (bhvādi)",
+    "pada": "P",
+    "meaning": "opájet se, radovat se, šílet, být nadšený",
+    "pres3": "mādyati",
+    "pp": "matta",
+    "fut3": "madiṣyati",
+    "pass": "madyate",
+    "caus": "mādayati",
+    "derived": "mada (opojení, pýcha), pramāda (nedbalost; apramatta — bdělý), unmatta (šílený — anunmatta)",
+    "libCount": 30,
+    "conj": {
+      "type": "thematic",
+      "stem": "mādya",
+      "pada": "P",
+      "futStem": "madiṣya",
+      "passStem": "madya"
+    }
+  },
+  {
+    "id": "ext-mantr",
+    "root": "√mantr",
+    "deva": "√मन्त्र्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "A",
+    "meaning": "radit se, rozmlouvat, pronášet mantru, uvažovat",
+    "pres3": "mantrayate",
+    "pp": "mantrita",
+    "fut3": "mantrayiṣyate",
+    "pass": "mantryate",
+    "caus": "mantrayati",
+    "derived": "mantra (posvátná formule, rada), mantraṇa (porada, rozvaha — mantrayet), āmantraṇa (oslovení, pozvání)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "mantraya",
+      "pada": "A",
+      "futStem": "mantrayiṣya",
+      "passStem": "mantrya"
+    }
+  },
+  {
+    "id": "ext-mal",
+    "root": "√mal",
+    "deva": "√मल्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "držet, nést, poskvrňovat, ulpívat",
+    "pres3": "malate",
+    "pp": "malita",
+    "fut3": "maliṣyate",
+    "pass": "malyate",
+    "caus": "mālayati",
+    "derived": "mala (nečistota, poskvrna mysli — amala, malādhyāsa), malina (zakalený), nirmala (neposkvrněný)",
+    "libCount": 13,
+    "conj": {
+      "type": "thematic",
+      "stem": "mala",
+      "pada": "A",
+      "futStem": "maliṣya",
+      "passStem": "malya"
+    }
+  },
+  {
+    "id": "ext-mash",
+    "root": "√maś",
+    "deva": "√मश्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "bzučet, hučet, hněvat se",
+    "pres3": "maśati",
+    "pp": "maśita",
+    "fut3": "maśiṣyati",
+    "pass": "maśyate",
+    "caus": "māśayati",
+    "derived": "maśaka (komár, moskyt — maśakadhvani), maśana (bzučení)",
+    "libCount": 2,
+    "conj": {
+      "type": "thematic",
+      "stem": "maśa",
+      "pada": "P",
+      "futStem": "maśiṣya",
+      "passStem": "maśya"
+    }
+  },
+  {
+    "id": "ext-mas",
+    "root": "√mas",
+    "deva": "√मस्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      4
+    ],
+    "ganaLabel": "IV (divādi)",
+    "pada": "P",
+    "meaning": "měřit, vážit, proměňovat",
+    "pres3": "masyati",
+    "pp": "masita",
+    "fut3": "masiṣyati",
+    "pass": "masyate",
+    "caus": "māsayati",
+    "derived": "masi (inkoust, čerň — masyā, inkoustem), mastaka (hlava, temeno — mastakādimān)",
+    "libCount": 2,
+    "conj": {
+      "type": "thematic",
+      "stem": "masya",
+      "pada": "P",
+      "futStem": "masiṣya",
+      "passStem": "masya"
+    }
+  },
+  {
+    "id": "ext-masj",
+    "root": "√masj",
+    "deva": "√मस्ज्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "ponořovat se, potápět se, nořit se do hlubiny",
+    "pres3": "majjati",
+    "pp": "magna",
+    "fut3": "maṅkṣyati",
+    "pass": "majjyate",
+    "caus": "majjayati",
+    "derived": "majjati (ponořuje se — majjayate, majjet), nimagna (hluboce pohroužený), unmajjana (vynoření)",
+    "libCount": 8,
+    "conj": {
+      "type": "thematic",
+      "stem": "majja",
+      "pada": "P",
+      "futStem": "maṅkṣya",
+      "passStem": "majjya"
+    }
+  },
+  {
+    "id": "ext-mah",
+    "root": "√mah",
+    "deva": "√मह्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "uctívat, velebit, zvětšovat, těšit",
+    "pres3": "mahati",
+    "pp": "mahita",
+    "fut3": "mahiṣyati",
+    "pass": "mahyate",
+    "caus": "mahayati",
+    "derived": "mahat (velký, vznešený — mahad adbhutam, mahādhī), mahas (velikost, záře), mahiman (vznešenost, sláva)",
+    "libCount": 37,
+    "conj": {
+      "type": "thematic",
+      "stem": "maha",
+      "pada": "P",
+      "futStem": "mahiṣya",
+      "passStem": "mahya"
+    }
+  },
+  {
+    "id": "ext-marg",
+    "root": "√mārg",
+    "deva": "√मार्ग्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      10,
+      1
+    ],
+    "ganaLabel": "X (curādi), I (bhvādi)",
+    "pada": "U",
+    "meaning": "hledat, pátrat, sledovat stopu, usilovat o",
+    "pres3": "mārgayati",
+    "pp": "mārgita",
+    "fut3": "mārgayiṣyati",
+    "pass": "mārgyate",
+    "caus": "mārgayati",
+    "derived": "mārga (cesta, stezka — jñānamārga), mārgaṇa (hledání, pátrání), mārgita (hledaný)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "mārgaya",
+      "pada": "U",
+      "futStem": "mārgayiṣya",
+      "passStem": "mārgya"
+    }
+  },
+  {
+    "id": "ext-mi-fix",
+    "root": "√mi",
+    "deva": "√मि",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      5
+    ],
+    "ganaLabel": "V (svādi)",
+    "pada": "U",
+    "meaning": "upevňovat, zakládat, vztyčovat, budovat",
+    "pres3": "minoti",
+    "pp": "mita",
+    "fut3": "māsyati",
+    "pass": "mīyate",
+    "caus": "māpayati",
+    "derived": "mita (upevněný, vyměřený), nimitta (znamení, příčina), upamit (opora, pilíř)",
+    "libCount": 0,
+    "conj": {
+      "type": "gana5",
+      "rootStem": "mi",
+      "pada": "U",
+      "futStem": "māsya",
+      "passStem": "mīya"
+    }
+  },
+  {
+    "id": "ext-miks",
+    "root": "√mikṣ (miś)",
+    "deva": "√मिक्ष् (मिश्)",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "mísit, promíchávat, spojovat",
+    "pres3": "mikṣati",
+    "pp": "mikṣita",
+    "fut3": "mikṣiṣyati",
+    "pass": "mikṣyate",
+    "caus": "mikṣayati",
+    "derived": "miśra (smíšený), āmikṣā (sražené mléko, obětina), mikṣa (směs)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "mikṣa",
+      "pada": "P",
+      "futStem": "mikṣiṣya",
+      "passStem": "mikṣya"
+    }
+  },
+  {
+    "id": "ext-migh",
+    "root": "√migh",
+    "deva": "√मिघ्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "rosit, pršet, zvlhčovat, shlukovat mraky",
+    "pres3": "meghati",
+    "pp": "mīḍha",
+    "fut3": "mekṣyati",
+    "pass": "mihyate",
+    "caus": "meghayati",
+    "derived": "megha (oblak, mrak), mīḍha (rozlitý déšť, hojná odměna)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "megha",
+      "pada": "P",
+      "futStem": "mekṣya",
+      "passStem": "mihya"
+    }
+  },
+  {
+    "id": "ext-mith",
+    "root": "√mith",
+    "deva": "√मिथ्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "U",
+    "meaning": "střídat se, potkávat se, přít se, chápat",
+    "pres3": "methati",
+    "pp": "mithita",
+    "fut3": "methiṣyati",
+    "pass": "mithyate",
+    "caus": "methayati",
+    "derived": "mithyā (zdánlivý, nepravý — dvaitamithyātva), mithas (navzájem), mithuna (dvojice, pár)",
+    "libCount": 23,
+    "conj": {
+      "type": "thematic",
+      "stem": "metha",
+      "pada": "U",
+      "futStem": "methiṣya",
+      "passStem": "mithya"
+    }
+  },
+  {
+    "id": "ext-mid",
+    "root": "√mid",
+    "deva": "√मिद्",
+    "letter": "m",
+    "aliases": [
+      "mind"
+    ],
+    "gana": [
+      4,
+      1
+    ],
+    "ganaLabel": "IV (divādi), I (bhvādi)",
+    "pada": "P",
+    "meaning": "měknout, být tučný, mít náklonnost, milovat",
+    "pres3": "medyati",
+    "pp": "minna",
+    "fut3": "mediṣyati",
+    "pass": "midyate",
+    "caus": "medayati",
+    "derived": "medas (tuk, míza), mitra (přítel; maitrī — přátelskost v maitrīkaruṇāmuditopekṣā), medura (hebký)",
+    "libCount": 6,
+    "conj": {
+      "type": "thematic",
+      "stem": "medya",
+      "pada": "P",
+      "futStem": "mediṣya",
+      "passStem": "midya"
+    }
+  },
+  {
+    "id": "ext-midh",
+    "root": "√midh",
+    "deva": "√मिध्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "U",
+    "meaning": "chápat, poznávat, potkávat se, ubližovat",
+    "pres3": "medhati",
+    "pp": "middha",
+    "fut3": "medhiṣyati",
+    "pass": "midhyate",
+    "caus": "medhayati",
+    "derived": "medha (oběť — aśvamedha, koňská oběť), medhā (bystrý rozum, chápavost), medhāvin (moudrý)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "medha",
+      "pada": "U",
+      "futStem": "medhiṣya",
+      "passStem": "midhya"
+    }
+  },
+  {
+    "id": "ext-mil-meet",
+    "root": "√mil",
+    "deva": "√मिल्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "U",
+    "meaning": "setkávat se, spojovat se, sdružovat se, splývat",
+    "pres3": "milati",
+    "pp": "milita",
+    "fut3": "meliṣyati",
+    "pass": "milyate",
+    "caus": "melayati",
+    "derived": "milita (spojený, sjednocený), melana (setkání, spojení), sammilita (sloučený)",
+    "libCount": 3,
+    "conj": {
+      "type": "thematic",
+      "stem": "mila",
+      "pada": "U",
+      "futStem": "meliṣya",
+      "passStem": "milya"
+    }
+  },
+  {
+    "id": "ext-misr",
+    "root": "√miśr",
+    "deva": "√मिश्र्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "mísit, směšovat, propojovat, přidávat",
+    "pres3": "miśrayati",
+    "pp": "miśrita",
+    "fut3": "miśrayiṣyati",
+    "pass": "miśryate",
+    "caus": "miśrayati",
+    "derived": "miśra (smíšený — miśrabrahman; amiśra — ryzí, nesmíšený), miśraṇa (směšování)",
+    "libCount": 4,
+    "conj": {
+      "type": "thematic",
+      "stem": "miśraya",
+      "pada": "P",
+      "futStem": "miśrayiṣya",
+      "passStem": "miśrya"
+    }
+  },
+  {
+    "id": "ext-mis",
+    "root": "√miṣ",
+    "deva": "√मिष्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      6
+    ],
+    "ganaLabel": "VI (tudādi)",
+    "pada": "P",
+    "meaning": "mrkat, otevírat oči, zírat, vyčkávat",
+    "pres3": "miṣati",
+    "pp": "miṣita",
+    "fut3": "meṣiṣyati",
+    "pass": "miṣyate",
+    "caus": "meṣayati",
+    "derived": "nimeṣa (mrknutí oka, okamžik — nimeṣārdha, nimeṣa-samaya), unmeṣa (otevření očí, vyvstání)",
+    "libCount": 4,
+    "conj": {
+      "type": "thematic",
+      "stem": "miṣa",
+      "pada": "P",
+      "futStem": "meṣiṣya",
+      "passStem": "miṣya"
+    }
+  },
+  {
+    "id": "ext-mih",
+    "root": "√mih",
+    "deva": "√मिह्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "kropit, pršet, vylévat vláhu, močit",
+    "pres3": "mehati",
+    "pp": "mīḍha",
+    "fut3": "mekṣyati",
+    "pass": "mihyate",
+    "caus": "mehayati",
+    "derived": "megha (mrak, oblak — dharmamegha, māyāmegha), mihikā (mlha, jinovatka), meha (vylučování)",
+    "libCount": 14,
+    "conj": {
+      "type": "thematic",
+      "stem": "meha",
+      "pada": "P",
+      "futStem": "mekṣya",
+      "passStem": "mihya"
+    }
+  },
+  {
+    "id": "ext-mi-diminish",
+    "root": "√mī",
+    "deva": "√मी",
+    "letter": "m",
+    "aliases": [
+      "mi"
+    ],
+    "gana": [
+      9,
+      4
+    ],
+    "ganaLabel": "IX (kryādi), IV (divādi)",
+    "pada": "U",
+    "meaning": "ubývat, zmenšovat, porušovat, hynout",
+    "pres3": "mīnāti",
+    "pp": "mīta",
+    "fut3": "māsyati",
+    "pass": "mīyate",
+    "caus": "māpayati",
+    "derived": "pramīyate (umírá, zaniká), pramīta (zesnulý), amīva (neduh, trápení)",
+    "libCount": 2,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "mī",
+      "pada": "U",
+      "futStem": "māsya",
+      "passStem": "mīya"
+    }
+  },
+  {
+    "id": "ext-mil-close",
+    "root": "√mīl",
+    "deva": "√मील्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "zavírat oči, mhouřit, mizet, uzavírat se",
+    "pres3": "mīlati",
+    "pp": "mīlita",
+    "fut3": "mīliṣyati",
+    "pass": "mīlyate",
+    "caus": "mīlayati",
+    "derived": "mīlana (zavření), nimīlana (zavření očí, zatajení — nimīlayati), unmīlana (otevření, probuzení)",
+    "libCount": 9,
+    "conj": {
+      "type": "thematic",
+      "stem": "mīla",
+      "pada": "P",
+      "futStem": "mīliṣya",
+      "passStem": "mīlya"
+    }
+  },
+  {
+    "id": "ext-miv",
+    "root": "√mīv",
+    "deva": "√मीव्",
+    "letter": "m",
+    "aliases": [
+      "mū"
+    ],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "tlačit, posouvat, hýbat, tučnět",
+    "pres3": "mīvati",
+    "pp": "mūta",
+    "fut3": "mīviṣyati",
+    "pass": "mīvyate",
+    "caus": "mīvayati",
+    "derived": "āmīva (tlak, nemoc), pramīvati (odtlačuje), kāmamūta (hnaný touhou)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "mīva",
+      "pada": "P",
+      "futStem": "mīviṣya",
+      "passStem": "mīvya"
+    }
+  },
+  {
+    "id": "ext-mut",
+    "root": "√muṭ",
+    "deva": "√मुट्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      6,
+      10
+    ],
+    "ganaLabel": "VI (tudādi), X (curādi)",
+    "pada": "P",
+    "meaning": "drtit, lámat, rozbíjet, tříštit",
+    "pres3": "muṭati",
+    "pp": "muṭita",
+    "fut3": "moṭiṣyati",
+    "pass": "muṭyate",
+    "caus": "moṭayati",
+    "derived": "moṭana (lámání, drcení), unmoṭita (vylomený, rozbitý)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "muṭa",
+      "pada": "P",
+      "futStem": "moṭiṣya",
+      "passStem": "muṭya"
+    }
+  },
+  {
+    "id": "ext-mud",
+    "root": "√mud",
+    "deva": "√मुद्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "radovat se, těšit se, jásat, libovat si",
+    "pres3": "modate",
+    "pp": "mudita",
+    "fut3": "modiṣyate",
+    "pass": "mudyate",
+    "caus": "modayati",
+    "derived": "muditā (spoluradost), āmoda (radost, vůně — karpūrāmoda), anumodana (radostný souhlas — anumodāmahe)",
+    "libCount": 7,
+    "conj": {
+      "type": "thematic",
+      "stem": "moda",
+      "pada": "A",
+      "futStem": "modiṣya",
+      "passStem": "mudya"
+    }
+  },
+  {
+    "id": "ext-mus",
+    "root": "√muṣ",
+    "deva": "√मुष्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      9,
+      1
+    ],
+    "ganaLabel": "IX (kryādi), I (bhvādi)",
+    "pada": "P",
+    "meaning": "krást, loupit, uchvacovat, zbavovat",
+    "pres3": "muṣṇāti",
+    "pp": "muṣita",
+    "fut3": "moṣiṣyati",
+    "pass": "muṣyate",
+    "caus": "moṣayati",
+    "derived": "moṣa (krádež, lup), muṣṭi (pěst, hrst), mūṣā (tavicí kelímek — mūṣāsikta)",
+    "libCount": 4,
+    "conj": {
+      "type": "gana9",
+      "rootStem": "muṣ",
+      "pada": "P",
+      "futStem": "moṣiṣya",
+      "passStem": "muṣya"
+    }
+  },
+  {
+    "id": "ext-mu",
+    "root": "√mū",
+    "deva": "√मू",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "A",
+    "meaning": "vázat, poutat, utahovat, mlčet",
+    "pres3": "mavate",
+    "pp": "mūta",
+    "fut3": "maviṣyate",
+    "pass": "mūyate",
+    "caus": "māvayati",
+    "derived": "mūka (němý — mūkavat, jako němý), mūta (svázaný; pletený koš)",
+    "libCount": 1,
+    "conj": {
+      "type": "thematic",
+      "stem": "mava",
+      "pada": "A",
+      "futStem": "maviṣya",
+      "passStem": "mūya"
+    }
+  },
+  {
+    "id": "ext-murch",
+    "root": "√mūrch",
+    "deva": "√मूर्छ्",
+    "letter": "m",
+    "aliases": [
+      "mūr"
+    ],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "tuhnout, houstnout, omdlévat, nabývat podoby",
+    "pres3": "mūrchati",
+    "pp": "mūrchita",
+    "fut3": "mūrchiṣyati",
+    "pass": "mūrchyate",
+    "caus": "mūrchayati",
+    "derived": "mūrta (ztělesněný, mající tvar — amūrtamūrta), mūrti (podoba), mūrchā (mdloba, omámení — mūrcchita)",
+    "libCount": 15,
+    "conj": {
+      "type": "thematic",
+      "stem": "mūrcha",
+      "pada": "P",
+      "futStem": "mūrchiṣya",
+      "passStem": "mūrchya"
+    }
+  },
+  {
+    "id": "ext-mul",
+    "root": "√mūl",
+    "deva": "√मूल्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1,
+      10
+    ],
+    "ganaLabel": "I (bhvādi), X (curādi)",
+    "pada": "P",
+    "meaning": "kořenit, zakládat se, sázet, vykořeňovat",
+    "pres3": "mūlati",
+    "pp": "mūlita",
+    "fut3": "mūliṣyati",
+    "pass": "mūlyate",
+    "caus": "mūlayati",
+    "derived": "mūla (kořen, základ — mūlāvidyā, prvotní nevědomost), unmūlana (vykořenění), nirmūla (bezkořenný)",
+    "libCount": 8,
+    "conj": {
+      "type": "thematic",
+      "stem": "mūla",
+      "pada": "P",
+      "futStem": "mūliṣya",
+      "passStem": "mūlya"
+    }
+  },
+  {
+    "id": "ext-mrks",
+    "root": "√mṛkṣ",
+    "deva": "√मृक्ष्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      10,
+      1
+    ],
+    "ganaLabel": "X (curādi), I (bhvādi)",
+    "pada": "P",
+    "meaning": "natírat, potírat, hladit, hromadit",
+    "pres3": "mrakṣayati",
+    "pp": "mrakṣita",
+    "fut3": "mrakṣayiṣyati",
+    "pass": "mrakṣyate",
+    "caus": "mrakṣayati",
+    "derived": "mrakṣaṇa (natírání, pomazání), abhimrakṣita (potřený, pomazaný)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "mrakṣaya",
+      "pada": "P",
+      "futStem": "mrakṣayiṣya",
+      "passStem": "mrakṣya"
+    }
+  },
+  {
+    "id": "ext-mrg",
+    "root": "√mṛg",
+    "deva": "√मृग्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      10,
+      4
+    ],
+    "ganaLabel": "X (curādi), IV (divādi)",
+    "pada": "A",
+    "meaning": "stopovat, hledat, lovit, pátrat po",
+    "pres3": "mṛgayate",
+    "pp": "mṛgita",
+    "fut3": "mṛgayiṣyate",
+    "pass": "mṛgyate",
+    "caus": "mṛgayati",
+    "derived": "mṛga (lesní zvěř, gazela), mārga (cesta, stezka — advaitānandamārga), mṛgayā (lov, pátrání)",
+    "libCount": 17,
+    "conj": {
+      "type": "thematic",
+      "stem": "mṛgaya",
+      "pada": "A",
+      "futStem": "mṛgayiṣya",
+      "passStem": "mṛgya"
+    }
+  },
+  {
+    "id": "ext-mrc",
+    "root": "√mṛc",
+    "deva": "√मृच्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      10
+    ],
+    "ganaLabel": "X (curādi)",
+    "pada": "P",
+    "meaning": "zraňovat, škodit, ohrožovat, ničit",
+    "pres3": "marcayati",
+    "pp": "marcita",
+    "fut3": "marcayiṣyati",
+    "pass": "marcyate",
+    "caus": "marcayati",
+    "derived": "marka (zhouba, zatmění), amṛkta (nezraněný, nepoškozený), marcana (poškozování)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "marcaya",
+      "pada": "P",
+      "futStem": "marcayiṣya",
+      "passStem": "marcya"
+    }
+  },
+  {
+    "id": "ext-mrch",
+    "root": "√mṛch",
+    "deva": "√मृछ्",
+    "letter": "m",
+    "aliases": [],
+    "gana": [
+      1
+    ],
+    "ganaLabel": "I (bhvādi)",
+    "pada": "P",
+    "meaning": "hynout, chřadnout, slábnout, podléhat zkáze",
+    "pres3": "mṛchati",
+    "pp": "mṛchita",
+    "fut3": "mṛchiṣyati",
+    "pass": "mṛchyate",
+    "caus": "mṛchayati",
+    "derived": "mṛcha (úbytek, zánik), mṛchita (ochablý, zničený)",
+    "libCount": 0,
+    "conj": {
+      "type": "thematic",
+      "stem": "mṛcha",
+      "pada": "P",
+      "futStem": "mṛchiṣya",
+      "passStem": "mṛchya"
+    }
+  }
+]

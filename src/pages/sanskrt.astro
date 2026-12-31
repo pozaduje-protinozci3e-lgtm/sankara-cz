@@ -8,6 +8,7 @@ import rootsPart3 from '../data/sanskrt/roots-part3.json';
 import czechTenses from '../data/sanskrt/czech-tenses.json';
 import {
   SANSKRIT_ALPHABET,
+  SANSKRIT_ALPHABET_FULL,
   TEN_GANAS,
   CASE_META,
   DECLENSION_PATTERNS,
@@ -139,21 +140,21 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sanskrtské kořeny (108 √dhātu), časovač sloves a skloňovač | sankara.cz</title>
+    <title>Sanskrtské kořeny (1 017 √dhātu), časovač sloves a skloňovač | sankara.cz</title>
     <link rel="canonical" href="https://sankara.cz/sanskrt/" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta
       name="description"
-      content="Interaktivní sanskrtská mluvnice pro studenty advaita-védánty: 108 slovesných kořenů (√dhātu) s předponami upasarga, živý časovač všech 10 tříd (gaṇa I–X), skloňovač 8 pádů s pravidlem ṇatva, sandhi kalkulačka, guṇa/vṛddhi a samāsa."
+      content="Interaktivní sanskrtská mluvnice pro studenty advaita-védánty: 108 zlatých védántských kořenů i kompletní Dhātupāṭha (1 017 √dhātu), živý časovač všech 10 tříd (gaṇa I–X), skloňovač 8 pádů s pravidlem ṇatva, sandhi kalkulačka, guṇa/vṛddhi a samāsa."
     />
     <meta name="theme-color" content="#7c3f1d" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
-    <meta property="og:title" content="Sanskrtské kořeny (108 √dhātu) a mluvnice védánty | sankara.cz" />
+    <meta property="og:title" content="Sanskrtské kořeny (1 017 √dhātu) a mluvnice védánty | sankara.cz" />
     <meta
       property="og:description"
-      content="108 klíčových sanskrtských kořenů √dhātu s proměnami významů s předponami, interaktivní časovač všech 10 slovesných tříd, skloňovač 16 védántských vzorů a sandhi kalkulačka — vše propojeno s 48 knihami knihovny sankara.cz."
+      content="108 pilířových kořenů advaita-védánty + kompletní literární Dhātupāṭha (1 017 √dhātu), interaktivní časovač všech 10 slovesných tříd, skloňovač 16 vzorů a sandhi kalkulačka — vše propojeno s 48 knihami sankara.cz."
     />
     <meta property="og:url" content="https://sankara.cz/sanskrt/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
@@ -197,19 +198,19 @@ const jsonLd = {
         <h1 id="sanskrt-heading">Sanskrtské kořeny (√dhātu) a mluvnice pro četbu védánty</h1>
         <p class="hero-deva" lang="sa" translate="no">धातुपाठः · तिङन्तम् · सुबन्तम् · सन्धिः · समासः · उपसर्गाः</p>
         <p class="hero-lead">
-          Kompletní studijní dílna sanskrtu v kontextu <strong>Šankarovy advaita-védánty</strong>. Na jednom místě zde najdete <strong>108 pilířových slovesných kořenů (√dhātu)</strong> s proměnami významů pomocí předpon, interaktivní <strong>časovač sloves všech 10 tříd (gaṇa I–X)</strong>, <strong>skloňovač 8 pádů</strong> s podporou vlastních slov i pravidla <em>ṇatva</em> a <strong>základy gramatiky (sandhi, guṇa/vṛddhi, samāsa, upasarga)</strong> — vše přímo propojené s živými výskyty ve všech 48 knihách knihovny.
+          Kompletní studijní dílna sanskrtu v kontextu <strong>Šankarovy advaita-védánty</strong>. Na jednom místě zde najdete <strong>108 zlatých pilířových kořenů advaita-védánty</strong> s hlubokým výkladem předpon i <strong>kompletní literární Dhātupāṭhu (1 017 doložených √dhātu)</strong> pokrývající 100 % kořenů z našich 48 knih i klasického sanskrtu, interaktivní <strong>časovač všech 10 tříd (gaṇa I–X)</strong>, <strong>skloňovač 8 pádů</strong> s pravidlem <em>ṇatva</em> a <strong>základy mluvnice (sandhi, guṇa/vṛddhi, samāsa, upasarga)</strong>.
         </p>
 
         <nav class="module-nav" aria-label="Čtyři oddíly sanskrtské mluvnice">
           <a class="module-card" href="#koreny">
             <span class="mc-num">01</span>
-            <span class="mc-title">Kořeny √dhātu (108)</span>
-            <span class="mc-sub">Kmeny, časy, předpony a živé výskyty v knihovně</span>
+            <span class="mc-title">Kořeny √dhātu (108 / 1 017)</span>
+            <span class="mc-sub">Zlatých 108 védánty + kompletní Dhātupāṭha (1 017)</span>
           </a>
           <a class="module-card" href="#casovac">
             <span class="mc-num">02</span>
             <span class="mc-title">Časovač sloves (Tiṅanta)</span>
-            <span class="mc-sub">Všech 10 tříd (gaṇa I–X) · 5 časů · P / A / Pasivum</span>
+            <span class="mc-sub">Všech 1 017 kořenů · 10 tříd · 5 časů · P / A / Pasivum</span>
           </a>
           <a class="module-card" href="#sklonovac">
             <span class="mc-num">03</span>
@@ -225,18 +226,34 @@ const jsonLd = {
       </section>
 
       <!-- ================================================================== -->
-      <!-- MODUL 1: 108 SANSKRTSKÝCH KOŘENŮ (√DHĀTU)                          -->
+      <!-- MODUL 1: SANSKRTSKÉ KOŘENY (ZLATÝCH 108 + KOMPLETNÍH 1 017 √DHĀTU) -->
       <!-- ================================================================== -->
       <section class="section-block" id="koreny" aria-labelledby="koreny-heading">
         <div class="section-head">
-          <p class="eyebrow">Oddíl 1 · Dhātupāṭha advaita-védánty</p>
-          <h2 id="koreny-heading">108 slovesných kořenů (<span lang="sa" translate="no">धातुः</span> · √dhātu)</h2>
+          <p class="eyebrow">Oddíl 1 · Dhātupāṭha advaita-védánty &amp; klasického sanskrtu</p>
+          <h2 id="koreny-heading">Slovesné kořeny (<span lang="sa" translate="no">धातुः</span> · √dhātu): Zlatých 108 i kompletních 1 017</h2>
           <p class="section-lead">
-            Sanskrt vyrůstá ze slovesných kořenů (<em>dhātu</em>), z nichž pomocí stupňování samohlásek (<em>guṇa/vṛddhi</em>), předpon (<em>upasarga</em>) a přípon vznikají téměř všechna filosofická slova védánty. Těchto 108 kořenů pokrývá přes <strong>85 %</strong> všech slovních rozborů v našich 48 knihách.
+            Sanskrt vyrůstá ze slovesných kořenů (<em>dhātu</em>). V prvním režimu najdete <strong>108 pilířových kořenů advaita-védánty</strong> s podrobnými kmeny, 435 překlady předpon a védántským výkladem (pokrývají přes 85 % výskytů v našich 48 knihách). Jediným kliknutím můžete přepnout do <strong>kompletní literární Dhātupāṭhy (1 017 doložených kořenů)</strong>, která obsahuje 100 % kořenů z celé knihovny sankara.cz i z klasického sanskrtu (rozsah Whitneyho).
           </p>
         </div>
 
         <div class="roots-controls" data-pagefind-ignore>
+          <!-- Přepínač 2 režimů -->
+          <div class="mode-switch-bar" role="tablist" aria-label="Režim zobrazení sanskrtských kořenů">
+            <button type="button" class="mode-tab is-active" id="mode-core-btn" data-root-mode="core" role="tab" aria-selected="true">
+              <span class="mt-title">★ Zlatých 108 advaita-védánty</span>
+              <span class="mt-sub">Podrobné karty · 435 předpon · védántský výklad</span>
+            </button>
+            <button type="button" class="mode-tab" id="mode-all-btn" data-root-mode="all" role="tab" aria-selected="false">
+              <span class="mt-title">Kompletní Dhātupāṭha (1 017 kořenů)</span>
+              <span class="mt-sub">Všechny doložené kořeny · 100 % knihovny sankara.cz + Whitney</span>
+            </button>
+            <label class="lib-only-toggle" id="lib-only-wrap" hidden>
+              <input type="checkbox" id="lib-only-check" />
+              <span>Jen z knihovny sankara.cz (614)</span>
+            </label>
+          </div>
+
           <div class="search-row">
             <div class="search-input-wrap">
               <span class="search-icon" aria-hidden="true">√</span>
@@ -246,30 +263,36 @@ const jsonLd = {
                 class="search-input"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Hledejte kořen (budh, jna, kr), dévanágarí (बुध्), český význam (poznat, klam) nebo předponu (adhyasa, viveka)…"
+                placeholder="Hledejte kořen (budh, jna, ghat, khand), dévanágarí (बुध्), český význam (poznat, klam) nebo předponu…"
                 aria-label="Filtrovat sanskrtské kořeny"
               />
               <button type="button" id="root-search-clear" class="search-clear" hidden aria-label="Vymazat filtr">×</button>
             </div>
             <div class="roots-meta-bar">
               <span id="roots-count" class="roots-count">Zobrazeno <strong>108</strong> ze 108 kořenů</span>
-              <button type="button" id="roots-reset-all" class="btn-subtle" hidden>Zobrazit všech 108</button>
+              <button type="button" id="roots-reset-all" class="btn-subtle" hidden>Zrušit filtr</button>
             </div>
           </div>
 
-          <!-- Tradiční sanskrtská abeceda -->
+          <!-- Chytrý můstek: když vyhledávání v 108 najde shody v kompletních 1 017 -->
+          <div id="ext-bridge-banner" class="ext-bridge-banner" hidden></div>
+
+          <!-- Tradiční sanskrtská abeceda (26 v režimu 108 / plných 36 v režimu 1 017) -->
           <div class="filter-group" aria-label="Filtr podle tradiční sanskrtské abecedy">
             <span class="filter-label">Sanskrtská abeceda:</span>
             <div class="alpha-strip" id="alpha-strip">
               <button type="button" class="alpha-pill is-active" data-letter="all">Vše</button>
-              {SANSKRIT_ALPHABET.map((a) => {
+              {SANSKRIT_ALPHABET_FULL.map((a) => {
                 const cnt = letterCounts.get(a.key) || 0;
+                const extOnly = cnt === 0;
                 return (
                   <button
                     type="button"
                     class="alpha-pill"
                     data-letter={a.key}
-                    title={`${a.deva} (${a.label}) — ${cnt} kořenů`}
+                    data-ext-only={extOnly ? 'true' : undefined}
+                    hidden={extOnly}
+                    title={extOnly ? `${a.deva} (${a.label}) — v kompletní Dhātupāṭhě` : `${a.deva} (${a.label}) — ${cnt} ve Zlatých 108`}
                   >
                     <span class="ap-deva" lang="sa" translate="no">{a.deva}</span>
                     <span class="ap-lat">{a.label}</span>
@@ -408,8 +431,17 @@ const jsonLd = {
           })}
         </div>
 
+        <!-- Kontejner pro Režim 2: Kompletní Dhātupāṭha (1 017 kořenů) -->
+        <div id="ext-roots-panel" hidden>
+          <div id="ext-roots-loading" class="empty-msg" hidden>Načítám kompletní Dhātupāṭhu (1 017 sanskrtských kořenů)…</div>
+          <div id="ext-roots-grid" class="ext-roots-grid"></div>
+          <div id="ext-load-more-wrap" class="ext-load-more-wrap" hidden>
+            <button type="button" id="ext-load-more-btn" class="cta-btn-secondary">Načíst dalších 60 kořenů</button>
+          </div>
+        </div>
+
         <p id="roots-empty" class="empty-msg" hidden>
-          Tomuto filtru neodpovídá žádný z 108 kořenů. Zkuste zrušit filtr abecedy či třídy, nebo klikněte na „Zobrazit všech 108“.
+          Tomuto filtru neodpovídá žádný kořen. Zkuste zrušit filtr abecedy či třídy, nebo přepněte na kompletní Dhātupāṭhu (1 017 kořenů).
         </p>
       </section>
 
@@ -421,12 +453,12 @@ const jsonLd = {
           <p class="eyebrow">Oddíl 2 · Tiṅanta · Všech 10 slovesných tříd (Daśa gaṇāḥ)</p>
           <h2 id="casovac-heading">Interaktivní časovač sanskrtských sloves</h2>
           <p class="section-lead">
-            Vyberte libovolný ze <strong>108 kořenů</strong> nebo klikněte na vzor některé z <strong>10 slovesných tříd</strong>. Přepínejte mezi přítomným časem (<em>Laṭ</em>), imperfektem (<em>Laṅ</em>), rozkazovacím způsobem (<em>Loṭ</em>), optativem (<em>Vidhiliṅ</em>) a budoucím časem (<em>Lṛṭ</em>) v činném rodě (<em>Parasmaipada</em>), středním rodě (<em>Ātmanepada</em>) i pasivu (<em>Karmaṇi</em>). Kmen a osobní koncovka jsou barevně odlišeny.
+            Vyhledejte libovolný z <strong>1 017 kořenů</strong> v poli níže, vyberte ze 108 pilířových kořenů v seznamu nebo klikněte na vzor některé z <strong>10 slovesných tříd</strong>. Přepínejte mezi přítomným časem (<em>Laṭ</em>), imperfektem (<em>Laṅ</em>), rozkazovacím způsobem (<em>Loṭ</em>), optativem (<em>Vidhiliṅ</em>) a budoucím časem (<em>Lṛṭ</em>) v činném rodě (<em>Parasmaipada</em>), středním rodě (<em>Ātmanepada</em>) i pasivu (<em>Karmaṇi</em>).
           </p>
         </div>
 
         <div class="workbench-panel">
-          <!-- Rychlé vyhledávání kořenů přímo v časovači -->
+          <!-- Rychlé vyhledávání kořenů přímo v časovači (prohledává všech 1 017 kořenů!) -->
           <div class="conj-search-box" data-pagefind-ignore>
             <div class="search-input-wrap">
               <span class="search-icon" aria-hidden="true">√</span>
@@ -436,8 +468,8 @@ const jsonLd = {
                 class="search-input"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Vyhledejte kořen k časování (budh, jna, kr), dévanágarí (ज्ञा), tvar (bhavati) nebo český význam (poznat, vidět)…"
-                aria-label="Vyhledat kořen k časování"
+                placeholder="Vyhledejte libovolný z 1 017 kořenů k časování (budh, jna, khad, pac, div), dévanágarí (ज्ञा) nebo česky…"
+                aria-label="Vyhledat kořen k časování ze všech 1 017 kořenů"
                 aria-expanded="false"
                 aria-controls="conj-search-results"
               />
@@ -466,7 +498,7 @@ const jsonLd = {
           <!-- Ovládací panel časovače -->
           <div class="wb-controls-grid">
             <div class="wb-field">
-              <label for="conj-root-select" class="wb-label">Slovesný kořen (všech 108):</label>
+              <label for="conj-root-select" class="wb-label">Zlatých 108 kořenů (nebo hledejte všech 1 017 výše):</label>
               <select id="conj-root-select" class="wb-select">
                 {allRoots.map((r) => (
                   <option value={r.id} selected={r.id === 'bhu'}>
@@ -874,12 +906,15 @@ const jsonLd = {
         CASE_META,
         TEN_GANAS,
         iastToDeva,
-        conjugateThematic,
+        conjugateRoot,
       } from '../data/sanskrt/grammar-engine.mjs';
 
       const dataEl = document.getElementById('sanskrt-conj-data');
-      const ROOTS = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
-      const ROOT_MAP = new Map(ROOTS.map((r: any) => [r.id, r]));
+      const ROOTS: any[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+      const ROOT_MAP = new Map<string, any>(ROOTS.map((r: any) => [r.id, r]));
+
+      let ALL_DHATU: any[] | null = null;
+      let allDhatuPromise: Promise<any[]> | null = null;
 
       function stripDiacritics(str: string): string {
         return String(str || '')
@@ -896,10 +931,46 @@ const jsonLd = {
           .replace(/"/g, '&quot;');
       }
 
+      async function ensureAllDhatu(): Promise<any[]> {
+        if (ALL_DHATU) return ALL_DHATU;
+        if (!allDhatuPromise) {
+          allDhatuPromise = fetch('/data/sanskrt-dhatu-all.json')
+            .then((res) => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then((arr: any[]) => {
+              for (const item of arr) {
+                item.search = stripDiacritics(
+                  `${item.root} ${(item.aliases || []).join(' ')} ${item.id} ${item.deva} ${item.pres3} ${item.pp || ''} ${item.meaning} ${item.ganaLabel} ${item.derived || ''}`
+                );
+                if (!ROOT_MAP.has(item.id)) {
+                  ROOT_MAP.set(item.id, item);
+                }
+              }
+              ALL_DHATU = arr;
+              return arr;
+            })
+            .catch(() => ROOTS);
+        }
+        return allDhatuPromise;
+      }
+
       // ======================================================================
-      // 1. FILTROVÁNÍ 108 KOŘENŮ + PROPOJENÍ S ČASOVAČEM A ETYMOLOGIÍ
+      // 1. DVOUREŽIMOVÉ FILTROVÁNÍ KOŘENŮ (ZLATÝCH 108 / KOMPLETNÍCH 1 017)
       // ======================================================================
+      const rootsGridCore = document.getElementById('roots-grid');
       const rootCards = Array.from(document.querySelectorAll<HTMLElement>('.root-card'));
+      const extPanel = document.getElementById('ext-roots-panel');
+      const extLoading = document.getElementById('ext-roots-loading');
+      const extGrid = document.getElementById('ext-roots-grid');
+      const extLoadMoreWrap = document.getElementById('ext-load-more-wrap');
+      const extLoadMoreBtn = document.getElementById('ext-load-more-btn') as HTMLButtonElement | null;
+      const extBridgeBanner = document.getElementById('ext-bridge-banner');
+      const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-root-mode]'));
+      const libOnlyWrap = document.getElementById('lib-only-wrap');
+      const libOnlyCheck = document.getElementById('lib-only-check') as HTMLInputElement | null;
+
       const searchInput = document.getElementById('root-search') as HTMLInputElement | null;
       const searchClear = document.getElementById('root-search-clear') as HTMLButtonElement | null;
       const rootsCount = document.getElementById('roots-count');
@@ -908,36 +979,215 @@ const jsonLd = {
       const alphaBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#alpha-strip .alpha-pill'));
       const ganaBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#gana-strip .gana-pill'));
 
+      let activeMode: 'core' | 'all' = 'core';
       let activeLetter = 'all';
       let activeGana = 'all';
       let activeQuery = '';
+      let libOnly = false;
+      let extFiltered: any[] = [];
+      let extRenderedCount = 0;
+      const EXT_BATCH = 60;
 
-      function applyRootFilters() {
-        const q = stripDiacritics(activeQuery.trim().replace(/^√\s*/, ''));
-        let shown = 0;
+      function renderExtCardHtml(r: any): string {
+        const badgeCore = r.core
+          ? `<span class="erc-badge erc-core">★ Zlatých 108</span>`
+          : '';
+        const badgeLib =
+          r.libCount && r.libCount > 0
+            ? `<span class="erc-badge erc-lib" title="Počet výskytů v 48 knihách sankara.cz">${r.libCount}× v knihovně</span>`
+            : '';
+        const aliasesHtml =
+          Array.isArray(r.aliases) && r.aliases.length
+            ? `<span class="erc-aliases">(${escapeHtml(r.aliases.join(', '))})</span>`
+            : '';
+        const presDeva = iastToDeva(String(r.pres3 || '').split('/')[0].trim());
 
-        for (const card of rootCards) {
-          const letter = card.dataset.letter || '';
-          const ganas = (card.dataset.ganas || '').split(',');
-          const blob = card.dataset.search || '';
-
-          const okLetter = activeLetter === 'all' || letter === activeLetter;
-          const okGana = activeGana === 'all' || ganas.includes(activeGana);
-          const okQuery = !q || blob.includes(q);
-
-          const vis = okLetter && okGana && okQuery;
-          card.hidden = !vis;
-          if (vis) shown++;
-        }
-
-        if (rootsCount) {
-          rootsCount.innerHTML = `Zobrazeno <strong>${shown}</strong> ze ${rootCards.length} kořenů`;
-        }
-        if (rootsEmpty) rootsEmpty.hidden = shown > 0;
-        const isFiltered = activeLetter !== 'all' || activeGana !== 'all' || q.length > 0;
-        if (resetAllBtn) resetAllBtn.hidden = !isFiltered;
-        if (searchClear) searchClear.hidden = activeQuery.length === 0;
+        return `<article class="ext-root-card" data-ext-id="${escapeHtml(r.id)}">
+          <div class="erc-top">
+            <div class="erc-title">
+              <strong class="erc-root">${escapeHtml(r.root)}</strong>
+              <span class="erc-deva" lang="sa" translate="no">${escapeHtml(r.deva)}</span>
+              ${aliasesHtml}
+            </div>
+            <div class="erc-badges">
+              ${badgeCore}
+              ${badgeLib}
+              <span class="rc-badge rc-gana">${escapeHtml(r.ganaLabel)}</span>
+              <span class="rc-badge rc-pada">${escapeHtml(r.pada)}</span>
+            </div>
+          </div>
+          <p class="erc-meaning">${escapeHtml(r.meaning)}</p>
+          <div class="erc-forms">
+            <span><strong>Laṭ:</strong> ${escapeHtml(r.pres3)} <em class="erc-f-deva" lang="sa" translate="no">${escapeHtml(presDeva)}</em></span>
+            <span><strong>PP:</strong> ${escapeHtml(r.pp || '—')}</span>
+            <span><strong>Lṛṭ:</strong> ${escapeHtml(r.fut3 || '—')}</span>
+            <span><strong>Pas.:</strong> ${escapeHtml(r.pass || '—')}</span>
+            <span><strong>Kauz.:</strong> ${escapeHtml(r.caus || '—')}</span>
+          </div>
+          ${r.derived ? `<div class="erc-derived"><strong>Odvozeniny:</strong> ${escapeHtml(r.derived)}</div>` : ''}
+          <div class="erc-actions">
+            <button type="button" class="rc-btn rc-btn-conj" data-ext-conj="${escapeHtml(r.id)}">Vyčasovat ↓</button>
+            <button type="button" class="rc-btn rc-btn-ety" data-ext-ety="${escapeHtml(r.root)}"><span lang="sa" translate="no">अ</span> Výskyty v knihovně</button>
+          </div>
+        </article>`;
       }
+
+      function appendExtBatch() {
+        if (!extGrid) return;
+        const slice = extFiltered.slice(extRenderedCount, extRenderedCount + EXT_BATCH);
+        if (slice.length) {
+          extGrid.insertAdjacentHTML('beforeend', slice.map(renderExtCardHtml).join(''));
+          extRenderedCount += slice.length;
+        }
+        const rem = extFiltered.length - extRenderedCount;
+        if (extLoadMoreWrap && extLoadMoreBtn) {
+          extLoadMoreWrap.hidden = rem <= 0;
+          if (rem > 0) {
+            extLoadMoreBtn.textContent = `Načíst dalších ${Math.min(EXT_BATCH, rem)} kořenů (zbývá ${rem})`;
+          }
+        }
+      }
+
+      extGrid?.addEventListener('click', (e) => {
+        const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('button');
+        if (!target) return;
+        if (target.dataset.extConj) {
+          jumpToConjugator(target.dataset.extConj);
+        } else if (target.dataset.extEty) {
+          openEtymology(target.dataset.extEty);
+        }
+      });
+
+      extLoadMoreBtn?.addEventListener('click', () => {
+        appendExtBatch();
+      });
+
+      async function checkBridgeInAll(qClean: string, coreShown: number) {
+        if (!extBridgeBanner) return;
+        if (activeMode !== 'core' || qClean.length < 2) {
+          extBridgeBanner.hidden = true;
+          return;
+        }
+        const all = await ensureAllDhatu();
+        // Zkontroluj, jestli je stále aktivní stejný dotaz
+        const curQ = stripDiacritics(activeQuery.trim().replace(/^√\s*/, ''));
+        if (activeMode !== 'core' || curQ !== qClean) return;
+
+        const matches = all.filter((r) => !r.core && r.search && r.search.includes(qClean));
+        if (!matches.length) {
+          extBridgeBanner.hidden = true;
+          return;
+        }
+        const preview = matches
+          .slice(0, 5)
+          .map((m) => `<strong>${escapeHtml(m.root)}</strong>`)
+          .join(', ');
+        const prefix =
+          coreShown === 0
+            ? `Ve Zlatých 108 tento kořen není, ale v <strong>kompletní Dhātupāṭhě (1 017 kořenů)</strong> bylo nalezeno <strong>${matches.length}</strong> shod`
+            : `Dalších <strong>${matches.length}</strong> shod najdete v <strong>kompletní Dhātupāṭhě (1 017 kořenů)</strong>`;
+        extBridgeBanner.innerHTML = `<span>${prefix} (${preview}${matches.length > 5 ? '…' : ''}).</span>
+          <button type="button" class="bridge-btn" id="bridge-switch-all">Zobrazit v kompletních 1 017 kořenech →</button>`;
+        extBridgeBanner.hidden = false;
+        document.getElementById('bridge-switch-all')?.addEventListener('click', () => {
+          setRootMode('all');
+        });
+      }
+
+      async function applyRootFilters() {
+        const q = stripDiacritics(activeQuery.trim().replace(/^√\s*/, ''));
+        if (searchClear) searchClear.hidden = activeQuery.length === 0;
+        const isFiltered = activeLetter !== 'all' || activeGana !== 'all' || q.length > 0 || (activeMode === 'all' && libOnly);
+        if (resetAllBtn) resetAllBtn.hidden = !isFiltered;
+
+        if (activeMode === 'core') {
+          if (rootsGridCore) rootsGridCore.hidden = false;
+          if (extPanel) extPanel.hidden = true;
+
+          let shown = 0;
+          for (const card of rootCards) {
+            const letter = card.dataset.letter || '';
+            const ganas = (card.dataset.ganas || '').split(',');
+            const blob = card.dataset.search || '';
+
+            const okLetter = activeLetter === 'all' || letter === activeLetter;
+            const okGana = activeGana === 'all' || ganas.includes(activeGana);
+            const okQuery = !q || blob.includes(q);
+
+            const vis = okLetter && okGana && okQuery;
+            card.hidden = !vis;
+            if (vis) shown++;
+          }
+
+          if (rootsCount) {
+            rootsCount.innerHTML = `Zobrazeno <strong>${shown}</strong> ze ${rootCards.length} zlatých kořenů`;
+          }
+          if (rootsEmpty) rootsEmpty.hidden = shown > 0;
+          checkBridgeInAll(q, shown);
+        } else {
+          if (rootsGridCore) rootsGridCore.hidden = true;
+          if (extBridgeBanner) extBridgeBanner.hidden = true;
+          if (extPanel) extPanel.hidden = false;
+
+          if (!ALL_DHATU) {
+            if (extLoading) extLoading.hidden = false;
+            if (extGrid) extGrid.innerHTML = '';
+            if (extLoadMoreWrap) extLoadMoreWrap.hidden = true;
+          }
+          const all = await ensureAllDhatu();
+          if (activeMode !== 'all') return;
+          if (extLoading) extLoading.hidden = true;
+
+          extFiltered = all.filter((r) => {
+            if (libOnly && !(r.libCount > 0)) return false;
+            if (activeLetter !== 'all' && r.letter !== activeLetter) return false;
+            if (activeGana !== 'all' && !(r.gana || []).includes(Number(activeGana))) return false;
+            if (q && !(r.search || '').includes(q)) return false;
+            return true;
+          });
+
+          if (extGrid) extGrid.innerHTML = '';
+          extRenderedCount = 0;
+          appendExtBatch();
+
+          if (rootsCount) {
+            rootsCount.innerHTML = `Zobrazeno <strong>${extFiltered.length}</strong> z ${all.length} kořenů Dhātupāṭhy`;
+          }
+          if (rootsEmpty) rootsEmpty.hidden = extFiltered.length > 0;
+        }
+      }
+
+      function setRootMode(mode: 'core' | 'all') {
+        activeMode = mode;
+        modeBtns.forEach((b) => {
+          const isAct = b.dataset.rootMode === mode;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        if (libOnlyWrap) libOnlyWrap.hidden = mode !== 'all';
+        // Zobraz / skryj písmena přítomná jen v kompletní Dhātupāṭhě
+        alphaBtns.forEach((b) => {
+          if (b.dataset.extOnly === 'true') {
+            b.hidden = mode === 'core';
+            if (mode === 'core' && activeLetter === b.dataset.letter) {
+              activeLetter = 'all';
+              alphaBtns.forEach((x) => x.classList.toggle('is-active', x.dataset.letter === 'all'));
+            }
+          }
+        });
+        applyRootFilters();
+      }
+
+      modeBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          setRootMode(b.dataset.rootMode === 'all' ? 'all' : 'core');
+        });
+      });
+
+      libOnlyCheck?.addEventListener('change', () => {
+        libOnly = Boolean(libOnlyCheck.checked);
+        applyRootFilters();
+      });
 
       alphaBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -971,6 +1221,8 @@ const jsonLd = {
         activeLetter = 'all';
         activeGana = 'all';
         activeQuery = '';
+        libOnly = false;
+        if (libOnlyCheck) libOnlyCheck.checked = false;
         if (searchInput) searchInput.value = '';
         alphaBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.letter === 'all'));
         ganaBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.gana === 'all'));
@@ -1046,7 +1298,19 @@ const jsonLd = {
 
       function buildLiveCzechTranslation(root: any, tense: string, voice: string): string {
         const t = root.czTenses;
-        if (!t) return root.meaning;
+        if (!t) {
+          const tenseName: Record<string, string> = {
+            lat: 'přítomný',
+            lan: 'minulý · imperfektum',
+            lot: 'rozkazovací',
+            vidhilin: 'optativ · „měl by / kéž by“',
+            lrt: 'budoucí',
+          };
+          const shortMean = String(root.meaning || '').split(',').slice(0, 2).join(', ');
+          if (voice === 'PASS') return `pasivum: ${shortMean} (${tense === 'lrt' ? 'přítomný' : tenseName[tense] || ''})`;
+          if (voice === 'A' && root.pada === 'P') return `${shortMean} (${tenseName[tense] || ''} · střední rod)`;
+          return `${shortMean} (${tenseName[tense] || ''})`;
+        }
 
         if (voice === 'PASS') {
           const effTense = tense === 'lrt' ? 'lat' : tense;
@@ -1064,13 +1328,30 @@ const jsonLd = {
         if (voice === 'A') {
           if (tense === 'lat' && t.latA) return t.latA;
           const base = t[tense] || t.lat;
-          // Pokud kořen není čistě atmanepadický, zdůrazníme odstín středního rodu
           if (root.pada === 'P') return `${base} (pro sebe / niterně)`;
           if (root.pada === 'U' && tense !== 'lat') return `${base} (pro sebe)`;
           return base;
         }
 
         return t[tense] || t.lat;
+      }
+
+      function syncConjSelectOption(root: any) {
+        if (!conjSelect) return;
+        const existing = Array.from(conjSelect.options).find((o) => o.value === root.id);
+        if (existing) {
+          conjSelect.value = root.id;
+          return;
+        }
+        let dynOpt = conjSelect.querySelector<HTMLOptionElement>('option[data-dyn-ext="true"]');
+        if (!dynOpt) {
+          dynOpt = document.createElement('option');
+          dynOpt.dataset.dynExt = 'true';
+          conjSelect.insertBefore(dynOpt, conjSelect.firstChild);
+        }
+        dynOpt.value = root.id;
+        dynOpt.textContent = `${root.root} (${root.deva}) — ${root.pres3} · ${root.ganaLabel} · ${String(root.meaning || '').slice(0, 44)}`;
+        conjSelect.value = root.id;
       }
 
       function renderConjugator() {
@@ -1083,7 +1364,7 @@ const jsonLd = {
         }
 
         // Sync UI buttons
-        if (conjSelect && conjSelect.value !== root.id) conjSelect.value = root.id;
+        syncConjSelectOption(root);
         tenseBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tense === conjTense));
         voiceBtns.forEach((b) => {
           const v = b.dataset.voice || '';
@@ -1103,34 +1384,34 @@ const jsonLd = {
         }
         if (conjInfoMean) conjInfoMean.textContent = root.meaning;
 
-        // Compute 3x3 grid
-        let grid: any[] = [];
-        let noteText = '';
+        // Compute 3x3 grid via unified conjugateRoot
         const c = root.conj;
+        const grid = conjugateRoot(c, conjTense, conjVoice);
+        let noteText = '';
 
         if (conjVoice === 'PASS') {
-          const passTense = conjTense === 'lrt' ? 'lat' : conjTense;
-          grid = conjugateThematic(c.passStem, passTense, 'A');
           noteText =
             conjTense === 'lrt'
-              ? `Pasivum (Karmaṇi) se tvoří příponou -ya- + koncovkami Ātmanepada (zde zobrazen přítomný pasivní kmen „${c.passStem}-“).`
-              : `Trpný rod (Karmaṇi) se u všech 10 tříd tvoří jednotně: slabý kořen + pasivní kmen „${c.passStem}-“ + tematické koncovky Ātmanepada.`;
+              ? `Pasivum (Karmaṇi) se tvoří příponou -ya- + koncovkami Ātmanepada (zde přítomný pasivní kmen „${c.passStem}-“).`
+              : `Trpný rod (Karmaṇi) se u všech 10 tříd tvoří jednotně: pasivní kmen „${c.passStem}-“ + tematické koncovky Ātmanepada.`;
         } else if (conjTense === 'lrt') {
           const futVoice = conjVoice === 'A' ? 'A' : 'P';
-          grid = conjugateThematic(c.futStem, 'lat', futVoice);
-          noteText = `Budoucí čas (Lṛṭ) je ve všech 10 třídách tematický: budoucí kmen „${c.futStem}-“ + běžné přítomné koncovky (${futVoice === 'P' ? 'Parasmaipada' : 'Ātmanepada'}).`;
-        } else if (c.type === 'athematic') {
-          const paradigm = (ATHEMATIC_PARADIGMS as any)[c.key];
-          const voiceObj = paradigm?.[conjVoice] || paradigm?.P || paradigm?.A;
-          grid = voiceObj?.[conjTense] || [];
-          noteText = `Atematické časování (${root.ganaLabel}): koncovky se připojují k silnému či slabému kmeni bez tematické samohlásky -a-. Přítomný: ${root.pres3} · Perfektum: ${root.perf3} · Příčestí minulé: ${root.pp}.`;
-        } else {
-          grid = conjugateThematic(c.stem, conjTense, conjVoice);
+          noteText = `Budoucí čas (Lṛṭ) je ve všech 10 třídách tematický: budoucí kmen „${c.futStem}-“ + přítomné koncovky (${futVoice === 'P' ? 'Parasmaipada' : 'Ātmanepada'}).`;
+        } else if (c.type === 'thematic') {
           const prefHint =
             (root.pada === 'P' && conjVoice === 'A') || (root.pada === 'A' && conjVoice === 'P')
-              ? ` (Pozn.: u ${root.root} je primární rod ${root.pada === 'P' ? 'Parasmaipada' : 'Ātmanepada'}, druhý rod se však vyskytuje s předponami.)`
+              ? ` (Pozn.: primární rod je ${root.pada === 'P' ? 'Parasmaipada' : 'Ātmanepada'}, druhý se vyskytuje s předponami.)`
               : '';
           noteText = `Tematické časování (${root.ganaLabel}): přítomný kmen „${c.stem}-“ + pravidelné tematické koncovky.${prefHint}`;
+        } else {
+          const extras = [
+            root.pres3 ? `Přítomný: ${root.pres3}` : '',
+            root.perf3 ? `Perfektum: ${root.perf3}` : '',
+            root.pp ? `PP: ${root.pp}` : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          noteText = `Atematické časování (${root.ganaLabel}): ${extras}.`;
         }
 
         if (conjNote) conjNote.textContent = noteText;
@@ -1252,7 +1533,7 @@ const jsonLd = {
         closeConjSearch();
       }
 
-      function renderConjSearchResults(rawQuery: string) {
+      async function renderConjSearchResults(rawQuery: string) {
         if (!conjSearchResults) return;
         const q = stripDiacritics(rawQuery.trim().replace(/^√\s*/, ''));
         if (conjSearchClear) conjSearchClear.hidden = rawQuery.length === 0;
@@ -1261,26 +1542,31 @@ const jsonLd = {
           return;
         }
 
-        // Priorita: přesný začátek id/kořene -> shoda v pres3 -> shoda v celém search poli
+        const pool = await ensureAllDhatu();
+        // Zkontroluj, zda uživatel mezitím nezměnil dotaz
+        if (conjSearchInput && conjSearchInput.value !== rawQuery) return;
+
+        // Priorita: přesná shoda kořene (zlatých 108 má malý bonus +5) -> začátek -> shoda kdekoli
         const scored: { r: any; score: number }[] = [];
-        for (const r of ROOTS) {
-          const idClean = stripDiacritics(r.id);
+        for (const r of pool) {
+          const idClean = stripDiacritics(r.id.replace(/^ext-/, ''));
           const rootClean = stripDiacritics(r.root.replace(/^√/, ''));
           const presClean = stripDiacritics(r.pres3);
-          if (idClean === q || rootClean === q) {
-            scored.push({ r, score: 100 });
-          } else if (idClean.startsWith(q) || rootClean.startsWith(q) || presClean.startsWith(q)) {
-            scored.push({ r, score: 70 });
+          const bonus = r.core ? 8 : r.libCount > 0 ? 4 : 0;
+          if (rootClean === q || idClean === q) {
+            scored.push({ r, score: 100 + bonus });
+          } else if (rootClean.startsWith(q) || idClean.startsWith(q) || presClean.startsWith(q)) {
+            scored.push({ r, score: 70 + bonus });
           } else if (r.deva.includes(rawQuery.trim()) || (r.search && r.search.includes(q))) {
-            scored.push({ r, score: 40 });
+            scored.push({ r, score: 40 + bonus });
           }
         }
         scored.sort((a, b) => b.score - a.score);
-        conjSearchMatches = scored.slice(0, 14).map((x) => x.r);
+        conjSearchMatches = scored.slice(0, 18).map((x) => x.r);
         conjSearchIdx = conjSearchMatches.length ? 0 : -1;
 
         if (!conjSearchMatches.length) {
-          conjSearchResults.innerHTML = `<div class="csr-empty">Nenalezen žádný ze 108 kořenů pro „${escapeHtml(rawQuery.trim())}“.</div>`;
+          conjSearchResults.innerHTML = `<div class="csr-empty">Nenalezen žádný z ${pool.length} kořenů pro „${escapeHtml(rawQuery.trim())}“.</div>`;
         } else {
           conjSearchResults.innerHTML = conjSearchMatches
             .map(
@@ -1290,6 +1576,7 @@ const jsonLd = {
                   <span class="csr-deva" lang="sa" translate="no">${escapeHtml(r.deva)}</span>
                   <span class="csr-pres">${escapeHtml(r.pres3)}</span>
                   <span class="csr-gana">${escapeHtml(r.ganaLabel)}</span>
+                  ${r.core ? '<span class="csr-star" title="Zlatých 108 védánty">★</span>' : ''}
                 </span>
                 <span class="csr-mean">${escapeHtml(r.meaning)}</span>
               </button>`
@@ -1306,6 +1593,10 @@ const jsonLd = {
         conjSearchResults.hidden = false;
         conjSearchInput?.setAttribute('aria-expanded', 'true');
       }
+
+      conjSearchInput?.addEventListener('focus', () => {
+        ensureAllDhatu();
+      });
 
       conjSearchInput?.addEventListener('input', () => {
         renderConjSearchResults(conjSearchInput.value);
@@ -1874,6 +2165,313 @@ const jsonLd = {
     display: flex;
     flex-direction: column;
     gap: 14px;
+  }
+
+  /* Přepínač 2 režimů (Zlatých 108 / Kompletní Dhātupāṭha 1 017) */
+  .mode-switch-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .mode-tab {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .mode-tab:hover {
+    border-color: var(--heading);
+    background: var(--mula-bg);
+  }
+
+  .mode-tab.is-active {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: #fff;
+  }
+
+  .mt-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .mt-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .mode-tab.is-active .mt-sub {
+    color: rgba(255, 248, 236, 0.88);
+  }
+
+  .lib-only-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(27, 94, 67, 0.32);
+    background: var(--green-soft);
+    color: var(--green);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .lib-only-toggle[hidden] {
+    display: none;
+  }
+
+  .ext-bridge-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--phil-bg);
+    border: 1px solid rgba(27, 94, 67, 0.32);
+    border-left: 4px solid var(--green);
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+
+  .ext-bridge-banner[hidden] {
+    display: none;
+  }
+
+  .ext-bridge-banner :global(.bridge-btn) {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ext-bridge-banner :global(.bridge-btn:hover) {
+    opacity: 0.92;
+  }
+
+  .roots-grid[hidden],
+  #ext-roots-panel[hidden] {
+    display: none;
+  }
+
+  /* Kompaktní mřížka pro Režim 2 (Kompletní Dhātupāṭha 1 017 kořenů) */
+  .ext-roots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ext-roots-grid :global(.ext-root-card) {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(74, 37, 17, 0.035);
+  }
+
+  .ext-roots-grid :global(.erc-top) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 6px;
+  }
+
+  .ext-roots-grid :global(.erc-title) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .ext-roots-grid :global(.erc-root) {
+    font-size: 1.15rem;
+    color: var(--title);
+  }
+
+  .ext-roots-grid :global(.erc-deva) {
+    font-family: var(--font-deva);
+    font-size: 1.08rem;
+    color: var(--heading);
+  }
+
+  .ext-roots-grid :global(.erc-aliases) {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .ext-roots-grid :global(.erc-badges) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .ext-roots-grid :global(.erc-badge) {
+    font-family: var(--font-ui);
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .ext-roots-grid :global(.erc-core) {
+    background: #fbf1dc;
+    color: #7e4e10;
+    border: 1px solid #d4a657;
+  }
+
+  .ext-roots-grid :global(.erc-lib) {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(27, 94, 67, 0.25);
+  }
+
+  .ext-roots-grid :global(.erc-meaning) {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .ext-roots-grid :global(.erc-forms) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  .ext-roots-grid :global(.erc-f-deva) {
+    font-family: var(--font-deva);
+    font-style: normal;
+    color: var(--heading);
+    margin-left: 3px;
+  }
+
+  .ext-roots-grid :global(.erc-derived) {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .ext-roots-grid :global(.erc-actions) {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ext-roots-grid :global(.rc-badge) {
+    font-family: var(--font-ui);
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .ext-roots-grid :global(.rc-gana) {
+    background: var(--accent-soft);
+    color: var(--title);
+    border: 1px solid var(--border);
+  }
+
+  .ext-roots-grid :global(.rc-pada) {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(27, 94, 67, 0.22);
+  }
+
+  .ext-roots-grid :global(.rc-btn) {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .ext-roots-grid :global(.rc-btn-conj) {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    color: var(--title);
+  }
+
+  .ext-roots-grid :global(.rc-btn-conj:hover) {
+    background: var(--accent-soft);
+    border-color: var(--heading);
+  }
+
+  .ext-roots-grid :global(.rc-btn-ety) {
+    background: var(--green-soft);
+    border: 1px solid rgba(27, 94, 67, 0.3);
+    color: var(--green);
+  }
+
+  .ext-roots-grid :global(.rc-btn-ety:hover) {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  :global(:root[data-theme='dark']) .ext-roots-grid :global(.erc-core) {
+    background: rgba(217, 167, 86, 0.18);
+    color: #f3cc86;
+    border-color: #b5863a;
+  }
+
+  .ext-load-more-wrap {
+    text-align: center;
+    margin-top: 18px;
+  }
+
+  .ext-load-more-wrap[hidden] {
+    display: none;
+  }
+
+  .conj-search-results :global(.csr-star) {
+    color: #b47c2d;
+    font-size: 0.82rem;
   }
 
   .search-row {
@@ -3185,6 +3783,7 @@ const jsonLd = {
       padding: 18px 16px;
     }
     .roots-grid,
+    .ext-roots-grid,
     .samasa-grid,
     .module-nav {
       grid-template-columns: 1fr;

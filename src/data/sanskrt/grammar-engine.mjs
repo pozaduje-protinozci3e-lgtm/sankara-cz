@@ -38,6 +38,45 @@ export const SANSKRIT_ALPHABET = [
   { key: 'h', label: 'h', deva: 'ह' },
 ];
 
+export const SANSKRIT_ALPHABET_FULL = [
+  { key: 'a', label: 'a', deva: 'अ' },
+  { key: 'ā', label: 'ā', deva: 'आ' },
+  { key: 'i', label: 'i', deva: 'इ' },
+  { key: 'ī', label: 'ī', deva: 'ई' },
+  { key: 'u', label: 'u', deva: 'उ' },
+  { key: 'ū', label: 'ū', deva: 'ऊ' },
+  { key: 'ṛ', label: 'ṛ', deva: 'ऋ' },
+  { key: 'e', label: 'e', deva: 'ए' },
+  { key: 'k', label: 'k', deva: 'क' },
+  { key: 'kh', label: 'kh', deva: 'ख' },
+  { key: 'g', label: 'g', deva: 'ग' },
+  { key: 'gh', label: 'gh', deva: 'घ' },
+  { key: 'c', label: 'c', deva: 'च' },
+  { key: 'ch', label: 'ch', deva: 'छ' },
+  { key: 'j', label: 'j', deva: 'ज' },
+  { key: 'jh', label: 'jh', deva: 'झ' },
+  { key: 'ṭ', label: 'ṭ', deva: 'ट' },
+  { key: 'ḍ', label: 'ḍ', deva: 'ड' },
+  { key: 'ḍh', label: 'ḍh', deva: 'ढ' },
+  { key: 't', label: 't', deva: 'त' },
+  { key: 'd', label: 'd', deva: 'द' },
+  { key: 'dh', label: 'dh', deva: 'ध' },
+  { key: 'n', label: 'n', deva: 'न' },
+  { key: 'p', label: 'p', deva: 'प' },
+  { key: 'ph', label: 'ph', deva: 'फ' },
+  { key: 'b', label: 'b', deva: 'ब' },
+  { key: 'bh', label: 'bh', deva: 'भ' },
+  { key: 'm', label: 'm', deva: 'म' },
+  { key: 'y', label: 'y', deva: 'य' },
+  { key: 'r', label: 'r', deva: 'र' },
+  { key: 'l', label: 'l', deva: 'ल' },
+  { key: 'v', label: 'v', deva: 'व' },
+  { key: 'ś', label: 'ś', deva: 'श' },
+  { key: 'ṣ', label: 'ṣ', deva: 'ष' },
+  { key: 's', label: 's', deva: 'स' },
+  { key: 'h', label: 'h', deva: 'ह' },
+];
+
 export const TEN_GANAS = [
   { num: 1, roman: 'I', name: 'bhvādi', deva: 'भ्वादि', group: 'tematická', rule: 'kořen na stupni guṇa + -a-', example: '√bhū → bhavati (být, stávat se)', rootId: 'bhu' },
   { num: 2, roman: 'II', name: 'adādi', deva: 'अदादि', group: 'atematická', rule: 'koncovky přímo ke kořeni (silný/slabý kmen)', example: '√as → asti (být), √vid → vetti (znát)', rootId: 'as' },
@@ -242,6 +281,177 @@ export function conjugateThematic(stemWithA, tense, voice) {
         [[base + 'e', 'ya'], [base + 'e', 'vahi'], [base + 'e', 'mahi']],
       ];
     }
+  }
+  return [];
+}
+
+// Pomocný test pravidla ṇatva pro přípony tříd V (-no-/-nu-) a IX (-nā-/-nī-)
+function needsNatvaStem(base) {
+  const m = String(base || '').match(/.*[rṛṝṣ]([^rṛṝṣ]*)$/);
+  if (!m) return false;
+  return !/[cjñśṭḍṇtdnls]/.test(m[1]);
+}
+
+function endsInVowel(s) {
+  return /[aāiīuūṛṝḷeo]$/.test(String(s || ''));
+}
+
+// Generický konjugátor pro V. třídu (svādi: -no- / -nu-)
+export function conjugateGana5(rootStem, tense, voice) {
+  const n = needsNatvaStem(rootStem) ? 'ṇ' : 'n';
+  const vow = endsInVowel(rootStem);
+  const str = rootStem + n + 'o';
+  const wk = rootStem + n + 'u';
+  const prevVow = vow ? rootStem + n + 'v' : rootStem + n + 'uv';
+  const imp2s = vow ? [wk, ''] : [wk, 'hi'];
+  const aStr = addAugment(str);
+  const aWk = addAugment(wk);
+  const aPrev = addAugment(prevVow);
+  const av1 = rootStem + n + 'av';
+  const aAv1 = addAugment(av1);
+
+  if (voice === 'P') {
+    if (tense === 'lat') return [[[str, 'ti'], [wk, 'taḥ'], [prevVow, 'anti']], [[str, 'ṣi'], [wk, 'thaḥ'], [wk, 'tha']], [[str, 'mi'], [wk, 'vaḥ'], [wk, 'maḥ']]];
+    if (tense === 'lan') return [[[aStr, 't'], [aWk, 'tām'], [aPrev, 'an']], [[aStr, 'ḥ'], [aWk, 'tam'], [aWk, 'ta']], [[aAv1, 'am'], [aWk, 'va'], [aWk, 'ma']]];
+    if (tense === 'lot') return [[[str, 'tu'], [wk, 'tām'], [prevVow, 'antu']], [imp2s, [wk, 'tam'], [wk, 'ta']], [[av1, 'āni'], [av1, 'āva'], [av1, 'āma']]];
+    if (tense === 'vidhilin') return [[[wk + 'yā', 't'], [wk + 'yā', 'tām'], [wk + 'yu', 'ḥ']], [[wk + 'yā', 'ḥ'], [wk + 'yā', 'tam'], [wk + 'yā', 'ta']], [[wk + 'yā', 'm'], [wk + 'yā', 'va'], [wk + 'yā', 'ma']]];
+  } else {
+    if (tense === 'lat') return [[[wk, 'te'], [prevVow, 'āte'], [prevVow, 'ate']], [[wk, 'ṣe'], [prevVow, 'āthe'], [wk, 'dhve']], [[prevVow, 'e'], [wk, 'vahe'], [wk, 'mahe']]];
+    if (tense === 'lan') return [[[aWk, 'ta'], [aPrev, 'ātām'], [aPrev, 'ata']], [[aWk, 'thāḥ'], [aPrev, 'āthām'], [aWk, 'dhvam']], [[aPrev, 'i'], [aWk, 'vahi'], [aWk, 'mahi']]];
+    if (tense === 'lot') return [[[wk, 'tām'], [prevVow, 'ātām'], [prevVow, 'atām']], [[wk, 'ṣva'], [prevVow, 'āthām'], [wk, 'dhvam']], [[av1, 'ai'], [av1, 'āvahai'], [av1, 'āmahai']]];
+    if (tense === 'vidhilin') return [[[prevVow + 'ī', 'ta'], [prevVow + 'ī', 'yātām'], [prevVow + 'ī', 'ran']], [[prevVow + 'ī', 'thāḥ'], [prevVow + 'ī', 'yāthām'], [prevVow + 'ī', 'dhvam']], [[prevVow + 'ī', 'ya'], [prevVow + 'ī', 'vahi'], [prevVow + 'ī', 'mahi']]];
+  }
+  return [];
+}
+
+// Generický konjugátor pro VIII. třídu (tanādi: -o- / -u-)
+export function conjugateGana8(rootStem, tense, voice) {
+  const str = rootStem + 'o';
+  const wk = rootStem + 'u';
+  const prevVow = rootStem + 'v';
+  const aStr = addAugment(str);
+  const aWk = addAugment(wk);
+  const aPrev = addAugment(prevVow);
+  const av1 = rootStem + 'av';
+  const aAv1 = addAugment(av1);
+
+  if (voice === 'P') {
+    if (tense === 'lat') return [[[str, 'ti'], [wk, 'taḥ'], [prevVow, 'anti']], [[str, 'ṣi'], [wk, 'thaḥ'], [wk, 'tha']], [[str, 'mi'], [wk, 'vaḥ'], [wk, 'maḥ']]];
+    if (tense === 'lan') return [[[aStr, 't'], [aWk, 'tām'], [aPrev, 'an']], [[aStr, 'ḥ'], [aWk, 'tam'], [aWk, 'ta']], [[aAv1, 'am'], [aWk, 'va'], [aWk, 'ma']]];
+    if (tense === 'lot') return [[[str, 'tu'], [wk, 'tām'], [prevVow, 'antu']], [[wk, ''], [wk, 'tam'], [wk, 'ta']], [[av1, 'āni'], [av1, 'āva'], [av1, 'āma']]];
+    if (tense === 'vidhilin') return [[[wk + 'yā', 't'], [wk + 'yā', 'tām'], [wk + 'yu', 'ḥ']], [[wk + 'yā', 'ḥ'], [wk + 'yā', 'tam'], [wk + 'yā', 'ta']], [[wk + 'yā', 'm'], [wk + 'yā', 'va'], [wk + 'yā', 'ma']]];
+  } else {
+    if (tense === 'lat') return [[[wk, 'te'], [prevVow, 'āte'], [prevVow, 'ate']], [[wk, 'ṣe'], [prevVow, 'āthe'], [wk, 'dhve']], [[prevVow, 'e'], [wk, 'vahe'], [wk, 'mahe']]];
+    if (tense === 'lan') return [[[aWk, 'ta'], [aPrev, 'ātām'], [aPrev, 'ata']], [[aWk, 'thāḥ'], [aPrev, 'āthām'], [aWk, 'dhvam']], [[aPrev, 'i'], [aWk, 'vahi'], [aWk, 'mahi']]];
+    if (tense === 'lot') return [[[wk, 'tām'], [prevVow, 'ātām'], [prevVow, 'atām']], [[wk, 'ṣva'], [prevVow, 'āthām'], [wk, 'dhvam']], [[av1, 'ai'], [av1, 'āvahai'], [av1, 'āmahai']]];
+    if (tense === 'vidhilin') return [[[prevVow + 'ī', 'ta'], [prevVow + 'ī', 'yātām'], [prevVow + 'ī', 'ran']], [[prevVow + 'ī', 'thāḥ'], [prevVow + 'ī', 'yāthām'], [prevVow + 'ī', 'dhvam']], [[prevVow + 'ī', 'ya'], [prevVow + 'ī', 'vahi'], [prevVow + 'ī', 'mahi']]];
+  }
+  return [];
+}
+
+// Generický konjugátor pro IX. třídu (kryādi: -nā- / -nī- / -n-)
+export function conjugateGana9(rootStem, tense, voice) {
+  const n = needsNatvaStem(rootStem) ? 'ṇ' : 'n';
+  const vow = endsInVowel(rootStem);
+  const str = rootStem + n + 'ā';
+  const wk = rootStem + n + 'ī';
+  const preV = rootStem + n;
+  const aStr = addAugment(str);
+  const aWk = addAugment(wk);
+  const aPreV = addAugment(preV);
+  const imp2s = vow ? [wk, 'hi'] : [rootStem + 'ā', n + 'a'];
+
+  if (voice === 'P') {
+    if (tense === 'lat') return [[[str, 'ti'], [wk, 'taḥ'], [preV, 'anti']], [[str, 'si'], [wk, 'thaḥ'], [wk, 'tha']], [[str, 'mi'], [wk, 'vaḥ'], [wk, 'maḥ']]];
+    if (tense === 'lan') return [[[aStr, 't'], [aWk, 'tām'], [aPreV, 'an']], [[aStr, 'ḥ'], [aWk, 'tam'], [aWk, 'ta']], [[aStr, 'm'], [aWk, 'va'], [aWk, 'ma']]];
+    if (tense === 'lot') return [[[str, 'tu'], [wk, 'tām'], [preV, 'antu']], [imp2s, [wk, 'tam'], [wk, 'ta']], [[preV, 'āni'], [preV, 'āva'], [preV, 'āma']]];
+    if (tense === 'vidhilin') return [[[wk + 'yā', 't'], [wk + 'yā', 'tām'], [wk + 'yu', 'ḥ']], [[wk + 'yā', 'ḥ'], [wk + 'yā', 'tam'], [wk + 'yā', 'ta']], [[wk + 'yā', 'm'], [wk + 'yā', 'va'], [wk + 'yā', 'ma']]];
+  } else {
+    if (tense === 'lat') return [[[wk, 'te'], [preV, 'āte'], [preV, 'ate']], [[wk, 'ṣe'], [preV, 'āthe'], [wk, 'dhve']], [[preV, 'e'], [wk, 'vahe'], [wk, 'mahe']]];
+    if (tense === 'lan') return [[[aWk, 'ta'], [aPreV, 'ātām'], [aPreV, 'ata']], [[aWk, 'thāḥ'], [aPreV, 'āthām'], [aWk, 'dhvam']], [[aPreV, 'i'], [aWk, 'vahi'], [aWk, 'mahi']]];
+    if (tense === 'lot') return [[[wk, 'tām'], [preV, 'ātām'], [preV, 'atām']], [[wk, 'ṣva'], [preV, 'āthām'], [wk, 'dhvam']], [[preV, 'ai'], [preV, 'āvahai'], [preV, 'āmahai']]];
+    if (tense === 'vidhilin') return [[[wk, 'ta'], [wk, 'yātām'], [wk, 'ran']], [[wk, 'thāḥ'], [wk, 'yāthām'], [wk, 'dhvam']], [[wk, 'ya'], [wk, 'vahi'], [wk, 'mahi']]];
+  }
+  return [];
+}
+
+// Generický konjugátor pro II. třídu kořenů na -ā (yā, pā, snā, vā, trā…)
+export function conjugateAthematicAA(stem, tense, voice) {
+  const aStem = addAugment(stem);
+  if (voice === 'P') {
+    if (tense === 'lat') return [[[stem, 'ti'], [stem, 'taḥ'], [stem, 'nti']], [[stem, 'si'], [stem, 'thaḥ'], [stem, 'tha']], [[stem, 'mi'], [stem, 'vaḥ'], [stem, 'maḥ']]];
+    if (tense === 'lan') return [[[aStem, 't'], [aStem, 'tām'], [aStem, 'n']], [[aStem, 'ḥ'], [aStem, 'tam'], [aStem, 'ta']], [[aStem, 'm'], [aStem, 'va'], [aStem, 'ma']]];
+    if (tense === 'lot') return [[[stem, 'tu'], [stem, 'tām'], [stem, 'ntu']], [[stem, 'hi'], [stem, 'tam'], [stem, 'ta']], [[stem, 'ni'], [stem, 'va'], [stem, 'ma']]];
+    if (tense === 'vidhilin') return [[[stem + 'yā', 't'], [stem + 'yā', 'tām'], [stem + 'yu', 'ḥ']], [[stem + 'yā', 'ḥ'], [stem + 'yā', 'tam'], [stem + 'yā', 'ta']], [[stem + 'yā', 'm'], [stem + 'yā', 'va'], [stem + 'yā', 'ma']]];
+  } else {
+    if (tense === 'lat') return [[[stem, 'te'], [stem, 'āte'], [stem, 'ate']], [[stem, 'se'], [stem, 'āthe'], [stem, 'dhve']], [[stem, 'e'], [stem, 'vahe'], [stem, 'mahe']]];
+    if (tense === 'lan') return [[[aStem, 'ta'], [aStem, 'ātām'], [aStem, 'ata']], [[aStem, 'thāḥ'], [aStem, 'āthām'], [aStem, 'dhvam']], [[aStem, 'i'], [aStem, 'vahi'], [aStem, 'mahi']]];
+    if (tense === 'lot') return [[[stem, 'tām'], [stem, 'ātām'], [stem, 'atām']], [[stem, 'sva'], [stem, 'āthām'], [stem, 'dhvam']], [[stem, 'ai'], [stem, 'āvahai'], [stem, 'āmahai']]];
+    if (tense === 'vidhilin') return [[[stem + 'yī', 'ta'], [stem + 'yī', 'yātām'], [stem + 'yī', 'ran']], [[stem + 'yī', 'thāḥ'], [stem + 'yī', 'yāthām'], [stem + 'yī', 'dhvam']], [[stem + 'yī', 'ya'], [stem + 'yī', 'vahi'], [stem + 'yī', 'mahi']]];
+  }
+  return [];
+}
+
+// Generický konjugátor pro ostatní atematické kořeny (II, III, VII) ze silného a slabého kmene
+export function conjugateAthematicSW(strong, weak, pres3s, tense, voice) {
+  const s = strong || weak || '';
+  const w = weak || strong || '';
+  const aS = addAugment(s);
+  const aW = addAugment(w);
+  const retro = /[iīuūṛṝkṣr]$/.test(s);
+  const siEnd = retro ? 'ṣi' : 'si';
+  const seEnd = /[iīuūṛṝkṣr]$/.test(w) ? 'ṣe' : 'se';
+  const svaEnd = /[iīuūṛṝkṣr]$/.test(w) ? 'ṣva' : 'sva';
+  const t = w.endsWith('ṣ') ? 'ṭ' : 't';
+  const p3 = pres3s && pres3s.endsWith('ti') ? [pres3s.slice(0, -2), 'ti'] : pres3s && pres3s.endsWith('ṭi') ? [pres3s.slice(0, -2), 'ṭi'] : pres3s && pres3s.endsWith('dhi') ? [pres3s.slice(0, -3), 'dhi'] : [s, t + 'i'];
+  const p3Lot = [p3[0], p3[1].replace(/i$/, 'u')];
+
+  if (voice === 'P') {
+    if (tense === 'lat') return [[p3, [w, t + 'aḥ'], [w, 'anti']], [[s, siEnd], [w, t + 'haḥ'], [w, t + 'ha']], [[s, 'mi'], [w, 'vaḥ'], [w, 'maḥ']]];
+    if (tense === 'lan') return [[[aS, t], [aW, t + 'ām'], [aW, 'an']], [[aS, 'ḥ'], [aW, t + 'am'], [aW, t + 'a']], [[aS, 'am'], [aW, 'va'], [aW, 'ma']]];
+    if (tense === 'lot') return [[p3Lot, [w, t + 'ām'], [w, 'antu']], [[w, endsInVowel(w) ? 'hi' : 'dhi'], [w, t + 'am'], [w, t + 'a']], [[s, 'āni'], [s, 'āva'], [s, 'āma']]];
+    if (tense === 'vidhilin') return [[[w + 'yā', 't'], [w + 'yā', 'tām'], [w + 'yu', 'ḥ']], [[w + 'yā', 'ḥ'], [w + 'yā', 'tam'], [w + 'yā', 'ta']], [[w + 'yā', 'm'], [w + 'yā', 'va'], [w + 'yā', 'ma']]];
+  } else {
+    if (tense === 'lat') return [[[w, t + 'e'], [w, 'āte'], [w, 'ate']], [[w, seEnd], [w, 'āthe'], [w, 'dhve']], [[w, 'e'], [w, 'vahe'], [w, 'mahe']]];
+    if (tense === 'lan') return [[[aW, t + 'a'], [aW, 'ātām'], [aW, 'ata']], [[aW, t + 'hāḥ'], [aW, 'āthām'], [aW, 'dhvam']], [[aW, 'i'], [aW, 'vahi'], [aW, 'mahi']]];
+    if (tense === 'lot') return [[[w, t + 'ām'], [w, 'ātām'], [w, 'atām']], [[w, svaEnd], [w, 'āthām'], [w, 'dhvam']], [[s, 'ai'], [s, 'āvahai'], [s, 'āmahai']]];
+    if (tense === 'vidhilin') return [[[w + 'ī', 'ta'], [w + 'ī', 'yātām'], [w + 'ī', 'ran']], [[w + 'ī', 'thāḥ'], [w + 'ī', 'yāthām'], [w + 'ī', 'dhvam']], [[w + 'ī', 'ya'], [w + 'ī', 'vahi'], [w + 'ī', 'mahi']]];
+  }
+  return [];
+}
+
+// Jednotný vstupní bod konjugátoru pro všech ~1000 kořenů
+export function conjugateRoot(conj, tense, voice) {
+  if (!conj) return [];
+  if (voice === 'PASS') {
+    const passTense = tense === 'lrt' ? 'lat' : tense;
+    return conjugateThematic(conj.passStem, passTense, 'A');
+  }
+  if (tense === 'lrt') {
+    return conjugateThematic(conj.futStem, 'lat', voice === 'A' ? 'A' : 'P');
+  }
+  if (conj.type === 'athematic') {
+    const paradigm = ATHEMATIC_PARADIGMS[conj.key];
+    const voiceObj = paradigm?.[voice] || paradigm?.P || paradigm?.A;
+    return voiceObj?.[tense] || [];
+  }
+  if (conj.type === 'thematic') {
+    return conjugateThematic(conj.stem, tense, voice);
+  }
+  if (conj.type === 'gana5') {
+    return conjugateGana5(conj.rootStem, tense, voice);
+  }
+  if (conj.type === 'gana8') {
+    return conjugateGana8(conj.rootStem, tense, voice);
+  }
+  if (conj.type === 'gana9') {
+    return conjugateGana9(conj.rootStem, tense, voice);
+  }
+  if (conj.type === 'athematic-aa') {
+    return conjugateAthematicAA(conj.stem, tense, voice);
+  }
+  if (conj.type === 'athematic-sw') {
+    return conjugateAthematicSW(conj.strong, conj.weak, conj.pres3s, tense, voice);
   }
   return [];
 }
