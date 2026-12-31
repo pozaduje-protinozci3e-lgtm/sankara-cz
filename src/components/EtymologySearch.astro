@@ -713,10 +713,9 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (!currentMatches.length) {
           updateStatus(query);
           listEl.innerHTML = `<li class="ety-card ety-card-miss">
-            <p class="ety-detail-row">Slovo <strong>${escapeHtml(query)}</strong> nemá v etymologickém indexu samostatné heslo (může jít o zřídkavý tvar nebo větný spoj).</p>
+            <p class="ety-detail-row">Slovo <strong>${escapeHtml(query)}</strong> nemá v etymologickém indexu samostatné heslo — jeho význam v kontextu překladu a Šankarova komentáře však ihned dohledáte fulltextem napříč celou knihovnou.</p>
             <div class="ety-card-foot">
-              <button type="button" class="ety-source-link ety-source-primary" data-ety-fulltext="${escapeHtml(query)}">Vyhledat „${escapeHtml(query)}“ fulltextem v knihovně →</button>
-              <a class="ety-source-link" href="/sanskrt/?q=${encodeURIComponent(qNorm.slice(0, 5))}#koreny">Hledat kořen v 1 017 dhātu →</a>
+              <button type="button" class="ety-source-link ety-source-primary" data-ety-fulltext="${escapeHtml(query)}">Vyhledat „${escapeHtml(query)}“ fulltextem v celé knihovně →</button>
             </div>
           </li>`;
           return;
