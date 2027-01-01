@@ -15,6 +15,7 @@
 
 import { iastToDeva } from './grammar-engine.mjs';
 import { toAsciiKey } from './form-analyzer.mjs';
+import { buildVigrahaAndCzech } from './czech-vigraha.mjs';
 
 // ----------------------------------------------------------------------------
 // 1. Jádrová kurátorovaná zásobárna členů složenin (nejvyšší priorita)
@@ -338,6 +339,8 @@ const LAST_MEMBER_INFLECTIONS = [
   { suf: 'unam', stemAdd: 'u', caseLabel: '6. pád mn. č. (-ūnām · genitiv)' },
   { suf: 'asya', stemAdd: 'a', caseLabel: '6. pád j. č. (-asya · genitiv)' },
   { suf: 'ayah', stemAdd: 'a', caseLabel: '5./6. pád j. č. žen. (-āyāḥ · ablativ / genitiv)' },
+  { suf: 'ayah', stemAdd: 'i', caseLabel: '1. pád mn. č. (-ayaḥ · nominativ mn. č. kmene -i)' },
+  { suf: 'abhyah', stemAdd: 'a', caseLabel: '4./5. pád mn. č. žen. (-ābhyaḥ · dativ / ablativ)' },
   { suf: 'ayam', stemAdd: 'a', caseLabel: '7. pád j. č. žen. (-āyām · lokativ)' },
   { suf: 'ayoh', stemAdd: 'a', caseLabel: '6./7. pád duálu (-ayoḥ · genitiv / lokativ dvojice)' },
   { suf: 'abhih', stemAdd: 'a', caseLabel: '3. pád mn. č. žen. (-ābhiḥ · instrumentál)' },
@@ -397,9 +400,10 @@ function buildLongVowelMask(iast) {
 // 2. Třída SamasaAnalyzer (5 500+ kmenů + Cvi-složeniny + Viterbi DP + překlad)
 // ----------------------------------------------------------------------------
 export class SamasaAnalyzer {
-  constructor(extraVocabRows = []) {
+  constructor(extraVocabRows = [], corpusMap = null) {
     this.lexMap = new Map();
     this.endSuffixMap = new Map();
+    this.corpusMap = corpusMap && typeof corpusMap === 'object' ? corpusMap : null;
     for (const [comp, lemma, pos, meaning, opts = {}] of SAMASA_LEXICON) {
       const k = toAsciiKey(comp);
       if (!k) continue;
@@ -471,16 +475,16 @@ export class SamasaAnalyzer {
       { pat: /ikrtya$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛtya', verbLabel: 'přechodník / gerundium (-tya)', czVerb: 'učiniv / proměniv v', tense: 'lat', voice: 'P', hl: '' },
       { pat: /ikrtva$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛtvā', verbLabel: 'přechodník / gerundium (-tvā)', czVerb: 'učiniv / proměniv v', tense: 'lat', voice: 'P', hl: '' },
       { pat: /ikartum$/, rootId: 'kr', root: '√kṛ', baseForm: 'kartum', verbLabel: 'infinitiv (-tum)', czVerb: 'učinit / proměnit v', tense: 'lat', voice: 'P', hl: '' },
-      { pat: /ikrta[hmns]?$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛta', verbLabel: 'příčestí minulé trpné (-ta)', czVerb: 'učiněný / proměněný v', tense: 'lat', voice: 'PASS', hl: '' },
-      { pat: /ikarana[hmns]?$/, rootId: 'kr', root: '√kṛ', baseForm: 'karaṇa', verbLabel: 'dějové podst. jméno (-ana)', czVerb: 'učinění / přeměna v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ikrt(?:a[hmns]?|ena|at|asya|e|ani)$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛta', verbLabel: 'příčestí minulé trpné (-ta)', czVerb: 'učiněný / proměněný v', tense: 'lat', voice: 'PASS', hl: '' },
+      { pat: /ikaran(?:a[hmns]?|ena|at|asya|e)$/, rootId: 'kr', root: '√kṛ', baseForm: 'karaṇa', verbLabel: 'dějové podst. jméno (-ana)', czVerb: 'učinění / přeměna v', tense: 'lat', voice: 'P', hl: '' },
       // √bhū konečné i neurčité tvary
       { pat: /ibhavati$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavati', verbLabel: 'přítomný 3. j. č. (Laṭ · P)', czVerb: 'stává se / proměňuje se v', tense: 'lat', voice: 'P', hl: 'bhavati' },
       { pat: /ibhavanti$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavanti', verbLabel: 'přítomný 3. mn. č. (Laṭ · P)', czVerb: 'stávají se / proměňují se v', tense: 'lat', voice: 'P', hl: 'bhavanti' },
       { pat: /ibhavet$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavet', verbLabel: 'optativ 3. j. č. (Vidhiliṅ)', czVerb: 'měl by se stát', tense: 'vidhilin', voice: 'P', hl: 'bhavet' },
       { pat: /ibhaved$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavet', verbLabel: 'optativ 3. j. č. (Vidhiliṅ)', czVerb: 'měl by se stát', tense: 'vidhilin', voice: 'P', hl: 'bhavet' },
       { pat: /ibhuya$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhūya', verbLabel: 'přechodník / gerundium (-ya)', czVerb: 'stav se / proměniv se v', tense: 'lat', voice: 'P', hl: '' },
-      { pat: /ibhuta[hmns]?$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhūta', verbLabel: 'příčestí minulé (-ta)', czVerb: 'stavší se / proměněný v', tense: 'lat', voice: 'P', hl: '' },
-      { pat: /ibhava[hmns]?$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhāva', verbLabel: 'dějové podst. jméno (-bhāva)', czVerb: 'stání se / přeměna v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ibhut(?:a[hmns]?|ena|at|asya|e|ani)$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhūta', verbLabel: 'příčestí minulé (-ta)', czVerb: 'stavší se / proměněný v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ibhav(?:a[hmns]?|ena|at|asya|e)$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhāva', verbLabel: 'dějové podst. jméno (-bhāva)', czVerb: 'stání se / přeměna v', tense: 'lat', voice: 'P', hl: '' },
     ];
 
     let matchedRule = null;
@@ -1067,13 +1071,24 @@ export class SamasaAnalyzer {
       });
     }
 
-    const wholeMeaning = this._synthesizeWholeCzech(
-      parts,
-      samasaInfo.type,
-      wholeCase,
-      dictEntry?.meaning || '',
-      enclitic
-    );
+    const rawKey = toAsciiKey(cleanedIast);
+    const corpusHit = this.corpusMap
+      ? this.corpusMap[rawKey] ||
+        this.corpusMap[rawKey.replace(/[hmns]$/, '')] ||
+        null
+      : null;
+
+    const vigraha = buildVigrahaAndCzech(parts, samasaInfo.type, wholeCase, enclitic);
+    const wholeMeaning =
+      dictEntry?.meaning ||
+      (corpusHit ? corpusHit[0] : '') ||
+      vigraha.czech ||
+      this._synthesizeWholeCzech(parts, samasaInfo.type, wholeCase, '', enclitic);
+    const corpusSource = !dictEntry?.meaning && corpusHit ? corpusHit[1] : null;
+    // Pokud korpus 48 knih uvádí přesnější typ samásy a analyzátor našel obecnou Tatpuruṣu, upřesni typ!
+    if (corpusHit && corpusHit[2] && samasaInfo.type === 'Tatpuruṣa') {
+      samasaInfo.type = corpusHit[2];
+    }
 
     return {
       kind: 'samasa',
@@ -1084,6 +1099,8 @@ export class SamasaAnalyzer {
       samasaDesc: samasaInfo.desc,
       wholeCase,
       wholeMeaning,
+      corpusSource,
+      vigrahaSteps: vigraha.steps || [],
       sandhiNotes: allSandhi,
       members,
       gramatikaUrl: '/sanskrt/#samasa',

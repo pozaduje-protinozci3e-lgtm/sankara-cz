@@ -550,9 +550,9 @@ const ALGO_NOUN_RULES = [
 // 6. Třída UniversalSanskritAnalyzer
 // ----------------------------------------------------------------------------
 export class UniversalSanskritAnalyzer {
-  constructor(allRoots, samasaVocabRows = []) {
+  constructor(allRoots, samasaVocabRows = [], samasaCorpus = null) {
     this.verbAnalyzer = new SanskritFormAnalyzer(allRoots);
-    this.samasaAnalyzer = new SamasaAnalyzer(samasaVocabRows);
+    this.samasaAnalyzer = new SamasaAnalyzer(samasaVocabRows, samasaCorpus);
     this.nominalMap = new Map(); // asciiForm -> Array<NominalHit>
     this.pronounMap = new Map(); // asciiForm -> PronounHit
     this.indeclMap = new Map(); // asciiForm -> IndeclHit
@@ -1020,9 +1020,12 @@ export function getSharedUniversalAnalyzer() {
       fetch('/data/samasa-vocab.json')
         .then((res) => (res.ok ? res.json() : []))
         .catch(() => []),
+      fetch('/data/samasa-corpus.json')
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
     ])
-      .then(([allRoots, samasaVocab]) => {
-        const inst = new UniversalSanskritAnalyzer(allRoots, samasaVocab);
+      .then(([allRoots, samasaVocab, samasaCorpus]) => {
+        const inst = new UniversalSanskritAnalyzer(allRoots, samasaVocab, samasaCorpus);
         if (typeof window !== 'undefined') {
           window.__sankaraUniversalAnalyzer = inst;
         }
@@ -1064,9 +1067,31 @@ export function renderUniversalGrammarCard(result, rawQuery) {
     const sandhiLine = p.sandhiNotes.length
       ? `<div class="ug-line"><strong>Sandhi ve složenině:</strong> ${esc(p.sandhiNotes.join(' · '))}</div>`
       : '';
-    const wholeTransBox = p.wholeMeaning
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad složeniny:</span> <span class="ug-whole-val">${esc(p.wholeMeaning)}</span></div>`
+    const corpusBadge = p.corpusSource
+      ? `<span class="ug-corpus-tag" title="Autentický překlad z naší knihovny 48 knih">★ Ověřeno z knihovny (${esc(p.corpusSource)})</span>`
       : '';
+    const wholeTransBox = p.wholeMeaning
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad složeniny:</span> <span class="ug-whole-val">${esc(p.wholeMeaning)}</span>${corpusBadge}</div>`
+      : '';
+    const vigrahaBox =
+      Array.isArray(p.vigrahaSteps) && p.vigrahaSteps.length >= 2
+        ? `<div class="ug-vigraha-box">
+            <div class="ug-members-title">Vnořená stavba samás (samāsa-vigraha — postupně odvnitř ven):</div>
+            <ol class="ug-vigraha-list">
+              ${p.vigrahaSteps
+                .map(
+                  (st) => `<li class="ug-vigraha-row">
+                    <span class="ug-m-num">${st.step}.</span>
+                    <span class="ug-v-formula">${esc(st.formula)}</span>
+                    <span class="ug-v-type">${esc(st.type)}</span>
+                    <span class="ug-op">→</span>
+                    <span class="ug-v-cz">${esc(st.cz)}</span>
+                  </li>`
+                )
+                .join('')}
+            </ol>
+          </div>`
+        : '';
     const isCvi = p.gramatikaUrl === '/sanskrt/#cvi';
     const gramBtnLabel = isCvi
       ? 'Přehled Cvi-složenin s √kṛ a √bhū (Pāṇini 5.4.50) →'
@@ -1110,6 +1135,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
         <span class="ug-tag ug-tag-sec">${isCvi ? 'Tvar celku' : 'Pád celku'}: ${esc(p.wholeCase)}</span>
       </div>
       ${wholeTransBox}
+      ${vigrahaBox}
       <div class="ug-line"><strong>Charakter složeniny:</strong> ${esc(p.samasaDesc)}</div>
       ${sandhiLine}
       <div class="ug-members-box">

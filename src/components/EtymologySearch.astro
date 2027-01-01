@@ -2198,6 +2198,71 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     color: #143628;
   }
 
+  .ug-corpus-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.69rem;
+    font-weight: 600;
+    color: #6b3b12;
+    background: #f8ebd3;
+    border: 1px solid #d9bc8c;
+    vertical-align: middle;
+  }
+
+  .ug-vigraha-box {
+    margin: 7px 0 8px;
+    padding: 8px 11px;
+    background: rgba(255, 253, 249, 0.72);
+    border: 1px solid #d4c09e;
+    border-radius: 8px;
+  }
+
+  .ug-vigraha-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ug-vigraha-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 7px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding: 4px 7px;
+    background: #fbf7ef;
+    border: 1px solid #e3d5be;
+    border-radius: 6px;
+  }
+
+  .ug-v-formula {
+    font-weight: 700;
+    color: #4a2511;
+  }
+
+  .ug-v-type {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #164f38;
+    background: #e1f0e8;
+    border: 1px solid rgba(27, 94, 67, 0.28);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+
+  .ug-v-cz {
+    font-weight: 600;
+    color: #1f2e25;
+  }
+
   .ug-samasa-part {
     font-weight: 700;
     color: #164f38;
@@ -2462,6 +2527,36 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
   :root[data-theme='dark'] .ug-whole-val {
     color: #eef9f3;
+  }
+
+  :root[data-theme='dark'] .ug-corpus-tag {
+    background: #33261a;
+    color: #f0c98d;
+    border-color: #5c452d;
+  }
+
+  :root[data-theme='dark'] .ug-vigraha-box {
+    background: rgba(20, 16, 12, 0.55);
+    border-color: #3f3326;
+  }
+
+  :root[data-theme='dark'] .ug-vigraha-row {
+    background: #1e1813;
+    border-color: #382d22;
+  }
+
+  :root[data-theme='dark'] .ug-v-formula {
+    color: #f4dfbe;
+  }
+
+  :root[data-theme='dark'] .ug-v-type {
+    background: rgba(114, 196, 156, 0.14);
+    color: #8fd4b2;
+    border-color: rgba(114, 196, 156, 0.32);
+  }
+
+  :root[data-theme='dark'] .ug-v-cz {
+    color: #dff4ea;
   }
 
   :root[data-theme='dark'] .ug-samasa-part {
