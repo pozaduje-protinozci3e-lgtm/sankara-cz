@@ -384,9 +384,9 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           add(clean.slice(0, -2) + 'n', 92);
           add(clean.slice(0, -2), 86);
         }
-        // Pádové koncovky od nejdelších po nejkratší
+        // Pádové a bhāṣya koncovky od nejdelších po nejkratší
         const suffixes = [
-          'ebhyah', 'abhyam', 'anam', 'inam', 'unam', 'asya', 'bhih', 'bhyam', 'esu', 'asu', 'isu', 'usu',
+          'ebhyah', 'abhyam', 'tvena', 'tvat', 'taya', 'anam', 'inam', 'unam', 'asya', 'bhih', 'bhyam', 'esu', 'asu', 'isu', 'usu',
           'ena', 'aya', 'ani', 'ini', 'am', 'an', 'ah', 'au', 'at', 'as', 'in', 'e', 'i', 'u', 'm', 's', 'h',
         ];
         for (const suf of suffixes) {
@@ -797,11 +797,136 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         '.ss-iast',
       ].join(', ');
 
+      function wrapIastContainer(container, force) {
+        if (!force && container.dataset.sktEnhanced) return false;
+        container.dataset.sktEnhanced = '1';
+
+        const wordRe = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+/g;
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          if (!n.nodeValue || !n.nodeValue.trim()) continue;
+          if (n.parentElement && n.parentElement.closest('.skt-click-tip, .skt-click-word, a, button')) continue;
+          textNodes.push(n);
+        }
+
+        let wrappedAny = false;
+        for (const tn of textNodes) {
+          const text = tn.nodeValue;
+          wordRe.lastIndex = 0;
+          let match;
+          let lastIdx = 0;
+          let hasWord = false;
+          const frag = document.createDocumentFragment();
+
+          while ((match = wordRe.exec(text)) !== null) {
+            const word = match[0];
+            if (word.length < 2) continue;
+            // Přeskoč ryze česká slova s českou diakritikou (ě, ř, ů, ž, č)
+            if (/[ěěřůžčĚŘŮŽČ]/.test(word)) continue;
+            hasWord = true;
+            wrappedAny = true;
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+            }
+            const span = document.createElement('span');
+            span.className = 'skt-click-word';
+            span.setAttribute('role', 'button');
+            span.setAttribute('tabindex', '0');
+            span.setAttribute('onclick', '');
+            span.setAttribute('data-skt-word', word);
+            span.title = 'Klikněte pro překlad a etymologii: ' + word;
+            span.textContent = word;
+            frag.appendChild(span);
+            lastIdx = match.index + word.length;
+          }
+          if (hasWord) {
+            if (lastIdx < text.length) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+            }
+            tn.parentNode && tn.parentNode.replaceChild(frag, tn);
+          }
+        }
+        return wrappedAny;
+      }
+
+      // Zjistí, zda se uzel <em> nachází uvnitř závorek (...) v rámci svého rodiče
+      function isEmInsideParens(em) {
+        const parent = em.parentElement;
+        if (!parent) return false;
+        let depth = 0;
+        let node = parent.firstChild;
+        while (node && node !== em) {
+          const txt = node.textContent || '';
+          for (let i = 0; i < txt.length; i++) {
+            if (txt[i] === '(') depth++;
+            else if (txt[i] === ')' && depth > 0) depth--;
+          }
+          node = node.nextSibling;
+        }
+        return depth > 0;
+      }
+
+      // Klikací IAST v závorkách v Bodě 3 (český překlad Šankarovy bhāṣyi) celé Prasthānatrayi
+      function enhancePrasthanatrayiBhashyaIast() {
+        const p = window.location.pathname || '';
+        if (!/^\/(kapitola-\d+|brahmasutra|upanisady)\//.test(p)) return false;
+        const root = document.querySelector('.sl-markdown-content');
+        if (!root) return false;
+
+        let foundAny = false;
+        const headings = root.querySelectorAll('h3');
+        headings.forEach((h3) => {
+          const title = (h3.textContent || '').trim();
+          if (!/^3\.\s.*p[řr]eklad/i.test(title)) return;
+
+          const startNode = h3.closest('.sl-heading-wrapper') || h3;
+          let el = startNode.nextElementSibling;
+          let steps = 0;
+          while (el && steps < 120) {
+            if (
+              el.matches('h2, h3, .mula-box') ||
+              (el.classList && el.classList.contains('sl-heading-wrapper') && el.querySelector('h2, h3'))
+            ) {
+              break;
+            }
+            const ems = el.querySelectorAll ? el.querySelectorAll('em') : [];
+            ems.forEach((em) => {
+              if (em.dataset.sktEnhanced) return;
+              if (em.closest('a, button, .skt-click-word, .skt-click-tip')) return;
+              if (em.querySelector('a, button')) return;
+              if (!isEmInsideParens(em)) return;
+              const raw = (em.textContent || '').trim();
+              if (raw.length < 2) return;
+              if (/[ěěřůžčĚŘŮŽČ„“]/.test(raw)) return;
+              if (/^Komentář/i.test(raw)) return;
+              if (wrapIastContainer(em, false)) {
+                foundAny = true;
+              }
+            });
+            el = el.nextElementSibling;
+            steps++;
+          }
+        });
+        return foundAny;
+      }
+
       function enhanceClickableSanskritVerses(targetEl) {
         const containers = targetEl
           ? [targetEl]
           : Array.from(document.querySelectorAll(IAST_SELECTOR));
-        if (!containers.length) return;
+
+        containers.forEach((container) => {
+          wrapIastContainer(container, Boolean(targetEl));
+        });
+
+        let hasBhashyaIast = false;
+        if (!targetEl) {
+          hasBhashyaIast = enhancePrasthanatrayiBhashyaIast();
+        }
+
+        if (!containers.length && !hasBhashyaIast) return;
 
         // Přidat nenápadný tip jednou na stránku k prvnímu .mula-box
         if (!targetEl) {
@@ -810,60 +935,12 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             const tip = document.createElement('div');
             tip.className = 'skt-click-tip';
             tip.setAttribute('data-pagefind-ignore', '');
-            tip.innerHTML = '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu pro okamžitý překlad a etymologii';
+            tip.innerHTML = hasBhashyaIast
+              ? '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu (verše i závorky v překladu bhāṣyi) pro okamžitý překlad a etymologii'
+              : '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu pro okamžitý překlad a etymologii';
             firstMula.insertBefore(tip, firstMula.firstChild);
           }
         }
-
-        const wordRe = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+/g;
-
-        containers.forEach((container) => {
-          if (!targetEl && container.dataset.sktEnhanced) return;
-          container.dataset.sktEnhanced = '1';
-
-          const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
-          const textNodes = [];
-          let n;
-          while ((n = walker.nextNode())) {
-            if (!n.nodeValue || !n.nodeValue.trim()) continue;
-            if (n.parentElement && n.parentElement.closest('.skt-click-tip, .skt-click-word, a, button')) continue;
-            textNodes.push(n);
-          }
-
-          for (const tn of textNodes) {
-            const text = tn.nodeValue;
-            wordRe.lastIndex = 0;
-            let match;
-            let lastIdx = 0;
-            let hasWord = false;
-            const frag = document.createDocumentFragment();
-
-            while ((match = wordRe.exec(text)) !== null) {
-              const word = match[0];
-              if (word.length < 2) continue;
-              hasWord = true;
-              if (match.index > lastIdx) {
-                frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
-              }
-              const span = document.createElement('span');
-              span.className = 'skt-click-word';
-              span.setAttribute('role', 'button');
-              span.setAttribute('tabindex', '0');
-              span.setAttribute('onclick', '');
-              span.setAttribute('data-skt-word', word);
-              span.title = 'Klikněte pro překlad a etymologii: ' + word;
-              span.textContent = word;
-              frag.appendChild(span);
-              lastIdx = match.index + word.length;
-            }
-            if (hasWord) {
-              if (lastIdx < text.length) {
-                frag.appendChild(document.createTextNode(text.slice(lastIdx)));
-              }
-              tn.parentNode && tn.parentNode.replaceChild(frag, tn);
-            }
-          }
-        });
       }
 
       window.__enhanceSanskritVerses = enhanceClickableSanskritVerses;
