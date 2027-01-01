@@ -100,6 +100,9 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     };
 
     const CHIPS = [
+      { label: 'prahur (rozbor)', q: 'prahur' },
+      { label: 'śāstreṇa (rozbor)', q: 'śāstreṇa' },
+      { label: 'dṛśyante (pasivum)', q: 'dṛśyante' },
       { label: 'ātman', q: 'atman' },
       { label: '√muc', q: '√muc' },
       { label: 'māyā', q: 'maya' },
@@ -327,7 +330,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               class="ety-input"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Zadejte sanskrtské slovo, kořen √dhātu, dévanágarí nebo český překlad…"
+              placeholder="Zadejte libovolný sanskrtský tvar (prahur, śāstreṇa, dṛśyante), kořen √dhātu, dévanágarí nebo česky…"
               aria-label="Vyhledat překlad slova a etymologii"
             />
             <button type="button" class="ety-clear" aria-label="Vymazat dotaz" hidden>×</button>
@@ -344,7 +347,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         <div class="ety-scroll-area">
           <div class="ety-empty">
             <p class="ety-empty-lead">
-              Vyhledává v <strong>108 akademických heslech Slovníku pojmů</strong> a ve více než <strong>11 500 unikátních sanskrtských slovech</strong> (přes 14 000 rozborů) ze všech 48 knih knihovny. Funguje bez diakritiky, v IAST, dévanágarí, podle kořene <strong>√dhātu</strong> i česky.
+              Okamžitě <strong>mluvnicky rozloží jakýkoli sanskrtský tvar</strong> (slovesa ze všech 1 017 kořenů v libovolném čase, osobě, rodě, s předponami i <em>sandhi</em> + skloňovaná jména, zájmena i částice) s odkazy do Kořenů, Časovače a Skloňovače — a pod ním prohledá <strong>108 hesel Slovníku pojmů</strong> a <strong>11 495 slov</strong> z celých 48 knih.
             </p>
             <div class="ety-chips">
               <span class="ety-chips-label">Vyzkoušejte:</span>

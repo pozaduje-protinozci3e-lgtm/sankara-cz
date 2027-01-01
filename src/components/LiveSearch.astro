@@ -39,13 +39,13 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
 
     const BATCH_SIZE = 15;
     const SUGGESTIONS = [
+      'prahur',
+      'śāstreṇa',
+      'dṛśyante',
       'Tat tvam asi',
       'Ahaṃ brahmāsmi',
-      'neti neti',
-      'sthitaprajña',
       'adhyāsa',
       'jīvanmukti',
-      'sādhana-catuṣṭaya',
     ];
 
     const isApple = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent || '');
@@ -202,7 +202,7 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
         </div>
         <div class="sls-scroll-area">
           <div class="sls-empty-prompt" hidden>
-            <p class="sls-empty-lead">Prohledávejte všech <strong>696 stran</strong> knihovny česky, v IAST i v dévanágarí. Výsledky se zobrazí ihned a lze jimi plynule scrollovat.</p>
+            <p class="sls-empty-lead">Prohledávejte všech <strong>698 stran</strong> knihovny česky, v IAST i v dévanágarí. U libovolného <strong>sanskrtského tvaru</strong> (např. <em>prahur, śāstreṇa, dṛśyante</em>) zobrazí na 1. místě <strong>gramatický rozbor</strong> s přímými odkazy do Kořenů, Časovače či Skloňovače.</p>
             <div class="sls-chips">
               <span class="sls-chips-label">Vyzkoušejte:</span>
               ${SUGGESTIONS.map((s) => `<button type="button" class="sls-chip" data-query="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}

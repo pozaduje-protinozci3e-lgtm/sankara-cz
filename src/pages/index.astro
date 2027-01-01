@@ -91,7 +91,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
         <div class="search-header">
           <label for="site-search-input" class="search-label">Plnotextové vyhledávání v celé knihovně</label>
           <div class="search-header-right">
-            <span class="search-hint">Česky, v IAST i v dévanágarí · prohledává všech 696 stran</span>
+            <span class="search-hint">Česky, v IAST i dévanágarí · automatický gramatický rozbor sanskrtských tvarů + 698 stran</span>
             <EtymologySearch variant="inline" label="Překlad & etymologie slov" />
           </div>
         </div>
@@ -102,17 +102,18 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             name="q"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Zadejte hledaný pojem, mantru nebo číslo verše (např. Tat tvam asi, adhyāsa, 2.47)..."
-            aria-label="Hledat v textech knihovny"
+            placeholder="Zadejte český pojem, verš nebo libovolný sanskrtský tvar (např. prahur, śāstreṇa, dṛśyante, adhyāsa, 2.47)..."
+            aria-label="Hledat v textech knihovny nebo analyzovat sanskrtský tvar"
           />
           <button type="submit">Hledat</button>
         </form>
         <div class="search-chips" aria-label="Rychlé příklady vyhledávání">
           <span class="chips-label">Vyzkoušejte:</span>
+          <button type="button" class="search-chip" data-query="prahur">prahur (rozbor)</button>
+          <button type="button" class="search-chip" data-query="śāstreṇa">śāstreṇa (rozbor)</button>
           <button type="button" class="search-chip" data-query="Tat tvam asi">Tat tvam asi</button>
           <button type="button" class="search-chip" data-query="Ahaṃ brahmāsmi">Ahaṃ brahmāsmi</button>
           <button type="button" class="search-chip" data-query="neti neti">neti neti</button>
-          <button type="button" class="search-chip" data-query="sthitaprajña">sthitaprajña</button>
           <button type="button" class="search-chip" data-query="adhyāsa">adhyāsa</button>
           <button type="button" class="search-chip" data-query="jīvanmukti">jīvanmukti</button>
         </div>
@@ -211,17 +212,17 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <div class="highlights-grid">
               <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
                 <div class="hl-tool-pill">1. studijní nástroj</div>
-                <span class="hl-tag">698 stran · zvýraznění v textu</span>
-                <h3>Plnotextové vyhledávání &amp; konkordance</h3>
-                <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a okamžitým tučným zvýrazněním hledaného výrazu v cílovém textu.</p>
+                <span class="hl-tag">698 stran · inteligentní rozbor tvarů</span>
+                <h3>Plnotextové vyhledávání &amp; gramatický rozbor</h3>
+                <p>Zadáte-li jakýkoli sanskrtský tvar (<em>prahur, śāstreṇa, dṛśyante</em>), na 1. místě před fulltextem ihned rozloží sloveso až ke kořeni <em>√dhātu</em> či určí pád jména s odkazy do dílny — a v cílovém textu výraz tučně zvýrazní.</p>
                 <span class="hl-link">Vyhledávat v celé knihovně →</span>
               </a>
 
               <button type="button" class="hl-card hl-emerald" data-ety-open>
                 <div class="hl-tool-pill">2. studijní nástroj</div>
-                <span class="hl-tag">108 hesel + 11 495 slov · √dhātu</span>
-                <h3>Kapesní překlad &amp; etymologie</h3>
-                <p>Okamžitý překlad a etymologický rozbor jakéhokoli sanskrtského slova na jediné kliknutí — včetně klikacích kořenů <em>√dhātu</em>, <em>Vyākaraṇy</em> a <em>Amarakoši</em>.</p>
+                <span class="hl-tag">153 000+ tvarů · 11 495 slov · √dhātu</span>
+                <h3>Kapesní překlad, etymologie &amp; Vyākaraṇa</h3>
+                <p>Okamžitě rozpozná jakýkoli vyčasovaný či vyskloňovaný sanskrtský tvar (vč. předpon a <em>sandhi</em>), zobrazí na 1. místě gramatický rozklad s odkazy do kořenů, časovače i skloňovače a pod ním kompletní etymologii.</p>
                 <span class="hl-link">Otevřít kapesní etymologii →</span>
               </button>
 
@@ -237,7 +238,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
                 <div class="hl-tool-pill">4. studijní nástroj</div>
                 <span class="hl-tag">Prasthānatrayī · 115 000+ IAST výrazů</span>
                 <h3>Živý IAST ve verších i v bhāṣyi Šankary</h3>
-                <p>Každé sanskrtské slovo v IAST přepisu veršů i v závorkách českého překladu Šankarových komentářů (<em>Prasthānatrayī</em> i celá knihovna) na kliknutí otevře překlad a etymologii.</p>
+                <p>Každé sanskrtské slovo v IAST přepisu veršů i v závorkách Šankarových komentářů na kliknutí okamžitě ukáže jeho gramatický rozbor (čas, pád, <em>sandhi</em>, <em>√dhātu</em>), překlad, etymologii i přímý vstup do časovače či skloňovače.</p>
                 <span class="hl-link">Vyzkoušet na ukázce bhāṣyi →</span>
               </a>
 
@@ -251,9 +252,9 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
               <a class="hl-card hl-plum" href="/sanskrt/">
                 <div class="hl-tool-pill">6. studijní nástroj</div>
-                <span class="hl-tag">1 017 √dhātu · 10 tříd · 8 pádů</span>
+                <span class="hl-tag">1 017 √dhātu · 153 000+ tvarů · 8 pádů</span>
                 <h3>Studijní dílna sanskrtu</h3>
-                <p>108 zlatých kořenů védánty i kompletní Dhātupāṭha (1 017 √dhātu), živý časovač všech 10 tříd, skloňovač 16 vzorů (<em>ṇatva</em>), <em>sandhi</em> kalkulačka, <em>samāsa</em> a <em>upasarga</em>.</p>
+                <p>Inteligentní analyzátor tvarů napříč 1 017 kořeny (<em>prahur → pra- + āhuḥ → √ah</em>), živý časovač 10 tříd, skloňovač 16 vzorů (<em>ṇatva</em>) se zvýrazněním hledané buňky, <em>sandhi</em> kalkulačka, <em>samāsa</em> a <em>upasarga</em>.</p>
                 <span class="hl-link">Otevřít dílnu sanskrtu →</span>
               </a>
             </div>

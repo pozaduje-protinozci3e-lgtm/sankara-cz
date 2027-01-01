@@ -102,12 +102,12 @@ const jsonLd = {
           <a class="pj-card pj-ochre" href="#fulltext">
             <span class="pj-num">01 · Fulltext</span>
             <span class="pj-title">Plnotextové vyhledávání</span>
-            <span class="pj-sub">698 stran · zvýraznění shody v textu</span>
+            <span class="pj-sub">698 stran · prioritní gramatický rozbor</span>
           </a>
           <a class="pj-card pj-emerald" href="#etymologie">
             <span class="pj-num">02 · Kapesní okno अ</span>
-            <span class="pj-title">Překlad &amp; etymologie</span>
-            <span class="pj-sub">11 495 slov · 14 039 rozborů · √dhātu</span>
+            <span class="pj-title">Překlad, etymologie &amp; Vyākaraṇa</span>
+            <span class="pj-sub">153 000+ tvarů · 11 495 slov · √dhātu</span>
           </a>
           <a class="pj-card pj-sienna" href="#odkazy">
             <span class="pj-num">03 · Křížové citace</span>
@@ -126,8 +126,8 @@ const jsonLd = {
           </a>
           <a class="pj-card pj-plum" href="#sanskrt">
             <span class="pj-num">06 · Mluvnická dílna</span>
-            <span class="pj-title">Sanskrt: kořeny, časy, pády</span>
-            <span class="pj-sub">1 017 √dhātu · 10 tříd · 8 pádů</span>
+            <span class="pj-title">Sanskrt: analyzátor, časy, pády</span>
+            <span class="pj-sub">1 017 √dhātu · 153 000+ tvarů · 8 pádů</span>
           </a>
         </nav>
 
@@ -149,26 +149,27 @@ const jsonLd = {
         </div>
 
         <p class="tb-lead">
-          Slouží k <strong>okamžitému srovnání souvislostí (samanvaya)</strong> napříč celou knihovnou. Zadáte-li jakýkoli pojem, verš, podobenství či sanskrtskou frázi, vyhledávač během zlomku vteřiny projde všech <strong>698 stran</strong> — včetně překladů, Šankarových komentářů (<em>bhāṣya</em>), rozborů <em>samāsa</em> i poznámek — a po kliknutí na výsledek <strong>hledaný výraz v cílovém textu automaticky tučně zvýrazní</strong> s plovoucím navigátorem (<code>↑ ↓ ×</code>).
+          Slouží k <strong>okamžitému srovnání souvislostí (samanvaya)</strong> napříč celou knihovnou i k <strong>automatickému gramatickému rozboru jakéhokoli sanskrtského slova</strong>. Zadáte-li sanskrtský tvar přesně tak, jak ho vidíte v textu (např. <em>prahur</em>, <em>śāstreṇa</em>, <em>dṛśyante</em>, <em>dehino</em>), na <strong>samém prvním místě v tmavším prioritním rámečku</strong> se okamžitě zobrazí jeho gramatický rozklad (u sloves krok za krokem až ke kořeni <em>√dhātu</em>, u jmen a zájmen pád, rod a vzor) s přímými odkazy do Kořenů, Časovače či Skloňovače — a teprve pod ním následují plnotextové výsledky ze všech <strong>698 stran</strong> s automatickým tučným zvýrazněním v cílovém textu.
         </p>
 
         <div class="tb-grid">
           <div class="tb-col">
-            <h3>Proč je nezbytný pro správný výklad</h3>
+            <h3>Proč je v celém světě unikátní</h3>
             <ul>
-              <li><strong>Ověření v celé tradici:</strong> Jedním dotazem vidíte, zda Šankara vysvětluje stejný pojem shodně v <em>Bhagavadgítě</em>, v <em>Bṛhadāraṇyaka-upaniṣadě</em> i v <em>Brahmasútře</em>.</li>
-              <li><strong>Okamžité nalezení v dlouhém textu:</strong> Po otevření vyhledaného místa nemusíte slovo hledat očima — jednorázové zlaté zvýraznění vás rovnou přivede k přesnému výskytu (funguje z fulltextu, etymologie, slovníku i otázek).</li>
-              <li><strong>Bez ohledu na diakritiku i písmo:</strong> Můžete psát česky bez háčků (<em>adhjasa</em>), v IAST (<em>adhyāsa</em>, <em>tat tvam asi</em>) i v dévanágarí (<em>सत्यं ज्ञानम्</em>). Klávesová zkratka <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>.</li>
+              <li><strong>Prioritní gramatický rozbor na 1. místě:</strong> Student nemusí znát <em>Vyākaraṇu</em> ani umět odstraňovat předpony či <em>sandhi</em> — zadá <em>prahur</em> a ihned vidí <code>pra- + āhuḥ → √ah</code> (3. os. mn. č. perfekta + <em>visarga-sandhi</em>), zadá <em>śāstreṇa</em> a vidí 3. pád j. č. kmene <em>śāstra</em> s pravidlem <em>ṇatva</em>.</li>
+              <li><strong>Ověření v celé tradici + zvýraznění v textu:</strong> Jedním dotazem srovnáte výklad Šankary v <em>Gítě</em>, <em>Upanišadách</em> i <em>Brahmasútře</em> a po kliknutí vás zlaté zvýraznění (<code>↑ ↓ ×</code>) ihned přivede k přesnému výskytu.</li>
+              <li><strong>Bez ohledu na diakritiku i písmo:</strong> Funguje česky bez háčků, v IAST (<em>adhyāsa</em>, <em>prāhur</em>) i v dévanágarí (<em>प्राहुर्</em>, <em>सत्यं ज्ञानम्</em>). Zkratka <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>.</li>
             </ul>
           </div>
           <div class="tb-col">
             <h3>Vyzkoušejte živé příklady (kliknutím otevřete fulltext)</h3>
-            <p class="tb-try-hint">Každé tlačítko níže rovnou vyplní vyhledávací okno v horní liště a ukáže skutečné výsledky v knihovně:</p>
+            <p class="tb-try-hint">Každé tlačítko níže otevře fulltext v horní liště — u sanskrtských tvarů uvidíte na 1. místě tmavší kartu gramatického rozboru a pod ní výskyty:</p>
             <div class="try-chips">
+              <button type="button" class="try-chip" data-try-fulltext="prahur"><strong>prahur</strong> <span>pra- + āhuḥ → √ah (rozbor)</span></button>
+              <button type="button" class="try-chip" data-try-fulltext="śāstreṇa"><strong>śāstreṇa</strong> <span>3. pád + ṇatva (rozbor)</span></button>
+              <button type="button" class="try-chip" data-try-fulltext="dṛśyante"><strong>dṛśyante</strong> <span>pasivum √dṛś (rozbor)</span></button>
               <button type="button" class="try-chip" data-try-fulltext="adhyāsa"><strong>adhyāsa</strong> <span>projekce na podklad</span></button>
               <button type="button" class="try-chip" data-try-fulltext="Tat tvam asi"><strong>Tat tvam asi</strong> <span>Velký výrok</span></button>
-              <button type="button" class="try-chip" data-try-fulltext="lano a had"><strong>lano a had</strong> <span>podobenství iluze</span></button>
-              <button type="button" class="try-chip" data-try-fulltext="sādhana-catuṣṭaya"><strong>sādhana-catuṣṭaya</strong> <span>čtyři předpoklady</span></button>
               <button type="button" class="try-chip" data-try-fulltext="सत्यं ज्ञानम्"><strong lang="sa" translate="no">सत्यं ज्ञानम्</strong> <span>hledání v dévanágarí</span></button>
             </div>
           </div>
@@ -188,28 +189,28 @@ const jsonLd = {
         </div>
 
         <p class="tb-lead">
-          Narazíte-li kdykoli při studiu na neznámé sanskrtské slovo nebo složeninu, nemusíte stránku opouštět. Kliknutím na <strong><span lang="sa" translate="no">अ</span> Etymologie</strong> v horní liště (nebo zkratkou <kbd>⌘E</kbd> / <kbd>Ctrl+E</kbd>) se nad textem otevře okamžitý vyhledávač pokrývající <strong>108 hesel Slovníku pojmů</strong> a <strong>11 495 unikátních sanskrtských slov</strong> (přes <strong>14 039 vědeckých rozborů</strong> ze všech 48 knih).
+          Narazíte-li kdykoli při studiu na neznámé sanskrtské slovo — v libovolném čase, osobě, rodě, pádu či <em>sandhi</em> — nemusíte stránku opouštět. Kliknutím na <strong><span lang="sa" translate="no">अ</span> Etymologie</strong> v horní liště (nebo <kbd>⌘E</kbd> / <kbd>Ctrl+E</kbd>) se nad textem otevře inteligentní vyhledávač, který <strong>na 1. místě v prioritním tmavším rámečku</strong> slovo mluvnicky rozloží (přes <strong>153 000 slovesných tvarů</strong> všech 1 017 kořenů + skloňovaná jména, zájmena i částice) s přímými odkazy do Kořenů, Časovače či Skloňovače — a hned pod ním zobrazí <strong>108 hesel Slovníku pojmů</strong> a <strong>11 495 slov</strong> (přes <strong>14 039 rozborů</strong>) ze všech 48 knih.
         </p>
 
         <div class="tb-grid">
           <div class="tb-col">
             <h3>Co odhalí na jediné kliknutí</h3>
             <ul>
-              <li><strong>Rozpoznání sandhi, pádů i složenin:</strong> Automaticky vyhledá kmen i u skloňovaných a stažených tvarů (<em>dhīras → dhīraḥ</em>, <em>dehino → dehinaḥ</em>, <em>tapobhiḥ → tapas</em>) a rozkládá delší složeniny <em>samāsa</em>.</li>
-              <li><strong>Klikací kořeny √dhātu:</strong> U více než 10 700 slov najdete odhalený kořen (<code>√budh</code>, <code>√jñā</code>, <code>√dṛś</code>). Kliknutím vypíše celou rodinu příbuzných slov — a jedním klikem jej otevře v Dílně sanskrtu.</li>
-              <li><strong>Přímý skok na výskyt se zvýrazněním:</strong> Každý odkaz výskytu v knihovně vás přenese přesně na daný verš a slovo v něm ihned tučně zvýrazní.</li>
+              <li><strong>Automatický rozbor jakéhokoli tvaru (Vyākaraṇa):</strong> Rozpozná slovesa se 1–3 předponami i <em>sandhi</em> (<em>prahur → pra- + āhuḥ → √ah</em>, <em>proktam → pra- + ukta → √vac</em>, <em>kuryād → √kṛ</em>), skloňovaná jména (<em>ātmanaḥ, karmaṇā, dehino, kaumāram</em>), zájmena (<em>asmin, tasya</em>) i částice (<em>nanu, yathā</em>).</li>
+              <li><strong>Přímý skok do Kořenů, Časovače i Skloňovače:</strong> Tlačítka v prioritní kartě otevřou příslušný nástroj na <code>/sanskrt/</code> rovnou s <strong>předvyplněným slovem a zvýrazněnou buňkou</strong> (<code>✦ hledaný tvar</code>).</li>
+              <li><strong>Klikací kořeny √dhātu a výskyty v 48 knihách:</strong> Pod gramatickým rozborem následuje rodina slov z téhož kořene, odkazy na přesné verše se zvýrazněním a u vzácných tvarů i přímý přechod do fulltextu.</li>
             </ul>
           </div>
           <div class="tb-col">
             <h3>Vyzkoušejte živé příklady (okno se otevře přímo zde)</h3>
-            <p class="tb-try-hint">Klikněte na libovolný pojem nebo slovesný kořen — kapesní okno etymologie okamžitě ukáže jeho rozbor i výskyty:</p>
+            <p class="tb-try-hint">Klikněte na libovolný vyčasovaný tvar, pád jména nebo kořen — uvidíte tmavší gramatickou kartu na 1. místě a pod ní etymologii:</p>
             <div class="try-chips">
-              <button type="button" class="try-chip" data-try-ety="√budh"><strong>√budh</strong> <span>všechna slova z kořene probuzení</span></button>
-              <button type="button" class="try-chip" data-try-ety="adhyāsa"><strong>adhyāsa</strong> <span>překlad + rozbor adhi + √as</span></button>
-              <button type="button" class="try-chip" data-try-ety="sākṣin"><strong>sākṣin</strong> <span>Svědek — doslova „s očima“</span></button>
-              <button type="button" class="try-chip" data-try-ety="viveka"><strong>viveka</strong> <span>rozlišování (vi + √vic)</span></button>
-              <button type="button" class="try-chip" data-try-ety="pratyagātman"><strong>pratyagātman</strong> <span>vnitřní Já obrácené dovnitř</span></button>
-              <button type="button" class="try-chip" data-try-ety="√jñā"><strong>√jñā</strong> <span>rodina poznání (jñāna, prajñā, ajñāna)</span></button>
+              <button type="button" class="try-chip" data-try-ety="prahur"><strong>prahur</strong> <span>pra- + āhuḥ → √ah</span></button>
+              <button type="button" class="try-chip" data-try-ety="dṛśyante"><strong>dṛśyante</strong> <span>pasivum √dṛś · 3. mn. č.</span></button>
+              <button type="button" class="try-chip" data-try-ety="dehino"><strong>dehino</strong> <span>dehin · sandhi -aḥ → -o</span></button>
+              <button type="button" class="try-chip" data-try-ety="karmaṇā"><strong>karmaṇā</strong> <span>karman · 3. pád j. č.</span></button>
+              <button type="button" class="try-chip" data-try-ety="√budh"><strong>√budh</strong> <span>všechna slova z kořene</span></button>
+              <button type="button" class="try-chip" data-try-ety="adhyāsa"><strong>adhyāsa</strong> <span>překlad + adhi + √as</span></button>
             </div>
           </div>
         </div>
@@ -324,12 +325,12 @@ const jsonLd = {
             <div class="df-arrow" aria-hidden="true">→</div>
             <div class="df-step">
               <span class="df-num df-num-amber">2</span>
-              <span><strong>Nástroj rozloží pád i sandhi</strong> (koncovky <code>-tvāt</code>, <code>-tayā</code>, <code>-ena</code>, složeniny) a určí kořen <strong>√dhātu</strong>.</span>
+              <span><strong>Prioritní gramatická karta na 1. místě</strong> určí čas, osobu, rod či pád, odhalí <em>sandhi</em> a rozloží slovo až ke kořeni <strong>√dhātu</strong> nebo jmennému kmeni.</span>
             </div>
             <div class="df-arrow" aria-hidden="true">→</div>
             <div class="df-step">
               <span class="df-num df-num-amber">3</span>
-              <span><strong>Nad textem se otevře rozbor</strong> s překladem, etymologií a výskyty — nebo jedním klikem přejdete do fulltextu.</span>
+              <span><strong>Jedním kliknutím pokračujete</strong> přímo do Kořenů, Časovače či Skloňovače (se zvýrazněnou buňkou), k etymologii nebo do fulltextu.</span>
             </div>
           </div>
         </div>
@@ -423,23 +424,23 @@ const jsonLd = {
 
         <div class="workshop-4grid">
           <a class="w4-item" href="/sanskrt/#koreny">
-            <h4>6.1 Databáze kořenů (Zlatých 108 + 1 017 √dhātu)</h4>
+            <h4>6.1 Databáze kořenů + inteligentní analyzátor (1 017 √dhātu)</h4>
             <p>
-              Dvourežimový katalog: <strong>108 pilířových kořenů advaita-védánty</strong> s 435 kontextovými překlady předpon + přepínač na <strong>kompletní literární Dhātupāṭhu (1 017 doložených √dhātu)</strong> pokrývající 100 % kořenů z našich 48 knih i klasického sanskrtu.
+              <strong>108 zlatých kořenů védánty</strong> + <strong>kompletní Dhātupāṭha (1 017 √dhātu)</strong> s inteligentním rozborem libovolného tvaru z textu (přes <strong>153 000 vyčasovaných tvarů</strong>, předpony i <em>sandhi</em> — zadáte <em>prahur</em>, <em>proktam</em> či <em>प्राहुर्</em> a ihned vidíte kořen <em>√dhātu</em>).
             </p>
             <span class="w4-link">Otevřít databázi 1 017 kořenů →</span>
           </a>
           <a class="w4-item" href="/sanskrt/#casovac">
             <h4>6.2 Interaktivní časovač (Tiṅanta · 10 tříd)</h4>
             <p>
-              Vyhledávání podle kořene i rychlá volba všech 10 slovesných tříd (<em>gaṇa</em> I–X). Přepíná 5 časů/způsobů (<em>Laṭ, Laṅ, Loṭ, Vidhiliṅ, Lṛṭ</em>) a 3 rody (<em>Parasmaipada, Ātmanepada, Karmaṇi</em> pasivum) — v dévanágarí, s barevně odlišeným kmenem/koncovkou a <strong>živým českým překladem vybraného času</strong>.
+              Vyhledávání podle kořene i libovolného slovesného tvaru z textu + rychlá volba všech 10 tříd (<em>gaṇa</em> I–X). Přepíná 5 časů a 3 rody s <strong>živým českým překladem</strong> a po přeskoku z rozboru <strong>zvýrazní přesnou buňku tabulky</strong>.
             </p>
             <span class="w4-link">Otevřít časovač 10 tříd →</span>
           </a>
           <a class="w4-item" href="/sanskrt/#sklonovac">
             <h4>6.3 Interaktivní skloňovač (Subanta · 8 pádů)</h4>
             <p>
-              <strong>16 pilířových vzorů védánty</strong> včetně nepravidelných kmenů <em>ātman</em>, <em>brahman</em> a zájmen mahāvākyí (<em>aham</em>, <em>tvam</em>, <em>tad</em>). U pravidelných vzorů zadáte <strong>libovolné vlastní slovo</strong> a skloňovač automaticky uplatní Pāṇiniho pravidlo <strong>ṇatva</strong> (<em>n → ṇ</em>, např. <em>śāstreṇa</em>).
+              <strong>16 pilířových vzorů védánty</strong> (<em>ātman, brahman, manas, sākṣin, aham, tvam, tad</em>) + skloňování <strong>libovolného vlastního slova</strong> s pravidlem <strong>ṇatva</strong> (<em>śāstreṇa</em>) a automatickým zvýrazněním hledaného pádu.
             </p>
             <span class="w4-link">Otevřít skloňovač 8 pádů →</span>
           </a>
@@ -453,13 +454,13 @@ const jsonLd = {
         </div>
 
         <div class="tb-try-block">
-          <h3>Vyzkoušejte přímé skoky do dílny (otevřou nástroj přímo na daném slově)</h3>
+          <h3>Vyzkoušejte přímé skoky do dílny (otevřou nástroj přímo na daném slově se zvýrazněnou buňkou)</h3>
           <div class="try-chips">
-            <a class="try-chip" href="/sanskrt/?root=jna#casovac"><strong>Časovač: √jñā</strong> <span>IX. tř. · jānāti (poznává)</span></a>
-            <a class="try-chip" href="/sanskrt/?root=bhu&tense=vidhilin#casovac"><strong>Optativ: √bhū</strong> <span>bhavet (měl by být)</span></a>
-            <a class="try-chip" href="/sanskrt/?root=drs&voice=PASS#casovac"><strong>Pasivum: √dṛś</strong> <span>dṛśyate (je viděn)</span></a>
-            <a class="try-chip" href="/sanskrt/?pattern=atman#sklonovac"><strong>Skloňovač: ātman</strong> <span>všech 8 pádů Já</span></a>
-            <a class="try-chip" href="/sanskrt/?pattern=a-n&word=śāstra#sklonovac"><strong>Vlastní slovo: śāstra</strong> <span>pravidlo ṇatva → śāstreṇa</span></a>
+            <a class="try-chip" href="/sanskrt/?q=prahur#koreny"><strong>Rozbor tvaru: prahur</strong> <span>pra- + āhuḥ → √ah (perfektum)</span></a>
+            <a class="try-chip" href="/sanskrt/?root=jna&hl=janati#casovac"><strong>Časovač: √jñā</strong> <span>IX. tř. · jānāti (poznává)</span></a>
+            <a class="try-chip" href="/sanskrt/?root=drs&voice=PASS&hl=drsyante#casovac"><strong>Pasivum: dṛśyante</strong> <span>√dṛś · zvýrazní buňku v tabulce</span></a>
+            <a class="try-chip" href="/sanskrt/?pattern=atman&hl=atmanah#sklonovac"><strong>Skloňovač: ātmanaḥ</strong> <span>všech 8 pádů Já se zvýrazněním</span></a>
+            <a class="try-chip" href="/sanskrt/?pattern=a-n&word=śāstra&hl=sastrena#sklonovac"><strong>Vlastní slovo: śāstreṇa</strong> <span>pravidlo ṇatva → 3. pád j. č.</span></a>
             <a class="try-chip" href="/sanskrt/?sandhi=visarga#sandhi"><strong>Sandhi kalkulačka</strong> <span>śivaḥ + aham → śivo ’ham</span></a>
           </div>
         </div>
