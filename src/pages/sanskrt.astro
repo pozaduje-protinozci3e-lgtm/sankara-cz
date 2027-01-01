@@ -717,7 +717,7 @@ const jsonLd = {
           <p class="eyebrow">Oddíl 4 · Vyākaraṇa pro čtení šlók</p>
           <h2 id="gramatika-heading">Základy sanskrtské gramatiky: Sandhi, Guṇa, Samāsa a Upasarga</h2>
           <p class="section-lead">
-            Čtyři klíče, které promění zdánlivě neprostupný řádek sanskrtské šlóky v průzračnou větu: hláskové spojování (<em>sandhi</em>), stupňování kořenových samohlásek (<em>guṇa/vṛddhi</em>), čtení složenin (<em>samāsa</em>) a dvacet slovesných předpon (<em>upasarga</em>).
+            Pět klíčů, které promění zdánlivě neprostupný řádek sanskrtské šlóky či Šankarovy <em>bhāṣye</em> v průzračnou větu: hláskové spojování (<em>sandhi</em>), stupňování kořenových samohlásek (<em>guṇa/vṛddhi</em>), čtení složenin (<em>samāsa</em>), dvacet slovesných předpon (<em>upasarga</em>) a proměnové <strong>cvi-složeniny</strong> s kořeny <em>√kṛ</em> a <em>√bhū</em>.
           </p>
         </div>
 
@@ -892,6 +892,88 @@ const jsonLd = {
                     <td class="tbl-ex">{u.advaita}</td>
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4E. Cvi-složeniny s kořeny √kṛ a √bhū (Pāṇini 5.4.50) -->
+        <div class="gram-card" id="cvi">
+          <h3>4.5 Cvi-složeniny s kořeny √kṛ a √bhū (<span lang="sa" translate="no">च्वि-प्रत्ययः</span> — Pāṇini 5.4.50)</h3>
+          <p class="gram-desc">
+            V komentářích Ádi Šankaráčárji i v pojednáních advaita-védánty se velmi často objevují dynamické slovesně-jmenné složeniny tvořené Pāṇiniho příponou <strong>cvi</strong> (<em>abhūta-tad-bhāva</em> — „učinit něčím nebo stát se něčím, čím to dříve nebylo“). Kmen přídavného či podstatného jména změní své zakončení (<em>-a / -ā / -i / -u</em>) na dlouhé <strong>-ī-</strong> a přímo se spojí se slovesným kořenem <strong>√kṛ</strong> („činit“), <strong>√bhū</strong> („stávat se“) nebo vzácněji <strong>√as</strong> („být“). Náš vyhledávač i kapesní etymologie všechny tyto tvary automaticky rozpozná a rozloží:
+          </p>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Cvi-složenina</th>
+                  <th>Dévanágarí</th>
+                  <th>Rozklad (kmen + -ī- + kořen)</th>
+                  <th>Význam v advaita-védántě a Šankarových bhāṣyích</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tbl-accent"><strong>sādhāraṇīkaroti</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">साधारणीकरोति</td>
+                  <td>sādhāraṇa + <strong>-ī-</strong> + √kṛ (karoti)</td>
+                  <td class="tbl-ex">zobecňuje, činí společným / obecným (často v úvahách o vlastnostech)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>viṣayīkaroti</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">विषयीकरोति</td>
+                  <td>viṣaya + <strong>-ī-</strong> + √kṛ (karoti)</td>
+                  <td class="tbl-ex">činí předmětem poznání, objektifikuje (klíčové v úvodu k <em>Brahmasūtrabhāṣyi</em>)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>pañcīkaraṇa</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">पञ्चीकरण</td>
+                  <td>pañca + <strong>-ī-</strong> + √kṛ (karaṇa)</td>
+                  <td class="tbl-ex">zpětinásobení pěti jemných živlů v hrubý svět (samostatný Šankarův spis <em>Pañcīkaraṇam</em>!)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>ekībhavati / ekībhūta</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">एकीभवति</td>
+                  <td>eka + <strong>-ī-</strong> + √bhū (bhavati / bhūta)</td>
+                  <td class="tbl-ex">stává se jedním, splývá v nedvojnou jednotu (<em>Māṇḍūkya-upaniṣad 5</em>: <em>ekībhūtaḥ prajñānaghanaḥ</em>)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>bhasmīkṛta / bhasmīkaroti</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">भस्मीकृत</td>
+                  <td>bhasman + <strong>-ī-</strong> + √kṛ (kṛta)</td>
+                  <td class="tbl-ex">obrácený v popel, spálený ohněm poznání (srov. <em>Bhagavadgītā 4.37</em> o ohni <em>jñāny</em>)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>vaśīkaroti / vaśīkṛta</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">वशीकरोति</td>
+                  <td>vaśa + <strong>-ī-</strong> + √kṛ (karoti)</td>
+                  <td class="tbl-ex">podmaňuje si, ovládá (mysl a smysly v <em>damě</em> a <em>śamě</em>)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>aṅgīkaroti / aṅgīkṛta</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">अङ्गीकरोति</td>
+                  <td>aṅga + <strong>-ī-</strong> + √kṛ (karoti)</td>
+                  <td class="tbl-ex">přijímá za své, uznává (v <em>bhāṣyi</em>: přijmout oponentův předpoklad či nauku)</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>svīkaroti / svīkṛta</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">स्वीकरोति</td>
+                  <td>sva + <strong>-ī-</strong> + √kṛ (karoti)</td>
+                  <td class="tbl-ex">přivlastňuje si, přijímá za vlastní, osvojuje si</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>prakaṭībhavati</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">प्रकटीभवति</td>
+                  <td>prakaṭa + <strong>-ī-</strong> + √bhū (bhavati)</td>
+                  <td class="tbl-ex">vyjevuje se, stává se zjevným a zřetelným</td>
+                </tr>
+                <tr>
+                  <td class="tbl-accent"><strong>tanmayībhūta</strong></td>
+                  <td class="tbl-deva" lang="sa" translate="no">तन्मयीभूत</td>
+                  <td>tanmaya + <strong>-ī-</strong> + √bhū (bhūta)</td>
+                  <td class="tbl-ex">zcela prostoupený Tím (Brahman), proměněný v jedinou podstatu s Ním</td>
+                </tr>
               </tbody>
             </table>
           </div>

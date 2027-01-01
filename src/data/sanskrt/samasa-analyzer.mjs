@@ -1,22 +1,24 @@
 // ============================================================================
-// Sandhi-vědomý rozkladač sanskrtských složenin (Samāsa-vigraha) pro sankara.cz
+// Sandhi-vědomý rozkladač sanskrtských složenin (Samāsa-vigraha) a Cvi-tvarů
+// pro sankara.cz — napojený na ~5 500 kmenů z celého korpusu 48 knih
 //
-// Rozloží dlouhé sanskrtské složeniny (např. paramārthasvarūpeṇa, dehāntaraprāptir,
-// parameśvareṇa, brahmajijñāsā, niḥśreyasaphalam, pratyagātmatayā, saccidānandaḥ,
-// sthitaprajñasya, śītoṣṇasukhaduḥkhadāḥ, jīvanmuktiḥ, pañcakośānām, karmaphalam…)
-// metodou dynamického programování (Viterbi) s reverzí vnitřního i vnějšího sandhi,
-// určí přesný druh samásy (Tatpuruṣa, Karmadhāraya, Bahuvrīhi, Dvandva, Dvigu,
-// Avyayībhāva, Nañ-tatpuruṣa, Upapada-tatpuruṣa) a rozebere každý jednotlivý člen
-// s českým překladem, slovním druhem, tvarem a odkazy do Kořenů, Časovače a Skloňovače.
+// Umí:
+//   1. Cvi-složeniny s kořeny √kṛ a √bhū (Pāṇini 5.4.50): sādhāraṇīkaroti,
+//      viṣayīkaroti, ekībhavati, pañcīkaraṇa, bhasmīkṛta, vaśīkaroti, svīkaroti…
+//   2. Složeniny se spojovníky (sattva-śuddhi, akartṛtva-ekatva, ṣaḍ-vikriyā)
+//   3. Dlouhé souvislé složeniny (2 až 10 členů!) metodou Viterbi DP se sandhi
+//      reverzí (savarṇa-dīrgha, guṇa, vṛddhi, yaṇ, souhláskové sandhi, ṇatva,
+//      koncové -api/-eva, souhláskové pádové koncovky -cetas-aḥ, -arthin-ā…)
+//   4. Určení druhu samásy + český překlad CELÉ složeniny pod zeleným štítkem
+//      + rozbor každého jednotlivého členu s odkazy na Kořeny, Časovač a Skloňovač
 // ============================================================================
 
 import { iastToDeva } from './grammar-engine.mjs';
 import { toAsciiKey } from './form-analyzer.mjs';
 
 // ----------------------------------------------------------------------------
-// 1. Slovní zásoba členů složenin (Samāsa-pada) — ~320 pilířových kmenů védánty
+// 1. Jádrová kurátorovaná zásobárna členů složenin (nejvyšší priorita)
 //    Formát: [compFormIast, lemmaIast, pos, meaningCz, opts?]
-//    opts: { pat?: patternId, rootId?: string, kind?: 'num'|'adj'|'noun'|'part'|'neg'|'avy'|'upapada'|'pron'|'pre', gender?: string }
 // ----------------------------------------------------------------------------
 const SAMASA_LEXICON = [
   // Číslovky (pro Dvigu)
@@ -24,318 +26,270 @@ const SAMASA_LEXICON = [
   ['dvi', 'dvi', 'číslovka', 'dva, dvojí', { kind: 'num' }],
   ['dvaya', 'dvaya', 'podst. jm. (stř.)', 'dvojice, dvojnost', { kind: 'noun', pat: 'a-n' }],
   ['tri', 'tri', 'číslovka', 'tři, trojí', { kind: 'num' }],
-  ['traya', 'traya', 'podst. jm. (stř.)', 'trojice (Prasthānatrayī)', { kind: 'noun', pat: 'a-n' }],
-  ['trayī', 'trayī', 'podst. jm. (žen.)', 'trojice (tři Védy / Prasthānatrayī)', { kind: 'noun', pat: 'ii-f' }],
+  ['traya', 'traya', 'podst. jm. (stř.)', 'trojice', { kind: 'noun', pat: 'a-n' }],
+  ['trayī', 'trayī', 'podst. jm. (žen.)', 'trojice (Prasthānatrayī)', { kind: 'noun', pat: 'ii-f' }],
   ['catur', 'catur', 'číslovka', 'čtyři, čtverý', { kind: 'num' }],
   ['catuṣṭaya', 'catuṣṭaya', 'podst. jm. (stř.)', 'čtveřice (sādhana-catuṣṭaya)', { kind: 'noun', pat: 'a-n' }],
-  ['pañca', 'pañcan', 'číslovka', 'pět, paterý (pañca-kośa, pañca-bhūta)', { kind: 'num' }],
+  ['pañca', 'pañcan', 'číslovka', 'pět, paterý', { kind: 'num' }],
   ['ṣaṭ', 'ṣaṣ', 'číslovka', 'šest, šesterý', { kind: 'num' }],
   ['ṣaḍ', 'ṣaṣ', 'číslovka', 'šest (znělé sandhi)', { kind: 'num' }],
   ['sapta', 'saptan', 'číslovka', 'sedm', { kind: 'num' }],
-  ['aṣṭa', 'aṣṭan', 'číslovka', 'osm (aṣṭāṅga)', { kind: 'num' }],
+  ['aṣṭa', 'aṣṭan', 'číslovka', 'osm', { kind: 'num' }],
   ['nava', 'navan', 'číslovka', 'devět', { kind: 'num' }],
   ['daśa', 'daśan', 'číslovka', 'deset', { kind: 'num' }],
   ['śata', 'śata', 'číslovka / podst. jm.', 'sto', { kind: 'num', pat: 'a-n' }],
   ['sahasra', 'sahasra', 'číslovka / podst. jm.', 'tisíc', { kind: 'num', pat: 'a-n' }],
-  ['sāhasrī', 'sāhasrī', 'podst. jm. (žen.)', 'tisíciverší (Upadeśasāhasrī)', { kind: 'noun', pat: 'ii-f' }],
+  ['sāhasrī', 'sāhasrī', 'podst. jm. (žen.)', 'tisíciverší', { kind: 'noun', pat: 'ii-f' }],
 
   // Příslovečné a předložkové první členy (Avyayībhāva & Bahuvrīhi)
   ['yathā', 'yathā', 'příslovce (avyaya)', 'podle, jak, v souladu s', { kind: 'avy' }],
-  ['yāvat', 'yāvat', 'příslovce (avyaya)', 'nakolik, dokud, až po', { kind: 'avy' }],
+  ['yāvat', 'yāvat', 'příslovce (avyaya)', 'po celou dobu, dokud', { kind: 'avy' }],
+  ['yāvaj', 'yāvat', 'příslovce (sandhi t→j)', 'po celou dobu, dokud (yāvaj-jīvam)', { kind: 'avy' }],
   ['prati', 'prati', 'předpona / příslovce', 'proti, ke každému, zpět', { kind: 'avy' }],
   ['pratyak', 'pratyañc', 'příd. jm. / příslovce', 'obrácený dovnitř, vnitřní', { kind: 'adj' }],
-  ['pratyag', 'pratyañc', 'příd. jm. (sandhi k→g)', 'obrácený dovnitř, vnitřní (pratyag-ātman)', { kind: 'adj' }],
-  ['antar', 'antar', 'příslovce / předpona', 'uvnitř, vnitřní, v nitru', { kind: 'adj' }],
-  ['bahir', 'bahis', 'příslovce / předpona', 'vně, vnější, obrácený ven', { kind: 'adj' }],
+  ['pratyag', 'pratyañc', 'příd. jm. (sandhi k→g)', 'obrácený dovnitř, vnitřní', { kind: 'adj' }],
+  ['antar', 'antar', 'příslovce / předpona', 'uvnitř, vnitřní', { kind: 'adj' }],
+  ['bahir', 'bahis', 'příslovce / předpona', 'vně, vnější', { kind: 'adj' }],
   ['svayam', 'svayam', 'příslovce (avyaya)', 'sám od sebe, vlastním světlem', { kind: 'avy' }],
   ['sākṣāt', 'sākṣāt', 'příslovce (avyaya)', 'přímo, bezprostředně', { kind: 'avy' }],
+  ['īṣat', 'īṣat', 'příslovce (avyaya)', 'nepatrně, maličko', { kind: 'avy' }],
+  ['īṣan', 'īṣat', 'příslovce (sandhi t→n)', 'nepatrně, maličko (před m/n)', { kind: 'avy' }],
   ['nir', 'niḥ / nir', 'předpona (bez-)', 'prostý, bez, zbavený čeho', { kind: 'neg' }],
-  ['niḥ', 'niḥ / nis', 'předpona (bez-)', 'prostý, bez, zbavený čeho', { kind: 'neg' }],
-  ['niṣ', 'niḥ / nis', 'předpona (bez-)', 'prostý, bez (před k/p/ṭ)', { kind: 'neg' }],
+  ['niḥ', 'niḥ / nis', 'předpona (bez-)', 'prostý, bez', { kind: 'neg' }],
+  ['niṣ', 'niḥ / nis', 'předpona (bez-)', 'prostý, bez', { kind: 'neg' }],
   ['nis', 'niḥ / nis', 'předpona (bez-)', 'prostý, bez', { kind: 'neg' }],
   ['dur', 'duḥ / dur', 'předpona', 'těžko, obtížně, zlý', { kind: 'pre' }],
-  ['su', 'su', 'předpona', 'dobře, snadno, krásný, vznešený', { kind: 'pre' }],
-  ['sa', 'saha / sa-', 'předpona (s-)', 'spolu s, obdařený čím (saguṇa)', { kind: 'pre' }],
+  ['su', 'su', 'předpona', 'dobře, snadno, vznešený', { kind: 'pre' }],
+  ['sa', 'saha / sa-', 'předpona (s-)', 'spolu s, obdařený čím', { kind: 'pre' }],
   ['an', 'an- (nañ)', 'záporná předpona', 'ne-, bez- (před samohláskou)', { kind: 'neg' }],
 
   // Klíčová přídavná jména a první členy Karmadhāraya
-  ['parama', 'parama', 'příd. jm.', 'nejvyšší, absolutní, svrchovaný', { kind: 'adj', pat: 'a-m' }],
-  ['para', 'para', 'příd. jm.', 'vyšší, nejvyšší, druhý, jiný', { kind: 'adj', pat: 'a-m' }],
-  ['apara', 'apara', 'příd. jm.', 'nižší, jiný, bez druhého', { kind: 'adj', pat: 'a-m' }],
-  ['mahā', 'mahat', 'příd. jm.', 'velký, vznešený, mocný', { kind: 'adj', pat: 'vat-m' }],
+  ['parama', 'parama', 'příd. jm.', 'nejvyšší, absolutní', { kind: 'adj', pat: 'a-m' }],
+  ['para', 'para', 'příd. jm.', 'vyšší, nejvyšší, jiný', { kind: 'adj', pat: 'a-m' }],
+  ['apara', 'apara', 'příd. jm.', 'nižší, jiný', { kind: 'adj', pat: 'a-m' }],
+  ['mahā', 'mahat', 'příd. jm.', 'velký, vznešený', { kind: 'adj', pat: 'vat-m' }],
   ['mahat', 'mahat', 'příd. jm.', 'velký, rozsáhlý', { kind: 'adj', pat: 'vat-m' }],
-  ['sva', 'sva', 'zájmeno / příd. jm.', 'vlastní, přirozený, sobě vlastní', { kind: 'pron', pat: 'a-m' }],
-  ['sarva', 'sarva', 'zájmeno / příd. jm.', 'všechen, všeho, celý, všeobjímající', { kind: 'pron', pat: 'tad-n' }],
-  ['viśva', 'viśva', 'příd. / podst. jm.', 'všechen, vesmírný, Bdící (Vaiśvānara)', { kind: 'adj', pat: 'a-m' }],
-  ['nitya', 'nitya', 'příd. jm.', 'věčný, neproměnný, stálý', { kind: 'adj', pat: 'a-m' }],
+  ['sva', 'sva', 'zájmeno / příd. jm.', 'vlastní, přirozený', { kind: 'pron', pat: 'a-m' }],
+  ['sarva', 'sarva', 'zájmeno / příd. jm.', 'všechen, veškerý, celý', { kind: 'pron', pat: 'tad-n' }],
+  ['viśva', 'viśva', 'příd. / podst. jm.', 'všechen, vesmírný', { kind: 'adj', pat: 'a-m' }],
+  ['nitya', 'nitya', 'příd. jm.', 'věčný, neproměnný', { kind: 'adj', pat: 'a-m' }],
   ['anitya', 'anitya', 'příd. jm.', 'pomíjivý, nestálý', { kind: 'adj', pat: 'a-m' }],
   ['śuddha', 'śuddha', 'příčestí / příd. jm.', 'čistý, neposkvrněný (√śudh)', { kind: 'part', pat: 'a-m', rootId: 'ext-sudh' }],
-  ['pūrṇa', 'pūrṇa', 'příčestí / příd. jm.', 'plný, dokonalý, celistvý (√pṝ)', { kind: 'part', pat: 'a-m', rootId: 'ext-pr-fill' }],
-  ['kevala', 'kevala', 'příd. jm.', 'jediný, čistý, ničím nepodmíněný', { kind: 'adj', pat: 'a-m' }],
+  ['pūrṇa', 'pūrṇa', 'příčestí / příd. jm.', 'plný, zalitý, dokonalý (√pṝ)', { kind: 'part', pat: 'a-m', rootId: 'ext-pr-fill' }],
+  ['kevala', 'kevala', 'příd. jm.', 'jediný, čistý', { kind: 'adj', pat: 'a-m' }],
   ['advaita', 'advaita', 'příd. / podst. jm.', 'nedvojný, nedvojnost', { kind: 'adj', pat: 'a-n' }],
   ['advitīya', 'advitīya', 'příd. jm.', 'bez druhého, jedinečný', { kind: 'adj', pat: 'a-m' }],
-  ['sthūla', 'sthūla', 'příd. jm.', 'hrubý, hmotný (sthūla-śarīra)', { kind: 'adj', pat: 'a-m' }],
-  ['sūkṣma', 'sūkṣma', 'příd. jm.', 'jemný, subtilní (sūkṣma-śarīra)', { kind: 'adj', pat: 'a-m' }],
-  ['pūrva', 'pūrva', 'příd. jm.', 'předchozí, prvotní, východní', { kind: 'adj', pat: 'a-m' }],
-  ['uttara', 'uttara', 'příd. jm.', 'následující, vyšší, konečný', { kind: 'adj', pat: 'a-m' }],
-  ['uttama', 'uttama', 'příd. jm.', 'nejlepší, nejvyšší (puruṣottama)', { kind: 'adj', pat: 'a-m' }],
-  ['antara', 'antara', 'příd. / podst. jm.', 'jiný, další, vnitřní, odlišný', { kind: 'adj', pat: 'a-n' }],
+  ['sthūla', 'sthūla', 'příd. jm.', 'hrubý, hmotný', { kind: 'adj', pat: 'a-m' }],
+  ['sūkṣma', 'sūkṣma', 'příd. jm.', 'jemný, subtilní', { kind: 'adj', pat: 'a-m' }],
+  ['pūrva', 'pūrva', 'příd. jm.', 'předchozí, prvotní', { kind: 'adj', pat: 'a-m' }],
+  ['pūrvaka', 'pūrvaka', 'příd. jm. (zadní člen)', 'předcházený čím, mající za základ', { kind: 'adj', pat: 'a-m' }],
+  ['sahita', 'sahita', 'příčestí / příd. jm.', 'spojený s, doprovázený čím', { kind: 'part', pat: 'a-m' }],
+  ['uttara', 'uttara', 'příd. jm.', 'následující, vyšší', { kind: 'adj', pat: 'a-m' }],
+  ['uttama', 'uttama', 'příd. jm.', 'nejlepší, nejvyšší', { kind: 'adj', pat: 'a-m' }],
+  ['antara', 'antara', 'příd. / podst. jm.', 'jiný, další, vnitřní', { kind: 'adj', pat: 'a-n' }],
   ['anya', 'anya', 'zájmeno / příd. jm.', 'jiný, odlišný', { kind: 'pron', pat: 'a-m' }],
-  ['sama', 'sama', 'příd. jm.', 'stejný, vyrovnaný, rovný', { kind: 'adj', pat: 'a-m' }],
-  ['samyak', 'samyañc', 'příd. jm. / příslovce', 'správný, úplný, dokonalý', { kind: 'adj' }],
-  ['samyag', 'samyañc', 'příd. jm. (sandhi k→g)', 'správný, úplný, dokonalý', { kind: 'adj' }],
-  ['mithyā', 'mithyā', 'příslovce', 'klamný, zdánlivý, neskutečný', { kind: 'adj' }],
+  ['sama', 'sama', 'příd. jm.', 'stejný, vyrovnaný', { kind: 'adj', pat: 'a-m' }],
+  ['samyak', 'samyañc', 'příd. jm. / příslovce', 'správný, úplný', { kind: 'adj' }],
+  ['samyag', 'samyañc', 'příd. jm. (sandhi k→g)', 'správný, úplný', { kind: 'adj' }],
+  ['mithyā', 'mithyā', 'příslovce', 'klamný, zdánlivý', { kind: 'adj' }],
   ['śīta', 'śīta', 'příd. / podst. jm.', 'chlad, studený', { kind: 'adj', pat: 'a-n' }],
-  ['uṣṇa', 'uṣṇa', 'příd. / podst. jm.', 'horko, žár, teplý', { kind: 'adj', pat: 'a-n' }],
-  ['sthira', 'sthira', 'příd. jm.', 'pevný, stálý, neotřesitelný', { kind: 'adj', pat: 'a-m' }],
+  ['uṣṇa', 'uṣṇa', 'příd. / podst. jm.', 'horko, žár', { kind: 'adj', pat: 'a-n' }],
+  ['sthira', 'sthira', 'příd. jm.', 'pevný, stálý', { kind: 'adj', pat: 'a-m' }],
   ['acala', 'acala', 'příd. jm.', 'nehybný, pevný', { kind: 'adj', pat: 'a-m' }],
-  ['amṛta', 'amṛta', 'příd. / podst. jm.', 'nesmrtelný, nektar nesmrtelnosti', { kind: 'adj', pat: 'a-n', rootId: 'mr' }],
+  ['amṛta', 'amṛta', 'příd. / podst. jm.', 'nesmrtelný, nektar', { kind: 'adj', pat: 'a-n', rootId: 'mr' }],
   ['akṣara', 'akṣara', 'příd. / podst. jm.', 'nepomíjivý, slabika Óm', { kind: 'adj', pat: 'a-n' }],
-  ['parokṣa', 'parokṣa', 'příd. jm.', 'nepřímý, skrytý za zrakem', { kind: 'adj', pat: 'a-m' }],
-  ['aparokṣa', 'aparokṣa', 'příd. jm.', 'bezprostřední, přímý (ne-skrytý)', { kind: 'adj', pat: 'a-m' }],
-  ['pratyakṣa', 'pratyakṣa', 'příd. / podst. jm.', 'přímý, před očima, smyslové vnímání', { kind: 'adj', pat: 'a-n' }],
-  ['niḥśreyasa', 'niḥśreyasa', 'podst. jm. (stř.)', 'nejvyšší dobro, konečné osvobození (mokṣa)', { kind: 'noun', pat: 'a-n' }],
-  ['ānantarya', 'ānantarya', 'podst. jm. (stř.)', 'bezprostřední následnost (bez mezery)', { kind: 'noun', pat: 'a-n' }],
+  ['parokṣa', 'parokṣa', 'příd. jm.', 'nepřímý, skrytý', { kind: 'adj', pat: 'a-m' }],
+  ['aparokṣa', 'aparokṣa', 'příd. jm.', 'bezprostřední, přímý', { kind: 'adj', pat: 'a-m' }],
+  ['pratyakṣa', 'pratyakṣa', 'příd. / podst. jm.', 'přímý, smyslové vnímání', { kind: 'adj', pat: 'a-n' }],
+  ['niḥśreyasa', 'niḥśreyasa', 'podst. jm. (stř.)', 'nejvyšší dobro, osvobození', { kind: 'noun', pat: 'a-n' }],
+  ['ānantarya', 'ānantarya', 'podst. jm. (stř.)', 'bezprostřední následnost', { kind: 'noun', pat: 'a-n' }],
   ['tat', 'tad', 'zájmeno', 'to, ono, Brahman', { kind: 'pron', pat: 'tad-n' }],
   ['tad', 'tad', 'zájmeno (sandhi t→d)', 'to, ono, Brahman', { kind: 'pron', pat: 'tad-n' }],
-  ['mat', 'asmad', 'zájmeno 1. os.', 'můj, mně, ve mně (mat-para)', { kind: 'pron', pat: 'aham' }],
-  ['mad', 'asmad', 'zájmeno 1. os.', 'můj, mně, ke mně (mad-bhakta)', { kind: 'pron', pat: 'aham' }],
+  ['mat', 'asmad', 'zájmeno 1. os.', 'můj, mně', { kind: 'pron', pat: 'aham' }],
+  ['mad', 'asmad', 'zájmeno 1. os.', 'můj, mně', { kind: 'pron', pat: 'aham' }],
   ['tvat', 'yuṣmad', 'zájmeno 2. os.', 'tvůj, tebe', { kind: 'pron', pat: 'tvam' }],
 
-  // Slovesná příčestí a dějové členy časté v samásách (s přímým rootId!)
-  ['sat', 'sat', 'příčestí / podst. jm.', 'Jsoucno, čisté Bytí, pravý (√as)', { kind: 'part', rootId: 'as' }],
-  ['sac', 'sat', 'příčestí (sandhi t→c)', 'Jsoucno, čisté Bytí (sat + cit → saccit)', { kind: 'part', rootId: 'as' }],
+  // Slovesná příčestí a dějové členy
+  ['sat', 'sat', 'příčestí / podst. jm.', 'Jsoucno, čisté Bytí (√as)', { kind: 'part', rootId: 'as' }],
+  ['sac', 'sat', 'příčestí (sandhi t→c)', 'Jsoucno, čisté Bytí (√as)', { kind: 'part', rootId: 'as' }],
   ['sad', 'sat', 'příčestí (sandhi t→d)', 'Jsoucno, čisté Bytí (√as)', { kind: 'part', rootId: 'as' }],
-  ['asat', 'asat', 'příd. / podst. jm.', 'nejsoucí, klamné zdání (a- + √as)', { kind: 'adj', rootId: 'as' }],
-  ['cit', 'cit', 'podst. jm. (žen.)', 'čisté Vědomí, duch (√cit)', { kind: 'noun', rootId: 'cit' }],
-  ['cid', 'cit', 'podst. jm. (sandhi t→d)', 'čisté Vědomí (cit + ānanda → cidānanda)', { kind: 'noun', rootId: 'cit' }],
-  ['cin', 'cit', 'podst. jm. (sandhi t→n)', 'čisté Vědomí (cit + maya → cinmaya)', { kind: 'noun', rootId: 'cit' }],
-  ['sthita', 'sthita', 'příčestí min. (-ta)', 'stojící pevně, zakotvený, stálý (√sthā)', { kind: 'part', pat: 'a-m', rootId: 'stha' }],
+  ['asat', 'asat', 'příd. / podst. jm.', 'nejsoucí, klamné zdání', { kind: 'adj', rootId: 'as' }],
+  ['cit', 'cit', 'podst. jm. (žen.)', 'čisté Vědomí (√cit)', { kind: 'noun', rootId: 'cit' }],
+  ['cid', 'cit', 'podst. jm. (sandhi t→d)', 'čisté Vědomí (√cit)', { kind: 'noun', rootId: 'cit' }],
+  ['cin', 'cit', 'podst. jm. (sandhi t→n)', 'čisté Vědomí (√cit)', { kind: 'noun', rootId: 'cit' }],
+  ['sthita', 'sthita', 'příčestí min. (-ta)', 'pevný, zakotvený (√sthā)', { kind: 'part', pat: 'a-m', rootId: 'stha' }],
   ['mukta', 'mukta', 'příčestí min. (-ta)', 'osvobozený, oproštěný (√muc)', { kind: 'part', pat: 'a-m', rootId: 'muc' }],
-  ['yukta', 'yukta', 'příčestí min. (-ta)', 'spojený, soustředěný v józe (√yuj)', { kind: 'part', pat: 'a-m', rootId: 'yuj' }],
+  ['yukta', 'yukta', 'příčestí min. (-ta)', 'spojený, soustředěný (√yuj)', { kind: 'part', pat: 'a-m', rootId: 'yuj' }],
   ['baddha', 'baddha', 'příčestí min. (-ta)', 'spoutaný, svázaný (√bandh)', { kind: 'part', pat: 'a-m', rootId: 'bandh' }],
-  ['siddha', 'siddha', 'příčestí min. (-ta)', 'dovršený, prokázaný, dokonalý (√sidh)', { kind: 'part', pat: 'a-m', rootId: 'sidh' }],
+  ['siddha', 'siddha', 'příčestí min. (-ta)', 'dovršený, prokázaný (√sidh)', { kind: 'part', pat: 'a-m', rootId: 'sidh' }],
   ['jīvan', 'jīvat', 'příčestí přít. (-ant)', 'žijící, zaživa (√jīv)', { kind: 'part', rootId: 'jiv' }],
-  ['gata', 'gata', 'příčestí min. (-ta)', 'odešlý, dospělý, zbavený (√gam)', { kind: 'part', pat: 'a-m', rootId: 'gam' }],
-  ['prāpta', 'prāpta', 'příčestí min. (-ta)', 'dosažený, nabytý (pra + √āp)', { kind: 'part', pat: 'a-m', rootId: 'ap' }],
-  ['vyāpta', 'vyāpta', 'příčestí min. (-ta)', 'prostoupený, proniknutý (vi + √āp)', { kind: 'part', pat: 'a-m', rootId: 'ap' }],
+  ['gata', 'gata', 'příčestí min. (-ta)', 'odešlý, zbavený (√gam)', { kind: 'part', pat: 'a-m', rootId: 'gam' }],
+  ['prāpta', 'prāpta', 'příčestí min. (-ta)', 'dosažený, nabytý (pra+√āp)', { kind: 'part', pat: 'a-m', rootId: 'ap' }],
+  ['vyāpta', 'vyāpta', 'příčestí min. (-ta)', 'prostoupený (vi+√āp)', { kind: 'part', pat: 'a-m', rootId: 'ap' }],
   ['kṛta', 'kṛta', 'příčestí min. (-ta)', 'vykonaný, učiněný (√kṛ)', { kind: 'part', pat: 'a-n', rootId: 'kr' }],
   ['ukta', 'ukta', 'příčestí min. (-ta)', 'řečený, vyřčený (√vac)', { kind: 'part', pat: 'a-n', rootId: 'vac' }],
-  ['prokta', 'prokta', 'příčestí min. (-ta)', 'vyložený, prohlášený (pra + √vac)', { kind: 'part', pat: 'a-n', rootId: 'vac' }],
+  ['prokta', 'prokta', 'příčestí min. (-ta)', 'vyložený, prohlášený (pra+√vac)', { kind: 'part', pat: 'a-n', rootId: 'vac' }],
   ['jñāta', 'jñāta', 'příčestí min. (-ta)', 'poznaný, známý (√jñā)', { kind: 'part', pat: 'a-n', rootId: 'jna' }],
   ['dṛṣṭa', 'dṛṣṭa', 'příčestí min. (-ta)', 'spatřený, viděný (√dṛś)', { kind: 'part', pat: 'a-n', rootId: 'drs' }],
   ['śruta', 'śruta', 'příčestí min. (-ta)', 'slyšený, zjevený (√śru)', { kind: 'part', pat: 'a-n', rootId: 'sru' }],
   ['jāta', 'jāta', 'příčestí min. (-ta)', 'zrozený, vzniklý (√jan)', { kind: 'part', pat: 'a-m', rootId: 'jan' }],
-  ['janya', 'janya', 'gerundivum (-ya)', 'zrozený z, způsobený čím (√jan)', { kind: 'part', pat: 'a-m', rootId: 'jan' }],
+  ['janya', 'janya', 'gerundivum (-ya)', 'zrozený z, způsobený (√jan)', { kind: 'part', pat: 'a-m', rootId: 'jan' }],
   ['bhūta', 'bhūta', 'příčestí / podst. jm.', 'vzniklý; bytost, živel (√bhū)', { kind: 'noun', pat: 'a-n', rootId: 'bhu' }],
   ['jita', 'jita', 'příčestí min. (-ta)', 'přemožený, ovládnutý (√ji)', { kind: 'part', pat: 'a-m', rootId: 'ext-ji' }],
   ['chinna', 'chinna', 'příčestí min. (-na)', 'proťatý, přerušený (√chid)', { kind: 'part', pat: 'a-m', rootId: 'chid' }],
-  ['śānta', 'śānta', 'příčestí min. (-ta)', 'utišený, klidný, mírumilovný (√śam)', { kind: 'part', pat: 'a-m', rootId: 'sam' }],
-  ['dānta', 'dānta', 'příčestí min. (-ta)', 'sebeovládaný, zkrocený (√dam)', { kind: 'part', pat: 'a-m', rootId: 'ext-dam' }],
+  ['śānta', 'śānta', 'příčestí min. (-ta)', 'utišený, klidný (√śam)', { kind: 'part', pat: 'a-m', rootId: 'sam' }],
+  ['dānta', 'dānta', 'příčestí min. (-ta)', 'sebeovládaný (√dam)', { kind: 'part', pat: 'a-m', rootId: 'ext-dam' }],
   ['tyakta', 'tyakta', 'příčestí min. (-ta)', 'zanechaný, opuštěný (√tyaj)', { kind: 'part', pat: 'a-m', rootId: 'tyaj' }],
-  ['samāhita', 'samāhita', 'příčestí min. (-ta)', 'soustředěný, spočívající v samādhi (sam+ā+√dhā)', { kind: 'part', pat: 'a-m', rootId: 'dha' }],
-  ['vihita', 'vihita', 'příčestí min. (-ta)', 'předepsaný, stanovený (vi+√dhā)', { kind: 'part', pat: 'a-n', rootId: 'dha' }],
-  ['nihita', 'nihita', 'příčestí min. (-ta)', 'uložený, skrytý uvnitř (ni+√dhā)', { kind: 'part', pat: 'a-m', rootId: 'dha' }],
-  ['āśrita', 'āśrita', 'příčestí min. (-ta)', 'opřený o, uchýlivší se k (ā+√śri)', { kind: 'part', pat: 'a-m', rootId: 'sri' }],
-  ['upaśama', 'upaśama', 'podst. jm. (muž.)', 'utišení, zklidnění, zánik mnohosti (upa+√śam)', { kind: 'noun', pat: 'a-m', rootId: 'sam' }],
+  ['samāhita', 'samāhita', 'příčestí min. (-ta)', 'soustředěný v samādhi (sam+ā+√dhā)', { kind: 'part', pat: 'a-m', rootId: 'dha' }],
+  ['vihita', 'vihita', 'příčestí min. (-ta)', 'předepsaný (vi+√dhā)', { kind: 'part', pat: 'a-n', rootId: 'dha' }],
+  ['nihita', 'nihita', 'příčestí min. (-ta)', 'uložený uvnitř (ni+√dhā)', { kind: 'part', pat: 'a-m', rootId: 'dha' }],
+  ['āśrita', 'āśrita', 'příčestí min. (-ta)', 'opřený o (ā+√śri)', { kind: 'part', pat: 'a-m', rootId: 'sri' }],
+  ['sammūḍha', 'sammūḍha', 'příčestí min. (-ta)', 'zcela zmatený, zaslepený (sam+√muh)', { kind: 'part', pat: 'a-m', rootId: 'ext-muh' }],
+  ['mūḍha', 'mūḍha', 'příčestí min. (-ta)', 'zmatený, zaslepený (√muh)', { kind: 'part', pat: 'a-m', rootId: 'ext-muh' }],
+  ['āviṣṭa', 'āviṣṭa', 'příčestí min. (-ta)', 'přemožený, prostoupený (ā+√viś)', { kind: 'part', pat: 'a-m', rootId: 'vis' }],
+  ['juṣṭa', 'juṣṭa', 'příčestí min. (-ta)', 'vyhledávaný, pěstovaný (√juṣ)', { kind: 'part', pat: 'a-m' }],
+  ['upaśama', 'upaśama', 'podst. jm. (muž.)', 'utišení, zklidnění (upa+√śam)', { kind: 'noun', pat: 'a-m', rootId: 'sam' }],
 
-  // Kmenové formy podstatných jmen na -an/-in/-as/-t v předních členech složenin
+  // Kmenové formy podstatných jmen na -an/-in/-as/-t
   ['ātma', 'ātman', 'podst. jm. (muž. -an)', 'Já, nejvyšší Vědomí', { kind: 'noun', pat: 'atman' }],
   ['ātman', 'ātman', 'podst. jm. (muž. -an)', 'Já, nejvyšší Vědomí', { kind: 'noun', pat: 'atman' }],
   ['brahma', 'brahman', 'podst. jm. (stř. -an)', 'Brahman, nekonečné Absolutno', { kind: 'noun', pat: 'brahman' }],
   ['brahman', 'brahman', 'podst. jm. (stř. -an)', 'Brahman, nekonečné Absolutno', { kind: 'noun', pat: 'brahman' }],
-  ['karma', 'karman', 'podst. jm. (stř. -an)', 'čin, jednání, zákon příčiny a následku', { kind: 'noun', pat: 'brahman' }],
+  ['karma', 'karman', 'podst. jm. (stř. -an)', 'čin, jednání', { kind: 'noun', pat: 'brahman' }],
   ['nāma', 'nāman', 'podst. jm. (stř. -an)', 'jméno, pojmenování', { kind: 'noun', pat: 'brahman' }],
   ['janma', 'janman', 'podst. jm. (stř. -an)', 'zrození, původ', { kind: 'noun', pat: 'brahman' }],
-  ['yogi', 'yogin', 'podst. jm. (muž. -in)', 'jogín, uskutečňovatel jógy', { kind: 'noun', pat: 'in-m' }],
-  ['sākṣi', 'sākṣin', 'podst. jm. (muž. -in)', 'svědek, čisté pozorující Vědomí', { kind: 'noun', pat: 'in-m' }],
+  ['yogi', 'yogin', 'podst. jm. (muž. -in)', 'jogín', { kind: 'noun', pat: 'in-m' }],
+  ['sākṣi', 'sākṣin', 'podst. jm. (muž. -in)', 'svědek, pozorující Vědomí', { kind: 'noun', pat: 'in-m' }],
   ['dehi', 'dehin', 'podst. jm. (muž. -in)', 'vtělený, nositel těla', { kind: 'noun', pat: 'in-m' }],
   ['prāṇi', 'prāṇin', 'podst. jm. (muž. -in)', 'živá bytost', { kind: 'noun', pat: 'in-m' }],
-  ['mano', 'manas', 'podst. jm. (sandhi -as→-o)', 'mysl (rozvažující složka nitra)', { kind: 'noun', pat: 'as-n' }],
+  ['arthin', 'arthin', 'příd. / podst. jm. (-in)', 'usilující o, toužící po', { kind: 'adj', pat: 'in-m' }],
+  ['mano', 'manas', 'podst. jm. (sandhi -as→-o)', 'mysl', { kind: 'noun', pat: 'as-n' }],
   ['manas', 'manas', 'podst. jm. (stř. -as)', 'mysl', { kind: 'noun', pat: 'as-n' }],
+  ['cetas', 'cetas', 'podst. jm. (stř. -as)', 'mysl, vědomí, nitro', { kind: 'noun', pat: 'as-n', rootId: 'cit' }],
   ['tapo', 'tapas', 'podst. jm. (sandhi -as→-o)', 'askeze, duchovní žár', { kind: 'noun', pat: 'as-n' }],
   ['tejo', 'tejas', 'podst. jm. (sandhi -as→-o)', 'zář, jas, oheň', { kind: 'noun', pat: 'as-n' }],
-  ['tamo', 'tamas', 'podst. jm. (sandhi -as→-o)', 'temnota, netečnost (guṇa)', { kind: 'noun', pat: 'as-n' }],
-  ['rajo', 'rajas', 'podst. jm. (sandhi -as→-o)', 'vášeň, aktivita (guṇa)', { kind: 'noun', pat: 'as-n' }],
-  ['jagat', 'jagat', 'podst. jm. (stř.)', 'svět, proměnlivý vesmír', { kind: 'noun' }],
-  ['jagad', 'jagat', 'podst. jm. (sandhi t→d)', 'svět, proměnlivý vesmír', { kind: 'noun' }],
+  ['tamo', 'tamas', 'podst. jm. (sandhi -as→-o)', 'temnota, netečnost', { kind: 'noun', pat: 'as-n' }],
+  ['rajo', 'rajas', 'podst. jm. (sandhi -as→-o)', 'vášeň, aktivita', { kind: 'noun', pat: 'as-n' }],
+  ['jagat', 'jagat', 'podst. jm. (stř.)', 'svět, vesmír', { kind: 'noun' }],
+  ['jagad', 'jagat', 'podst. jm. (sandhi t→d)', 'svět, vesmír', { kind: 'noun' }],
   ['vāk', 'vāc', 'podst. jm. (žen.)', 'řeč, slovo', { kind: 'noun' }],
   ['vāg', 'vāc', 'podst. jm. (sandhi k→g)', 'řeč, slovo', { kind: 'noun' }],
 
-  // Pilířová podstatná jména védánty (pro přední i zadní členy)
-  ['artha', 'artha', 'podst. jm. (muž.)', 'význam, smysl, skutečnost, cíl, věc', { kind: 'noun', pat: 'a-m' }],
-  ['rūpa', 'rūpa', 'podst. jm. (stř.)', 'tvar, podoba, forma, podstata', { kind: 'noun', pat: 'a-n' }],
-  ['svarūpa', 'svarūpa', 'podst. jm. (stř.)', 'vlastní podstata, pravá přirozenost', { kind: 'noun', pat: 'a-n' }],
-  ['svabhāva', 'svabhāva', 'podst. jm. (muž.)', 'vlastní přirozenost, bytostná povaha', { kind: 'noun', pat: 'a-m' }],
-  ['bhāva', 'bhāva', 'podst. jm. (muž.)', 'bytí, stav, povaha, postoj (√bhū)', { kind: 'noun', pat: 'a-m', rootId: 'bhu' }],
-  ['abhāva', 'abhāva', 'podst. jm. (muž.)', 'nebytí, nepřítomnost, neexistence', { kind: 'noun', pat: 'a-m', rootId: 'bhu' }],
+  // Jádrová podstatná jména
+  ['artha', 'artha', 'podst. jm. (muž.)', 'význam, skutečnost, cíl, účel', { kind: 'noun', pat: 'a-m' }],
+  ['rūpa', 'rūpa', 'podst. jm. (stř.)', 'tvar, podoba, podstata', { kind: 'noun', pat: 'a-n' }],
+  ['bhāva', 'bhāva', 'podst. jm. (muž.)', 'bytí, stav, povaha (√bhū)', { kind: 'noun', pat: 'a-m', rootId: 'bhu' }],
+  ['abhāva', 'abhāva', 'podst. jm. (muž.)', 'nebytí, nepřítomnost', { kind: 'noun', pat: 'a-m', rootId: 'bhu' }],
   ['deha', 'deha', 'podst. jm. (muž.)', 'tělo', { kind: 'noun', pat: 'a-m' }],
   ['śarīra', 'śarīra', 'podst. jm. (stř.)', 'tělo (pomíjivé)', { kind: 'noun', pat: 'a-n' }],
   ['indriya', 'indriya', 'podst. jm. (stř.)', 'smysl, smyslový orgán', { kind: 'noun', pat: 'a-n' }],
   ['buddhi', 'buddhi', 'podst. jm. (žen.)', 'intelekt, rozlišující mysl', { kind: 'noun', pat: 'i-f' }],
-  ['citta', 'citta', 'podst. jm. (stř.)', 'mysl, vědomí, paměť', { kind: 'noun', pat: 'a-n' }],
-  ['ahaṅkāra', 'ahaṅkāra', 'podst. jm. (muž.)', 'ego, pocit „já konám“', { kind: 'noun', pat: 'a-m' }],
-  ['prāṇa', 'prāṇa', 'podst. jm. (muž.)', 'životní dech, vitální síla', { kind: 'noun', pat: 'a-m' }],
-  ['kośa', 'kośa', 'podst. jm. (muž.)', 'pouzdro, obal (pañca-kośa)', { kind: 'noun', pat: 'a-m' }],
-  ['guṇa', 'guṇa', 'podst. jm. (muž.)', 'vlastnost, složka přírody (guṇa)', { kind: 'noun', pat: 'a-m' }],
-  ['sattva', 'sattva', 'podst. jm. (stř.)', 'čistota, jas, bytostnost', { kind: 'noun', pat: 'a-n' }],
+  ['citta', 'citta', 'podst. jm. (stř.)', 'mysl, vědomí', { kind: 'noun', pat: 'a-n' }],
+  ['prāṇa', 'prāṇa', 'podst. jm. (muž.)', 'životní dech', { kind: 'noun', pat: 'a-m' }],
+  ['kośa', 'kośa', 'podst. jm. (muž.)', 'obal, pouzdro', { kind: 'noun', pat: 'a-m' }],
+  ['guṇa', 'guṇa', 'podst. jm. (muž.)', 'vlastnost, složka přírody', { kind: 'noun', pat: 'a-m' }],
+  ['sattva', 'sattva', 'podst. jm. (stř.)', 'čistota, jas, harmonie', { kind: 'noun', pat: 'a-n' }],
   ['dharma', 'dharma', 'podst. jm. (muž.)', 'řád, povinnost, přirozenost', { kind: 'noun', pat: 'a-m' }],
   ['adharma', 'adharma', 'podst. jm. (muž.)', 'bezpráví, neřád', { kind: 'noun', pat: 'a-m' }],
-  ['jñāna', 'jñāna', 'podst. jm. (stř.)', 'poznání, přímé vědění (√jñā)', { kind: 'noun', pat: 'a-n', rootId: 'jna' }],
-  ['ajñāna', 'ajñāna', 'podst. jm. (stř.)', 'nevědomost, nepoznání Já', { kind: 'noun', pat: 'a-n', rootId: 'jna' }],
-  ['vijñāna', 'vijñāna', 'podst. jm. (stř.)', 'rozlišující poznání, uskutečněný vhled', { kind: 'noun', pat: 'a-n', rootId: 'jna' }],
-  ['prajñā', 'prajñā', 'podst. jm. (žen.)', 'moudrost, jasné vědomí (pra+√jñā)', { kind: 'noun', pat: 'aa-f', rootId: 'jna' }],
-  ['prajña', 'prajñā', 'člen složeniny (bahuvrīhi)', 'moudrost, jasné vědomí (v bahuvrīhi zkrácené na -a)', { kind: 'noun', pat: 'aa-f', rootId: 'jna' }],
+  ['jñāna', 'jñāna', 'podst. jm. (stř.)', 'poznání, vědění (√jñā)', { kind: 'noun', pat: 'a-n', rootId: 'jna' }],
+  ['ajñāna', 'ajñāna', 'podst. jm. (stř.)', 'nevědomost', { kind: 'noun', pat: 'a-n', rootId: 'jna' }],
+  ['vijñāna', 'vijñāna', 'podst. jm. (stř.)', 'rozlišující poznání', { kind: 'noun', pat: 'a-n', rootId: 'jna' }],
+  ['prajñā', 'prajñā', 'podst. jm. (žen.)', 'moudrost, jasné vědomí', { kind: 'noun', pat: 'aa-f', rootId: 'jna' }],
+  ['prajña', 'prajñā', 'člen složeniny (bahuvrīhi)', 'moudrost, jasné vědomí', { kind: 'noun', pat: 'aa-f', rootId: 'jna' }],
   ['vidyā', 'vidyā', 'podst. jm. (žen.)', 'poznání, vědění (√vid)', { kind: 'noun', pat: 'aa-f', rootId: 'vid' }],
-  ['avidyā', 'avidyā', 'podst. jm. (žen.)', 'nevědomost, nepoznání skutečnosti', { kind: 'noun', pat: 'aa-f', rootId: 'vid' }],
-  ['māyā', 'māyā', 'podst. jm. (žen.)', 'májá, klamná tvořivá moc zdání', { kind: 'noun', pat: 'aa-f' }],
-  ['jīva', 'jīva', 'podst. jm. (muž.)', 'individuální duše, živá bytost', { kind: 'noun', pat: 'a-m', rootId: 'jiv' }],
-  ['īśvara', 'īśvara', 'podst. jm. (muž.)', 'Pán, Stvořitel, vládce vesmíru', { kind: 'noun', pat: 'a-m', rootId: 'is' }],
-  ['īśa', 'īśa', 'podst. jm. (muž.)', 'Pán, vládce (√īś)', { kind: 'noun', pat: 'a-m', rootId: 'is' }],
-  ['deva', 'deva', 'podst. jm. (muž.)', 'bůh, zářící božstvo', { kind: 'noun', pat: 'a-m' }],
-  ['guru', 'guru', 'podst. jm. (muž.)', 'duchovní učitel, rozptylovatel tmy', { kind: 'noun', pat: 'u-m' }],
-  ['śiṣya', 'śiṣya', 'podst. jm. (muž.)', 'žák, student', { kind: 'noun', pat: 'a-m' }],
-  ['ācārya', 'ācārya', 'podst. jm. (muž.)', 'mistr, učitel tradice', { kind: 'noun', pat: 'a-m' }],
-  ['muni', 'muni', 'podst. jm. (muž.)', 'tichý mudrc', { kind: 'noun', pat: 'i-m' }],
-  ['ṛṣi', 'ṛṣi', 'podst. jm. (muž.)', 'zřec védských manter', { kind: 'noun', pat: 'i-m' }],
-  ['veda', 'veda', 'podst. jm. (muž.)', 'Véda, posvátné vědění (√vid)', { kind: 'noun', pat: 'a-m', rootId: 'vid' }],
-  ['anta', 'anta', 'podst. jm. (muž.)', 'konec, dovršení, vrchol, závěr', { kind: 'noun', pat: 'a-m' }],
-  ['vedānta', 'vedānta', 'podst. jm. (muž.)', 'védánta, dovršení Véd', { kind: 'noun', pat: 'a-m' }],
+  ['avidyā', 'avidyā', 'podst. jm. (žen.)', 'nevědomost', { kind: 'noun', pat: 'aa-f', rootId: 'vid' }],
+  ['māyā', 'māyā', 'podst. jm. (žen.)', 'májá, klamná moc zdání', { kind: 'noun', pat: 'aa-f' }],
+  ['jīva', 'jīva', 'podst. jm. (muž.)', 'individuální duše, život', { kind: 'noun', pat: 'a-m', rootId: 'jiv' }],
+  ['īśvara', 'īśvara', 'podst. jm. (muž.)', 'Pán, Stvořitel', { kind: 'noun', pat: 'a-m', rootId: 'is' }],
+  ['īśa', 'īśa', 'podst. jm. (muž.)', 'Pán, vládce', { kind: 'noun', pat: 'a-m', rootId: 'is' }],
+  ['veda', 'veda', 'podst. jm. (muž.)', 'Véda, posvátné vědění', { kind: 'noun', pat: 'a-m', rootId: 'vid' }],
+  ['anta', 'anta', 'podst. jm. (muž.)', 'konec, dovršení, závěr', { kind: 'noun', pat: 'a-m' }],
   ['śāstra', 'śāstra', 'podst. jm. (stř.)', 'písmo, posvátná nauka', { kind: 'noun', pat: 'a-n' }],
-  ['śruti', 'śruti', 'podst. jm. (žen.)', 'šruti — zjevené písmo (√śru)', { kind: 'noun', pat: 'i-f', rootId: 'sru' }],
-  ['smṛti', 'smṛti', 'podst. jm. (žen.)', 'smrti — tradice, paměť (√smṛ)', { kind: 'noun', pat: 'i-f', rootId: 'smr' }],
-  ['sūtra', 'sūtra', 'podst. jm. (stř.)', 'sútra, hutný aforismus', { kind: 'noun', pat: 'a-n' }],
-  ['bhāṣya', 'bhāṣya', 'podst. jm. (stř.)', 'komentář, výklad', { kind: 'noun', pat: 'a-n' }],
+  ['śruti', 'śruti', 'podst. jm. (žen.)', 'zjevené písmo (√śru)', { kind: 'noun', pat: 'i-f', rootId: 'sru' }],
+  ['smṛti', 'smṛti', 'podst. jm. (žen.)', 'tradice, paměť (√smṛ)', { kind: 'noun', pat: 'i-f', rootId: 'smr' }],
   ['vākya', 'vākya', 'podst. jm. (stř.)', 'výrok, věta (√vac)', { kind: 'noun', pat: 'a-n', rootId: 'vac' }],
-  ['śabda', 'śabda', 'podst. jm. (muž.)', 'slovo, zvuk, svědectví písma', { kind: 'noun', pat: 'a-m' }],
-  ['pramāṇa', 'pramāṇa', 'podst. jm. (stř.)', 'platný zdroj poznání', { kind: 'noun', pat: 'a-n' }],
-  ['jijñāsā', 'jijñāsā', 'podst. jm. (žen.)', 'touha poznat, hluboké tázání (desid. √jñā)', { kind: 'noun', pat: 'aa-f', rootId: 'jna' }],
+  ['jijñāsā', 'jijñāsā', 'podst. jm. (žen.)', 'touha poznat (√jñā)', { kind: 'noun', pat: 'aa-f', rootId: 'jna' }],
   ['mokṣa', 'mokṣa', 'podst. jm. (muž.)', 'osvobození (√muc)', { kind: 'noun', pat: 'a-m', rootId: 'muc' }],
   ['mukti', 'mukti', 'podst. jm. (žen.)', 'vysvobození, svoboda (√muc)', { kind: 'noun', pat: 'i-f', rootId: 'muc' }],
-  ['bandha', 'bandha', 'podst. jm. (muž.)', 'pouto, svázanost (√bandh)', { kind: 'noun', pat: 'a-m', rootId: 'bandh' }],
-  ['saṃsāra', 'saṃsāra', 'podst. jm. (muž.)', 'koloběh zrození a smrti', { kind: 'noun', pat: 'a-m' }],
-  ['sāgara', 'sāgara', 'podst. jm. (muž.)', 'oceán, moře', { kind: 'noun', pat: 'a-m' }],
-  ['sukha', 'sukha', 'podst. jm. (stř.)', 'štěstí, radost, příjemné', { kind: 'noun', pat: 'a-n' }],
-  ['duḥkha', 'duḥkha', 'podst. jm. (stř.)', 'utrpení, strast, nepříjemné', { kind: 'noun', pat: 'a-n' }],
-  ['ānanda', 'ānanda', 'podst. jm. (muž.)', 'blaženost, bezmezná plnost', { kind: 'noun', pat: 'a-m' }],
-  ['śānti', 'śānti', 'podst. jm. (žen.)', 'mír, hluboký klid (√śam)', { kind: 'noun', pat: 'i-f', rootId: 'sam' }],
+  ['kaivalya', 'kaivalya', 'podst. jm. (stř.)', 'naprostá jednota, osvobození', { kind: 'noun', pat: 'a-n' }],
+  ['saṃnyāsa', 'saṃnyāsa', 'podst. jm. (muž.)', 'zřeknutí se činů', { kind: 'noun', pat: 'a-m' }],
+  ['sannyāsa', 'saṃnyāsa', 'podst. jm. (muž.)', 'zřeknutí se činů', { kind: 'noun', pat: 'a-m' }],
+  ['niṣṭhā', 'niṣṭhā', 'podst. jm. (žen.)', 'pevné spočinutí, zakotvení', { kind: 'noun', pat: 'aa-f', rootId: 'stha' }],
+  ['niṣṭha', 'niṣṭhā', 'podst. jm. / příd. jm.', 'pevně zakotvený v', { kind: 'noun', pat: 'aa-f', rootId: 'stha' }],
+  ['lakṣaṇa', 'lakṣaṇa', 'podst. jm. (stř.)', 'znak, povaha, vymezení', { kind: 'noun', pat: 'a-n' }],
+  ['nirūpaṇa', 'nirūpaṇa', 'podst. jm. (stř.)', 'vyložení, určení povahy', { kind: 'noun', pat: 'a-n', rootId: 'rup' }],
+  ['anuṣṭhāna', 'anuṣṭhāna', 'podst. jm. (stř.)', 'vykonávání, praktická praxe', { kind: 'noun', pat: 'a-n', rootId: 'stha' }],
+  ['pradarśana', 'pradarśana', 'podst. jm. (stř.)', 'názorné ukázání, předvedení', { kind: 'noun', pat: 'a-n', rootId: 'drs' }],
+  ['hiṃsā', 'hiṃsā', 'podst. jm. (žen.)', 'ubližování, násilí', { kind: 'noun', pat: 'aa-f' }],
+  ['agnihotra', 'agnihotra', 'podst. jm. (stř.)', 'védská oběť ohni', { kind: 'noun', pat: 'a-n' }],
+  ['śrauta', 'śrauta', 'příd. jm.', 'védský (podle śruti)', { kind: 'adj', pat: 'a-m', rootId: 'sru' }],
+  ['smārta', 'smārta', 'příd. jm.', 'tradiční (podle smṛti)', { kind: 'adj', pat: 'a-m', rootId: 'smr' }],
+  ['sukha', 'sukha', 'podst. jm. (stř.)', 'štěstí, radost', { kind: 'noun', pat: 'a-n' }],
+  ['duḥkha', 'duḥkha', 'podst. jm. (stř.)', 'utrpení, strast', { kind: 'noun', pat: 'a-n' }],
+  ['ānanda', 'ānanda', 'podst. jm. (muž.)', 'blaženost, plnost', { kind: 'noun', pat: 'a-m' }],
+  ['śānti', 'śānti', 'podst. jm. (žen.)', 'mír, klid (√śam)', { kind: 'noun', pat: 'i-f', rootId: 'sam' }],
   ['satya', 'satya', 'podst. jm. (stř.)', 'pravda, skutečnost', { kind: 'noun', pat: 'a-n' }],
   ['tattva', 'tattva', 'podst. jm. (stř.)', 'skutečnost, pravá podstata', { kind: 'noun', pat: 'a-n' }],
-  ['bodha', 'bodha', 'podst. jm. (muž.)', 'probuzení, jasné poznání (√budh)', { kind: 'noun', pat: 'a-m', rootId: 'budh' }],
-  ['anubhava', 'anubhava', 'podst. jm. (muž.)', 'přímá zkušenost (anu+√bhū)', { kind: 'noun', pat: 'a-m', rootId: 'bhu' }],
-  ['anubhūti', 'anubhūti', 'podst. jm. (žen.)', 'přímé uskutečnění, bezprostřední prožitek', { kind: 'noun', pat: 'i-f', rootId: 'bhu' }],
-  ['caitanya', 'caitanya', 'podst. jm. (stř.)', 'čisté Vědomí', { kind: 'noun', pat: 'a-n', rootId: 'cit' }],
-  ['phala', 'phala', 'podst. jm. (stř.)', 'plod, ovoce, výsledek', { kind: 'noun', pat: 'a-n' }],
-  ['kāraṇa', 'kāraṇa', 'podst. jm. (stř.)', 'příčina (√kṛ)', { kind: 'noun', pat: 'a-n', rootId: 'kr' }],
-  ['kārya', 'kārya', 'podst. jm. (stř.)', 'účinek, následek; úkol (√kṛ)', { kind: 'noun', pat: 'a-n', rootId: 'kr' }],
+  ['bodha', 'bodha', 'podst. jm. (muž.)', 'probuzení, poznání (√budh)', { kind: 'noun', pat: 'a-m', rootId: 'budh' }],
+  ['phala', 'phala', 'podst. jm. (stř.)', 'plod, výsledek', { kind: 'noun', pat: 'a-n' }],
   ['prāpti', 'prāpti', 'podst. jm. (žen.)', 'dosažení, nabytí (pra+√āp)', { kind: 'noun', pat: 'i-f', rootId: 'ap' }],
-  ['utpatti', 'utpatti', 'podst. jm. (žen.)', 'vznik, zrod (ud+√pad)', { kind: 'noun', pat: 'i-f', rootId: 'pad' }],
-  ['sthiti', 'sthiti', 'podst. jm. (žen.)', 'trvání, pevné spočinutí (√sthā)', { kind: 'noun', pat: 'i-f', rootId: 'stha' }],
-  ['laya', 'laya', 'podst. jm. (muž.)', 'rozplynutí, návrat do zdroje (√lī)', { kind: 'noun', pat: 'a-m', rootId: 'li' }],
-  ['nāśa', 'nāśa', 'podst. jm. (muž.)', 'zánik, zničení (√naś)', { kind: 'noun', pat: 'a-m', rootId: 'nas' }],
   ['kṣetra', 'kṣetra', 'podst. jm. (stř.)', 'pole (tělo, dějiště)', { kind: 'noun', pat: 'a-n' }],
-  ['kuru', 'kuru', 'vl. jm. (muž.)', 'rod Kuruovců (Kurukṣetra)', { kind: 'noun', pat: 'u-m' }],
-  ['loka', 'loka', 'podst. jm. (muž.)', 'svět, rovina existence', { kind: 'noun', pat: 'a-m' }],
-  ['kāla', 'kāla', 'podst. jm. (muž.)', 'čas', { kind: 'noun', pat: 'a-m' }],
-  ['deśa', 'deśa', 'podst. jm. (muž.)', 'místo, prostor', { kind: 'noun', pat: 'a-m' }],
-  ['ākāśa', 'ākāśa', 'podst. jm. (muž.)', 'prostor, éter', { kind: 'noun', pat: 'a-m' }],
-  ['prakāśa', 'prakāśa', 'podst. jm. (muž.)', 'světlo, jas, záření', { kind: 'noun', pat: 'a-m' }],
-  ['timira', 'timira', 'podst. jm. (stř.)', 'temnota, zákal zraku', { kind: 'noun', pat: 'a-n' }],
-  ['sādhana', 'sādhana', 'podst. jm. (stř.)', 'prostředek, duchovní praxe (√sādh)', { kind: 'noun', pat: 'a-n' }],
-  ['viveka', 'viveka', 'podst. jm. (muž.)', 'rozlišování mezi věčným a pomíjivým', { kind: 'noun', pat: 'a-m' }],
-  ['vairāgya', 'vairāgya', 'podst. jm. (stř.)', 'nelpění, odvrácení od pomíjivého', { kind: 'noun', pat: 'a-n' }],
-  ['cūḍāmaṇi', 'cūḍāmaṇi', 'podst. jm. (muž.)', 'korunní klenot (Vivekacūḍāmaṇi)', { kind: 'noun', pat: 'i-m' }],
-  ['upadeśa', 'upadeśa', 'podst. jm. (muž.)', 'poučení, bezprostřední učení (upa+√diś)', { kind: 'noun', pat: 'a-m', rootId: 'dis' }],
-  ['prapañca', 'prapañca', 'podst. jm. (muž.)', 'rozvinutý svět jevů a mnohosti', { kind: 'noun', pat: 'a-m' }],
-  ['viṣaya', 'viṣaya', 'podst. jm. (muž.)', 'předmět smyslů, objekt', { kind: 'noun', pat: 'a-m' }],
-  ['vṛtti', 'vṛtti', 'podst. jm. (žen.)', 'myšlenkový pohyb, vlna mysli (√vṛt)', { kind: 'noun', pat: 'i-f', rootId: 'vrt' }],
-  ['vāsanā', 'vāsanā', 'podst. jm. (žen.)', 'jemný sklon, utajený otisk přání', { kind: 'noun', pat: 'aa-f' }],
-  ['saṃskāra', 'saṃskāra', 'podst. jm. (muž.)', 'jemný otisk činů v mysli', { kind: 'noun', pat: 'a-m', rootId: 'kr' }],
-  ['adhyāsa', 'adhyāsa', 'podst. jm. (muž.)', 'projekce, připsání na podklad', { kind: 'noun', pat: 'a-m' }],
-  ['adhiṣṭhāna', 'adhiṣṭhāna', 'podst. jm. (stř.)', 'skutečný podklad (adhi+√sthā)', { kind: 'noun', pat: 'a-n', rootId: 'stha' }],
-  ['upādhi', 'upādhi', 'podst. jm. (muž.)', 'podmiňující přívažek', { kind: 'noun', pat: 'i-m' }],
-  ['ābhāsa', 'ābhāsa', 'podst. jm. (muž.)', 'odlesk, zdánlivý obraz (ā+√bhās)', { kind: 'noun', pat: 'a-m' }],
-  ['pratibimba', 'pratibimba', 'podst. jm. (stř.)', 'odraz', { kind: 'noun', pat: 'a-n' }],
-  ['vikalpa', 'vikalpa', 'podst. jm. (muž.)', 'myšlenková konstrukce, dělení', { kind: 'noun', pat: 'a-m' }],
-  ['ākāra', 'ākāra', 'podst. jm. (muž.)', 'tvar, podoba, forma', { kind: 'noun', pat: 'a-m' }],
-  ['āśraya', 'āśraya', 'podst. jm. (muž.)', 'opora, útočiště, sídlo (ā+√śri)', { kind: 'noun', pat: 'a-m', rootId: 'sri' }],
-  ['saṅga', 'saṅga', 'podst. jm. (muž.)', 'lpění, připoutanost (√sañj)', { kind: 'noun', pat: 'a-m' }],
-  ['kāma', 'kāma', 'podst. jm. (muž.)', 'touha, žádost', { kind: 'noun', pat: 'a-m' }],
-  ['krodha', 'krodha', 'podst. jm. (muž.)', 'hněv', { kind: 'noun', pat: 'a-m' }],
-  ['lobha', 'lobha', 'podst. jm. (muž.)', 'chamtivost', { kind: 'noun', pat: 'a-m' }],
-  ['moha', 'moha', 'podst. jm. (muž.)', 'zaslepenost, klam', { kind: 'noun', pat: 'a-m' }],
+  ['kuru', 'kuru', 'vl. jm. (muž.)', 'rod Kuruovců', { kind: 'noun', pat: 'u-m' }],
+  ['sādhana', 'sādhana', 'podst. jm. (stř.)', 'prostředek, duchovní praxe', { kind: 'noun', pat: 'a-n' }],
+  ['viveka', 'viveka', 'podst. jm. (muž.)', 'rozlišování', { kind: 'noun', pat: 'a-m' }],
+  ['cūḍāmaṇi', 'cūḍāmaṇi', 'podst. jm. (muž.)', 'korunní klenot', { kind: 'noun', pat: 'i-m' }],
+  ['saṃsāra', 'saṃsāra', 'podst. jm. (muž.)', 'koloběh zrození a smrti', { kind: 'noun', pat: 'a-m' }],
+  ['sāgara', 'sāgara', 'podst. jm. (muž.)', 'oceán, moře', { kind: 'noun', pat: 'a-m' }],
+  ['prapañca', 'prapañca', 'podst. jm. (muž.)', 'rozvinutý svět mnohosti', { kind: 'noun', pat: 'a-m' }],
+  ['timira', 'timira', 'podst. jm. (stř.)', 'temnota, zákal', { kind: 'noun', pat: 'a-n' }],
+  ['śakti', 'śakti', 'podst. jm. (žen.)', 'síla, moc', { kind: 'noun', pat: 'i-f', rootId: 'sak' }],
+  ['pakṣa', 'pakṣa', 'podst. jm. (muž.)', 'stanovisko, strana', { kind: 'noun', pat: 'a-m' }],
   ['rāga', 'rāga', 'podst. jm. (muž.)', 'lpění, přitažlivost', { kind: 'noun', pat: 'a-m' }],
   ['dveṣa', 'dveṣa', 'podst. jm. (muž.)', 'odpor, nenávist', { kind: 'noun', pat: 'a-m' }],
   ['śoka', 'śoka', 'podst. jm. (muž.)', 'žal, zármutek', { kind: 'noun', pat: 'a-m' }],
-  ['bhaya', 'bhaya', 'podst. jm. (stř.)', 'strach, bázeň', { kind: 'noun', pat: 'a-n' }],
-  ['śama', 'śama', 'podst. jm. (muž.)', 'uklidnění mysli (√śam)', { kind: 'noun', pat: 'a-m', rootId: 'sam' }],
-  ['dama', 'dama', 'podst. jm. (muž.)', 'ovládnutí smyslů (√dam)', { kind: 'noun', pat: 'a-m' }],
-  ['śravaṇa', 'śravaṇa', 'podst. jm. (stř.)', 'naslouchání písmu (√śru)', { kind: 'noun', pat: 'a-n', rootId: 'sru' }],
-  ['manana', 'manana', 'podst. jm. (stř.)', 'hluboké uvažování (√man)', { kind: 'noun', pat: 'a-n', rootId: 'man' }],
-  ['nididhyāsana', 'nididhyāsana', 'podst. jm. (stř.)', 'vytrvalé rozjímání v Já (ni+√dhyai)', { kind: 'noun', pat: 'a-n', rootId: 'dhyai' }],
-  ['dhyāna', 'dhyāna', 'podst. jm. (stř.)', 'meditace, rozjímání (√dhyai)', { kind: 'noun', pat: 'a-n', rootId: 'dhyai' }],
-  ['yoga', 'yoga', 'podst. jm. (muž.)', 'jóga, sjednocení, kázeň (√yuj)', { kind: 'noun', pat: 'a-m', rootId: 'yuj' }],
-  ['bhakti', 'bhakti', 'podst. jm. (žen.)', 'oddanost, láska k Nejvyššímu', { kind: 'noun', pat: 'i-f' }],
-  ['samādhi', 'samādhi', 'podst. jm. (muž.)', 'hluboké pohroužení, sjednocení', { kind: 'noun', pat: 'i-m' }],
-  ['śakti', 'śakti', 'podst. jm. (žen.)', 'síla, moc, schopnost (√śak)', { kind: 'noun', pat: 'i-f', rootId: 'sak' }],
-  ['vidhi', 'vidhi', 'podst. jm. (muž.)', 'předpis, způsob, řád', { kind: 'noun', pat: 'i-m' }],
-  ['pakṣa', 'pakṣa', 'podst. jm. (muž.)', 'stanovisko, strana sporu', { kind: 'noun', pat: 'a-m' }],
-  ['siddhānta', 'siddhānta', 'podst. jm. (muž.)', 'konečný prokázaný závěr', { kind: 'noun', pat: 'a-m' }],
-  ['puruṣa', 'puruṣa', 'podst. jm. (muž.)', 'Duch, Vědomí, bytost', { kind: 'noun', pat: 'a-m' }],
-  ['prakṛti', 'prakṛti', 'podst. jm. (žen.)', 'prapříroda (tři guṇy)', { kind: 'noun', pat: 'i-f' }],
-  ['hṛdaya', 'hṛdaya', 'podst. jm. (stř.)', 'srdce, duchovní střed', { kind: 'noun', pat: 'a-n' }],
-  ['aṅga', 'aṅga', 'podst. jm. (stř.)', 'úd, složka, stupeň (aṣṭāṅga)', { kind: 'noun', pat: 'a-n' }],
-  ['mṛtyu', 'mṛtyu', 'podst. jm. (muž.)', 'smrt (√mṛ)', { kind: 'noun', pat: 'u-m', rootId: 'mr' }],
-  ['dṛṣṭi', 'dṛṣṭi', 'podst. jm. (žen.)', 'pohled, vidění (√dṛś)', { kind: 'noun', pat: 'i-f', rootId: 'drs' }],
-  ['darśana', 'darśana', 'podst. jm. (stř.)', 'vidění, vhled, filosofická škola (√dṛś)', { kind: 'noun', pat: 'a-n', rootId: 'drs' }],
-  ['gati', 'gati', 'podst. jm. (žen.)', 'cesta, cíl, stav (√gam)', { kind: 'noun', pat: 'i-f', rootId: 'gam' }],
-  ['rasa', 'rasa', 'podst. jm. (muž.)', 'šťáva, esence, výživná míza', { kind: 'noun', pat: 'a-m' }],
-  ['rudhira', 'rudhira', 'podst. jm. (stř.)', 'krev', { kind: 'noun', pat: 'a-n' }],
-  ['śukra', 'śukra', 'podst. jm. (stř.)', 'plodivá esence, jas', { kind: 'noun', pat: 'a-n' }],
-  ['purīṣa', 'purīṣa', 'podst. jm. (stř.)', 'odpadní látky těla', { kind: 'noun', pat: 'a-n' }],
-  ['saṃdeha', 'saṃdeha', 'podst. jm. (muž.)', 'pochybnost, nejistota', { kind: 'noun', pat: 'a-m' }],
-  ['saṃśaya', 'saṃśaya', 'podst. jm. (muž.)', 'pochybnost', { kind: 'noun', pat: 'a-m' }],
-  ['kṛtya', 'kṛtya', 'podst. jm. (stř.)', 'úkol, co má být vykonáno (√kṛ)', { kind: 'noun', pat: 'a-n', rootId: 'kr' }],
-  ['cakṣus', 'cakṣus', 'podst. jm. (stř.)', 'oko, zrak', { kind: 'noun' }],
-  ['akṣa', 'akṣi', 'člen složeniny', 'oko, zrak (pratyakṣa, kamalākṣa)', { kind: 'noun', pat: 'a-n' }],
-  ['mārga', 'mārga', 'podst. jm. (muž.)', 'cesta, stezka', { kind: 'noun', pat: 'a-m' }],
-  ['jana', 'jana', 'podst. jm. (muž.)', 'člověk, bytost, lidé', { kind: 'noun', pat: 'a-m' }],
-  ['nātha', 'nātha', 'podst. jm. (muž.)', 'pán, ochránce', { kind: 'noun', pat: 'a-m' }],
-  ['svapna', 'svapna', 'podst. jm. (muž.)', 'sen, snový stav', { kind: 'noun', pat: 'a-m' }],
-  ['jāgrat', 'jāgrat', 'příčestí / podst. jm.', 'bdělý stav vědomí', { kind: 'part' }],
-  ['suṣupti', 'suṣupti', 'podst. jm. (žen.)', 'hluboký spánek beze snů', { kind: 'noun', pat: 'i-f' }],
-  ['avasthā', 'avasthā', 'podst. jm. (žen.)', 'stav vědomí', { kind: 'noun', pat: 'aa-f' }],
+  ['moha', 'moha', 'podst. jm. (muž.)', 'zaslepenost, klam', { kind: 'noun', pat: 'a-m' }],
   ['bīja', 'bīja', 'podst. jm. (stř.)', 'semeno, zárodek', { kind: 'noun', pat: 'a-n' }],
-  ['dīpa', 'dīpa', 'podst. jm. (muž.)', 'lampa, svítilna', { kind: 'noun', pat: 'a-m' }],
-  ['bheda', 'bheda', 'podst. jm. (muž.)', 'rozdíl, mnohost', { kind: 'noun', pat: 'a-m' }],
-  ['abheda', 'abheda', 'podst. jm. (muž.)', 'jednota, nerozdílnost', { kind: 'noun', pat: 'a-m' }],
-  ['aikya', 'aikya', 'podst. jm. (stř.)', 'jednota, totožnost', { kind: 'noun', pat: 'a-n' }],
-  ['udaya', 'udaya', 'podst. jm. (muž.)', 'východ, vznik, vyvstání', { kind: 'noun', pat: 'a-m' }],
-  ['candra', 'candra', 'podst. jm. (muž.)', 'měsíc', { kind: 'noun', pat: 'a-m' }],
-  ['sūrya', 'sūrya', 'podst. jm. (muž.)', 'slunce', { kind: 'noun', pat: 'a-m' }],
-  ['bala', 'bala', 'podst. jm. (stř.)', 'síla, moc', { kind: 'noun', pat: 'a-n' }],
-  ['sāra', 'sāra', 'podst. jm. (muž.)', 'esence, jádro, podstata (Vedāntasāra)', { kind: 'noun', pat: 'a-m' }],
+  ['doṣa', 'doṣa', 'podst. jm. (muž.)', 'vada, chyba, poskvrna', { kind: 'noun', pat: 'a-m' }],
+  ['rasa', 'rasa', 'podst. jm. (muž.)', 'šťáva, výživná míza', { kind: 'noun', pat: 'a-m' }],
+  ['rudhira', 'rudhira', 'podst. jm. (stř.)', 'krev', { kind: 'noun', pat: 'a-n' }],
+  ['śukra', 'śukra', 'podst. jm. (stř.)', 'plodivá esence', { kind: 'noun', pat: 'a-n' }],
+  ['purīṣa', 'purīṣa', 'podst. jm. (stř.)', 'odpadní látky těla', { kind: 'noun', pat: 'a-n' }],
+  ['ṛṣi', 'ṛṣi', 'podst. jm. (muž.)', 'zřec védských manter', { kind: 'noun', pat: 'i-m' }],
+  ['aśru', 'aśru', 'podst. jm. (stř.)', 'slzy', { kind: 'noun', pat: 'u-m' }],
+  ['ākula', 'ākula', 'příd. jm.', 'zkalený, rozrušený', { kind: 'adj', pat: 'a-m' }],
+  ['īkṣaṇa', 'īkṣaṇa', 'podst. jm. (stř.)', 'oko, pohled (√īkṣ)', { kind: 'noun', pat: 'a-n', rootId: 'iks' }],
+  ['kṛpā', 'kṛpā', 'podst. jm. (žen.)', 'lítost, soucit', { kind: 'noun', pat: 'aa-f' }],
+  ['śuddhi', 'śuddhi', 'podst. jm. (žen.)', 'očista, čistota', { kind: 'noun', pat: 'i-f', rootId: 'ext-sudh' }],
+  ['samuccaya', 'samuccaya', 'podst. jm. (muž.)', 'spojení, kombinace', { kind: 'noun', pat: 'a-m' }],
+  ['niṣedha', 'niṣedha', 'podst. jm. (muž.)', 'popření, odmítnutí', { kind: 'noun', pat: 'a-m', rootId: 'sidh' }],
+  ['vikriyā', 'vikriyā', 'podst. jm. (žen.)', 'proměna, modifikace', { kind: 'noun', pat: 'aa-f', rootId: 'kr' }],
+  ['kartṛtva', 'kartṛtva', 'podst. jm. (stř.)', 'konatelství', { kind: 'noun', pat: 'a-n', rootId: 'kr' }],
+  ['akartṛtva', 'akartṛtva', 'podst. jm. (stř.)', 'nekonatelství', { kind: 'noun', pat: 'a-n', rootId: 'kr' }],
+  ['ekatva', 'ekatva', 'podst. jm. (stř.)', 'jednota, jedinost', { kind: 'noun', pat: 'a-n' }],
+  ['anekatva', 'anekatva', 'podst. jm. (stř.)', 'mnohost, rozrůzněnost', { kind: 'noun', pat: 'a-n' }],
 
-  // Typické ZADNÍ členy složenin (Upapada, Bahuvrīhi a abstraktní přípony)
-  ['ādi', 'ādi', 'zadní člen (bahuvrīhi)', 'a další, počínaje (…a ostatní)', { kind: 'bahuvrihiEnd', pat: 'i-m' }],
-  ['ātmaka', 'ātmaka', 'zadní člen (bahuvrīhi)', 'mající povahu / podstatu čeho', { kind: 'bahuvrihiEnd', pat: 'a-m' }],
-  ['maya', 'maya', 'přípona (-maya)', 'utvořený z, sestávající z, plný čeho', { kind: 'adj', pat: 'a-m' }],
-  ['mātra', 'mātra', 'zadní člen', 'pouhý, jen, jedině (čisté…)', { kind: 'adj', pat: 'a-n' }],
-  ['jña', '-jña (√jñā)', 'slovesný člen (upapada)', 'znající, znalec (od √jñā)', { kind: 'upapada', pat: 'a-m', rootId: 'jna' }],
-  ['vid', '-vid (√vid)', 'slovesný člen (upapada)', 'znalec, vědoucí (od √vid)', { kind: 'upapada', rootId: 'vid' }],
-  ['da', '-da (√dā)', 'slovesný člen (upapada)', 'dávající, přinášející (od √dā)', { kind: 'upapada', pat: 'a-m', rootId: 'da' }],
-  ['ga', '-ga (√gam)', 'slovesný člen (upapada)', 'jdoucí, směřující (od √gam)', { kind: 'upapada', pat: 'a-m', rootId: 'gam' }],
-  ['stha', '-stha (√sthā)', 'slovesný člen (upapada)', 'stojící v, spočívající v (od √sthā)', { kind: 'upapada', pat: 'a-m', rootId: 'stha' }],
-  ['ja', '-ja (√jan)', 'slovesný člen (upapada)', 'zrozený z, pocházející z (od √jan)', { kind: 'upapada', pat: 'a-m', rootId: 'jan' }],
-  ['kāra', '-kāra (√kṛ)', 'slovesný člen (upapada)', 'tvůrce, původce, způsobující (od √kṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'kr' }],
-  ['kara', '-kara (√kṛ)', 'slovesný člen (upapada)', 'činící, působící (od √kṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'kr' }],
-  ['hara', '-hara (√hṛ)', 'slovesný člen (upapada)', 'odnímající, ničící (od √hṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'hr' }],
-  ['dhara', '-dhara (√dhṛ)', 'slovesný člen (upapada)', 'nesoucí, udržující (od √dhṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'dhr' }],
-  ['darśin', '-darśin (√dṛś)', 'slovesný člen (upapada)', 'vidoucí, nazírající (od √dṛś)', { kind: 'upapada', pat: 'in-m', rootId: 'drs' }],
-  ['vādin', '-vādin (√vad)', 'slovesný člen (upapada)', 'hlásající, zastánce nauky (od √vad)', { kind: 'upapada', pat: 'in-m', rootId: 'vad' }],
-  ['gāmin', '-gāmin (√gam)', 'slovesný člen (upapada)', 'kráčející, vedoucí k (od √gam)', { kind: 'upapada', pat: 'in-m', rootId: 'gam' }],
-  ['tva', '-tva', 'abstraktní přípona (stř.)', 'stav / povaha „býti čím“ (-ost, -ství)', { kind: 'suffix', pat: 'a-n' }],
-  ['tā', '-tā', 'abstraktní přípona (žen.)', 'stav / povaha „býti čím“ (-ost, -ství)', { kind: 'suffix', pat: 'aa-f' }],
+  // Typické ZADNÍ členy složenin (Upapada, Bahuvrīhi, přípony)
+  ['ādi', 'ādi', 'zadní člen (bahuvrīhi)', 'a další, počínaje', { kind: 'bahuvrihiEnd', pat: 'i-m' }],
+  ['ātmaka', 'ātmaka', 'zadní člen (bahuvrīhi)', 'mající povahu čeho', { kind: 'bahuvrihiEnd', pat: 'a-m' }],
+  ['maya', 'maya', 'přípona (-maya)', 'sestávající z, plný čeho', { kind: 'adj', pat: 'a-m' }],
+  ['mātra', 'mātra', 'zadní člen', 'pouhý, jen, jedině', { kind: 'adj', pat: 'a-n' }],
+  ['jña', '-jña (√jñā)', 'slovesný člen (upapada)', 'znající, znalec (√jñā)', { kind: 'upapada', pat: 'a-m', rootId: 'jna' }],
+  ['vid', '-vid (√vid)', 'slovesný člen (upapada)', 'znalec, vědoucí (√vid)', { kind: 'upapada', rootId: 'vid' }],
+  ['da', '-da (√dā)', 'slovesný člen (upapada)', 'dávající, přinášející (√dā)', { kind: 'upapada', pat: 'a-m', rootId: 'da' }],
+  ['ga', '-ga (√gam)', 'slovesný člen (upapada)', 'jdoucí, směřující (√gam)', { kind: 'upapada', pat: 'a-m', rootId: 'gam' }],
+  ['stha', '-stha (√sthā)', 'slovesný člen (upapada)', 'spočívající v (√sthā)', { kind: 'upapada', pat: 'a-m', rootId: 'stha' }],
+  ['ja', '-ja (√jan)', 'slovesný člen (upapada)', 'zrozený z (√jan)', { kind: 'upapada', pat: 'a-m', rootId: 'jan' }],
+  ['kāra', '-kāra (√kṛ)', 'slovesný člen (upapada)', 'tvůrce, původce (√kṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'kr' }],
+  ['kara', '-kara (√kṛ)', 'slovesný člen (upapada)', 'činící, působící (√kṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'kr' }],
+  ['hara', '-hara (√hṛ)', 'slovesný člen (upapada)', 'odnímající, ničící (√hṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'hr' }],
+  ['dhara', '-dhara (√dhṛ)', 'slovesný člen (upapada)', 'nesoucí, udržující (√dhṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'dhr' }],
+  ['darśin', '-darśin (√dṛś)', 'slovesný člen (upapada)', 'vidoucí, nazírající (√dṛś)', { kind: 'upapada', pat: 'in-m', rootId: 'drs' }],
+  ['vādin', '-vādin (√vad)', 'slovesný člen (upapada)', 'zastánce nauky (√vad)', { kind: 'upapada', pat: 'in-m', rootId: 'vad' }],
+  ['gāmin', '-gāmin (√gam)', 'slovesný člen (upapada)', 'kráčející, vedoucí k (√gam)', { kind: 'upapada', pat: 'in-m', rootId: 'gam' }],
+  ['tva', '-tva', 'abstraktní přípona (stř.)', 'povaha / stav „býti čím“ (-ost)', { kind: 'suffix', pat: 'a-n' }],
+  ['tā', '-tā', 'abstraktní přípona (žen.)', 'povaha / stav „býti čím“ (-ost)', { kind: 'suffix', pat: 'aa-f' }],
+  ['vat', '-vat', 'přivlastňovací přípona (matup)', 'obdařený čím, mající (např. mithyājñānavat)', { kind: 'suffix', pat: 'vat-m' }],
+  ['mat', '-mat', 'přivlastňovací přípona (matup)', 'obdařený čím, nadaný čím (např. buddhimat)', { kind: 'suffix', pat: 'vat-m' }],
 ];
 
 // Dvojice pro automatické rozpoznání Dvandva (slučovací složeniny A + B)
@@ -344,18 +298,31 @@ const DVANDVA_PAIRS = new Set([
   'dharma+adharma', 'satya+asatya', 'vidya+avidya', 'jnana+vijnana', 'sama+dama',
   'desa+kala', 'karya+karana', 'janma+mrtyu', 'sruti+smrti', 'sat+cit', 'cit+ananda',
   'sattva+rajas', 'rajas+tamas', 'sravana+manana', 'manana+nididhyasana',
-  'rasa+rudhira', 'rudhira+sukra', 'sukra+purisa', 'bhuta+bhavya',
+  'rasa+rudhira', 'rudhira+sukra', 'sukra+purisa', 'bhuta+bhavya', 'soka+moha',
+  'jnana+karma', 'srauta+smarta', 'akartrtva+ekatva', 'kartrtva+anekatva',
+  'punya+papa', 'subha+asubha', 'ista+anista', 'priya+apriya',
 ]);
 
-// Koncovky posledního členu složeniny (určují pád celé samásy!)
+// Koncovky posledního členu složeniny (VČETNĚ souhláskových kmenů -as/-in/-an!)
 const LAST_MEMBER_INFLECTIONS = [
-  // Specifické abstraktní koncovky -tā / -tva (např. pratyagātmatayā, nityatvāt) — musí být před kratším -aya/-at!
+  // Specifické abstraktní koncovky -tā / -tva
   { suf: 'tvena', stemAdd: 'tva', caseLabel: '3. pád j. č. stř. (-tvena · „svou povahou“)' },
   { suf: 'taya', stemAdd: 'ta', caseLabel: '3. pád j. č. žen. (-tayā · „jakožto / svou povahou“)' },
   { suf: 'tvat', stemAdd: 'tva', caseLabel: '5. pád j. č. stř. (-tvāt · „protože má povahu…“)' },
   { suf: 'tvam', stemAdd: 'tva', caseLabel: '1./2. pád j. č. stř. (-tvam · abstraktní stav)' },
   { suf: 'tve', stemAdd: 'tva', caseLabel: '7. pád j. č. stř. (-tve · „při / v povaze…“)' },
-  // Dlouhé jednoznačné koncovky
+  // Souhláskové kmeny (-as: cetasaḥ/manasaḥ; -vat/-mat: mithyājñānavataḥ; -in: arthinā/dehinaḥ)
+  { suf: 'asah', stemAdd: 'as', caseLabel: '5./6. pád j. č. (-asaḥ · genitiv / ablativ kmene na -as)' },
+  { suf: 'asa', stemAdd: 'as', caseLabel: '3. pád j. č. (-asā · instrumentál kmene na -as)' },
+  { suf: 'asi', stemAdd: 'as', caseLabel: '7. pád j. č. (-asi · lokativ kmene na -as)' },
+  { suf: 'atah', stemAdd: 'at', caseLabel: '5./6. pád j. č. (-ataḥ · genitiv / ablativ kmene -vat/-mat)' },
+  { suf: 'ata', stemAdd: 'at', caseLabel: '3. pád j. č. (-atā · instrumentál kmene -vat/-mat)' },
+  { suf: 'ati', stemAdd: 'at', caseLabel: '7. pád j. č. (-ati · lokativ kmene -vat/-mat)' },
+  { suf: 'ina', stemAdd: 'in', caseLabel: '3. pád j. č. (-inā / -iṇā · instrumentál kmene na -in)' },
+  { suf: 'inah', stemAdd: 'in', caseLabel: '5./6. pád j. č. / 1. mn. č. (-inaḥ · kmen na -in)' },
+  { suf: 'ini', stemAdd: 'in', caseLabel: '7. pád j. č. (-ini · lokativ kmene na -in)' },
+  { suf: 'inam', stemAdd: 'in', caseLabel: '2. pád j. č. (-inam) / 6. mn. č. (-inām)' },
+  // Standardní samohláskové koncovky (-a/-ā/-i/-u)
   { suf: 'abhyam', stemAdd: 'a', caseLabel: '3./4./5. pád duálu (-ābhyām)' },
   { suf: 'ebhyah', stemAdd: 'a', caseLabel: '4./5. pád mn. č. (-ebhyaḥ · dativ / ablativ)' },
   { suf: 'ibhyah', stemAdd: 'i', caseLabel: '4./5. pád mn. č. (-ibhyaḥ · dativ / ablativ)' },
@@ -366,7 +333,7 @@ const LAST_MEMBER_INFLECTIONS = [
   { suf: 'asya', stemAdd: 'a', caseLabel: '6. pád j. č. (-asya · genitiv)' },
   { suf: 'ayah', stemAdd: 'a', caseLabel: '5./6. pád j. č. žen. (-āyāḥ · ablativ / genitiv)' },
   { suf: 'ayam', stemAdd: 'a', caseLabel: '7. pád j. č. žen. (-āyām · lokativ)' },
-  { suf: 'ayoh', stemAdd: 'a', caseLabel: '6./7. pád duálu (-ayoḥ · genitiv / lokativ)' },
+  { suf: 'ayoh', stemAdd: 'a', caseLabel: '6./7. pád duálu (-ayoḥ · genitiv / lokativ dvojice)' },
   { suf: 'abhih', stemAdd: 'a', caseLabel: '3. pád mn. č. žen. (-ābhiḥ · instrumentál)' },
   { suf: 'esu', stemAdd: 'a', caseLabel: '7. pád mn. č. (-eṣu · lokativ)' },
   { suf: 'isu', stemAdd: 'i', caseLabel: '7. pád mn. č. (-iṣu · lokativ)' },
@@ -376,7 +343,7 @@ const LAST_MEMBER_INFLECTIONS = [
   { suf: 'ena', stemAdd: 'a', caseLabel: '3. pád j. č. (-ena / -eṇa · instrumentál)' },
   { suf: 'ina', stemAdd: 'i', caseLabel: '3. pád j. č. (-inā / -iṇā · instrumentál)' },
   { suf: 'una', stemAdd: 'u', caseLabel: '3. pád j. č. (-unā / -uṇā · instrumentál)' },
-  { suf: 'aya', stemAdd: 'a', caseLabel: '4. pád j. č. (-āya · dativ) / 3. pád j. č. žen. (-ayā)' },
+  { suf: 'aya', stemAdd: 'a', caseLabel: '4. pád j. č. (-āya · dativ) / 3. pád žen. (-ayā)' },
   { suf: 'aih', stemAdd: 'a', caseLabel: '3. pád mn. č. (-aiḥ · instrumentál)' },
   { suf: 'at', stemAdd: 'a', caseLabel: '5. pád j. č. (-āt · ablativ)' },
   { suf: 'ah', stemAdd: 'a', caseLabel: '1. pád j./mn. č. (-aḥ / -āḥ · nominativ)' },
@@ -391,19 +358,40 @@ const LAST_MEMBER_INFLECTIONS = [
   { suf: 'e', stemAdd: 'a', caseLabel: '7. pád j. č. (-e · lokativ) / 1./2. duál stř.' },
 ];
 
-// Pravidlo ṇatva pro popis instrumentálu (-eṇa) a genitivu (-āṇām)
+// Pravidlo ṇatva
 function needsNatva(base) {
   const m = String(base || '').match(/.*[rṛṝṣ]([^rṛṝṣ]*)$/);
   if (!m) return false;
   return !/[cjñśṭḍṇtdnls]/.test(m[1]);
 }
 
+function shortGloss(meaning) {
+  return String(meaning || '')
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;]/)[0]
+    .trim();
+}
+
+function buildLongVowelMask(iast) {
+  const mask = [];
+  for (const ch of String(iast || '').toLowerCase()) {
+    if (ch === 'ā' || ch === 'ī' || ch === 'ū') {
+      mask.push(true);
+    } else {
+      const a = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      for (const c of a) {
+        if (c >= 'a' && c <= 'z') mask.push(false);
+      }
+    }
+  }
+  return mask;
+}
+
 // ----------------------------------------------------------------------------
-// 2. Třída SamasaAnalyzer (DP Viterbi rozklad + klasifikace druhu samásy)
+// 2. Třída SamasaAnalyzer (5 500+ kmenů + Cvi-složeniny + Viterbi DP + překlad)
 // ----------------------------------------------------------------------------
 export class SamasaAnalyzer {
-  constructor() {
-    // asciiKey -> lexeme entry
+  constructor(extraVocabRows = []) {
     this.lexMap = new Map();
     for (const [comp, lemma, pos, meaning, opts = {}] of SAMASA_LEXICON) {
       const k = toAsciiKey(comp);
@@ -418,49 +406,218 @@ export class SamasaAnalyzer {
           kind: opts.kind || 'noun',
           pat: opts.pat || null,
           rootId: opts.rootId || null,
+          core: true,
         });
       }
     }
+    if (Array.isArray(extraVocabRows) && extraVocabRows.length) {
+      this.loadExtraVocab(extraVocabRows);
+    }
   }
 
-  // Odloupni vnější koncové sandhi celé složeniny
-  _externalSandhiVariants(ascii) {
-    const out = [{ word: ascii, note: null, penalty: 0 }];
-    const seen = new Set([ascii]);
-    const push = (w, n, p) => {
-      if (!w || w.length < 4 || seen.has(w)) return;
-      seen.add(w);
-      out.push({ word: w, note: n, penalty: p });
+  loadExtraVocab(rows) {
+    if (!Array.isArray(rows)) return;
+    for (const row of rows) {
+      if (!Array.isArray(row) || row.length < 4) continue;
+      const [comp, lemma, pos, meaning, pat, rootId, kind] = row;
+      const k = toAsciiKey(comp);
+      if (!k || k.length < 2 || this.lexMap.has(k)) continue;
+      this.lexMap.set(k, {
+        key: k,
+        comp,
+        lemma,
+        pos: pos || 'podst. jm.',
+        meaning,
+        kind: kind || 'noun',
+        pat: pat || null,
+        rootId: rootId || null,
+        core: false,
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // A) Cvi-složeniny (Pāṇini 5.4.50: -ī- + √kṛ / √bhū)
+  //    Např. sādhāraṇīkaroti, viṣayīkaroti, ekībhavati, pañcīkaraṇa, bhasmīkṛta,
+  //    vaśīkaroti, aṅgīkaroti, svīkaroti, prakaṭībhavati, sākṣātkṛtya…
+  // --------------------------------------------------------------------------
+  analyzeCvi(ascii, cleanedIast, verbAnalyzer) {
+    if (!ascii || ascii.length < 7) return null;
+
+    // Vzorce pro cvi-tvar: <prefixStem> + i + <tvar od √kṛ nebo √bhū>
+    // (a rovněž sākṣāt + <tvar od √kṛ>)
+    const CVI_VERB_SUFFIXES = [
+      // √kṛ konečné i neurčité tvary
+      { pat: /ikaroti$/, rootId: 'kr', root: '√kṛ', baseForm: 'karoti', verbLabel: 'přítomný 3. j. č. (Laṭ · P)', czVerb: 'činí / proměňuje v', tense: 'lat', voice: 'P', hl: 'karoti' },
+      { pat: /ikurute$/, rootId: 'kr', root: '√kṛ', baseForm: 'kurute', verbLabel: 'přítomný 3. j. č. (Laṭ · A)', czVerb: 'činí pro sebe / přijímá za', tense: 'lat', voice: 'A', hl: 'kurute' },
+      { pat: /ikurvanti$/, rootId: 'kr', root: '√kṛ', baseForm: 'kurvanti', verbLabel: 'přítomný 3. mn. č. (Laṭ · P)', czVerb: 'činí / proměňují v', tense: 'lat', voice: 'P', hl: 'kurvanti' },
+      { pat: /ikaromi$/, rootId: 'kr', root: '√kṛ', baseForm: 'karomi', verbLabel: 'přítomný 1. j. č. (Laṭ · P)', czVerb: 'činím / proměňuji v', tense: 'lat', voice: 'P', hl: 'karomi' },
+      { pat: /ikuryat$/, rootId: 'kr', root: '√kṛ', baseForm: 'kuryāt', verbLabel: 'optativ 3. j. č. (Vidhiliṅ)', czVerb: 'měl by učinit', tense: 'vidhilin', voice: 'P', hl: 'kuryat' },
+      { pat: /ikuryad$/, rootId: 'kr', root: '√kṛ', baseForm: 'kuryāt', verbLabel: 'optativ 3. j. č. (Vidhiliṅ)', czVerb: 'měl by učinit', tense: 'vidhilin', voice: 'P', hl: 'kuryat' },
+      { pat: /ikriyate$/, rootId: 'kr', root: '√kṛ', baseForm: 'kriyate', verbLabel: 'pasivum 3. j. č. (Karmaṇi)', czVerb: 'je činěn / proměňován v', tense: 'lat', voice: 'PASS', hl: 'kriyate' },
+      { pat: /ikriyante$/, rootId: 'kr', root: '√kṛ', baseForm: 'kriyante', verbLabel: 'pasivum 3. mn. č. (Karmaṇi)', czVerb: 'jsou činěni / proměňováni v', tense: 'lat', voice: 'PASS', hl: 'kriyante' },
+      { pat: /ikrtya$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛtya', verbLabel: 'přechodník / gerundium (-tya)', czVerb: 'učiniv / proměniv v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ikrtva$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛtvā', verbLabel: 'přechodník / gerundium (-tvā)', czVerb: 'učiniv / proměniv v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ikartum$/, rootId: 'kr', root: '√kṛ', baseForm: 'kartum', verbLabel: 'infinitiv (-tum)', czVerb: 'učinit / proměnit v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ikrta[hmns]?$/, rootId: 'kr', root: '√kṛ', baseForm: 'kṛta', verbLabel: 'příčestí minulé trpné (-ta)', czVerb: 'učiněný / proměněný v', tense: 'lat', voice: 'PASS', hl: '' },
+      { pat: /ikarana[hmns]?$/, rootId: 'kr', root: '√kṛ', baseForm: 'karaṇa', verbLabel: 'dějové podst. jméno (-ana)', czVerb: 'učinění / přeměna v', tense: 'lat', voice: 'P', hl: '' },
+      // √bhū konečné i neurčité tvary
+      { pat: /ibhavati$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavati', verbLabel: 'přítomný 3. j. č. (Laṭ · P)', czVerb: 'stává se / proměňuje se v', tense: 'lat', voice: 'P', hl: 'bhavati' },
+      { pat: /ibhavanti$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavanti', verbLabel: 'přítomný 3. mn. č. (Laṭ · P)', czVerb: 'stávají se / proměňují se v', tense: 'lat', voice: 'P', hl: 'bhavanti' },
+      { pat: /ibhavet$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavet', verbLabel: 'optativ 3. j. č. (Vidhiliṅ)', czVerb: 'měl by se stát', tense: 'vidhilin', voice: 'P', hl: 'bhavet' },
+      { pat: /ibhaved$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhavet', verbLabel: 'optativ 3. j. č. (Vidhiliṅ)', czVerb: 'měl by se stát', tense: 'vidhilin', voice: 'P', hl: 'bhavet' },
+      { pat: /ibhuya$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhūya', verbLabel: 'přechodník / gerundium (-ya)', czVerb: 'stav se / proměniv se v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ibhuta[hmns]?$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhūta', verbLabel: 'příčestí minulé (-ta)', czVerb: 'stavší se / proměněný v', tense: 'lat', voice: 'P', hl: '' },
+      { pat: /ibhava[hmns]?$/, rootId: 'bhu', root: '√bhū', baseForm: 'bhāva', verbLabel: 'dějové podst. jméno (-bhāva)', czVerb: 'stání se / přeměna v', tense: 'lat', voice: 'P', hl: '' },
+    ];
+
+    let matchedRule = null;
+    let rawPre = '';
+    for (const rule of CVI_VERB_SUFFIXES) {
+      const m = ascii.match(rule.pat);
+      if (m) {
+        const pre = ascii.slice(0, m.index);
+        if (pre.length >= 2) {
+          matchedRule = rule;
+          rawPre = pre;
+          break;
+        }
+      }
+    }
+    if (!matchedRule) return null;
+
+    // Zrekonstruuj původní kmen před cvi-příponou -ī- (a/ā/i -> ī: sādhāraṇa -> sādhāraṇī, eka -> ekī, bhasman -> bhasmī, sva -> svī)
+    const preLex =
+      this.lexMap.get(rawPre + 'a') ||
+      this.lexMap.get(rawPre + 'i') ||
+      this.lexMap.get(rawPre + 'an') ||
+      this.lexMap.get(rawPre) ||
+      null;
+
+    // Zabraň falešnému cvi u obyčejných slov končících na -ikṛta apod., pokud základ není známý a nemá ani ≥4 znaky
+    if (!preLex && rawPre.length < 4) return null;
+
+    const baseLemma = preLex ? preLex.lemma : rawPre + 'a';
+    const baseMeaning = preLex ? preLex.meaning : 'základní pojem před cvi-přeměnou (-ī-)';
+    const basePos = preLex ? preLex.pos : 'podst./příd. jm.';
+    const basePat = preLex?.pat || 'a-m';
+
+    const conjParams = new URLSearchParams();
+    conjParams.set('root', matchedRule.rootId);
+    conjParams.set('tense', matchedRule.tense);
+    conjParams.set('voice', matchedRule.voice);
+    if (matchedRule.hl) conjParams.set('form', matchedRule.hl);
+
+    const declParams = new URLSearchParams();
+    declParams.set('pattern', basePat);
+    if (!['aham', 'tvam', 'tad-n'].includes(basePat)) declParams.set('word', baseLemma);
+
+    const cviFirstIast = baseLemma.replace(/(?:an|[aāiīuū])$/, '') + 'ī';
+
+    const members = [
+      {
+        num: 1,
+        compIast: cviFirstIast,
+        lemmaIast: baseLemma,
+        deva: iastToDeva(baseLemma),
+        pos: basePos,
+        meaning: baseMeaning,
+        isFinal: false,
+        finalCase: null,
+        links: [
+          {
+            label: 'Skloňovač',
+            href: `/sanskrt/?${declParams.toString()}#sklonovac`,
+            kind: 'decl',
+          },
+        ],
+      },
+      {
+        num: 2,
+        compIast: matchedRule.baseForm,
+        lemmaIast: `${matchedRule.baseForm} (${matchedRule.root})`,
+        deva: iastToDeva(matchedRule.baseForm),
+        pos: matchedRule.verbLabel,
+        meaning: matchedRule.root === '√kṛ' ? 'činit, přetvářet, způsobovat' : 'být, stávat se, proměňovat se',
+        isFinal: true,
+        finalCase: null,
+        links: [
+          {
+            label: `Kořen ${matchedRule.root}`,
+            href: `/sanskrt/?q=${encodeURIComponent(matchedRule.root.replace('√', ''))}#koreny`,
+            kind: 'root',
+          },
+          {
+            label: 'Časovač',
+            href: `/sanskrt/?${conjParams.toString()}#casovac`,
+            kind: 'conj',
+          },
+        ],
+      },
+    ];
+
+    const wholeTranslation = `${matchedRule.czVerb} „${shortGloss(baseMeaning)}“ (cvi-přeměna: stav, jímž věc dříve nebyla)`;
+
+    return {
+      kind: 'samasa',
+      score: 132,
+      rawInput: cleanedIast,
+      fullDeva: iastToDeva(cleanedIast),
+      samasaType: 'Cvi-složenina (Pāṇini 5.4.50)',
+      samasaDesc: `slovesná přeměnová složenina s příponou -ī- (cvi) a kořenem ${matchedRule.root} — vyjadřuje proměnu v to, čím předmět předtím nebyl (abhūta-tad-bhāva)`,
+      wholeCase: matchedRule.verbLabel,
+      wholeMeaning: wholeTranslation,
+      sandhiNotes: [`cvi-pratyaya (${baseLemma} → ${cviFirstIast}- před ${matchedRule.root})`],
+      members,
+      gramatikaUrl: '/sanskrt/#cvi',
+      sandhiUrl: '/sanskrt/#sandhi',
     };
+  }
+
+  // Odloupni vnější koncové sandhi + koncové enklitikum (-āpi / -eva)
+  _externalSandhiVariants(ascii) {
+    const out = [{ word: ascii, note: null, enclitic: null, penalty: 0 }];
+    const seen = new Set([ascii]);
+    const push = (w, n, enc, p) => {
+      if (!w || w.length < 4 || seen.has(w)) return;
+      const key = w + '|' + (enc || '');
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ word: w, note: n, enclitic: enc, penalty: p });
+    };
+    // Koncové -āpi = -a + api (např. īṣanmātreṇāpi -> īṣanmātreṇa + api)
+    if (ascii.endsWith('api') && ascii.length >= 8) {
+      push(ascii.slice(0, -2), 'savarṇa-dīrgha (-a + api → -āpi)', 'api', 1);
+    }
     if (/(u|i|a)r$/.test(ascii)) {
       const v = ascii[ascii.length - 2];
-      push(ascii.slice(0, -1) + 'h', `visarga-sandhi (-${v}ḥ → -${v}r)`, 1);
+      push(ascii.slice(0, -1) + 'h', `visarga-sandhi (-${v}ḥ → -${v}r)`, null, 1);
     }
     if (ascii.endsWith('o')) {
-      push(ascii.slice(0, -1) + 'ah', 'visarga-sandhi (-aḥ → -o)', 1);
+      push(ascii.slice(0, -1) + 'ah', 'visarga-sandhi (-aḥ → -o)', null, 1);
     }
     if (ascii.endsWith('s')) {
-      push(ascii.slice(0, -1) + 'h', 'visarga-sandhi (-ḥ → -s/-ś/-ṣ)', 2);
+      push(ascii.slice(0, -1) + 'h', 'visarga-sandhi (-ḥ → -s/-ś/-ṣ)', null, 2);
     }
     if (ascii.endsWith('d')) {
-      push(ascii.slice(0, -1) + 't', 'koncové znělé sandhi (-t → -d)', 1);
+      push(ascii.slice(0, -1) + 't', 'koncové znělé sandhi (-t → -d)', null, 1);
     }
     return out;
   }
 
-  // Získej kandidáty na základní kmen celé složeniny (odříznutím pádové koncovky POSLEDNÍHO členu)
+  // Získej kandidáty na základní kmen celé složeniny — NIKDY nezahazuj kratší -am/-e/-a, když existuje i -anam/-ena!
   _inflectionVariants(word) {
-    const out = [{ stem: word, caseLabel: 'základní tvar (prātipadika)', inflectedSurface: null, suf: '', penalty: 0 }];
-    const seen = new Set([word]);
+    const out = [{ stem: word, caseLabel: 'základní tvar (prātipadika)', suf: '', penalty: 0 }];
+    const seen = new Set([word + '|']);
     for (const rule of LAST_MEMBER_INFLECTIONS) {
       if (word.endsWith(rule.suf) && word.length >= rule.suf.length + 4) {
         const cand = word.slice(0, -rule.suf.length) + rule.stemAdd;
-        if (!seen.has(cand)) {
-          seen.add(cand);
+        const k = cand + '|' + rule.suf;
+        if (!seen.has(k)) {
+          seen.add(k);
           out.push({
             stem: cand,
             caseLabel: rule.caseLabel,
-            inflectedSurface: word,
             suf: rule.suf,
             penalty: 0,
           });
@@ -470,182 +627,136 @@ export class SamasaAnalyzer {
     return out;
   }
 
-  // Sandhi-vědomý Viterbi DP rozkladač na 2..6 členů
-  _splitDP(stemWord) {
+  // Sandhi-vědomý stavový Viterbi DP rozkladač (zvládá libovolné řetězce 2..10 za sebou jdoucích sandhi!)
+  // Stavy: (pos, req), kde req ∈ {'', 'a', 'i', 'u', 'r', 'e', 'ai'} je přenesená počáteční hláska dalšího členu
+  _splitDP(stemWord, longMask = null) {
     const n = stemWord.length;
-    // dp[i] = nejlepší cesta pokrývající stemWord[0..i)
-    // Každý uzel: { score, parts: Array<{ lex, surface, sandhiNote? }> }
-    const dp = new Array(n + 1).fill(null);
-    dp[0] = { score: 0, parts: [] };
+    const REQS = ['', 'a', 'i', 'u', 'r', 'e', 'ai'];
+    const dp = new Map();
+    dp.set('0|', { score: 0, parts: [], pendingSandhi: null });
 
-    const update = (nextPos, cand) => {
-      const cur = dp[nextPos];
+    const update = (pos, req, cand) => {
+      const key = `${pos}|${req}`;
+      const cur = dp.get(key);
       if (!cur || cand.score > cur.score) {
-        dp[nextPos] = cand;
+        dp.set(key, cand);
       }
     };
 
     for (let i = 0; i < n; i++) {
-      if (!dp[i]) continue;
-      const base = dp[i];
-      if (base.parts.length >= 6) continue;
+      for (const req of REQS) {
+        const base = dp.get(`${i}|${req}`);
+        if (!base) continue;
+        if (base.parts.length >= 10) continue;
 
-      for (let j = i + 2; j <= Math.min(n, i + 16); j++) {
-        const slice = stemWord.slice(i, j);
-        const isLast = j === n;
+        const prevPart = base.parts.length ? base.parts[base.parts.length - 1] : null;
+        const maxJ = Math.min(n, i + 16);
 
-        // 1. Přímá shoda segmentu v lexikonu
-        const lex = this.lexMap.get(slice);
-        if (lex) {
-          // Ochrana: 2písmenné upapady (da, ga, ja) a přípony (tā) dávej jen na konec, předpony (sa, su, an) jen na začátek
-          const okPos =
-            (lex.kind === 'upapada' && !isLast && slice.length <= 2 ? false : true) &&
-            (lex.kind === 'suffix' && !isLast ? false : true) &&
-            (lex.kind === 'neg' && i > 0 && slice === 'an' ? false : true) &&
-            (lex.key === 'sa' && i > 0 ? false : true);
-          if (okPos) {
-            const lenBonus = slice.length * 10 + (slice.length >= 4 ? 14 : 0) - (lex.kind === 'upapada' ? 4 : 0);
-            update(j, {
-              score: base.score + lenBonus - 6, // -6 per boundary prefers fewer, longer real words
-              parts: [...base.parts, { lex, surface: slice, sandhiNote: null }],
+        for (let j = i + (req ? 1 : 2); j <= maxJ; j++) {
+          const rawSeg = stemWord.slice(i, j);
+          const surface = req + rawSeg;
+          const isLast = j === n;
+          const consumed = j - i;
+
+          const tryEmit = (lex, nextPos, nextReq, sandhiOut, extraPenalty = 0) => {
+            if (!lex) return;
+            const okPos =
+              (lex.kind === 'upapada' && !isLast && lex.key.length <= 2 ? false : true) &&
+              (lex.kind === 'suffix' && !isLast && lex.key !== 'tva' ? false : true) &&
+              (lex.kind === 'neg' && i > 0 && lex.key === 'an' ? false : true) &&
+              (lex.key === 'sa' && i > 0 ? false : true);
+            if (!okPos) return;
+
+            // Zabraň nesmyslnému zdvojení téhož kmene (dharma + dharma místo dharma + adharma)
+            const dupPenalty = prevPart && prevPart.lex.key === lex.key ? -40 : 0;
+            // Odměň klasickou antonymní dvojici X + aX (dharma + adharma, bhāva + abhāva, satya + asatya)
+            const antonymBonus =
+              req === 'a' && prevPart && (lex.key === 'a' + prevPart.lex.key || lex.key === 'an' + prevPart.lex.key)
+                ? 14
+                : 0;
+            // Pokud v IAST stojí dlouhé ā/ī/ū na švu (např. dehādi, -tvāsambhava, vikriyābhāva),
+            // krátký kmen bez sandhi zde nemůže končit dlouhou samohláskou -> zvýhodni savarṇa-dīrgha!
+            let longSeamAdj = 0;
+            if (longMask && j > 0 && longMask[j - 1] === true) {
+              const compEndsLong = /[āīū]$/.test(lex.comp);
+              if (sandhiOut && sandhiOut.kind === 'savarṇa-dīrgha') {
+                longSeamAdj = compEndsLong ? 0 : 18;
+              } else if (!sandhiOut && !isLast && !compEndsLong && /[aiu]$/.test(lex.key)) {
+                longSeamAdj = -16;
+              }
+            }
+            const coreBonus = lex.core ? 6 : 0;
+            const suffixEndBonus = isLast && lex.kind === 'suffix' && (lex.key === 'vat' || lex.key === 'mat') ? 22 : 0;
+            const lenBonus = consumed * 10 + (lex.key.length >= 4 ? 14 : 0) + coreBonus + suffixEndBonus - (lex.kind === 'upapada' ? 4 : 0);
+
+            let noteForThis = null;
+            if (base.pendingSandhi) {
+              noteForThis = `${base.pendingSandhi.kind} (${prevPart.lex.comp} + ${lex.comp} → ${base.pendingSandhi.rule})`;
+            }
+            const nextPending = sandhiOut ? { kind: sandhiOut.kind, rule: sandhiOut.rule } : null;
+
+            update(nextPos, nextReq, {
+              score: base.score + lenBonus - 8 + dupPenalty + antonymBonus + longSeamAdj - extraPenalty,
+              parts: [...base.parts, { lex, surface: lex.key, sandhiNote: noteForThis }],
+              pendingSandhi: nextPending,
             });
+          };
+
+          // 1. Přímá shoda celého segmentu `surface`
+          const directLex = this.lexMap.get(surface);
+          if (directLex) {
+            tryEmit(directLex, j, '', null, 0);
+
+            // A) Savarṇa-dīrgha na pravém okraji: ...a + a... → ...a..., i+i→i, u+u→u
+            const lastCh = surface[surface.length - 1];
+            if (
+              !isLast &&
+              (lastCh === 'a' || lastCh === 'i' || lastCh === 'u') &&
+              directLex.kind !== 'upapada' &&
+              (directLex.kind !== 'suffix' || directLex.key === 'tva')
+            ) {
+              const ruleTxt = lastCh === 'a' ? 'a/ā + a/ā = ā' : lastCh === 'i' ? 'i/ī + i/ī = ī' : 'u/ū + u/ū = ū';
+              tryEmit(directLex, j, lastCh, { kind: 'savarṇa-dīrgha', rule: ruleTxt }, 6);
+            }
           }
-        }
 
-        // 2. Vnitřní samohláskové SANDHI na hranici j (jen pokud nejsme na konci slova!)
-        if (!isLast && j < n - 1) {
-          const ch = stemWord[j - 1];
+          if (!isLast && surface.length >= 3) {
+            const lastCh = surface[surface.length - 1];
 
-          // A) Savarṇa-dīrgha: ...a + a... → ...a... (v ASCII má 'ā' délku 1 znak 'a'!)
-          //    Např. paramartha = parama + artha, dehantara = deha + antara, vedanta = veda + anta, anantaryartha = anantarya + artha
-          if (ch === 'a' || ch === 'i' || ch === 'u') {
-            const leftLex = this.lexMap.get(slice);
-            if (leftLex && leftLex.kind !== 'upapada' && leftLex.kind !== 'suffix') {
-              // Zkus, jestli zbytek od j-1 (s překryvem samohlásky ch) začíná platným členem!
-              const lenBonus = slice.length * 10 + (slice.length >= 4 ? 14 : 0) - 9;
-              // Překryv: další člen začne na j-1 (tj. na téže samohlásce a/i/u)!
-              // Pozor: v DP musíme uložit stav na j-1 jen přes speciální větev, abychom nezacyklili — vyřešíme přímým spárováním následujícího slova!
-              for (let k = j + 1; k <= Math.min(n, j + 14); k++) {
-                const rightSlice = ch + stemWord.slice(j, k);
-                const rightLex = this.lexMap.get(rightSlice);
-                if (!rightLex) continue;
-                const rOk = (rightLex.kind !== 'suffix' || k === n) && (rightLex.kind !== 'upapada' || k === n || rightSlice.length > 2);
-                if (!rOk) continue;
-                // DŮLEŽITÉ: započítej jen skutečně nově pokryté znaky (k - j), nikoli zdvojenou samohlásku ch!
-                // Zabrání falešnému brahma + avidyā místo čistého brahma + vidyā!
-                const rBonus = (k - j) * 10 + (rightSlice.length >= 4 ? 12 : 0) - 6;
-                const note =
-                  ch === 'a'
-                    ? `savarṇa-dīrgha (${leftLex.comp} + ${rightLex.comp} → a/ā + a/ā = ā)`
-                    : ch === 'i'
-                      ? `savarṇa-dīrgha (${leftLex.comp} + ${rightLex.comp} → i/ī + i/ī = ī)`
-                      : `savarṇa-dīrgha (${leftLex.comp} + ${rightLex.comp} → u/ū + u/ū = ū)`;
-                update(k, {
-                  score: base.score + lenBonus + rBonus - 10,
-                  parts: [
-                    ...base.parts,
-                    { lex: leftLex, surface: slice, sandhiNote: null },
-                    { lex: rightLex, surface: rightSlice, sandhiNote: note },
-                  ],
-                });
+            // B) Guṇa-sandhi: ...a + i/ī → ...e..., ...a + u/ū → ...o...
+            if (lastCh === 'e' || lastCh === 'o') {
+              const leftLex = this.lexMap.get(surface.slice(0, -1) + 'a');
+              if (leftLex && leftLex.kind !== 'upapada' && leftLex.kind !== 'suffix') {
+                const nextV = lastCh === 'e' ? 'i' : 'u';
+                const ruleTxt = lastCh === 'e' ? 'a + i/ī = e' : 'a + u/ū = o';
+                tryEmit(leftLex, j, nextV, { kind: 'guṇa-sandhi', rule: ruleTxt }, 4);
               }
             }
-          }
 
-          // B) Guṇa-sandhi: ...a + i/ī → ...e..., ...a + u/ū → ...o...
-          //    Např. paramesvara = parama + isvara, sitosna = sita + usna, atmopadesa = atma + upadesa, prapancopasama = prapanca + upasama
-          if (ch === 'e' || ch === 'o') {
-            const leftCand = slice.slice(0, -1) + 'a';
-            const leftLex = this.lexMap.get(leftCand);
-            if (leftLex && leftLex.kind !== 'upapada' && leftLex.kind !== 'suffix') {
-              const rightStart = ch === 'e' ? 'i' : 'u';
-              const lenBonus = leftCand.length * 10 + (leftCand.length >= 4 ? 14 : 0) - 9;
-              for (let k = j + 1; k <= Math.min(n, j + 14); k++) {
-                const rightSlice = rightStart + stemWord.slice(j, k);
-                const rightLex = this.lexMap.get(rightSlice);
-                if (!rightLex) continue;
-                const rOk = (rightLex.kind !== 'suffix' || k === n) && (rightLex.kind !== 'upapada' || k === n || rightSlice.length > 2);
-                if (!rOk) continue;
-                const rBonus = rightSlice.length * 10 + (rightSlice.length >= 4 ? 14 : 0);
-                const note =
-                  ch === 'e'
-                    ? `guṇa-sandhi (${leftLex.comp} + ${rightLex.comp} → a + i/ī = e)`
-                    : `guṇa-sandhi (${leftLex.comp} + ${rightLex.comp} → a + u/ū = o)`;
-                update(k, {
-                  score: base.score + lenBonus + rBonus - 7,
-                  parts: [
-                    ...base.parts,
-                    { lex: leftLex, surface: leftCand, sandhiNote: null },
-                    { lex: rightLex, surface: rightSlice, sandhiNote: note },
-                  ],
-                });
+            // C) Guṇa-sandhi a/ā + ṛ → ar (např. mahā + ṛṣi → maharṣi)
+            if (surface.endsWith('ar') && surface.length >= 4) {
+              const leftLex = this.lexMap.get(surface.slice(0, -2) + 'a');
+              if (leftLex && leftLex.kind !== 'upapada' && leftLex.kind !== 'suffix') {
+                tryEmit(leftLex, j, 'r', { kind: 'guṇa-sandhi', rule: 'a/ā + ṛ = ar' }, 4);
               }
             }
-          }
 
-          // C) Guṇa-sandhi a + ṛ → ar (maharṣi = mahā + ṛṣi, brahmarṣi = brahma + ṛṣi)
-          if (slice.endsWith('ar') && j < n) {
-            const leftCand = slice.slice(0, -2) + 'a';
-            const leftLex = this.lexMap.get(leftCand);
-            if (leftLex) {
-              for (let k = j + 1; k <= Math.min(n, j + 10); k++) {
-                const rightSlice = 'r' + stemWord.slice(j, k);
-                const rightLex = this.lexMap.get(rightSlice);
-                if (!rightLex) continue;
-                const note = `guṇa-sandhi (${leftLex.comp} + ${rightLex.comp} → a/ā + ṛ = ar)`;
-                update(k, {
-                  score: base.score + leftCand.length * 10 + rightSlice.length * 10 + 16,
-                  parts: [
-                    ...base.parts,
-                    { lex: leftLex, surface: leftCand, sandhiNote: null },
-                    { lex: rightLex, surface: rightSlice, sandhiNote: note },
-                  ],
-                });
+            // D) Vṛddhi-sandhi a/ā + e/ai → ai (např. brahma + aikya → brahmaikya)
+            if (surface.endsWith('ai') && surface.length >= 4) {
+              const leftLex = this.lexMap.get(surface.slice(0, -2) + 'a');
+              if (leftLex && leftLex.kind !== 'upapada' && leftLex.kind !== 'suffix') {
+                tryEmit(leftLex, j, 'ai', { kind: 'vṛddhi-sandhi', rule: 'a/ā + ai = ai' }, 5);
+                tryEmit(leftLex, j, 'e', { kind: 'vṛddhi-sandhi', rule: 'a/ā + e = ai' }, 5);
               }
             }
-          }
 
-          // D) Yaṇ-sandhi: ...i + V → ...yV (buddhyādi = buddhi + ādi, śrutyartha = śruti + artha)
-          if (ch === 'y' && /^[aeiou]/.test(stemWord[j])) {
-            const leftCand = slice.slice(0, -1) + 'i';
-            const leftLex = this.lexMap.get(leftCand);
-            if (leftLex) {
-              update(j, {
-                score: base.score + leftCand.length * 10 + 6,
-                parts: [...base.parts, { lex: leftLex, surface: leftCand, sandhiNote: `yaṇ-sandhi (${leftLex.comp} → -y před samohláskou)` }],
-              });
-            }
-          }
-          // Yaṇ-sandhi: ...u + V → ...vV (gurvājñā)
-          if (ch === 'v' && /^[aeiou]/.test(stemWord[j])) {
-            const leftCand = slice.slice(0, -1) + 'u';
-            const leftLex = this.lexMap.get(leftCand);
-            if (leftLex) {
-              update(j, {
-                score: base.score + leftCand.length * 10 + 6,
-                parts: [...base.parts, { lex: leftLex, surface: leftCand, sandhiNote: `yaṇ-sandhi (${leftLex.comp} → -v před samohláskou)` }],
-              });
-            }
-          }
-
-          // E) Vṛddhi-sandhi: ...a + ai/e → ...ai (brahmaikya = brahma + aikya)
-          if (slice.endsWith('ai') && j < n) {
-            const leftCand = slice.slice(0, -2) + 'a';
-            const leftLex = this.lexMap.get(leftCand);
-            if (leftLex) {
-              for (let k = j + 1; k <= Math.min(n, j + 10); k++) {
-                const rightSlice = 'ai' + stemWord.slice(j, k);
-                const rightLex = this.lexMap.get(rightSlice);
-                if (!rightLex) continue;
-                const note = `vṛddhi-sandhi (${leftLex.comp} + ${rightLex.comp} → a + ai = ai)`;
-                update(k, {
-                  score: base.score + leftCand.length * 10 + rightSlice.length * 10 + 14,
-                  parts: [
-                    ...base.parts,
-                    { lex: leftLex, surface: leftCand, sandhiNote: null },
-                    { lex: rightLex, surface: rightSlice, sandhiNote: note },
-                  ],
-                });
+            // E) Yaṇ-sandhi: i → y, u → v před samohláskou (např. ādi + apekṣa → ādyapekṣa, buddhi + āśraya → buddhyāśraya)
+            if ((lastCh === 'y' || lastCh === 'v') && j < n && 'aiueo'.includes(stemWord[j])) {
+              const origV = lastCh === 'y' ? 'i' : 'u';
+              const leftLex = this.lexMap.get(surface.slice(0, -1) + origV);
+              if (leftLex && leftLex.kind !== 'upapada' && leftLex.kind !== 'suffix') {
+                const ruleTxt = lastCh === 'y' ? 'i/ī + samohláska = y' : 'u/ū + samohláska = v';
+                tryEmit(leftLex, j, '', { kind: 'yaṇ-sandhi', rule: ruleTxt }, 4);
               }
             }
           }
@@ -653,110 +764,51 @@ export class SamasaAnalyzer {
       }
     }
 
-    const best = dp[n];
+    const best = dp.get(`${n}|`);
     if (!best || best.parts.length < 2) return null;
     return best;
   }
 
-  // Klasifikace druhu samásy podle Pāṇiniho + případného vědeckého určení z etymology-index.json
+  // Klasifikace druhu samásy
   _classifySamasa(parts, dictEtym) {
-    // 1. Pokud etymologický index knihovny již druh samásy výslovně uvádí, převezmi ho!
     if (dictEtym) {
       const e = String(dictEtym);
-      if (/upapada[-\s]*tatpuru/i.test(e)) {
-        return {
-          type: 'Upapada-tatpuruṣa',
-          desc: 'slovesně-jmenná složenina (2. člen vyjadřuje děj odvozený ze slovesného kořene)',
-        };
-      }
-      if (/bahuvr[iīí]hi/i.test(e)) {
-        return {
-          type: 'Bahuvrīhi',
-          desc: 'přivlastňovací složenina („ten, kdo má / je obdařen…“) — celek funguje jako přídavné jméno',
-        };
-      }
-      if (/avyay[iīí]bh[aāá]va/i.test(e)) {
-        return {
-          type: 'Avyayībhāva',
-          desc: 'příslovečná složenina — 1. člen je příslovce či předložka a určuje celý výraz',
-        };
-      }
-      if (/dvigu/i.test(e)) {
-        return {
-          type: 'Dvigu',
-          desc: 'číslovková složenina — 1. člen je číslovka udávající ucelený soubor',
-        };
-      }
-      if (/dvandva/i.test(e)) {
-        return {
-          type: 'Dvandva',
-          desc: 'slučovací složenina („A a B“) — všechny členy jsou si rovnocenné',
-        };
-      }
-      if (/karmadh[aāá]raya/i.test(e)) {
-        return {
-          type: 'Karmadhāraya',
-          desc: 'přívlastková složenina („jaký + co“) — oba členy popisují tentýž předmět',
-        };
-      }
-      if (/nañ[-\s]*tatpuru/i.test(e)) {
-        return {
-          type: 'Nañ-tatpuruṣa',
-          desc: 'záporná určovací složenina (zápor a-/an- + pojem)',
-        };
-      }
-      if (/tatpuru[sṣš]a/i.test(e)) {
-        return {
-          type: 'Tatpuruṣa',
-          desc: 'určovací složenina — 1. člen blíže určuje 2. člen (nejčastěji v 6. pádu „čeho / koho“)',
-        };
-      }
+      if (/upapada[-\s]*tatpuru/i.test(e)) return { type: 'Upapada-tatpuruṣa', desc: 'slovesně-jmenná složenina (2. člen vyjadřuje děj odvozený ze slovesného kořene)' };
+      if (/bahuvr[iīí]hi/i.test(e)) return { type: 'Bahuvrīhi', desc: 'přivlastňovací složenina („ten, kdo má / je obdařen…“) — celek funguje jako přídavné jméno' };
+      if (/avyay[iīí]bh[aāá]va/i.test(e)) return { type: 'Avyayībhāva', desc: 'příslovečná složenina — 1. člen je příslovce či předložka a určuje celý výraz' };
+      if (/dvigu/i.test(e)) return { type: 'Dvigu', desc: 'číslovková složenina — 1. člen je číslovka udávající ucelený soubor' };
+      if (/dvandva/i.test(e)) return { type: 'Dvandva', desc: 'slučovací složenina („A a B“) — všechny členy jsou si rovnocenné' };
+      if (/karmadh[aāá]raya/i.test(e)) return { type: 'Karmadhāraya', desc: 'přívlastková složenina („jaký + co“) — oba členy popisují tentýž předmět' };
+      if (/nañ[-\s]*tatpuru/i.test(e)) return { type: 'Nañ-tatpuruṣa', desc: 'záporná určovací složenina (zápor a-/an- + pojem)' };
+      if (/tatpuru[sṣš]a/i.test(e)) return { type: 'Tatpuruṣa', desc: 'určovací složenina — předchozí člen blíže určuje hlavní závěrečný pojem' };
     }
 
-    // 2. Strukturální klasifikace podle Pāṇiniho pravidel
     const first = parts[0].lex;
     const last = parts[parts.length - 1].lex;
     const effectiveLast = last.kind === 'suffix' && parts.length >= 3 ? parts[parts.length - 2].lex : last;
 
     if (first.kind === 'num') {
-      return {
-        type: 'Dvigu',
-        desc: 'číslovková složenina — 1. člen je číslovka udávající ucelený soubor',
-      };
+      return { type: 'Dvigu', desc: 'číslovková složenina — 1. člen je číslovka udávající ucelený soubor' };
     }
-    if (first.kind === 'avy' && ['yatha', 'yavat', 'prati'].includes(first.key)) {
-      return {
-        type: 'Avyayībhāva',
-        desc: 'příslovečná složenina — 1. člen je příslovce či předložka a určuje celý výraz',
-      };
+    if (first.kind === 'avy' && ['yatha', 'yavat', 'yavaj', 'prati', 'isat', 'isan'].includes(first.key)) {
+      return { type: 'Avyayībhāva', desc: 'příslovečná složenina — 1. člen je příslovce či předložka a určuje celý výraz' };
     }
     if (effectiveLast.kind === 'upapada') {
-      return {
-        type: 'Upapada-tatpuruṣa',
-        desc: 'slovesně-jmenná složenina — závěrečný člen je odvozen přímo ze slovesného kořene',
-      };
+      return { type: 'Upapada-tatpuruṣa', desc: 'slovesně-jmenná složenina — závěrečný člen je odvozen přímo ze slovesného kořene' };
     }
     if (
       effectiveLast.kind === 'bahuvrihiEnd' ||
-      first.key === 'nir' ||
-      first.key === 'nih' ||
-      first.key === 'nis' ||
-      first.key === 'sa' ||
-      (first.kind === 'part' && effectiveLast.kind === 'noun' && ['prajna', 'buddhi', 'manas', 'citta', 'indriya', 'sanga', 'samsaya', 'samdeha', 'krtya', 'caksus', 'aksa'].includes(effectiveLast.key))
+      ['purvaka', 'laksana', 'sahita', 'arthin'].includes(effectiveLast.key) ||
+      ['nir', 'nih', 'nis', 'sa'].includes(first.key) ||
+      (first.kind === 'part' && effectiveLast.kind === 'noun' && ['prajna', 'buddhi', 'manas', 'cetas', 'citta', 'indriya', 'sanga', 'samsaya', 'samdeha', 'krtya', 'caksus', 'aksa', 'iksana'].includes(effectiveLast.key)) ||
+      (parts.length >= 3 && ['cetas', 'manas', 'iksana', 'buddhi'].includes(effectiveLast.key))
     ) {
-      return {
-        type: 'Bahuvrīhi',
-        desc: 'přivlastňovací složenina („ten, kdo má / je bez…“) — celek ukazuje na nositele vlastnosti',
-      };
+      return { type: 'Bahuvrīhi', desc: 'přivlastňovací složenina („ten, kdo má / vyznačuje se…“) — celek ukazuje na nositele vlastnosti' };
     }
     if (first.kind === 'neg') {
-      return {
-        type: 'Nañ-tatpuruṣa',
-        desc: 'záporná složenina — záporná předpona obrací nebo přesahuje význam pojmu',
-      };
+      return { type: 'Nañ-tatpuruṣa', desc: 'záporná složenina — záporná předpona obrací nebo přesahuje význam pojmu' };
     }
 
-    // Zkontroluj Dvandva dvojice (porovnávej přes základní lemma i klíč, aby chytlo i sac+cid+ānanda → sat+cit+ānanda!)
     let dvandvaHits = 0;
     for (let i = 0; i < parts.length - 1; i++) {
       const k1 = parts[i].lex.key;
@@ -765,89 +817,172 @@ export class SamasaAnalyzer {
       const l2 = toAsciiKey(parts[i + 1].lex.lemma);
       if (DVANDVA_PAIRS.has(`${k1}+${k2}`) || DVANDVA_PAIRS.has(`${l1}+${l2}`)) dvandvaHits++;
     }
-    if (dvandvaHits > 0 && (parts.length === 2 || dvandvaHits >= Math.floor(parts.length / 2))) {
-      return {
-        type: 'Dvandva',
-        desc: 'slučovací složenina („A a B“) — všechny členy jsou si rovnocenné',
-      };
+    if (dvandvaHits > 0) {
+      if (parts.length === 2 || dvandvaHits >= parts.length - 1) {
+        return { type: 'Dvandva', desc: 'slučovací složenina („A a B“) — všechny členy jsou si rovnocenné' };
+      }
+      return { type: 'Dvandva + Tatpuruṣa', desc: 'složená samāsa — slučovací dvojice (Dvandva) určující závěrečný hlavní pojem (Tatpuruṣa)' };
     }
 
     if (first.kind === 'adj' || first.kind === 'pron') {
       if (parts.length >= 3 && effectiveLast.kind === 'noun') {
-        return {
-          type: 'Karmadhāraya + Tatpuruṣa',
-          desc: 'vícestupňová složenina — přívlastkový základ (Karmadhāraya) určující další pojem (Tatpuruṣa)',
-        };
+        return { type: 'Karmadhāraya + Tatpuruṣa', desc: 'vícestupňová složenina — přívlastkový základ (Karmadhāraya) určující další pojem (Tatpuruṣa)' };
       }
-      return {
-        type: 'Karmadhāraya',
-        desc: 'přívlastková složenina („jaký + co“) — oba členy popisují tutéž skutečnost',
-      };
+      return { type: 'Karmadhāraya', desc: 'přívlastková složenina („jaký + co“) — oba členy popisují tutéž skutečnost' };
     }
 
-    return {
-      type: 'Tatpuruṣa',
-      desc: 'určovací složenina — předchozí člen blíže určuje následující hlavní pojem (často v 6. pádu „čeho“)',
-    };
+    return { type: 'Tatpuruṣa', desc: 'určovací složenina — předchozí člen blíže určuje následující hlavní pojem (často v 6. pádu „čeho“)' };
   }
 
-  // Hlavní vstupní bod: analyzeCompound(ascii, cleanedIast, dictEntry?)
-  analyze(ascii, cleanedIast, dictEntry = null) {
-    if (!ascii || ascii.length < 6) return null;
+  // Syntéza srozumitelného českého překladu CELÉ samásy (když slovník nemá přesné heslo pro daný tvar)
+  _synthesizeWholeCzech(parts, samasaType, wholeCase, dictMeaning, enclitic) {
+    if (dictMeaning) return dictMeaning;
 
-    // Pokud je slovo zapsáno se spojovníky (např. sādhana-catuṣṭaya, dharma-kṣetre), zachovej vodítko!
-    const hyphenClean = ascii;
-    const extCands = this._externalSandhiVariants(hyphenClean);
+    const glosses = parts.map((p) => shortGloss(p.lex.meaning));
+    const caseShort = wholeCase && !wholeCase.startsWith('základní') ? ` [${wholeCase.split(' (')[0]}]` : '';
+    const encNote = enclitic === 'api' ? ' (a také / i)' : '';
 
-    let bestSolution = null;
+    if (samasaType === 'Dvandva + Tatpuruṣa' && glosses.length >= 3) {
+      if (glosses.length === 3) {
+        return `${glosses[2]} ← (${glosses[0]} a ${glosses[1]})${caseShort}${encNote}`;
+      }
+      return `${glosses[glosses.length - 1]} ← (${glosses[0]} a ${glosses[1]}) · ${glosses.slice(2, -1).join(' · ')}${caseShort}${encNote}`;
+    }
+    if (samasaType === 'Dvandva') {
+      const joined =
+        glosses.length === 2
+          ? `${glosses[0]} a ${glosses[1]}`
+          : `${glosses.slice(0, -1).join(', ')} a ${glosses[glosses.length - 1]}`;
+      return `${joined}${caseShort}${encNote}`;
+    }
+    if (samasaType === 'Dvigu' || samasaType === 'Avyayībhāva' || samasaType === 'Karmadhāraya') {
+      return `${glosses.join(' ')}${caseShort}${encNote}`;
+    }
+    if (samasaType === 'Upapada-tatpuruṣa') {
+      const verbPart = glosses[glosses.length - 1];
+      const objParts = glosses.slice(0, -1).join(', ');
+      return `${verbPart}: ${objParts}${caseShort}${encNote}`;
+    }
+    if (samasaType === 'Bahuvrīhi') {
+      const lastKey = parts[parts.length - 1].lex.key;
+      if (lastKey === 'adi') {
+        return `${glosses.slice(0, -1).join(', ')} a další${caseShort}${encNote}`;
+      }
+      if (['nir', 'nih', 'nis'].includes(parts[0].lex.key)) {
+        return `prostý / bez: ${glosses.slice(1).join(' · ')}${caseShort}${encNote}`;
+      }
+      if (lastKey === 'laksana') {
+        return `vyznačující se povahou: ${glosses.slice(0, -1).join(' · ')}${caseShort}${encNote}`;
+      }
+      if (lastKey === 'purvaka') {
+        return `předcházený / mající za základ: ${glosses.slice(0, -1).join(' · ')}${caseShort}${encNote}`;
+      }
+      if (lastKey === 'sahita') {
+        return `spojený s: ${glosses.slice(0, -1).join(' · ')}${caseShort}${encNote}`;
+      }
+      return `ten, kdo má / vyznačuje se: ${glosses.join(' · ')}${caseShort}${encNote}`;
+    }
 
-    for (const ext of extCands) {
-      const inflCands = this._inflectionVariants(ext.word);
-      for (const infl of inflCands) {
-        const dpRes = this._splitDP(infl.stem);
-        if (!dpRes) continue;
-        // Přičti penalizaci za vnější sandhi a upřednostni rozklad s dobrým pokrytím
-        const totalScore = dpRes.score - ext.penalty * 8 - (infl.suf ? 0 : 2);
-        if (!bestSolution || totalScore > bestSolution.score) {
-          bestSolution = {
-            score: totalScore,
-            dp: dpRes,
-            ext,
-            infl,
-          };
+    // Tatpuruṣa / Karmadhāraya + Tatpuruṣa: čti zprava doleva (tradiční pořadí určování v sanskrtu!)
+    const lastPart = parts[parts.length - 1];
+    if (lastPart.lex.kind === 'suffix' && parts.length >= 2) {
+      if (lastPart.lex.key === 'vat' || lastPart.lex.key === 'mat') {
+        return `obdařený / mající: ${glosses.slice(0, -1).join(' ')}${caseShort}${encNote}`;
+      }
+      return `povaha / stav: ${glosses.slice(0, -1).join(' ')}${caseShort}${encNote}`;
+    }
+    if (parts.length === 2) {
+      return `${glosses[1]} (${glosses[0]})${caseShort}${encNote}`;
+    }
+    return `${glosses[glosses.length - 1]} ← ${glosses.slice(0, -1).join(' · ')}${caseShort}${encNote}`;
+  }
+
+  // Pomocník pro složeniny psané se spojovníkem (např. sattva-śuddhi, akartṛtva-ekatva, ṣaḍ-vikriyā)
+  _analyzeHyphenated(cleanedIast, dictEntry) {
+    const segs = cleanedIast
+      .split('-')
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 2);
+    if (segs.length < 2) return null;
+
+    const parts = [];
+    let finalCase = 'základní tvar (prātipadika)';
+    let finalSuf = '';
+    const sandhiNotes = [];
+
+    for (let idx = 0; idx < segs.length; idx++) {
+      const isLast = idx === segs.length - 1;
+      const segAscii = toAsciiKey(segs[idx]);
+      if (!segAscii) return null;
+
+      let matchedLex = this.lexMap.get(segAscii);
+      if (!matchedLex && isLast) {
+        for (const ext of this._externalSandhiVariants(segAscii)) {
+          for (const infl of this._inflectionVariants(ext.word)) {
+            const cand = this.lexMap.get(infl.stem);
+            if (cand) {
+              matchedLex = cand;
+              finalCase = infl.caseLabel;
+              finalSuf = infl.suf;
+              if (ext.note) sandhiNotes.push(ext.note);
+              break;
+            }
+          }
+          if (matchedLex) break;
+        }
+      }
+      if (matchedLex) {
+        parts.push({ lex: matchedLex, surface: segAscii, sandhiNote: null });
+      } else {
+        // Zkus pod-složeninu uvnitř spojovníkového segmentu (vč. pádové koncovky na konci!)
+        const segMask = /[āīū]/.test(segs[idx]) ? buildLongVowelMask(segs[idx]) : null;
+        let subDp = this._splitDP(segAscii, segMask);
+        if (!subDp && isLast) {
+          for (const ext of this._externalSandhiVariants(segAscii)) {
+            for (const infl of this._inflectionVariants(ext.word)) {
+              const tryDp = this._splitDP(infl.stem, segMask);
+              if (tryDp) {
+                subDp = tryDp;
+                finalCase = infl.caseLabel;
+                finalSuf = infl.suf;
+                if (ext.note) sandhiNotes.push(ext.note);
+                break;
+              }
+            }
+            if (subDp) break;
+          }
+        }
+        if (subDp) {
+          parts.push(...subDp.parts);
+        } else {
+          return null;
         }
       }
     }
 
-    if (!bestSolution) return null;
-
-    const { dp, ext, infl } = bestSolution;
-    const parts = dp.parts;
-
-    // Zabraň falešnému rozkladu u jednoslovných tvarů, které se jen rozpadnou na 2 krátké kousky bez reálného významu
     if (parts.length < 2) return null;
-    // Pokud jde o prosté "a-" + 1 slovo nebo 2 velmi krátké slabiky (např. celkem <= 5 znaků), nech běžný analyzátor
-    if (parts.length === 2 && parts[0].lex.key.length <= 2 && parts[1].lex.key.length <= 3) return null;
+    return this._buildResult(parts, cleanedIast, finalCase, finalSuf, sandhiNotes, null, dictEntry);
+  }
 
+  _buildResult(parts, cleanedIast, wholeCase, finalSuf, sandhiNotes, enclitic, dictEntry) {
     const samasaInfo = this._classifySamasa(parts, dictEntry?.etym || '');
 
-    // Sestav vnitřní + vnější sandhi poznámky
-    const sandhiNotes = [];
+    const allSandhi = [];
     for (const p of parts) {
-      if (p.sandhiNote) sandhiNotes.push(p.sandhiNote);
+      if (p.sandhiNote) allSandhi.push(p.sandhiNote);
     }
-    if (ext.note) sandhiNotes.push(ext.note);
+    for (const s of sandhiNotes) {
+      if (s && !allSandhi.includes(s)) allSandhi.push(s);
+    }
 
-    // Zkontroluj ṇatva na koncovce posledního členu (-ena → -eṇa, -anam → -āṇām)
     const lastPart = parts[parts.length - 1];
     const hasNatva =
-      (infl.suf === 'ena' || infl.suf === 'anam' || infl.suf === 'ani' || infl.suf === 'ina' || infl.suf === 'una') &&
+      (finalSuf === 'ena' || finalSuf === 'anam' || finalSuf === 'ani' || finalSuf === 'ina' || finalSuf === 'una') &&
       needsNatva(lastPart.lex.lemma.replace(/[aāiīuū]$/, ''));
     if (hasNatva) {
-      sandhiNotes.push('pravidlo ṇatva (n → ṇ po r / ṛ / ṣ)');
+      allSandhi.push('pravidlo ṇatva (n → ṇ po r / ṛ / ṣ)');
     }
 
-    // Vytvoř detailní rozbor každého jednotlivého členu s přímými odkazy do Kořenů / Časovače / Skloňovače!
     const members = parts.map((p, idx) => {
       const lex = p.lex;
       const isFinal = idx === parts.length - 1;
@@ -867,13 +1002,13 @@ export class SamasaAnalyzer {
       }
       if (lex.pat) {
         const isCust = !['aham', 'tvam', 'tad-n'].includes(lex.pat);
-        const targetForm = isFinal && infl.suf ? toAsciiKey(lex.lemma.replace(/[aāiīuū]$/, '') + infl.suf) : '';
+        const targetForm = isFinal && finalSuf ? toAsciiKey(lex.lemma.replace(/[aāiīuū]$/, '') + finalSuf) : '';
         const params = new URLSearchParams();
         params.set('pattern', lex.pat);
         if (isCust) params.set('word', lex.lemma);
         if (targetForm) params.set('form', targetForm);
         links.push({
-          label: isFinal && infl.suf ? 'Skloňovač (vč. pádu)' : 'Skloňovač',
+          label: isFinal && finalSuf ? 'Skloňovač (vč. pádu)' : 'Skloňovač',
           href: `/sanskrt/?${params.toString()}#sklonovac`,
           kind: 'decl',
         });
@@ -887,24 +1022,95 @@ export class SamasaAnalyzer {
         pos: lex.pos,
         meaning: lex.meaning,
         isFinal,
-        finalCase: isFinal && infl.suf ? infl.caseLabel : null,
+        finalCase: isFinal && finalSuf ? wholeCase : null,
         links,
       };
     });
 
+    if (enclitic === 'api') {
+      members.push({
+        num: members.length + 1,
+        compIast: 'api',
+        lemmaIast: 'api',
+        deva: 'अपि',
+        pos: 'částice (avyaya)',
+        meaning: 'také, i, dokonce, byť jen',
+        isFinal: false,
+        finalCase: null,
+        links: [],
+      });
+    }
+
+    const wholeMeaning = this._synthesizeWholeCzech(
+      parts,
+      samasaInfo.type,
+      wholeCase,
+      dictEntry?.meaning || '',
+      enclitic
+    );
+
     return {
       kind: 'samasa',
-      score: 124, // Priorita před generickým rozborem celku jako jednoho neznámého jména
+      score: 124,
       rawInput: cleanedIast,
       fullDeva: iastToDeva(cleanedIast),
       samasaType: samasaInfo.type,
       samasaDesc: samasaInfo.desc,
-      wholeCase: infl.caseLabel,
-      wholeMeaning: dictEntry?.meaning || '',
-      sandhiNotes,
+      wholeCase,
+      wholeMeaning,
+      sandhiNotes: allSandhi,
       members,
       gramatikaUrl: '/sanskrt/#samasa',
       sandhiUrl: '/sanskrt/#sandhi',
     };
+  }
+
+  // Hlavní vstupní bod: analyze(ascii, cleanedIast, dictEntry?, verbAnalyzer?)
+  analyze(ascii, cleanedIast, dictEntry = null, verbAnalyzer = null) {
+    if (!ascii || ascii.length < 6) return null;
+
+    // 1. Cvi-složeniny (sādhāraṇīkaroti, ekībhavati, viṣayīkaroti, pañcīkaraṇa…)
+    const cvi = this.analyzeCvi(ascii, cleanedIast, verbAnalyzer);
+    if (cvi) return cvi;
+
+    // 2. Složeniny zapsané se spojovníkem (sattva-śuddhi, akartṛtva-ekatva, ṣaḍ-vikriyā)
+    if (cleanedIast.includes('-')) {
+      const hyph = this._analyzeHyphenated(cleanedIast, dictEntry);
+      if (hyph) return hyph;
+    }
+
+    // 3. Souvislé složeniny (Viterbi DP se sandhi reverzí + povědomím o dlouhých samohláskách ā/ī/ū)
+    const longMask = /[āīū]/.test(cleanedIast) ? buildLongVowelMask(cleanedIast) : null;
+    const extCands = this._externalSandhiVariants(ascii);
+    let bestSolution = null;
+
+    for (const ext of extCands) {
+      const inflCands = this._inflectionVariants(ext.word);
+      for (const infl of inflCands) {
+        const dpRes = this._splitDP(infl.stem, longMask);
+        if (!dpRes) continue;
+        const totalScore = dpRes.score + infl.suf.length * 4 - ext.penalty * 8 - (infl.suf ? 0 : 2);
+        if (!bestSolution || totalScore > bestSolution.score) {
+          bestSolution = { score: totalScore, dp: dpRes, ext, infl };
+        }
+      }
+    }
+
+    if (!bestSolution) return null;
+
+    const { dp, ext, infl } = bestSolution;
+    const parts = dp.parts;
+    if (parts.length < 2) return null;
+    if (parts.length === 2 && parts[0].lex.key.length <= 2 && parts[1].lex.key.length <= 3) return null;
+
+    return this._buildResult(
+      parts,
+      cleanedIast,
+      infl.caseLabel,
+      infl.suf,
+      ext.note ? [ext.note] : [],
+      ext.enclitic,
+      dictEntry
+    );
   }
 }

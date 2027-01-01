@@ -102,6 +102,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     const CHIPS = [
       { label: 'prahur (sloveso)', q: 'prahur' },
       { label: 'paramārthasvarūpeṇa (samāsa)', q: 'paramārthasvarūpeṇa' },
+      { label: 'sādhāraṇīkaroti (cvi)', q: 'sādhāraṇīkaroti' },
       { label: 'śāstreṇa (pád)', q: 'śāstreṇa' },
       { label: 'dṛśyante (pasivum)', q: 'dṛśyante' },
       { label: 'ātman', q: 'atman' },
@@ -109,7 +110,6 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       { label: 'māyā', q: 'maya' },
       { label: 'adhyāsa', q: 'adhyasa' },
       { label: 'viveka', q: 'viveka' },
-      { label: 'vairāgya', q: 'vairagya' },
       { label: 'sākṣin', q: 'saksin' },
       { label: 'osvobození', q: 'osvobození' },
     ];
@@ -2171,6 +2171,33 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
   }
 
   /* Rozklad členů složeniny (Samāsa) uvnitř tmavší prioritní karty */
+  .ug-whole-trans {
+    margin: 7px 0 6px;
+    padding: 7px 11px;
+    background: #e6f2ec;
+    border: 1px solid rgba(27, 94, 67, 0.34);
+    border-left: 3px solid #1b5e43;
+    border-radius: 7px;
+    font-size: 0.91rem;
+    line-height: 1.45;
+    color: #163d2d;
+  }
+
+  .ug-whole-lbl {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #1b5e43;
+    margin-right: 4px;
+  }
+
+  .ug-whole-val {
+    font-weight: 600;
+    color: #143628;
+  }
+
   .ug-samasa-part {
     font-weight: 700;
     color: #164f38;
@@ -2420,6 +2447,21 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
   :root[data-theme='dark'] .ug-alt a {
     color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ug-whole-trans {
+    background: rgba(37, 122, 87, 0.16);
+    border-color: rgba(114, 196, 156, 0.34);
+    border-left-color: #72c49c;
+    color: #dff4ea;
+  }
+
+  :root[data-theme='dark'] .ug-whole-lbl {
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ug-whole-val {
+    color: #eef9f3;
   }
 
   :root[data-theme='dark'] .ug-samasa-part {

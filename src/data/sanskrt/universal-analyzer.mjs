@@ -129,6 +129,8 @@ const CURATED_NOUNS = [
 
   // Kmeny na -ṛ (kartṛ / draṣṭṛ)
   ['kartṛ', 'r-m', 'mužský (-ṛ)', 'konatel, činitel'],
+  ['akartṛ', 'r-m', 'mužský (-ṛ)', 'nekonatel (Já prosté konatelství)'],
+  ['karmin', 'in-m', 'mužský (-in)', 'stoupenec činů, rituálně jednající člověk'],
   ['bhoktṛ', 'r-m', 'mužský (-ṛ)', 'zakusitel, prožívající'],
   ['draṣṭṛ', 'r-m', 'mužský (-ṛ)', 'vidoucí, pozorovatel'],
   ['pramātṛ', 'r-m', 'mužský (-ṛ)', 'poznávající subjekt'],
@@ -548,9 +550,9 @@ const ALGO_NOUN_RULES = [
 // 6. Třída UniversalSanskritAnalyzer
 // ----------------------------------------------------------------------------
 export class UniversalSanskritAnalyzer {
-  constructor(allRoots) {
+  constructor(allRoots, samasaVocabRows = []) {
     this.verbAnalyzer = new SanskritFormAnalyzer(allRoots);
-    this.samasaAnalyzer = new SamasaAnalyzer();
+    this.samasaAnalyzer = new SamasaAnalyzer(samasaVocabRows);
     this.nominalMap = new Map(); // asciiForm -> Array<NominalHit>
     this.pronounMap = new Map(); // asciiForm -> PronounHit
     this.indeclMap = new Map(); // asciiForm -> IndeclHit
@@ -816,7 +818,29 @@ export class UniversalSanskritAnalyzer {
       }
     }
 
-    // 4. Obecný algoritmický analyzátor pro libovolné další skloňované jméno (např. dehāntaraprāptiḥ, karmaphalāt, upadeśena)
+    // 4. Přímá shoda jednoho kmene v rozšířeném 5 500členném slovníku védánty (např. kaivalya, saṃnyāsa)
+    for (const c of cands) {
+      const lexExact = this.samasaAnalyzer.lexMap.get(c.word);
+      if (lexExact && lexExact.pat && c.word.length >= 4 && !['pre', 'neg', 'suffix'].includes(lexExact.kind)) {
+        return {
+          kind: 'noun',
+          score: 94 - c.penalty * 3,
+          formIast: c.penalty === 0 ? cleanedIast : c.word,
+          formDeva: iastToDeva(c.penalty === 0 ? cleanedIast : c.word),
+          stem: lexExact.lemma,
+          stemDeva: iastToDeva(lexExact.lemma),
+          gender: lexExact.pos || 'jméno',
+          patternId: lexExact.pat,
+          cases: ['základní kmen (prātipadika)'],
+          meaning: lexExact.meaning || '',
+          natva: false,
+          sandhi: c.sandhi,
+          sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(lexExact.pat)}&word=${encodeURIComponent(lexExact.lemma)}&form=${encodeURIComponent(c.word)}#sklonovac`,
+        };
+      }
+    }
+
+    // 5. Obecný algoritmický analyzátor pro libovolné další skloňované jméno (např. kaivalyam, kṣatriyasya, upadeśena)
     if (ascii.length >= 4) {
       for (const c of cands) {
         for (const rule of ALGO_NOUN_RULES) {
@@ -829,30 +853,32 @@ export class UniversalSanskritAnalyzer {
                 : rawBase + rule.stemAdd;
             const stemAscii = rawBase + toAsciiKey(rule.stemAdd);
 
-            // Ověř buď jednoznačnou sanskrtskou koncovku, nebo přítomnost kmene/tvaru v etymologickém slovníku knihovny
+            // Ověř buď jednoznačnou sanskrtskou koncovku, nebo přítomnost kmene v slovníku knihovny / 5 500členném slovníku
             const dictEntry = typeof dictLookup === 'function' ? dictLookup(stemAscii, c.word, ascii) : null;
-            if (!rule.strong && !dictEntry && !/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(cleanedIast)) {
+            const lexFallback = this.samasaAnalyzer.lexMap.get(stemAscii) || null;
+            if (!rule.strong && !dictEntry && !lexFallback && !/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(cleanedIast)) {
               continue;
             }
-            const prettyStem = dictEntry?.word || iastCand;
+            const prettyStem = dictEntry?.word || lexFallback?.lemma || iastCand;
+            const chosenPat = lexFallback?.pat || rule.pattern;
             const natvaNote =
               (rule.suf === 'ena' || rule.suf === 'anam' || rule.suf === 'ani' || rule.suf === 'ina' || rule.suf === 'una') &&
               needsNatva(rawBase);
 
             return {
               kind: 'noun',
-              score: (dictEntry ? 96 : 74) - c.penalty * 4,
+              score: (dictEntry || lexFallback ? 96 : 74) - c.penalty * 4,
               formIast: c.penalty === 0 ? cleanedIast : c.word,
               formDeva: iastToDeva(c.penalty === 0 ? cleanedIast : c.word),
               stem: prettyStem,
               stemDeva: iastToDeva(prettyStem),
-              gender: rule.gender,
-              patternId: rule.pattern,
+              gender: lexFallback?.pos || rule.gender,
+              patternId: chosenPat,
               cases: [rule.caseText],
-              meaning: dictEntry?.meaning || '',
+              meaning: dictEntry?.meaning || lexFallback?.meaning || '',
               natva: natvaNote,
               sandhi: c.sandhi,
-              sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(rule.pattern)}&word=${encodeURIComponent(prettyStem)}&form=${encodeURIComponent(c.word)}#sklonovac`,
+              sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(chosenPat)}&word=${encodeURIComponent(prettyStem)}&form=${encodeURIComponent(c.word)}#sklonovac`,
             };
           }
         }
@@ -879,8 +905,8 @@ export class UniversalSanskritAnalyzer {
 
     const firstToken = raw.split(/\s+/)[0] || raw;
     const cleanedIast = devaToIast(firstToken)
-      .replace(/^[√\s.,;:!?()\[\]„“"«»—–-]+/, '')
-      .replace(/[\s.,;:!?()\[\]„“"«»—–।॥0-9-]+$/g, '')
+      .replace(/^[√\s.,;:!?()\[\]„“"«»—–*_-]+/, '')
+      .replace(/[\s.,;:!?()\[\]„“"«»—–।॥0-9*_-]+$/g, '')
       .toLowerCase();
     const ascii = toAsciiKey(cleanedIast);
     if (ascii.length < 2) return null;
@@ -895,13 +921,16 @@ export class UniversalSanskritAnalyzer {
 
     // Získej případný vědecký záznam celé složeniny ze slovníku (etymology-index.json) pro přesný typ samásy a celkový překlad
     const wholeDict = typeof dictLookup === 'function' ? dictLookup(ascii, ascii, ascii) : null;
-    // Samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné sloveso ani zájmeno/částici
+    // Cvi-složeniny (sādhāraṇīkaroti, ekībhavati, viṣayīkaroti…) rozpoznej vždy jako první!
+    const cviMatch = ascii.length >= 6 ? this.samasaAnalyzer.analyzeCvi(ascii, cleanedIast, this.verbAnalyzer) : null;
+    // Běžný samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné prosté sloveso ani zájmeno/částici
     const isStrongSimpleVerb = Boolean(topVerb && topVerb.score >= 115 && !cleanedIast.includes('-'));
     const isPronounOrIndecl = Boolean(nomMatch && (nomMatch.kind === 'pronoun' || nomMatch.kind === 'indeclinable'));
     const samasaMatch =
-      !isStrongSimpleVerb && !isPronounOrIndecl && ascii.length >= 6
-        ? this.samasaAnalyzer.analyze(ascii, cleanedIast, wholeDict)
-        : null;
+      cviMatch ||
+      (!isStrongSimpleVerb && !isPronounOrIndecl && ascii.length >= 6
+        ? this.samasaAnalyzer.analyze(ascii, cleanedIast, wholeDict, this.verbAnalyzer)
+        : null);
 
     const verbRes = topVerb ? this._wrapVerb(topVerb, firstToken) : null;
 
@@ -983,13 +1012,17 @@ export function getSharedUniversalAnalyzer() {
     return Promise.resolve(window.__sankaraUniversalAnalyzer);
   }
   if (!sharedPromise) {
-    sharedPromise = fetch('/data/sanskrt-dhatu-all.json')
-      .then((res) => {
+    sharedPromise = Promise.all([
+      fetch('/data/sanskrt-dhatu-all.json').then((res) => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
-      })
-      .then((allRoots) => {
-        const inst = new UniversalSanskritAnalyzer(allRoots);
+      }),
+      fetch('/data/samasa-vocab.json')
+        .then((res) => (res.ok ? res.json() : []))
+        .catch(() => []),
+    ])
+      .then(([allRoots, samasaVocab]) => {
+        const inst = new UniversalSanskritAnalyzer(allRoots, samasaVocab);
         if (typeof window !== 'undefined') {
           window.__sankaraUniversalAnalyzer = inst;
         }
@@ -1031,9 +1064,13 @@ export function renderUniversalGrammarCard(result, rawQuery) {
     const sandhiLine = p.sandhiNotes.length
       ? `<div class="ug-line"><strong>Sandhi ve složenině:</strong> ${esc(p.sandhiNotes.join(' · '))}</div>`
       : '';
-    const wholeMeanLine = p.wholeMeaning
-      ? `<p class="ug-mean"><strong>Celkový význam:</strong> ${esc(p.wholeMeaning)}</p>`
+    const wholeTransBox = p.wholeMeaning
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad složeniny:</span> <span class="ug-whole-val">${esc(p.wholeMeaning)}</span></div>`
       : '';
+    const isCvi = p.gramatikaUrl === '/sanskrt/#cvi';
+    const gramBtnLabel = isCvi
+      ? 'Přehled Cvi-složenin s √kṛ a √bhū (Pāṇini 5.4.50) →'
+      : 'Přehled 6 druhů složenin (Samāsa) →';
 
     const membersHtml = p.members
       .map((m) => {
@@ -1070,17 +1107,17 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       </div>
       <div class="ug-tags">
         <span class="ug-tag ug-tag-main">Samāsa: ${esc(p.samasaType)}</span>
-        <span class="ug-tag ug-tag-sec">Pád celku: ${esc(p.wholeCase)}</span>
+        <span class="ug-tag ug-tag-sec">${isCvi ? 'Tvar celku' : 'Pád celku'}: ${esc(p.wholeCase)}</span>
       </div>
+      ${wholeTransBox}
       <div class="ug-line"><strong>Charakter složeniny:</strong> ${esc(p.samasaDesc)}</div>
-      ${wholeMeanLine}
       ${sandhiLine}
       <div class="ug-members-box">
         <div class="ug-members-title">Rozbor jednotlivých členů složeniny (s přímými odkazy do mluvnické dílny):</div>
         <ol class="ug-members-list">${membersHtml}</ol>
       </div>
       <div class="ug-links">
-        <a class="ug-link ug-link-sec" href="${esc(p.gramatikaUrl)}">Přehled 6 druhů složenin (Samāsa) →</a>
+        <a class="ug-link ug-link-sec" href="${esc(p.gramatikaUrl)}">${gramBtnLabel}</a>
         ${p.sandhiNotes.length ? `<a class="ug-link ug-link-sec" href="${esc(p.sandhiUrl || '/sanskrt/#sandhi')}">Sandhi kalkulačka →</a>` : ''}
       </div>`;
   } else if (p.kind === 'verb') {
