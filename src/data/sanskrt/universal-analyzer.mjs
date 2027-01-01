@@ -587,7 +587,7 @@ export class UniversalSanskritAnalyzer {
     const base = pat.customizable ? extractStemBase(stem, pat.stemEnd) : '';
     const useNatva =
       pat.customizable &&
-      ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'ii-f', 'u-m'].includes(pat.id) &&
+      ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'ii-f', 'u-m', 'brahman'].includes(pat.id) &&
       needsNatva(base);
     const nChar = useNatva ? 'ṇ' : 'n';
     const grid = pat.forms(base, nChar);
@@ -648,35 +648,7 @@ export class UniversalSanskritAnalyzer {
     for (const [stem, patId, gender, meaning] of CURATED_NOUNS) {
       const pat = patById.get(patId);
       if (!pat) continue;
-      // Zvláštní případ pro -an střední kmeny jako karman/nāman/janman používající vzor brahman
-      if (patId === 'brahman' && stem !== 'brahman') {
-        const baseAn = stem.slice(0, -2); // karm-, nām-, janm-, dharm-, vyom-
-        const useN = needsNatva(baseAn);
-        const n = useN ? 'ṇ' : 'n';
-        // Po souhláskové skupině před -man (karm-, janm-, dharm-) se zachovává -a- (karmaṇā, janmanā); po jediné souhlásce vypadává (nāmnā)
-        const keepsA = /[^aāiīuūṛṝeo]{2}$/.test(baseAn);
-        const wk = keepsA ? baseAn + 'a' + n : baseAn + n;
-        const customAnGrid = [
-          [[baseAn, 'a'], [wk, 'ī'], [baseAn + 'ā', n + 'i']],
-          [[baseAn, 'a'], [wk, 'ī'], [baseAn + 'ā', n + 'i']],
-          [[wk, 'ā'], [baseAn, 'abhyām'], [baseAn, 'abhiḥ']],
-          [[wk, 'e'], [baseAn, 'abhyām'], [baseAn, 'abhyaḥ']],
-          [[wk, 'aḥ'], [baseAn, 'abhyām'], [baseAn, 'abhyaḥ']],
-          [[wk, 'aḥ'], [wk, 'oḥ'], [wk, 'ām']],
-          [[wk, 'i'], [wk, 'oḥ'], [baseAn, 'asu']],
-          [[baseAn, 'a'], [wk, 'ī'], [baseAn + 'ā', n + 'i']],
-        ];
-        const fakePat = { id: 'brahman', customizable: false, stemEnd: 'an', forms: () => customAnGrid };
-        this._indexPatternWord(stem, fakePat, gender, meaning, 108);
-      } else if (patId === 'atman' && stem !== 'ātman') {
-        const pre = stem.slice(0, -5); // param-, jīv-, pratyag-
-        const baseGrid = pat.forms('', 'n');
-        const prefGrid = baseGrid.map((row) => row.map(([s, e]) => [pre + s, e]));
-        const fakePat = { id: 'atman', customizable: false, stemEnd: 'an', forms: () => prefGrid };
-        this._indexPatternWord(stem, fakePat, gender, meaning, 108);
-      } else {
-        this._indexPatternWord(stem, pat, gender, meaning, 106);
-      }
+      this._indexPatternWord(stem, pat, gender, meaning, patId === 'brahman' || patId === 'atman' ? 108 : 106);
     }
 
     // 2. Zájmena z DECLENSION_PATTERNS (aham, tvam, tad-n)
@@ -794,7 +766,7 @@ export class UniversalSanskritAnalyzer {
           cases: pr.cases,
           meaning: pr.meaning,
           sandhi: c.sandhi,
-          sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(pr.patternId)}&hl=${encodeURIComponent(toAsciiKey(pr.formIast))}#sklonovac`,
+          sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(pr.patternId)}&form=${encodeURIComponent(toAsciiKey(pr.formIast))}#sklonovac`,
         };
       }
     }
@@ -805,8 +777,8 @@ export class UniversalSanskritAnalyzer {
       if (hits && hits.length) {
         const best = hits.slice().sort((a, b) => b.prio - a.prio)[0];
         const url = best.customizable
-          ? `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&word=${encodeURIComponent(best.stem)}&hl=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`
-          : `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&hl=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`;
+          ? `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&word=${encodeURIComponent(best.stem)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`
+          : `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`;
         return {
           kind: 'noun',
           score: best.prio + 10 - c.penalty * 3,
@@ -878,7 +850,7 @@ export class UniversalSanskritAnalyzer {
               meaning: dictEntry?.meaning || '',
               natva: natvaNote,
               sandhi: c.sandhi,
-              sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(rule.pattern)}&word=${encodeURIComponent(prettyStem)}&hl=${encodeURIComponent(c.word)}#sklonovac`,
+              sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(rule.pattern)}&word=${encodeURIComponent(prettyStem)}&form=${encodeURIComponent(c.word)}#sklonovac`,
             };
           }
         }
@@ -956,7 +928,7 @@ export class UniversalSanskritAnalyzer {
     conjParams.set('root', ct.rootId);
     if (ct.tense) conjParams.set('tense', ct.tense);
     if (ct.voice) conjParams.set('voice', ct.voice);
-    if (ct.highlightForm) conjParams.set('hl', ct.highlightForm);
+    if (ct.highlightForm) conjParams.set('form', ct.highlightForm);
 
     return {
       kind: 'verb',

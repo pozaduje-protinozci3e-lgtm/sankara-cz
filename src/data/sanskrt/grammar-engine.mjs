@@ -1133,40 +1133,48 @@ export const DECLENSION_PATTERNS = [
     deva: 'आत्मन्',
     stemEnd: 'an',
     gender: 'maskulinum',
-    customizable: false,
+    customizable: true,
     examples: 'ātman, paramātman, pratyagātman, antarātman, jīvātman',
     note: 'Nejdůležitější souhláskový kmen advaita-védánty! Všimněte si zachování -a- před -n- (ātmanā, ātmane, ātmanaḥ, ātmani — nikoli *ātmnā).',
-    forms: () => [
-      [['ātm', 'ā'], ['ātm', 'ānau'], ['ātm', 'ānaḥ']],
-      [['ātm', 'ānam'], ['ātm', 'ānau'], ['ātm', 'anaḥ']],
-      [['ātm', 'anā'], ['ātm', 'abhyām'], ['ātm', 'abhiḥ']],
-      [['ātm', 'ane'], ['ātm', 'abhyām'], ['ātm', 'abhyaḥ']],
-      [['ātm', 'anaḥ'], ['ātm', 'abhyām'], ['ātm', 'abhyaḥ']],
-      [['ātm', 'anaḥ'], ['ātm', 'anoḥ'], ['ātm', 'anām']],
-      [['ātm', 'ani'], ['ātm', 'anoḥ'], ['ātm', 'asu']],
-      [['ātm', 'an'], ['ātm', 'ānau'], ['ātm', 'ānaḥ']],
-    ],
+    forms: (base) => {
+      const b = base || 'ātm';
+      return [
+        [[b, 'ā'], [b, 'ānau'], [b, 'ānaḥ']],
+        [[b, 'ānam'], [b, 'ānau'], [b, 'anaḥ']],
+        [[b, 'anā'], [b, 'abhyām'], [b, 'abhiḥ']],
+        [[b, 'ane'], [b, 'abhyām'], [b, 'abhyaḥ']],
+        [[b, 'anaḥ'], [b, 'abhyām'], [b, 'abhyaḥ']],
+        [[b, 'anaḥ'], [b, 'anoḥ'], [b, 'anām']],
+        [[b, 'ani'], [b, 'anoḥ'], [b, 'asu']],
+        [[b, 'an'], [b, 'ānau'], [b, 'ānaḥ']],
+      ];
+    },
     defaultWord: 'ātman',
   },
   {
     id: 'brahman',
-    label: 'brahman (-an, střední · Absolutno)',
+    label: 'brahman / karman (-an, střední)',
     deva: 'ब्रह्मन्',
     stemEnd: 'an',
     gender: 'neutrum',
-    customizable: false,
+    customizable: true,
     examples: 'brahman, parabrahman, karman, janman, nāman',
-    note: 'Střední rod (Absolutno): 1. i 2. pád j. č. je brahma (bez -n). Díky souhlásce r v kmeni se n mění na cerebrální ṇ (brahmaṇā, brahmaṇaḥ, brahmaṇi).',
-    forms: () => [
-      [['brahm', 'a'], ['brahm', 'aṇī'], ['brahm', 'āṇi']],
-      [['brahm', 'a'], ['brahm', 'aṇī'], ['brahm', 'āṇi']],
-      [['brahm', 'aṇā'], ['brahm', 'abhyām'], ['brahm', 'abhiḥ']],
-      [['brahm', 'aṇe'], ['brahm', 'abhyām'], ['brahm', 'abhyaḥ']],
-      [['brahm', 'aṇaḥ'], ['brahm', 'abhyām'], ['brahm', 'abhyaḥ']],
-      [['brahm', 'aṇaḥ'], ['brahm', 'aṇoḥ'], ['brahm', 'aṇām']],
-      [['brahm', 'aṇi'], ['brahm', 'aṇoḥ'], ['brahm', 'asu']],
-      [['brahm', 'an'], ['brahm', 'aṇī'], ['brahm', 'āṇi']],
-    ],
+    note: 'Střední rod na -an (brahman, karman, nāman): 1. i 2. pád j. č. je bez -n (brahma, karma). Po r se n mění na cerebrální ṇ (brahmaṇā, karmaṇā).',
+    forms: (base, n = 'ṇ') => {
+      const b = base || 'brahm';
+      const keepsA = /[^aāiīuūṛṝeo]{2}$/.test(b);
+      const wk = keepsA ? 'a' + n : n;
+      return [
+        [[b, 'a'], [b, wk + 'ī'], [b, 'ā' + n + 'i']],
+        [[b, 'a'], [b, wk + 'ī'], [b, 'ā' + n + 'i']],
+        [[b, wk + 'ā'], [b, 'abhyām'], [b, 'abhiḥ']],
+        [[b, wk + 'e'], [b, 'abhyām'], [b, 'abhyaḥ']],
+        [[b, wk + 'aḥ'], [b, 'abhyām'], [b, 'abhyaḥ']],
+        [[b, wk + 'aḥ'], [b, wk + 'oḥ'], [b, wk + 'ām']],
+        [[b, wk + 'i'], [b, wk + 'oḥ'], [b, 'asu']],
+        [[b, 'an'], [b, wk + 'ī'], [b, 'ā' + n + 'i']],
+      ];
+    },
     defaultWord: 'brahman',
   },
   {
