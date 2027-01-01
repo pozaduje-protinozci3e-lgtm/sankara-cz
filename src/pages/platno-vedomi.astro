@@ -909,35 +909,31 @@ const jsonLd = {
           };
         }
 
-        const SPHERE_CYCLES_VISIBLE = 1.4; // cca 1,4 plného 5-barevného cyklu od středu až ke krajům plátna
+        const SPHERE_CYCLES_PER_TURN = 0.44; // plynulý 5-barevný rytmus koule podél otáček logaritmické spirály
+        const SPIRAL_B = 0.134; // exp(2π * 0.134) ≈ 2.32× na otáčku (věrná hustota logaritmické spirály)
+        const SPIRAL_BAND_RATIO = 1 - Math.exp(-2 * Math.PI * SPIRAL_B); // ≈ 0.569 šířka jednoho závitu
 
-        // Trojrozměrný perspektivní fraktál — sugestivní nekonečné zanořování přímo v otevřeném Plátně Brahman
-        // spojené s neustále se pohybujícími a proměňujícími 5 barvami upletené koule až k okrajům plátna
+        // Nekonečný logaritmický spirální fraktál (soběpodobný vír jemného peříčkového filigránu)
+        // v 5 barvách upletené koule, plynule dýchající od hlubokého jádra až k okrajům Plátna Brahman
         function drawFractalLayer(cx, cy, baseR, depth, alpha, t, dark, translucent, step60) {
           if (alpha <= 0.005 || baseR < 6) return;
 
           ctx.save();
 
-          const SLICE_COUNT = 15;
-          const focal = baseR * 0.34;
-          const petals = 6 + Math.min(6, (depth - 1) * 2);
           const intensity = translucent ? 0.44 : 1.0;
           const scaleFactor = baseR / 155;
-          const maxReach = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.06;
+          const maxReach = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.08;
+          const N_PER_TURN = 22;
+          const dTheta = (Math.PI * 2) / N_PER_TURN;
+          const TOTAL_TURNS = 5.65;
+          const TOTAL_SLOTS = Math.round(TOTAL_TURNS * N_PER_TURN);
+          const rMin = 5.4 * Math.max(0.14, scaleFactor);
 
-          // Mapování 3D hloubky raw (1 = střed, 0 = okraj plátna) na poloměr přesně shodné pro mlhu i fraktály
-          function rawToRadius(rawVal) {
-            const zVal = 0.01 + rawVal * 0.99;
-            const perspRaw = (focal * 1.34) / (zVal + 0.072) - (focal * 1.34) / 1.072;
-            return Math.min(maxReach * Math.max(0.18, scaleFactor), baseR * 0.07 + perspRaw * 1.06);
-          }
-
-          // Cyklická fáze barvy pro danou hloubku raw:
-          // Protože pro letící vrstvu je (raw + divePhase) KONSTANTNÍ, každá barva i fraktál putují spolu ven z plátna stále dokola,
-          // přičemž v každém okamžiku jdou barvy ze středu ven v přesném pořadí koule (zelená -> žlutá -> růžová -> fialová -> tyrkysová)!
-          function phaseAtRaw(rawVal) {
-            return (1 - (rawVal + divePhase)) * SPHERE_CYCLES_VISIBLE;
-          }
+          // Nepřetržitý bezešvý posun: každý prvek si drží stálé ID, roste exponenciálně a plynule se rozvíjí ven
+          const stepShift = divePhase * N_PER_TURN;
+          const baseIdx = Math.floor(stepShift);
+          const frac = stepShift - baseIdx;
+          const spinOffset = divePhase * Math.PI * 0.55;
 
           function mistColorAtPhase(phase, op) {
             const c = sampleSphereCycleRgb(phase, dark);
@@ -951,290 +947,341 @@ const jsonLd = {
             if (dark) {
               return `rgba(${c.r}, ${c.g}, ${c.b}, ${o})`;
             }
-            const dr = Math.round(c.r * 0.74);
-            const dg = Math.round(c.g * 0.72);
-            const db = Math.round(c.b * 0.74);
+            const dr = Math.round(c.r * 0.68);
+            const dg = Math.round(c.g * 0.66);
+            const db = Math.round(c.b * 0.68);
             return `rgba(${dr}, ${dg}, ${db}, ${o})`;
           }
 
-          // 1. Plynule putující 5-barevný mlhový proud pokrývající plátno skoro až k samým okrajům
-          //    (barvy vyvěrají ze středu v přesném pořadí koule a nepřetržitě vybíhají ven k okrajům plátna)
+          function glowTipColorAtPhase(phase, op) {
+            const c = sampleSphereCycleRgb(phase, dark);
+            const o = Math.max(0, Math.min(1, op)).toFixed(3);
+            if (dark) {
+              const lr = Math.min(255, Math.round(c.r + (255 - c.r) * 0.35));
+              const lg = Math.min(255, Math.round(c.g + (255 - c.g) * 0.35));
+              const lb = Math.min(255, Math.round(c.b + (255 - c.b) * 0.35));
+              return `rgba(${lr}, ${lg}, ${lb}, ${o})`;
+            }
+            const dr = Math.round(c.r * 0.78);
+            const dg = Math.round(c.g * 0.74);
+            const db = Math.round(c.b * 0.76);
+            return `rgba(${dr}, ${dg}, ${db}, ${o})`;
+          }
+
+          // 1. Vzdušný 5-barevný mlhový závoj sladěný se spirálovým cyklem (ponechává sanskrtské nápisy dokonale čitelné)
           const mistReach = maxReach * Math.min(1.02, Math.max(0.06, scaleFactor));
           if (mistReach > 10) {
-            const shiftX = cx - parallaxX * 0.18;
-            const shiftY = cy - parallaxY * 0.18;
+            const shiftX = cx - parallaxX * 0.14;
+            const shiftY = cy - parallaxY * 0.14;
             const flowGrad = ctx.createRadialGradient(shiftX, shiftY, 0, shiftX, shiftY, mistReach);
-            const STEPS = 28;
-            const baseMistOp = (dark ? 0.21 : 0.23) * alpha * intensity;
-            const kPersp = focal * 1.34 * 1.06;
-            const kZero = kPersp / 1.072;
+            const STEPS = 24;
+            const baseMistOp = (dark ? 0.17 : 0.18) * alpha * intensity;
 
             for (let s = 0; s <= STEPS; s++) {
-              const frac = s / STEPS;
-              const dist = frac * mistReach;
-              // Inverzní mapování poloměru zpět na raw (1 ve středu -> 0 na okraji), aby mlha letěla přesně v kroku s fraktály!
-              const effDist = Math.max(0, dist - baseR * 0.07);
-              const zEst = Math.max(0.01, Math.min(1, kPersp / (effDist + kZero) - 0.072));
-              const rawEst = Math.max(0, Math.min(1, (zEst - 0.01) / 0.99));
-              const ph = phaseAtRaw(rawEst);
-              // Plný lehký mlhový opar skoro až k samým okrajům plátna; plynulý zánik až u samotných hran (frac > 0.80)
-              const edgeFade = frac <= 0.78 ? 1 : Math.pow(Math.max(0, 1 - (frac - 0.78) / 0.22), 1.55);
-              // Jemně sytější v těle vlny, přitom stále vzdušná mlha pro křišťálovou čitelnost všech sanskrtských nápisů
-              const centerBoost = 1 + (1 - frac) * 0.25;
-              const op = baseMistOp * edgeFade * centerBoost;
-              flowGrad.addColorStop(frac, mistColorAtPhase(ph, op));
+              const u = s / STEPS;
+              const dist = Math.max(rMin, u * mistReach);
+              const turnsFromCore = Math.log(dist / rMin) / (2 * Math.PI * SPIRAL_B);
+              const ph = (turnsFromCore - divePhase) * SPHERE_CYCLES_PER_TURN;
+              const edgeFade = u <= 0.74 ? 1 : Math.pow(Math.max(0, 1 - (u - 0.74) / 0.26), 1.55);
+              const centerSoft = 0.85 + 0.35 * (1 - u);
+              flowGrad.addColorStop(u, mistColorAtPhase(ph, baseMistOp * edgeFade * centerSoft));
             }
             ctx.fillStyle = flowGrad;
             ctx.fillRect(0, 0, W, H);
           }
 
-          // Předpočítat 3D roviny od nejvzdálenější (raw ≈ 1, střed) k nejbližší (raw ≈ 0, okraje plátna)
-          // Každá vrstva si nese vlastní tvar (gen) i svou putující barvu z 5-barevného cyklu koule až ke krajům plátna!
-          const slices = [];
-          for (let i = 0; i < SLICE_COUNT; i++) {
-            const u = i / SLICE_COUNT - divePhase;
-            const raw = ((u % 1) + 1) % 1;
-            const gen = -Math.floor(u);
-            const z = 0.01 + raw * 0.99;
-            const persp = rawToRadius(raw);
-            const phase = phaseAtRaw(raw);
-            const sway = 1 - z;
-            const sx = cx + parallaxX * (sway - 0.35) + Math.sin(z * 4.8 + t * 0.55) * 14 * sway * scaleFactor;
-            const sy = cy + parallaxY * (sway - 0.35) + Math.cos(z * 4.2 - t * 0.45) * 11 * sway * scaleFactor;
-            const dir = gen % 2 === 0 ? 1 : -1;
-            const rot = t * 0.14 * dir + z * 1.45 * dir + (gen * 0.52);
-            // Hladký vznik v dalekém jádru (raw->1) a pozvolný zánik až u samotných konců stran plátna (raw->0)
-            const farFade = Math.min(1, (1 - raw) / 0.16);
-            const nearFade = Math.pow(Math.min(1, raw / 0.11), 1.35);
-            const sliceAlpha = alpha * intensity * farFade * nearFade;
-            const formType = ((gen % 6) + 6) % 6;
-            const slicePetals = [5, 6, 8, 7, 9, 12][formType] + Math.min(4, Math.max(0, depth - 2));
-            slices.push({ z, raw, gen, phase, formType, slicePetals, persp, sx, sy, rot, sliceAlpha });
-          }
-          slices.sort((a, b) => b.z - a.z);
-
-          // 2. Podélná 3D žebra spojující roviny v perspektivě (okamžitý dojem 3D tunelu do nekonečna)
-          const ribCount = petals;
-          ctx.lineWidth = Math.max(0.55, 0.9 * scaleFactor);
-          for (let r = 0; r < ribCount; r++) {
-            const baseAng = (r / ribCount) * Math.PI * 2;
-            ctx.beginPath();
-            let started = false;
-            for (let s = 0; s < slices.length; s++) {
-              const sl = slices[s];
-              if (sl.sliceAlpha < 0.02) continue;
-              const a = baseAng + t * 0.14 + sl.z * 1.5;
-              const rad = sl.persp * 0.92;
-              const px = sl.sx + Math.cos(a) * rad;
-              const py = sl.sy + Math.sin(a) * rad;
-              if (!started) {
-                ctx.moveTo(px, py);
-                started = true;
-              } else {
-                ctx.lineTo(px, py);
-              }
+          // 2. Nekonečně jemné jádro spirály (vnitřních ~2,2 otáčky pod rMin pro dojem bezedné hloubky)
+          if (scaleFactor > 0.08) {
+            const CORE_STEPS = 44;
+            const coreOx = cx - parallaxX * 0.25;
+            const coreOy = cy - parallaxY * 0.25;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            for (let k = 0; k < CORE_STEPS; k++) {
+              const s0 = -(CORE_STEPS - k) * 0.85 + frac;
+              const s1 = s0 + 0.85;
+              const r0 = rMin * Math.exp(SPIRAL_B * s0 * dTheta);
+              const r1 = rMin * Math.exp(SPIRAL_B * s1 * dTheta);
+              if (r1 < 1.1) continue;
+              const a0 = (s0 - stepShift) * dTheta + spinOffset;
+              const a1 = (s1 - stepShift) * dTheta + spinOffset;
+              const ph = ((s0 - stepShift) * SPHERE_CYCLES_PER_TURN) / N_PER_TURN;
+              const coreOp = alpha * intensity * Math.min(1, r1 / (7 * scaleFactor)) * (dark ? 0.56 : 0.44);
+              ctx.strokeStyle = lineColorAtPhase(ph, coreOp);
+              ctx.lineWidth = Math.max(0.6, r1 * 0.16);
+              ctx.beginPath();
+              ctx.moveTo(coreOx + Math.cos(a0) * r0, coreOy + Math.sin(a0) * r0);
+              ctx.lineTo(coreOx + Math.cos(a1) * r1, coreOy + Math.sin(a1) * r1);
+              ctx.stroke();
             }
-            ctx.strokeStyle = dark
-              ? `rgba(218, 198, 152, ${(0.12 * alpha * intensity).toFixed(3)})`
-              : `rgba(124, 78, 42, ${(0.11 * alpha * intensity).toFixed(3)})`;
+          }
+
+          // Předpočítat všechny uzly podél logaritmické spirály (od nejmenšího jádra po okraje plátna)
+          const nodes = [];
+          for (let i = 0; i <= TOTAL_SLOTS; i++) {
+            const id = i - baseIdx;
+            const s = i + frac;
+            const r = rMin * Math.exp(SPIRAL_B * s * dTheta);
+            if (r > maxReach * 1.24) break;
+
+            const theta = id * dTheta + spinOffset;
+            const phase = (id * SPHERE_CYCLES_PER_TURN) / N_PER_TURN;
+
+            // Jemná hloubková paralaxa: vnější závity se lehce nesou před hlubokým středem
+            const depthPull = Math.pow(Math.min(1.1, r / maxReach), 0.82);
+            const ox = cx + parallaxX * (depthPull - 0.25);
+            const oy = cy + parallaxY * (depthPull - 0.25);
+
+            const ux = Math.cos(theta);
+            const uy = Math.sin(theta);
+            const px = ox + ux * r;
+            const py = oy + uy * r;
+
+            const coreFade = Math.min(1, Math.max(0, (r - 4.2 * scaleFactor) / (15 * scaleFactor)));
+            const distRatio = r / maxReach;
+            const edgeFade = distRatio <= 0.72
+              ? 1
+              : Math.pow(Math.max(0, 1 - (distRatio - 0.72) / 0.34), 1.45);
+            const nodeAlpha = alpha * intensity * coreFade * edgeFade;
+
+            nodes.push({ id, r, theta, phase, ox, oy, ux, uy, px, py, nodeAlpha });
+          }
+
+          // 3. Sametové mlhové pásy podél logaritmické spirály (tvoří spojité barevné proudy mezi závity)
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          for (let i = 1; i < nodes.length; i++) {
+            const n0 = nodes[i - 1];
+            const n1 = nodes[i];
+            const segAlpha = Math.min(n0.nodeAlpha, n1.nodeAlpha);
+            if (segAlpha < 0.012 || n1.r < 6) continue;
+
+            const bandW = n1.r * SPIRAL_BAND_RATIO;
+            const rMid0 = n0.r * (1 - SPIRAL_BAND_RATIO * 0.46);
+            const rMid1 = n1.r * (1 - SPIRAL_BAND_RATIO * 0.46);
+            const mx0 = n0.ox + n0.ux * rMid0;
+            const my0 = n0.oy + n0.uy * rMid0;
+            const mx1 = n1.ox + n1.ux * rMid1;
+            const my1 = n1.oy + n1.uy * rMid1;
+
+            // Široká akvarelová stuha uvnitř závitu
+            ctx.strokeStyle = mistColorAtPhase(n1.phase, segAlpha * (dark ? 0.16 : 0.15));
+            ctx.lineWidth = Math.max(2.5, bandW * 0.62);
+            ctx.beginPath();
+            ctx.moveTo(mx0, my0);
+            ctx.lineTo(mx1, my1);
+            ctx.stroke();
+
+            // Užší zářivý vnitřní hřeben sousední barvy (světelný kontrast jako v předloze)
+            const rIn0 = n0.r * (1 - SPIRAL_BAND_RATIO * 0.88);
+            const rIn1 = n1.r * (1 - SPIRAL_BAND_RATIO * 0.88);
+            ctx.strokeStyle = mistColorAtPhase(n1.phase + 0.19, segAlpha * (dark ? 0.22 : 0.19));
+            ctx.lineWidth = Math.max(1.2, bandW * 0.16);
+            ctx.beginPath();
+            ctx.moveTo(n0.ox + n0.ux * rIn0, n0.oy + n0.uy * rIn0);
+            ctx.lineTo(n1.ox + n1.ux * rIn1, n1.oy + n1.uy * rIn1);
+            ctx.stroke();
+
+            // Jemná vodicí linie hřebene spirály
+            ctx.strokeStyle = lineColorAtPhase(n1.phase - 0.08, segAlpha * (dark ? 0.34 : 0.26));
+            ctx.lineWidth = Math.max(0.5, Math.min(2.1, n1.r * 0.0085));
+            ctx.beginPath();
+            ctx.moveTo(n0.px, n0.py);
+            ctx.lineTo(n1.px, n1.py);
             ctx.stroke();
           }
 
-          // 3. Kreslení 3D fraktálových vrstev od hloubky k okrajům plátna:
-          //    každý obrazec nese svou vlastní pohybující se mlhovou barvu koule + původní jemnou kresbu obrazce!
-          for (let s = 0; s < slices.length; s++) {
-            const sl = slices[s];
-            if (sl.sliceAlpha < 0.012) continue;
+          // 4. Soběpodobné peříčkové fraktálové chocholy, zářivé žilky a protiběžné ornamentální kudrlinky
+          //    (každý chochol vyrůstá z vnitřního okraje závitu k vnějšímu hřebeni a měřítkově roste přesně s r)
+          const extraDepth = Math.max(0, zoomVisual - 1);
+          const depthBoost = 1 + Math.min(0.28, extraDepth * 0.055);
 
-            const r = sl.persp;
-            const sp = sl.slicePetals;
-            const lw = Math.max(0.6, Math.min(2.6, (0.55 + (1 - sl.z) * 1.85) * scaleFactor));
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (n.nodeAlpha < 0.015 || n.r < 9.5) continue;
+
+            const bandW = n.r * SPIRAL_BAND_RATIO;
+            const rBase = n.r * (1 - SPIRAL_BAND_RATIO * 0.96);
+            const L = bandW * 0.95; // délka peříčkového fraktálu přes celý závit
+            const cellW = n.r * 0.72 * dTheta; // dostupná šířka buňky podél obvodu
+
+            // Kotva u vnitřního lemu závitu + mírný organický záklon ve směru víru
+            const bx = n.ox + n.ux * rBase;
+            const by = n.oy + n.uy * rBase;
+            const sway = Math.sin(n.id * 1.15 - t * 0.45) * 0.045;
+            const plumeAng = n.theta - 0.14 + sway;
+
+            const strokeW = Math.max(0.55, Math.min(2.2, n.r * 0.0095));
+            const opMain = n.nodeAlpha * depthBoost;
 
             ctx.save();
-            ctx.translate(sl.sx, sl.sy);
-            ctx.rotate(sl.rot);
-            ctx.lineJoin = 'round';
+            ctx.translate(bx, by);
+            ctx.rotate(plumeAng);
             ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
-            // Primární fraktálová forma podle typu generace (0..5)
+            // 4a. Průsvitné plamenné lůžko chocholu (jemný barevný objem)
+            if (n.r > 20) {
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.quadraticCurveTo(L * 0.48, -cellW * 0.52, L * 0.98, 0);
+              ctx.quadraticCurveTo(L * 0.48, cellW * 0.52, 0, 0);
+              ctx.closePath();
+              ctx.fillStyle = mistColorAtPhase(n.phase, opMain * (dark ? 0.15 : 0.125));
+              ctx.fill();
+            }
+
+            // 4b. Středová zářivá žilka chocholu
             ctx.beginPath();
-            if (sl.formType === 1 || sl.formType === 5) {
-              const pts = sp * 2;
-              const innerRatio = sl.formType === 1 ? 0.56 : 0.66;
-              for (let k = 0; k <= pts; k++) {
-                const a = (k / pts) * Math.PI * 2;
-                const rr = k % 2 === 0 ? r : r * innerRatio;
-                const px = Math.cos(a) * rr;
-                const py = Math.sin(a) * rr;
-                if (k === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-              }
-            } else {
-              const steps = 96;
-              const modDepth = (sl.formType === 0 ? 0.24 : sl.formType === 3 ? 0.19 : 0.16) + Math.min(0.12, (depth - 1) * 0.025);
-              const harm = sl.formType === 4 ? 3 : 2;
-              for (let k = 0; k <= steps; k++) {
-                const a = (k / steps) * Math.PI * 2;
-                const lobe1 = Math.sin(a * sp);
-                const lobe2 = Math.cos(a * (sp * harm) - sl.z * 3.0) * (0.34 + (depth - 1) * 0.07);
-                const rr = r * (0.86 + modDepth * lobe1 + 0.08 * lobe2);
-                const px = Math.cos(a) * rr;
-                const py = Math.sin(a) * rr;
-                if (k === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-              }
-            }
-            ctx.closePath();
-
-            // 3a. Mlhový barevný fraktál spojený přímo s tímto obrazcem (plyne ven ve stejné barvě po celou cestu až k okraji)
-            const mistScale = Math.min(1, r / 30);
-            const mistBase = sl.sliceAlpha * mistScale * (dark ? 0.90 : 0.85);
-            if (mistBase > 0.01) {
-              // Široký lehký mlhový závoj fraktálu
-              ctx.strokeStyle = mistColorAtPhase(sl.phase, mistBase * (dark ? 0.10 : 0.11));
-              ctx.lineWidth = Math.max(12, Math.min(96, r * 0.30));
-              ctx.stroke();
-
-              // Střední barevná mlhová vlna ve tvaru fraktálu
-              ctx.strokeStyle = mistColorAtPhase(sl.phase, mistBase * (dark ? 0.15 : 0.155));
-              ctx.lineWidth = Math.max(6, Math.min(46, r * 0.135));
-              ctx.stroke();
-
-              // Jemné zářivé jádro barvy podél obrysu
-              ctx.strokeStyle = mistColorAtPhase(sl.phase, mistBase * (dark ? 0.18 : 0.17));
-              ctx.lineWidth = Math.max(2.6, Math.min(18, r * 0.05));
-              ctx.stroke();
-            }
-
-            // 3b. Původní čistý fraktálový obrys v barvě této vlny
-            ctx.strokeStyle = lineColorAtPhase(sl.phase, sl.sliceAlpha * (dark ? 0.72 : 0.60));
-            ctx.lineWidth = lw;
+            ctx.moveTo(L * 0.04, 0);
+            ctx.quadraticCurveTo(L * 0.52, cellW * 0.05 * Math.sin(n.id * 0.8), L * 0.96, 0);
+            ctx.strokeStyle = glowTipColorAtPhase(n.phase + 0.16, opMain * (dark ? 0.62 : 0.46));
+            ctx.lineWidth = strokeW * 1.05;
             ctx.stroke();
 
-            // Doplňková vnitřní geometrie pro krystalické a pavučinové generace
-            if ((sl.formType === 1 || sl.formType === 4) && r > 22) {
+            // 4c. Symetrické peříčkové fraktálové větve (počet se plynule zvyšuje s velikostí závitu i hloubkou kliknutí)
+            const barbPairs = n.r < 28
+              ? 2
+              : n.r < 85
+                ? 3 + (depth >= 3 ? 1 : 0)
+                : Math.min(6, 4 + Math.floor(extraDepth * 0.5));
+
+            for (let b = 0; b < barbPairs; b++) {
+              const fracPos = (b + 0.55) / (barbPairs + 0.45);
+              const rootX = L * (0.12 + fracPos * 0.66);
+              const spreadEnv = Math.sin(fracPos * Math.PI * 0.92 + 0.18);
+              const barbSpanX = L * (0.20 + (1 - fracPos) * 0.10);
+              const barbSpanY = cellW * (0.48 + 0.16 * spreadEnv);
+              const ctrlX = rootX + barbSpanX * 0.44;
+              const tipX = Math.min(L * 1.02, rootX + barbSpanX);
+
+              // Vnitřní žilky svítí v posunuté barvě koule, vnější přecházejí do hlavní barvy závitu
+              const barbPhase = b < Math.ceil(barbPairs * 0.45) ? n.phase + 0.18 : n.phase - 0.05;
+              const barbOp = opMain * (dark ? 0.58 : 0.44) * (0.72 + 0.28 * spreadEnv);
+              ctx.strokeStyle = b === barbPairs - 1
+                ? glowTipColorAtPhase(n.phase - 0.12, barbOp * 1.05)
+                : lineColorAtPhase(barbPhase, barbOp);
+              ctx.lineWidth = Math.max(0.45, strokeW * (0.85 - fracPos * 0.22));
+
+              // Horní i spodní zahnutý paprsek peříčka
               ctx.beginPath();
-              const stepSkip = sl.formType === 1 ? 2 : 3;
-              for (let k = 0; k < sp; k++) {
-                const a1 = (k / sp) * Math.PI * 2;
-                const a2 = (((k + stepSkip) % sp) / sp) * Math.PI * 2;
-                ctx.moveTo(Math.cos(a1) * r * 0.78, Math.sin(a1) * r * 0.78);
-                ctx.lineTo(Math.cos(a2) * r * 0.78, Math.sin(a2) * r * 0.78);
-              }
-              ctx.strokeStyle = mistColorAtPhase(sl.phase - 0.08, sl.sliceAlpha * (dark ? 0.095 : 0.10));
-              ctx.lineWidth = Math.max(4, Math.min(20, r * 0.06));
+              ctx.moveTo(rootX, 0);
+              ctx.quadraticCurveTo(ctrlX, -barbSpanY * 0.62, tipX, -barbSpanY);
+              ctx.moveTo(rootX, 0);
+              ctx.quadraticCurveTo(ctrlX, barbSpanY * 0.62, tipX, barbSpanY);
               ctx.stroke();
 
-              ctx.strokeStyle = lineColorAtPhase(sl.phase - 0.08, sl.sliceAlpha * (dark ? 0.42 : 0.34));
-              ctx.lineWidth = Math.max(0.45, lw * 0.55);
-              ctx.stroke();
+              // 2. řád drobného zpeření u velkých vnějších závitů (nebo při zanoření do fraktálu 2×–6×)
+              if (n.r > 105 && (b >= 1 || depth >= 2)) {
+                const subX = rootX + barbSpanX * 0.58;
+                const subY = barbSpanY * 0.56;
+                const twigX = Math.min(L * 1.04, subX + barbSpanX * 0.32);
+                const twigY = subY + cellW * 0.16;
+                ctx.beginPath();
+                ctx.moveTo(subX, -subY);
+                ctx.lineTo(twigX, -twigY);
+                ctx.moveTo(subX, subY);
+                ctx.lineTo(twigX, twigY);
+                ctx.strokeStyle = glowTipColorAtPhase(n.phase + 0.24, opMain * (dark ? 0.38 : 0.28));
+                ctx.lineWidth = Math.max(0.4, strokeW * 0.52);
+                ctx.stroke();
+              }
             }
 
-            // 2. řád soběpodobného fraktálu na vrcholech (vnořené zmenšené tvary s mlhovým barevným oparem)
-            if (r > 18) {
-              const subNodes = sp;
-              const subR = r * (0.16 + Math.min(0.08, (depth - 1) * 0.02));
-              const subPhase = sl.phase - 0.06;
-              for (let n = 0; n < subNodes; n++) {
-                const ang = (n / subNodes) * Math.PI * 2;
-                const nx = Math.cos(ang) * r * 0.92;
-                const ny = Math.sin(ang) * r * 0.92;
+            // 4d. Vnější krajkový oblouček a protiběžná filigránová kudrlinka na lemu závitu
+            if (n.r > 24) {
+              const archX = L * 0.96;
+              const curlW = cellW * 0.56;
+              ctx.beginPath();
+              ctx.moveTo(L * 0.78, -curlW * 0.85);
+              ctx.quadraticCurveTo(archX + L * 0.08, -curlW * 0.32, archX, 0);
+              ctx.quadraticCurveTo(archX + L * 0.08, curlW * 0.32, L * 0.78, curlW * 0.85);
+              ctx.strokeStyle = glowTipColorAtPhase(n.phase - 0.14, opMain * (dark ? 0.52 : 0.38));
+              ctx.lineWidth = Math.max(0.5, strokeW * 0.78);
+              ctx.stroke();
+
+              // Drobná vnitřní spirálová kudrlinka u paty chocholu (jemný ornament mezi závity)
+              const cRad = Math.min(cellW * 0.24, L * 0.16);
+              if (cRad > 2.2) {
+                const curlDir = n.id % 2 === 0 ? 1 : -1;
                 ctx.beginPath();
-                const subSteps = sl.formType === 1 ? 12 : 24;
-                for (let j = 0; j <= subSteps; j++) {
-                  const b = (j / subSteps) * Math.PI * 2;
-                  const srr = sl.formType === 1
-                    ? (j % 2 === 0 ? subR : subR * 0.55)
-                    : subR * (0.76 + 0.24 * Math.sin(b * (3 + (sl.formType % 4)) - t * 0.8));
-                  const qx = nx + Math.cos(b) * srr;
-                  const qy = ny + Math.sin(b) * srr;
-                  if (j === 0) ctx.moveTo(qx, qy);
-                  else ctx.lineTo(qx, qy);
-                }
-                ctx.closePath();
-
-                ctx.lineWidth = Math.max(3.5, Math.min(24, subR * 0.44));
-                ctx.strokeStyle = mistColorAtPhase(subPhase, sl.sliceAlpha * (dark ? 0.11 : 0.115));
+                ctx.arc(L * 0.13, curlDir * cRad * 0.95, cRad, 0, Math.PI * 1.45);
+                ctx.strokeStyle = lineColorAtPhase(n.phase + 0.22, opMain * (dark ? 0.44 : 0.34));
+                ctx.lineWidth = Math.max(0.45, strokeW * 0.65);
                 ctx.stroke();
-
-                ctx.lineWidth = Math.max(0.45, lw * 0.65);
-                ctx.strokeStyle = lineColorAtPhase(subPhase, sl.sliceAlpha * (dark ? 0.54 : 0.46));
-                ctx.stroke();
-
-                if (depth >= 3 && subR > 12) {
-                  const microCount = 3;
-                  const microR = subR * 0.34;
-                  for (let m = 0; m < microCount; m++) {
-                    const ma = (m / microCount) * Math.PI * 2 + t * 0.4;
-                    const mx = nx + Math.cos(ma) * subR * 0.85;
-                    const my = ny + Math.sin(ma) * subR * 0.85;
-                    ctx.beginPath();
-                    ctx.arc(mx, my, microR, 0, Math.PI * 2);
-                    ctx.stroke();
-                  }
-                }
               }
+            }
+
+            // 4e. Extra vnořený mikro-vějíř při hlubším zanoření (2×–6×)
+            if (depth >= 2 && n.r > 56) {
+              const microOp = opMain * Math.min(1, extraDepth * 0.45) * (dark ? 0.46 : 0.34);
+              const mx = L * 0.72;
+              const mLen = L * 0.24;
+              const mSpread = cellW * 0.34;
+              ctx.strokeStyle = glowTipColorAtPhase(n.phase + 0.30, microOp);
+              ctx.lineWidth = Math.max(0.45, strokeW * 0.58);
+              ctx.beginPath();
+              ctx.moveTo(mx, 0);
+              ctx.quadraticCurveTo(mx + mLen * 0.55, -mSpread * 0.55, mx + mLen, -mSpread);
+              ctx.moveTo(mx, 0);
+              ctx.quadraticCurveTo(mx + mLen * 0.55, mSpread * 0.55, mx + mLen, mSpread);
+              ctx.stroke();
             }
 
             ctx.restore();
           }
 
-          // 4. 3D proudící částice (viśeṣāḥ) unášené spolu s putujícími barvami koule až k okrajům
+          // 5. Poklidné jiskřičky (viśeṣāḥ) unášené pomalu podél logaritmické spirály
           const moteSpeedBase = reducedMotion
             ? 0
-            : (translucent ? 0.00065 : (0.0019 + (zoomVisual - 1) * 0.0011) * (1 - (progress / 100) * 0.65));
+            : (translucent ? 0.00028 : (0.00055 + extraDepth * 0.00048) * (1 - (progress / 100) * 0.68));
           const moteSpeed = moteSpeedBase * step60;
 
           for (let i = 0; i < depthMotes.length; i++) {
             const m = depthMotes[i];
             m.z -= moteSpeed;
-            if (m.z <= 0.025) m.z += 0.975;
+            if (m.z <= 0.02) m.z += 0.98;
 
-            const prevZ = Math.min(1.0, m.z + Math.max(0.018, moteSpeedBase * 8.5));
-            const p1 = (focal * 1.28) / (m.z + 0.075);
-            const p0 = (focal * 1.28) / (prevZ + 0.075);
-            const ang = m.angle + m.spin * (1 - m.z) + t * 0.08;
-            const sway1 = 1 - m.z;
-            const sway0 = 1 - prevZ;
+            const u = 1 - m.z; // 0 ve středu -> 1 u okraje
+            const mr = rMin * Math.exp(SPIRAL_B * (u * TOTAL_TURNS * Math.PI * 2));
+            if (mr > maxReach * 1.02) continue;
 
-            const x1 = cx + parallaxX * (sway1 - 0.35) + Math.cos(ang) * p1 * m.radius * 1.15;
-            const y1 = cy + parallaxY * (sway1 - 0.35) + Math.sin(ang) * p1 * m.radius * 1.15;
-            const x0 = cx + parallaxX * (sway0 - 0.35) + Math.cos(ang - 0.02) * p0 * m.radius * 1.15;
-            const y0 = cy + parallaxY * (sway0 - 0.35) + Math.sin(ang - 0.02) * p0 * m.radius * 1.15;
+            const ang = m.angle + u * TOTAL_TURNS * Math.PI * 0.75 + spinOffset * 0.85;
+            const pull = Math.pow(Math.min(1, mr / maxReach), 0.82);
+            const mx = cx + parallaxX * (pull - 0.25) + Math.cos(ang) * mr;
+            const my = cy + parallaxY * (pull - 0.25) + Math.sin(ang) * mr;
 
-            const mFade = Math.min(1, (1 - m.z) / 0.22) * Math.pow(Math.min(1, (m.z - 0.025) / 0.14), 1.4);
-            const mOp = alpha * intensity * mFade * (dark ? 0.52 : 0.40);
+            const mFade = Math.min(1, u / 0.16) * Math.pow(Math.max(0, 1 - Math.max(0, u - 0.72) / 0.28), 1.4);
+            const mOp = alpha * intensity * mFade * (dark ? 0.50 : 0.36);
             if (mOp < 0.015) continue;
 
-            const mRaw = Math.max(0, Math.min(1, (m.z - 0.01) / 0.99));
-            ctx.strokeStyle = lineColorAtPhase(phaseAtRaw(mRaw), mOp);
-            ctx.lineWidth = Math.max(0.7, m.size * (1.2 - m.z * 0.6) * scaleFactor);
+            const mPhase = (u * TOTAL_TURNS - divePhase) * SPHERE_CYCLES_PER_TURN + m.hueSlot * 0.08;
+            ctx.fillStyle = glowTipColorAtPhase(mPhase, mOp);
             ctx.beginPath();
-            ctx.moveTo(x0, y0);
-            ctx.lineTo(x1, y1);
-            ctx.stroke();
+            ctx.arc(mx, my, Math.max(0.7, m.size * (0.55 + u * 1.05) * scaleFactor), 0, Math.PI * 2);
+            ctx.fill();
           }
 
           ctx.restore();
         }
 
-        // Jemný dýchající odlesk samotného zřídla uprostřed (barevně se proměňuje přesně v rytmu vyvěrajících vln koule!)
+        // Jemný dýchající odlesk samotného zřídla uprostřed (barevně se proměňuje v rytmu spirály koule)
         function drawWatercolorCloud(cx, cy, scale, alpha, t, dark, translucent) {
           if (alpha <= 0.004) return;
-          const mul = translucent ? 0.34 : 0.55;
-          const breathe = 1 + Math.sin(t * 0.9) * 0.02;
+          const mul = translucent ? 0.32 : 0.52;
+          const breathe = 1 + Math.sin(t * 0.65) * 0.02;
           const s = scale * breathe;
-          const corePhase = (1 - (1 + divePhase)) * SPHERE_CYCLES_VISIBLE;
+          const corePhase = -divePhase * SPHERE_CYCLES_PER_TURN;
           const c0 = sampleSphereCycleRgb(corePhase, dark);
           const c1 = sampleSphereCycleRgb(corePhase + 0.2, dark);
 
-          const g = ctx.createRadialGradient(cx + 6 * s, cy + 8 * s, 2 * s, cx + 6 * s, cy + 8 * s, 115 * s);
-          g.addColorStop(0, `rgba(${c0.r}, ${c0.g}, ${c0.b}, ${(0.34 * alpha * mul).toFixed(3)})`);
-          g.addColorStop(0.55, `rgba(${c1.r}, ${c1.g}, ${c1.b}, ${(0.12 * alpha * mul).toFixed(3)})`);
+          const g = ctx.createRadialGradient(cx + 6 * s, cy + 8 * s, 2 * s, cx + 6 * s, cy + 8 * s, 110 * s);
+          g.addColorStop(0, `rgba(${c0.r}, ${c0.g}, ${c0.b}, ${(0.30 * alpha * mul).toFixed(3)})`);
+          g.addColorStop(0.55, `rgba(${c1.r}, ${c1.g}, ${c1.b}, ${(0.11 * alpha * mul).toFixed(3)})`);
           g.addColorStop(1, `rgba(${c1.r}, ${c1.g}, ${c1.b}, 0)`);
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(cx + 6 * s, cy + 8 * s, 115 * s, 0, Math.PI * 2);
+          ctx.arc(cx + 6 * s, cy + 8 * s, 110 * s, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -1297,11 +1344,12 @@ const jsonLd = {
 
           const pNow = progress / 100;
           if (!reducedMotion) {
-            time += 0.0075 * step60;
-            // Klidné, sugestivní 3D zanořování vpřed (každá forma rozkvétá a přibližuje se v kontemplativním tempu)
+            time += 0.0042 * step60;
+            // Zpočátku hluboce poklidné, pomalé rozvíjení spirály (~32 s na otáčku),
+            // které postupně zrychluje s každým hlubším zanořením do fraktálu (2×–6×)
             const diveSpeed = sahajaMode
-              ? 0.00085
-              : (0.0024 + (zoomVisual - 1) * 0.0013) * Math.max(0.08, 1 - pNow * 0.92);
+              ? 0.00032
+              : (0.00052 + (zoomVisual - 1) * 0.00048) * Math.max(0.08, 1 - pNow * 0.92);
             divePhase += diveSpeed * step60;
           }
 
