@@ -313,6 +313,13 @@ const BHASHYA_PROSE_STEMS = [
   ['manuṣya', 'manuṣya', 'podst. jm. (muž.)', 'člověk, lidský', 'a-m', '', 'noun'],
   ['adhikāra', 'adhikāra', 'podst. jm. (muž.)', 'způsobilost, oprávnění, oblast působnosti', 'a-m', 'kr', 'noun'],
   ['avāntara', 'avāntara', 'příd. jm.', 'druhotný, vedlejší, dílčí', 'a-m', '', 'adj'],
+  ['jana', 'jana', 'podst. jm. (muž.)', 'lidé, lidstvo, živá bytost (√jan)', 'a-m', 'jan', 'noun'],
+  ['adhipa', 'adhipa', 'podst. jm. (muž.)', 'vládce, pán, svrchovaný král (adhi+√pā)', 'a-m', 'pa', 'noun'],
+  ['vināśa', 'vināśa', 'podst. jm. (muž.)', 'zánik, rozplynutí, zničení (vi+√naś)', 'a-m', 'nas', 'noun'],
+  ['nāśa', 'nāśa', 'podst. jm. (muž.)', 'zánik, zkáza (√naś)', 'a-m', 'nas', 'noun'],
+  ['abhiprāya', 'abhiprāya', 'podst. jm. (muž.)', 'záměr, úmysl, zamýšlený smysl (abhi+pra+√i)', 'a-m', 'i', 'noun'],
+  ['bheda', 'bheda', 'podst. jm. (muž.)', 'rozdíl, rozmanitost, mnohost (√bhid)', 'a-m', 'bhid', 'noun'],
+  ['ghaṭa', 'ghaṭa', 'podst. jm. (muž.)', 'hliněná nádoba, džbán (klasický příklad v advaitě)', 'a-m', '', 'noun'],
 ];
 for (const [comp, lemma, pos, mean, pat, rootId, kind] of BHASHYA_PROSE_STEMS) {
   addStem(comp, lemma, pos, mean, pat, rootId, kind, 95);

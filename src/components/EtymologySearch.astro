@@ -443,11 +443,72 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         return getVerseCandidates(rawWord).slice(1).map((c) => c.s);
       }
 
-      // Extrakce kontextového rozboru z nejbližšího Bloku 3 (.samasa-box) téhož verše
-      function extractVerseSamasaContext(mulaBox, clickedWord) {
+      // Pomocník: vytáhni nejbližší předcházející českou frázi před závorkou (*...*) v odstavci komentáře
+      function extractClauseBeforeEm(emEl) {
+        if (!emEl) return '';
+        const block = emEl.closest('p, li, blockquote, td');
+        if (!block) return '';
+        try {
+          const range = document.createRange();
+          range.setStart(block, 0);
+          range.setEndBefore(emEl);
+          let before = range.toString().replace(/\s+/g, ' ').trim();
+          // Odstraň otevírací závorku těsně před <em>
+          before = before.replace(/\(\s*$/, '').trim();
+          if (!before) return '';
+          const cut = Math.max(
+            before.lastIndexOf('. '),
+            before.lastIndexOf('; '),
+            before.lastIndexOf(': '),
+            before.lastIndexOf('— '),
+            before.lastIndexOf('– '),
+            before.lastIndexOf(') '),
+            before.lastIndexOf('„')
+          );
+          if (cut !== -1) {
+            before = before.slice(cut + 1).replace(/^[\s.,;:!?—–„“"‚‘()]+/, '').trim();
+          }
+          // Zkrať zleva, pokud je věta příliš dlouhá (> 110 znaků)
+          if (before.length > 110) {
+            const commaIdx = before.lastIndexOf(', ', before.length - 12);
+            if (commaIdx !== -1 && before.length - commaIdx <= 95) {
+              before = before.slice(commaIdx + 2).trim();
+            } else {
+              before = '… ' + before.slice(-95).replace(/^\S*\s+/, '');
+            }
+          }
+          return before.length >= 4 ? before : '';
+        } catch {
+          return '';
+        }
+      }
+
+      // Extrakce kontextového rozboru z nejbližšího Bloku 3 (.samasa-box) NEBO přímo z českého překladu bhāṣye na této stránce
+      function extractVerseSamasaContext(mulaBox, clickedWord, wordEl) {
+        const qRaw = String(clickedWord || '').trim();
+        const qNorm = norm(qRaw).replace(/[^a-z]/g, '');
+
+        // 1. Kliknutí přímo uvnitř závorky (*...*) v českém překladu komentáře (mimo .mula-box)
+        if (!mulaBox && wordEl) {
+          const emEl = wordEl.closest('em, i');
+          const czBefore = extractClauseBeforeEm(emEl);
+          if (czBefore && emEl) {
+            const fullParen = emEl.textContent.replace(/\s+/g, ' ').trim();
+            return [{
+              w: fullParen || qRaw,
+              d: '',
+              t: czBefore,
+              e: 'Doslovný kontextový překlad z právě čteného Šankarova komentáře na této stránce (v přesném pádu věty).',
+              r: [],
+            }];
+          }
+          return [];
+        }
+
         if (!mulaBox) return [];
         let el = mulaBox.nextElementSibling;
         let samasaBox = null;
+        const verseParagraphs = [];
         let steps = 0;
         while (el && steps < 80) {
           if (el.matches('h2, .mula-box') || (el.classList && el.classList.contains('sl-heading-wrapper') && el.querySelector('h2'))) break;
@@ -460,48 +521,75 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             samasaBox = nested;
             break;
           }
+          if (el.matches('p, li') || (el.querySelectorAll && el.querySelectorAll('em .skt-click-word').length)) {
+            verseParagraphs.push(el);
+          }
           el = el.nextElementSibling;
           steps++;
         }
-        if (!samasaBox) return [];
 
-        const qRaw = String(clickedWord || '').trim();
-        const qNorm = norm(qRaw).replace(/[^a-z]/g, '');
-        const cands = buildStemCandidates(qRaw);
-        const hits = [];
+        // 2. Pokud má verš .samasa-box (Prakaraṇa-granthy & Upanišady), použij ho
+        if (samasaBox) {
+          const cands = buildStemCandidates(qRaw);
+          const hits = [];
 
-        samasaBox.querySelectorAll('li.samasa-head').forEach((li) => {
-          const headEl = li.querySelector('strong');
-          const devaEl = li.querySelector('.samasa-deva');
-          const head = headEl ? headEl.textContent.trim() : '';
-          const deva = devaEl ? devaEl.textContent.trim() : '';
-          if (!head && !deva) return;
+          samasaBox.querySelectorAll('li.samasa-head').forEach((li) => {
+            const headEl = li.querySelector('strong');
+            const devaEl = li.querySelector('.samasa-deva');
+            const head = headEl ? headEl.textContent.trim() : '';
+            const deva = devaEl ? devaEl.textContent.trim() : '';
+            if (!head && !deva) return;
 
-          const headNorm = norm(head).replace(/[^a-z]/g, '');
-          let matched = false;
-          if (qNorm.length >= 2 && headNorm) {
-            if (
-              headNorm === qNorm ||
-              (qNorm.length >= 3 && (headNorm.startsWith(qNorm) || qNorm.startsWith(headNorm))) ||
-              cands.some((c) => headNorm === c || (c.length >= 4 && headNorm.startsWith(c)))
-            ) {
-              matched = true;
+            const headNorm = norm(head).replace(/[^a-z]/g, '');
+            let matched = false;
+            if (qNorm.length >= 2 && headNorm) {
+              if (
+                headNorm === qNorm ||
+                (qNorm.length >= 3 && (headNorm.startsWith(qNorm) || qNorm.startsWith(headNorm))) ||
+                cands.some((c) => headNorm === c || (c.length >= 4 && headNorm.startsWith(c)))
+              ) {
+                matched = true;
+              }
+            }
+            if (!matched) return;
+
+            const subLis = Array.from(li.querySelectorAll('ul > li'));
+            let trans = '';
+            let etym = '';
+            for (const sub of subLis) {
+              const txt = sub.textContent.trim();
+              if (/^Překlad:/i.test(txt)) trans = txt.replace(/^Překlad:\s*/i, '').trim();
+              else if (/^Etymologie:/i.test(txt)) etym = txt.replace(/^Etymologie:\s*/i, '').trim();
+            }
+            const roots = [...etym.matchAll(/√[A-Za-zÀ-žḀ-ỿ]+/g)].map((m) => m[0]);
+            hits.push({ w: head, d: deva, t: trans, e: etym, r: [...new Set(roots)] });
+          });
+          if (hits.length) return hits;
+        }
+
+        // 3. Pro texty 4bodového formátu (Bhagavadgítá, Brahmasútra): vyhledej shodu v závorkách (*...*) komentáře téhož verše!
+        if (qNorm.length >= 3 && verseParagraphs.length) {
+          for (const para of verseParagraphs) {
+            const ems = para.querySelectorAll('em, i');
+            for (const emEl of ems) {
+              const emNorm = norm(emEl.textContent).replace(/[^a-z\s]/g, ' ');
+              const tokens = emNorm.split(/\s+/).filter(Boolean);
+              if (tokens.some((tk) => tk === qNorm || (qNorm.length >= 5 && (tk.startsWith(qNorm) || qNorm.startsWith(tk))))) {
+                const czBefore = extractClauseBeforeEm(emEl);
+                if (czBefore) {
+                  return [{
+                    w: emEl.textContent.replace(/\s+/g, ' ').trim(),
+                    d: '',
+                    t: czBefore,
+                    e: 'Doslovný kontextový překlad z českého komentáře k tomuto verši na stránce (v přesném pádu věty).',
+                    r: [],
+                  }];
+                }
+              }
             }
           }
-          if (!matched) return;
-
-          const subLis = Array.from(li.querySelectorAll('ul > li'));
-          let trans = '';
-          let etym = '';
-          for (const sub of subLis) {
-            const txt = sub.textContent.trim();
-            if (/^Překlad:/i.test(txt)) trans = txt.replace(/^Překlad:\s*/i, '').trim();
-            else if (/^Etymologie:/i.test(txt)) etym = txt.replace(/^Etymologie:\s*/i, '').trim();
-          }
-          const roots = [...etym.matchAll(/√[A-Za-zÀ-žḀ-ỿ]+/g)].map((m) => m[0]);
-          hits.push({ w: head, d: deva, t: trans, e: etym, r: [...new Set(roots)] });
-        });
-        return hits;
+        }
+        return [];
       }
 
       function renderContextCard(c, badgeText) {
@@ -1067,7 +1155,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         const sel = window.getSelection ? window.getSelection().toString().trim() : '';
         if (sel.length > 0 && sel !== word) return;
         const mulaBox = wordEl.closest('.mula-box');
-        const ctx = extractVerseSamasaContext(mulaBox, word);
+        const ctx = extractVerseSamasaContext(mulaBox, word, wordEl);
         openPanel(word, ctx, true);
       });
 
@@ -1079,7 +1167,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         const word = wordEl.getAttribute('data-skt-word') || wordEl.textContent.trim();
         if (!word) return;
         const mulaBox = wordEl.closest('.mula-box');
-        const ctx = extractVerseSamasaContext(mulaBox, word);
+        const ctx = extractVerseSamasaContext(mulaBox, word, wordEl);
         openPanel(word, ctx, true);
       });
 

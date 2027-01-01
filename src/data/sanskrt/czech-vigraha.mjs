@@ -169,6 +169,13 @@ const CZ_NOUNS = {
   adhikara: { nom: 'způsobilost', gen: 'způsobilosti', ins: 'způsobilostí', g: 'f' },
   sabda: { nom: 'zvuk', gen: 'zvuku', ins: 'zvukem', g: 'm' },
   matra: { nom: 'pouhá míra', gen: 'pouhé míry', ins: 'pouhou mírou', g: 'f' },
+  jana: { nom: 'lidé', gen: 'lidí', ins: 'lidmi', g: 'm', pl: true },
+  adhipa: { nom: 'vládce', gen: 'vládce', ins: 'vládcem', g: 'm', plNom: 'vládci', plGen: 'vládců', plIns: 'vládci' },
+  vinasa: { nom: 'zánik', gen: 'zániku', ins: 'zánikem', g: 'm' },
+  nasa: { nom: 'zánik', gen: 'zániku', ins: 'zánikem', g: 'm' },
+  abhipraya: { nom: 'záměr', gen: 'záměru', ins: 'záměrem', g: 'm' },
+  bheda: { nom: 'mnohost (rozdíl)', gen: 'mnohosti', ins: 'mnohostí', g: 'f' },
+  ghata: { nom: 'hliněná nádoba', gen: 'hliněné nádoby', ins: 'hliněnou nádobou', g: 'f' },
 };
 
 // Kurátorovaná přídavná jména a zájmena (základ muž. j. č. na -ý / -í nebo nepravidelná)
@@ -897,15 +904,27 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
     };
   }
 
-  // --- KROK 11: Zohledni koncový pád celku v češtině (3. pád instrumentál / 5. pád / duál / api) ---
+  // --- KROK 11: Zohledni koncový pád celku v češtině (3. pád instrumentál, 4. pád dativ, 5. pád ablativ, 7. pád lokativ, api) ---
   let finalCz = renderPhrase(cur.phrase, 'nom');
-  const isInstWhole = /^3\.\s*pád/.test(wholeCase || '');
-  if (isInstWhole && !cur.phrase.fixed) {
-    finalCz = renderPhrase(cur.phrase, 'ins');
+  const wc = wholeCase || '';
+  if (!cur.phrase.fixed) {
+    if (/^3\.\s*pád/.test(wc)) {
+      finalCz = renderPhrase(cur.phrase, 'ins');
+    } else if (/^5\.\s*pád/.test(wc)) {
+      const genPh = renderPhrase(cur.phrase, 'gen');
+      const prep = /^[szžš]/i.test(genPh) ? 'ze' : 'z';
+      finalCz = `${prep} ${genPh}`;
+    } else if (/^4\.\s*pád/.test(wc)) {
+      finalCz = `pro ${renderPhrase(cur.phrase, 'nom')}`;
+    } else if (/^7\.\s*pád/.test(wc)) {
+      const genPh = renderPhrase(cur.phrase, 'gen');
+      const prep = /^[vf]/i.test(genPh) ? 've' : 'v';
+      finalCz = `${prep} ${genPh}`;
+    }
   }
 
   const caseShort =
-    wholeCase && !wholeCase.startsWith('základní') ? ` [${wholeCase.split(' (')[0]}]` : '';
+    wc && !wc.startsWith('základní') ? ` [${wc.split(' (')[0]}]` : '';
   const encNote = enclitic === 'api' ? ' (byť i / také)' : '';
 
   return {
