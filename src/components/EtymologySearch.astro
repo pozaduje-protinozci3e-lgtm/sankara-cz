@@ -100,8 +100,9 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     };
 
     const CHIPS = [
-      { label: 'prahur (rozbor)', q: 'prahur' },
-      { label: 'śāstreṇa (rozbor)', q: 'śāstreṇa' },
+      { label: 'prahur (sloveso)', q: 'prahur' },
+      { label: 'paramārthasvarūpeṇa (samāsa)', q: 'paramārthasvarūpeṇa' },
+      { label: 'śāstreṇa (pád)', q: 'śāstreṇa' },
       { label: 'dṛśyante (pasivum)', q: 'dṛśyante' },
       { label: 'ātman', q: 'atman' },
       { label: '√muc', q: '√muc' },
@@ -330,7 +331,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               class="ety-input"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Zadejte libovolný sanskrtský tvar (prahur, śāstreṇa, dṛśyante), kořen √dhātu, dévanágarí nebo česky…"
+              placeholder="Zadejte tvar (prahur, śāstreṇa), dlouhou složeninu (paramārthasvarūpeṇa), kořen √dhātu nebo česky…"
               aria-label="Vyhledat překlad slova a etymologii"
             />
             <button type="button" class="ety-clear" aria-label="Vymazat dotaz" hidden>×</button>
@@ -347,7 +348,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         <div class="ety-scroll-area">
           <div class="ety-empty">
             <p class="ety-empty-lead">
-              Okamžitě <strong>mluvnicky rozloží jakýkoli sanskrtský tvar</strong> (slovesa ze všech 1 017 kořenů v libovolném čase, osobě, rodě, s předponami i <em>sandhi</em> + skloňovaná jména, zájmena i částice) s odkazy do Kořenů, Časovače a Skloňovače — a pod ním prohledá <strong>108 hesel Slovníku pojmů</strong> a <strong>11 495 slov</strong> z celých 48 knih.
+              Okamžitě <strong>rozloží dlouhé složeniny (samāsa)</strong> s určením jejich druhu a rozborem každého členu, stejně jako <strong>jakýkoli slovesný či jmenný tvar</strong> (1 017 kořenů × 153 000+ tvarů, předpony, pády i <em>sandhi</em>) s přímými odkazy do Kořenů, Časovače a Skloňovače — a pod tím prohledá <strong>108 hesel Slovníku</strong> a <strong>11 495 slov</strong> ze všech 48 knih.
             </p>
             <div class="ety-chips">
               <span class="ety-chips-label">Vyzkoušejte:</span>
@@ -753,14 +754,14 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               for (let i = 0; i < data.glossary.length; i++) {
                 const g = data.glossary[i];
                 if (g._h === stemAscii || g._i === stemAscii || g._h === wordAscii) {
-                  return { word: g.iast || g.headword, meaning: g.short || '' };
+                  return { word: g.iast || g.headword, meaning: g.short || '', etym: g.etymology || '' };
                 }
               }
               for (let i = 0; i < data.words.length; i++) {
                 const w = data.words[i];
                 const full = w._clean.replace(/-/g, '');
                 if (full === stemAscii || full === wordAscii) {
-                  return { word: w.w, meaning: w.t || '' };
+                  return { word: w.w, meaning: w.t || '', etym: w.e || '' };
                 }
               }
               return null;
@@ -2164,6 +2165,148 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     text-underline-offset: 2px;
   }
 
+  /* Rozklad členů složeniny (Samāsa) uvnitř tmavší prioritní karty */
+  .ug-samasa-part {
+    font-weight: 700;
+    color: #164f38;
+    background: #e1f0e8;
+    border: 1px solid rgba(27, 94, 67, 0.34);
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+
+  .ug-members-box {
+    margin-top: 9px;
+    padding: 9px 11px;
+    background: rgba(255, 253, 249, 0.65);
+    border: 1px solid #d4c09e;
+    border-radius: 8px;
+  }
+
+  .ug-members-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #5c4b3b;
+    margin-bottom: 6px;
+  }
+
+  .ug-members-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ug-member-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding: 6px 8px;
+    background: #fbf7ef;
+    border: 1px solid #dfd0b8;
+    border-radius: 7px;
+  }
+
+  .ug-member-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+    font-size: 0.87rem;
+    line-height: 1.4;
+    color: #231d17;
+  }
+
+  .ug-m-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #7c3f1d;
+  }
+
+  .ug-m-word {
+    color: #4a2511;
+    font-size: 0.93rem;
+  }
+
+  .ug-m-pos {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #5c4b3b;
+    background: #f1e6d2;
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+
+  .ug-m-case {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #164f38;
+    background: #e1f0e8;
+    border: 1px solid rgba(27, 94, 67, 0.28);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+
+  .ug-m-sep {
+    color: #9b8873;
+  }
+
+  .ug-m-mean {
+    color: #2e261f;
+  }
+
+  .ug-member-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .ug-mini-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 2px 8px;
+    transition: all 0.15s ease;
+  }
+
+  .ug-mini-root,
+  .ug-mini-conj {
+    background: #e1f0e8;
+    color: #164f38 !important;
+    border: 1px solid rgba(27, 94, 67, 0.35);
+  }
+
+  .ug-mini-root:hover,
+  .ug-mini-conj:hover {
+    background: #1b5e43;
+    color: #fff !important;
+  }
+
+  .ug-mini-decl {
+    background: #f5ead6;
+    color: #5c2e12 !important;
+    border: 1px solid #cfb690;
+  }
+
+  .ug-mini-decl:hover {
+    background: #7c3f1d;
+    color: #fff !important;
+    border-color: #7c3f1d;
+  }
+
   /* Tmavý režim pro prioritní gramatický rámeček */
   :root[data-theme='dark'] .ug-priority-card {
     background: #272019;
@@ -2272,6 +2415,74 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
   :root[data-theme='dark'] .ug-alt a {
     color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ug-samasa-part {
+    color: #8fd4b2;
+    background: rgba(114, 196, 156, 0.14);
+    border-color: rgba(114, 196, 156, 0.36);
+  }
+
+  :root[data-theme='dark'] .ug-members-box {
+    background: rgba(20, 16, 12, 0.55);
+    border-color: #3f3326;
+  }
+
+  :root[data-theme='dark'] .ug-members-title {
+    color: #b8a793;
+  }
+
+  :root[data-theme='dark'] .ug-member-row {
+    background: #1e1813;
+    border-color: #382d22;
+  }
+
+  :root[data-theme='dark'] .ug-member-main,
+  :root[data-theme='dark'] .ug-m-mean {
+    color: #ebe1d3;
+  }
+
+  :root[data-theme='dark'] .ug-m-num {
+    color: #e09f56;
+  }
+
+  :root[data-theme='dark'] .ug-m-word {
+    color: #f4dfbe;
+  }
+
+  :root[data-theme='dark'] .ug-m-pos {
+    background: #2f251c;
+    color: #c9b8a3;
+  }
+
+  :root[data-theme='dark'] .ug-m-case {
+    background: rgba(114, 196, 156, 0.14);
+    color: #8fd4b2;
+    border-color: rgba(114, 196, 156, 0.32);
+  }
+
+  :root[data-theme='dark'] .ug-mini-root,
+  :root[data-theme='dark'] .ug-mini-conj {
+    background: rgba(114, 196, 156, 0.14);
+    color: #8fd4b2 !important;
+    border-color: rgba(114, 196, 156, 0.36);
+  }
+
+  :root[data-theme='dark'] .ug-mini-root:hover,
+  :root[data-theme='dark'] .ug-mini-conj:hover {
+    background: #257a57;
+    color: #fff !important;
+  }
+
+  :root[data-theme='dark'] .ug-mini-decl {
+    background: #2e241b;
+    color: #e6b87c !important;
+    border-color: #544230;
+  }
+
+  :root[data-theme='dark'] .ug-mini-decl:hover {
+    background: #8b4513;
+    color: #fff !important;
   }
 
   /* Responsive */

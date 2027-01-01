@@ -25,6 +25,7 @@ import {
   devaToIast,
   toAsciiKey,
 } from './form-analyzer.mjs';
+import { SamasaAnalyzer } from './samasa-analyzer.mjs';
 
 const NUM_LABELS = ['jednotné číslo (j. č.)', 'dvojné číslo (duál)', 'množné číslo (mn. č.)'];
 const NUM_SHORT = ['j. č.', 'duál', 'mn. č.'];
@@ -549,6 +550,7 @@ const ALGO_NOUN_RULES = [
 export class UniversalSanskritAnalyzer {
   constructor(allRoots) {
     this.verbAnalyzer = new SanskritFormAnalyzer(allRoots);
+    this.samasaAnalyzer = new SamasaAnalyzer();
     this.nominalMap = new Map(); // asciiForm -> Array<NominalHit>
     this.pronounMap = new Map(); // asciiForm -> PronounHit
     this.indeclMap = new Map(); // asciiForm -> IndeclHit
@@ -886,15 +888,32 @@ export class UniversalSanskritAnalyzer {
     // 3. Česká stop-slova bez diakritiky (když není zadaný sanskrt)
     if (!hasSktScript && CZECH_STOPWORDS.has(ascii)) return null;
 
-    // 4. Spusť souběžně slovesný i jmenný/zájmenný/částicový rozbor
+    // 4. Spusť souběžně slovesný, jmenný/zájmenný i samásový rozbor
     const verbMatches = this.verbAnalyzer.analyze(firstToken);
     const topVerb = verbMatches[0] || null;
     const nomMatch = this._analyzeNominal(ascii, cleanedIast, dictLookup);
 
-    if (!topVerb && !nomMatch) return null;
+    // Získej případný vědecký záznam celé složeniny ze slovníku (etymology-index.json) pro přesný typ samásy a celkový překlad
+    const wholeDict = typeof dictLookup === 'function' ? dictLookup(ascii, ascii, ascii) : null;
+    // Samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné sloveso ani zájmeno/částici
+    const isStrongSimpleVerb = Boolean(topVerb && topVerb.score >= 115 && !cleanedIast.includes('-'));
+    const isPronounOrIndecl = Boolean(nomMatch && (nomMatch.kind === 'pronoun' || nomMatch.kind === 'indeclinable'));
+    const samasaMatch =
+      !isStrongSimpleVerb && !isPronounOrIndecl && ascii.length >= 6
+        ? this.samasaAnalyzer.analyze(ascii, cleanedIast, wholeDict)
+        : null;
 
     const verbRes = topVerb ? this._wrapVerb(topVerb, firstToken) : null;
 
+    // Pokud byla úspěšně rozložena smysluplná složenina (2+ členy), dej jí prioritu před generickým rozborem celku jako jednoho slova!
+    // Výjimka: pokud jde o jednoznačné jednoslovné jméno ze slovníku (např. sannyāsin, bhagavataḥ) bez vícenásobných kmenů
+    if (samasaMatch) {
+      // Pokud jsme našli i prosté skloňování celku, přidej ho jen jako doplňující poznámku (pokud se liší významem)
+      const sec = verbRes && verbRes.score >= 100 ? verbRes : null;
+      return { primary: samasaMatch, secondary: sec };
+    }
+
+    if (!verbRes && !nomMatch) return null;
     if (verbRes && !nomMatch) return { primary: verbRes, secondary: null };
     if (nomMatch && !verbRes) return { primary: nomMatch, secondary: null };
 
@@ -1001,7 +1020,69 @@ export function renderUniversalGrammarCard(result, rawQuery) {
   let bodyHtml = '';
   let badgeTitle = '✦ GRAMATICKÝ ROZBOR SANSKRTU (VYĀKARAṆA)';
 
-  if (p.kind === 'verb') {
+  if (p.kind === 'samasa') {
+    badgeTitle = `✦ SLOŽENINA (${p.samasaType.toUpperCase()}) · ROZKLAD SAMĀSY A JEDNOTLIVÝCH SLOV`;
+    const eqChain = p.members
+      .map(
+        (m, i) =>
+          `${i > 0 ? '<span class="ug-op">+</span>' : ''}<span class="ug-samasa-part">${esc(m.compIast)}</span>`
+      )
+      .join('');
+    const sandhiLine = p.sandhiNotes.length
+      ? `<div class="ug-line"><strong>Sandhi ve složenině:</strong> ${esc(p.sandhiNotes.join(' · '))}</div>`
+      : '';
+    const wholeMeanLine = p.wholeMeaning
+      ? `<p class="ug-mean"><strong>Celkový význam:</strong> ${esc(p.wholeMeaning)}</p>`
+      : '';
+
+    const membersHtml = p.members
+      .map((m) => {
+        const linksHtml = m.links
+          .map(
+            (lk) =>
+              `<a class="ug-mini-link ug-mini-${esc(lk.kind)}" href="${esc(lk.href)}">${esc(lk.label)} →</a>`
+          )
+          .join('');
+        const caseBadge = m.finalCase
+          ? `<span class="ug-m-case">${esc(m.finalCase)}</span>`
+          : '';
+        return `<li class="ug-member-row">
+          <div class="ug-member-main">
+            <span class="ug-m-num">${m.num}.</span>
+            <strong class="ug-m-word">${esc(m.lemmaIast)}</strong>
+            <span class="ug-deva" lang="sa" translate="no">${esc(m.deva)}</span>
+            <span class="ug-m-pos">${esc(m.pos)}</span>
+            ${caseBadge}
+            <span class="ug-m-sep">—</span>
+            <span class="ug-m-mean">${esc(m.meaning)}</span>
+          </div>
+          ${linksHtml ? `<div class="ug-member-links">${linksHtml}</div>` : ''}
+        </li>`;
+      })
+      .join('');
+
+    bodyHtml = `
+      <div class="ug-eq">
+        <span class="ug-word">${esc(rawQuery.trim())}</span>
+        <span class="ug-deva" lang="sa" translate="no">${esc(p.fullDeva)}</span>
+        <span class="ug-op">=</span>
+        ${eqChain}
+      </div>
+      <div class="ug-tags">
+        <span class="ug-tag ug-tag-main">Samāsa: ${esc(p.samasaType)}</span>
+        <span class="ug-tag ug-tag-sec">Pád celku: ${esc(p.wholeCase)}</span>
+      </div>
+      <div class="ug-line"><strong>Charakter složeniny:</strong> ${esc(p.samasaDesc)}</div>
+      ${wholeMeanLine}
+      ${sandhiLine}
+      <div class="ug-members-box">
+        <div class="ug-members-title">Rozbor jednotlivých členů složeniny (s přímými odkazy do mluvnické dílny):</div>
+        <ol class="ug-members-list">${membersHtml}</ol>
+      </div>
+      <div class="ug-links">
+        <a class="ug-link ug-link-sec" href="${esc(p.gramatikaUrl)}">Přehled 6 druhů složenin (Samāsa) &amp; sandhi →</a>
+      </div>`;
+  } else if (p.kind === 'verb') {
     badgeTitle = '✦ SLOVESNÝ TVAR · POSTUPNÝ ROZKLAD KE KOŘENI √DHĀTU';
     const preChain = p.prefixes.length
       ? p.prefixes

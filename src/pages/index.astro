@@ -102,18 +102,17 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             name="q"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Zadejte český pojem, verš nebo libovolný sanskrtský tvar (např. prahur, śāstreṇa, dṛśyante, adhyāsa, 2.47)..."
+            placeholder="Zadejte český pojem, verš, tvar nebo složeninu (např. prahur, paramārthasvarūpeṇa, śāstreṇa, adhyāsa, 2.47)..."
             aria-label="Hledat v textech knihovny nebo analyzovat sanskrtský tvar"
           />
           <button type="submit">Hledat</button>
         </form>
         <div class="search-chips" aria-label="Rychlé příklady vyhledávání">
           <span class="chips-label">Vyzkoušejte:</span>
-          <button type="button" class="search-chip" data-query="prahur">prahur (rozbor)</button>
-          <button type="button" class="search-chip" data-query="śāstreṇa">śāstreṇa (rozbor)</button>
+          <button type="button" class="search-chip" data-query="prahur">prahur (sloveso)</button>
+          <button type="button" class="search-chip" data-query="paramārthasvarūpeṇa">paramārthasvarūpeṇa (samāsa)</button>
+          <button type="button" class="search-chip" data-query="śāstreṇa">śāstreṇa (pád)</button>
           <button type="button" class="search-chip" data-query="Tat tvam asi">Tat tvam asi</button>
-          <button type="button" class="search-chip" data-query="Ahaṃ brahmāsmi">Ahaṃ brahmāsmi</button>
-          <button type="button" class="search-chip" data-query="neti neti">neti neti</button>
           <button type="button" class="search-chip" data-query="adhyāsa">adhyāsa</button>
           <button type="button" class="search-chip" data-query="jīvanmukti">jīvanmukti</button>
         </div>
@@ -212,17 +211,17 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
             <div class="highlights-grid">
               <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
                 <div class="hl-tool-pill">1. studijní nástroj</div>
-                <span class="hl-tag">698 stran · inteligentní rozbor tvarů</span>
+                <span class="hl-tag">698 stran · rozbor tvarů i samás</span>
                 <h3>Plnotextové vyhledávání &amp; gramatický rozbor</h3>
-                <p>Zadáte-li jakýkoli sanskrtský tvar (<em>prahur, śāstreṇa, dṛśyante</em>), na 1. místě před fulltextem ihned rozloží sloveso až ke kořeni <em>√dhātu</em> či určí pád jména s odkazy do dílny — a v cílovém textu výraz tučně zvýrazní.</p>
+                <p>Zadáte-li jakýkoli sanskrtský tvar či dlouhou složeninu (<em>prahur, paramārthasvarūpeṇa, śāstreṇa</em>), na 1. místě před fulltextem rozloží samásu na členy, sloveso ke kořeni <em>√dhātu</em> či určí pád — a v cílovém textu výraz tučně zvýrazní.</p>
                 <span class="hl-link">Vyhledávat v celé knihovně →</span>
               </a>
 
               <button type="button" class="hl-card hl-emerald" data-ety-open>
                 <div class="hl-tool-pill">2. studijní nástroj</div>
-                <span class="hl-tag">153 000+ tvarů · 11 495 slov · √dhātu</span>
+                <span class="hl-tag">Samāsa · 153 000+ tvarů · 11 495 slov</span>
                 <h3>Kapesní překlad, etymologie &amp; Vyākaraṇa</h3>
-                <p>Okamžitě rozpozná jakýkoli vyčasovaný či vyskloňovaný sanskrtský tvar (vč. předpon a <em>sandhi</em>), zobrazí na 1. místě gramatický rozklad s odkazy do kořenů, časovače i skloňovače a pod ním kompletní etymologii.</p>
+                <p>Rozloží dlouhé složeniny (určí druh <em>samāsy</em> a rozebere každé slovo zvlášť) i jakýkoli vyčasovaný či vyskloňovaný tvar s přímými odkazy do Kořenů, Časovače a Skloňovače — a pod ním zobrazí kompletní etymologii.</p>
                 <span class="hl-link">Otevřít kapesní etymologii →</span>
               </button>
 
