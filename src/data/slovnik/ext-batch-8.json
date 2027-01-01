@@ -1,0 +1,2695 @@
+[
+  {
+    "id": "sat",
+    "headword": "Sat",
+    "sanskrit": "सत्",
+    "iast": "sat",
+    "aliases": [
+      "sat",
+      "byti",
+      "skutecnost",
+      "ciste byti"
+    ],
+    "category": "skutecnost",
+    "czShort": "čisté bytí, neproměnná skutečnost",
+    "advaitaContext": "V Čhándógja-upanišadě (6.2.1) označuje sat jediné nedvojné bytí bez druhého (sadeva somyedam agra āsīt), jež je podkladem veškerého jevového světa. Ádi Šankaráčárja vymezuje sat jako to, jehož poznání není nikdy vyvráceno ani změněno v žádném ze tří časů (trikālābādhita), na rozdíl od pomíjivých proměn jména a tvaru. Jako první složka trojice saccidānanda není sat pouhou vlastností věcí, nýbrž samou podstatou brahman.",
+    "vyakarana": "Příčestí přítomné činné (śatṛ-pratyaya) užívané jako podstatné jméno středního rodu (napuṃsakaliṅga), t-kmen (takārānta); 1. pád j. č.: sat.",
+    "etymology": "Z kořene √as (být, existovat) s příponou přítomného příčestí -at (śatṛ) při zániku počátečního a- ve slabém stupni kořene (as → s-at). Doslova znamená „jsoucí“, ve védántě absolutní, ničím nepodmíněné bytí.",
+    "roots": [
+      "√as"
+    ]
+  },
+  {
+    "id": "satya",
+    "headword": "Satya",
+    "sanskrit": "सत्यम्",
+    "iast": "satya",
+    "aliases": [
+      "satya",
+      "satyam",
+      "pravda",
+      "skutecnost",
+      "pravdivost"
+    ],
+    "category": "skutecnost",
+    "czShort": "pravda, skutečnost; pravdivost v řeči i poznání",
+    "advaitaContext": "V Taittiríja-upanišadě (2.1.1) otevírá satya podstatnou definici absolutna (satyaṃ jñānam anantaṃ brahma), kterou Šankaráčárja vykládá jako to, co nikdy nemění svou vymezenou povahu (yad rūpeṇa yanniścitaṃ tad rūpaṃ na vyabhicarati). Veškeré účinky jsou pouhou řečovou obměnou (vācārambhaṇa), zatímco skutečným bytím (satya) zůstává pouze jejich příčinný základ, tedy brahman. V etické rovině označuje satya rovněž pravdivost myšlení a řeči jako základní ctnost očisty mysli.",
+    "vyakarana": "Podstatné jméno středního rodu (napuṃsakaliṅga), a-kmen; též přídavné jméno (viśeṣaṇa). 1. pád j. č.: satyam.",
+    "etymology": "Sekundární odvozenina (taddhita) z příčestí sat (jsoucí, od kořene √as) + přípona -ya (yat). Vyjadřuje to, co náleží skutečnému bytí a trvale s ním souhlasí.",
+    "roots": [
+      "√as"
+    ]
+  },
+  {
+    "id": "satta",
+    "headword": "Sattā",
+    "sanskrit": "सत्ता",
+    "iast": "sattā",
+    "aliases": [
+      "satta",
+      "byti",
+      "existence",
+      "jsoucnost"
+    ],
+    "category": "skutecnost",
+    "czShort": "bytí, jsoucnost, stupeň skutečnosti",
+    "advaitaContext": "Sattā označuje samotnou existenci či realitu, kterou v advaita-védántě nelze připsat jevovému světu nezávisle na vědomém brahman. Šankaráčárja v komentáři k Bṛhadāraṇjaka-upanišadě ukazuje, že nejvyšší obecností (mahāsāmānya) prostupující všemi jednotlivinami je právě čirá existence brahman. Kdykoli vnímáme „hrnec je“ nebo „látka je“, vyzařuje v každém takovém soudu nepřetržité světlo jediné sattā.",
+    "vyakarana": "Abstraktní podstatné jméno ženského rodu (strīliṅga), ā-kmen (ākārānta); 1. pád j. č.: sattā.",
+    "etymology": "Z příčestí sat (od kořene √as, být) + sekundární abstraktní přípona (taddhita) -tā (tal) označující stav či povahu bytí.",
+    "roots": [
+      "√as"
+    ]
+  },
+  {
+    "id": "sattadvaita",
+    "headword": "Sattādvaita",
+    "sanskrit": "सत्ताद्वैतम्",
+    "iast": "sattādvaita",
+    "aliases": [
+      "sattadvaita",
+      "sattadvaitam",
+      "nedvojnost byti"
+    ],
+    "category": "skutecnost",
+    "czShort": "nedvojnost bytí",
+    "advaitaContext": "Sattādvaita vyjadřuje ústřední ontologickou tezi advaita-védánty, že existuje toliko jediné nedělitelné bytí (brahman) a žádná od něho odlišná skutečnost. Zatímco empirický pohled rozlišuje jednotlivé předměty a jejich bytí jako nezávislé entity, Šankarova tradice učí, že zdánlivá rozmanitost nemá vlastní nezávislou existenci (pṛthaksattā). Všechny tvary jsou na podkladu jediného bytí promítnuty pouze nevědomostí a po poznání se v něm bez zbytku vyvracejí.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sattāyāḥ advaitam = nedvojnost bytí). 1. pád j. č.: sattādvaitam.",
+    "etymology": "Složenina ze sattā (bytí, z √as + -tā) a advaita (nedvojnost, ze záporné částice a- + dvaita, odvozeného z dvi, dva).",
+    "roots": [
+      "√as"
+    ]
+  },
+  {
+    "id": "sattatraya",
+    "headword": "Sattātraya",
+    "sanskrit": "सत्तात्रयम्",
+    "iast": "sattātraya",
+    "aliases": [
+      "sattatraya",
+      "sattatrayam",
+      "tri stupne reality",
+      "troji byti"
+    ],
+    "category": "skutecnost",
+    "czShort": "trojí řád skutečnosti (absolutní, empirický, zdánlivý)",
+    "advaitaContext": "Nauka o sattātraya je klíčovým hermeneutickým nástrojem Šankarovy advaita-védánty pro sladění nejvyšší nedvojnosti s každodenní zkušeností a klamnými vjemy. Rozlišuje skutečnost absolutní (pāramārthika-sattā — jediné, nikdy nevyvratitelné brahman), empiricko-praktickou (vyāvahārika-sattā — svět času, prostoru a kauzality platný až do probuzení) a pouhou zdánlivost (prātibhāsika-sattā — sen či had spatřený v provazu). Toto rozlišení brání jak naivnímu realismu, tak nihilistickému popírání řádu běžného života před dosažením poznání.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sattānāṃ trayam = trojice řádů bytí). 1. pád j. č.: sattātrayam.",
+    "etymology": "Složenina ze sattā (bytí, od √as + -tā) a traya (trojice, od číslovky tri + přípona -aya / tayap).",
+    "roots": [
+      "√as"
+    ]
+  },
+  {
+    "id": "sagunabrahman",
+    "headword": "Saguṇabrahman",
+    "sanskrit": "सगुणब्रह्म",
+    "iast": "saguṇabrahman",
+    "aliases": [
+      "sagunabrahman",
+      "saguna-brahman",
+      "saguna brahma",
+      "brahman s vlastnostmi"
+    ],
+    "category": "skutecnost",
+    "czShort": "brahman s vlastnostmi, osobní Pán (Íšvara)",
+    "advaitaContext": "Saguṇabrahman (též aparabrahman) označuje v Šankaráčárjově komentáři k Brahmasútrám tutéž absolutní skutečnost, nahlíženou však ve vztahu k vesmíru a skrze omezující přívlastek máji (māyopādhika). Je zdrojem vzniku, trvání i zániku světa, vševědoucím a všemohoucím Pánem (īśvara) a cílem zbožných meditací (upāsanā) vedoucích k očistě mysli či postupnému osvobození. Z nejvyššího hlediska (pāramārthika) se však saguṇabrahman neliší od bezpřívlastkového nirguṇabrahman, jakmile opadnou klamné přídomky.",
+    "vyakarana": "Podstatné jméno středního rodu, an-kmen (nakārānta); karmadhāraya-samāsa (saguṇam ca tat brahma = brahman opatřené vlastnostmi), kde saguṇa je bahuvrīhi (guṇaiḥ sahitam). 1. pád j. č.: saguṇabrahma.",
+    "etymology": "Předložková částice sa- (s, spolu s) + guṇa (vlastnost, vlákno, tradičně od √guṇ) + brahman (absolutno, z kořene √bṛh, růst, rozpínat se, být nesmírný + přípona -man).",
+    "roots": [
+      "√bṛh",
+      "√guṇ"
+    ]
+  },
+  {
+    "id": "satkaryavada",
+    "headword": "Satkāryavāda",
+    "sanskrit": "सत्कार्यवादः",
+    "iast": "satkāryavāda",
+    "aliases": [
+      "satkaryavada",
+      "satkarjavada",
+      "nauka o preexistenci ucinku"
+    ],
+    "category": "poznani",
+    "czShort": "nauka o předchozím bytí účinku v příčině",
+    "advaitaContext": "Satkāryavāda učí, že účinek (kārya) neexistuje jako zcela nová věc vzniklá z ničeho, nýbrž skrytě přebývá ve své látkové příčině již před projevem (sat kāryam). Šankaráčárja v komentáři k Brahmasútrám (2.1.14–20) hájí tuto zásadu proti njájově-vaišéšikovskému asatkāryavādu, avšak radikálně ji prohlubuje z reálné proměny (pariṇāmavāda sánkhji) na zdánlivou přeměnu (vivartavāda). Účinek je totiž podle Šankary totožný se svou příčinou (ananya) a mimo ni nemá vlastní realitu, stejně jako hliněný džbán není nic jiného než hlína.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (satkāryasya vādaḥ), kde satkārya je karmadhāraya (sat ca tat kāryam = jsoucí účinek). 1. pád j. č.: satkāryavādaḥ.",
+    "etymology": "Ze sat (jsoucí, √as) + kārya (účinek, gerundivum z √kṛ + ṇyat) + vāda (nauka, výklad, z √vad, mluvit + ghañ).",
+    "roots": [
+      "√as",
+      "√kṛ",
+      "√vad"
+    ]
+  },
+  {
+    "id": "satkhyati",
+    "headword": "Satkhyāti",
+    "sanskrit": "सत्ख्यातिः",
+    "iast": "satkhyāti",
+    "aliases": [
+      "satkhyati",
+      "satkhjati",
+      "realisticka teorie omylu"
+    ],
+    "category": "klam",
+    "czShort": "nauka o pravdivosti každého vjemu (realistická teorie klamu)",
+    "advaitaContext": "Satkhyāti je realistická teorie klamného poznání spojovaná zejména s Rámánudžovou višistádvaitou, podle níž je každý vjem — včetně stříbra spatřeného v perleti — z části skutečný díky vzájemnému prolnutí prvků (pañcīkaraṇa / trivṛtkaraṇa). Advaita-védánta tuto teorii odmítá a staví proti ní anirvacanīyakhyāti, protože kdyby bylo stříbro v perleti skutečně přítomno, následné poznání „to není stříbro“ by je nemohlo vyvrátit. Šankarova škola proto vykládá předmět klamu jako nevyslovitelnou projekci nevědomosti, nikoli jako skutečnou součást podkladu.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; karmadhāraya-samāsa (satī khyātiḥ = pravdivé/jsoucí vnímání) či ṣaṣṭhī-tatpuruṣa (sataḥ khyātiḥ = vnímání jsoucího). 1. pád j. č.: satkhyātiḥ.",
+    "etymology": "Ze sat (jsoucí, skutečný, √as) + khyāti (poznání, vjem, z kořene √khyā, zjevovat, poznávat + přípona -ti / ktin).",
+    "roots": [
+      "√as",
+      "√khyā"
+    ]
+  },
+  {
+    "id": "sanatana",
+    "headword": "Sanātana",
+    "sanskrit": "सनातनम्",
+    "iast": "sanātana",
+    "aliases": [
+      "sanatana",
+      "sanatanam",
+      "odveky",
+      "vecny",
+      "sanatana dharma"
+    ],
+    "category": "skutecnost",
+    "czShort": "odvěký, věčný, prapůvodní",
+    "advaitaContext": "Přídavné jméno sanātana označuje v upanišadách a Bhagavadgítě (např. BG 2.24, 15.7) věčnou, časem nepodmíněnou povahu átmanu a brahman, jež nemá počátek ani konec. Šankaráčárja tento termín vykládá jako „stále trvající“ (ciraṃtana / nitya), tedy prosté proměn zrodu a zániku. V širším kontextu tradice označuje rovněž věčný řád (sanātana-dharma) zakotvený v bezpočátečném védském zjevení.",
+    "vyakarana": "Přídavné jméno trojrodé, a-kmen; ve středním rodě zpodstatněné (sanātanam). 1. pád j. č. stř. r.: sanātanam.",
+    "etymology": "Sekundární odvozenina (taddhita) z příslovce sanā (odjakživa, vždy) + přípona -tana (ṭyu / tana dle Pāṇiniho 4.3.23), vyjadřující odvěkost a věčné trvání.",
+    "roots": [
+      "√san"
+    ]
+  },
+  {
+    "id": "sajatiyabheda",
+    "headword": "Sajātīyabheda",
+    "sanskrit": "सजातीयभेदः",
+    "iast": "sajātīyabheda",
+    "aliases": [
+      "sajatiyabheda",
+      "sadzatijabheda",
+      "rozdil v ramci druhu"
+    ],
+    "category": "klam",
+    "czShort": "rozdíl mezi jedinci téhož druhu",
+    "advaitaContext": "Sajātīyabheda tvoří jeden ze tří druhů rozdílnosti (bhedatraya), vedle rozdílu mezidruhového (vijātīyabheda) a vnitřního (svagatabheda), přičemž jako příklad se uvádí rozdíl mezi dvěma stromy téhož druhu. Při výkladu Čhándógja-upanišady (6.2.1 — ekam eva advitīyam) tradice advaita-védánty ukazuje, že výraz „jedno“ (ekam) popírá právě sajātīyabheda: neexistuje žádné druhé brahman stejné povahy. Brahman je absolutně jediné a nepřipouští žádnou mnohost sobě rovných jsoucen.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sajātīyānāṃ bhedaḥ = rozdíl mezi jedinci téhož rodu), kde sajātīya vzniká ze sa- (samāna) + jāti + přípona -īya (cha). 1. pád j. č.: sajātīyabhedaḥ.",
+    "etymology": "Z předpony sa- (stejný) + jāti (zrození, druh, od √jan + -ti) + bheda (rozdíl, štěpení, z kořene √bhid, štěpit + ghañ).",
+    "roots": [
+      "√jan",
+      "√bhid"
+    ]
+  },
+  {
+    "id": "sadyomukti",
+    "headword": "Sadyomukti",
+    "sanskrit": "सद्योमुक्तिः",
+    "iast": "sadyomukti",
+    "aliases": [
+      "sadyomukti",
+      "sadjomukti",
+      "okamzite osvobozeni"
+    ],
+    "category": "karma-moksa",
+    "czShort": "okamžité, bezprostřední osvobození poznáním",
+    "advaitaContext": "Sadyomukti označuje okamžité osvobození z koloběhu samsáry, které nastává přímo zde a nyní v okamžiku vzniku bezprostředního poznání jednoty átmanu a brahman. Šankaráčárja v komentáři k Brahmasútrám (1.1.4, 4.3.14) ostře odlišuje toto přímé osvobození od postupného vysvobození (kramamukti), jež vede skrze meditace na saguṇabrahman a pobyt v brahmalóce. Protože připoutanost spočívá výlučně v nevědomosti, její rozptýlení poznáním přináší svobodu bez jakéhokoli časového prodlení či putování po světech.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; karmadhāraya / tatpuruṣa-samāsa s příslovečným prvním členem (sadyo muktiḥ = okamžité vysvobození). 1. pád j. č.: sadyomuktiḥ.",
+    "etymology": "Z příslovce sadyas (tentýž den, ihned, ze sa- + dyu/div, den) + mukti (osvobození, z kořene √muc, uvolnit, propustit + přípona -ti / ktin).",
+    "roots": [
+      "√muc"
+    ]
+  },
+  {
+    "id": "saptabhanginaya",
+    "headword": "Saptabhaṅgīnaya",
+    "sanskrit": "सप्तभङ्गीनयः",
+    "iast": "saptabhaṅgīnaya",
+    "aliases": [
+      "saptabhanginaya",
+      "syadvada",
+      "sedminasebne souzeni"
+    ],
+    "category": "poznani",
+    "czShort": "džinistická nauka o sedminásobné podmíněné výpovědi",
+    "advaitaContext": "Saptabhaṅgīnaya (spjatá se syādvādou) je džinistická logická metoda sedmi podmíněných tvrzení o téže věci (snad jest, snad není, snad jest i není atd.), jež vyjadřuje mnohostrannou povahu skutečnosti (anekāntavāda). Šankaráčárja tuto nauku důsledně vyvrací v komentáři k Brahmasútrám (2.2.33), neboť protichůdné vlastnosti jako bytí a nebytí nemohou současně náležet témuž předmětu. Nevyhraněnost poznání by navíc učinila nejistou i samotnou cestu k osvobození i povahu osvobozeného stavu.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; karmadhāraya-samāsa (saptabhaṅgī cāsau nayaḥ), kde saptabhaṅgī je dvigu-samāsa (saptānāṃ bhaṅgānāṃ samāhāraḥ s ženskou příponou -ī). 1. pád j. č.: saptabhaṅgīnayaḥ.",
+    "etymology": "Ze sapta (sedm) + bhaṅga (zlom, způsob, hledisko, od √bhañj, lámat + ghañ) + naya (vedení, metoda, hledisko, z kořene √nī, vést + ac).",
+    "roots": [
+      "√bhañj",
+      "√nī"
+    ]
+  },
+  {
+    "id": "saptannani",
+    "headword": "Saptānnāni",
+    "sanskrit": "सप्तान्नानि",
+    "iast": "saptānnāni",
+    "aliases": [
+      "saptannani",
+      "sedm pokrmu"
+    ],
+    "category": "tela-stavy",
+    "czShort": "sedm druhů pokrmu stvořených Stvořitelem",
+    "advaitaContext": "Saptānnāni je proslulá pasáž Bṛhadāraṇjaka-upanišady (1.5.1–3), podle níž Otec (Hiraṇyagarbha) stvořil poznáním a činy sedm druhů pokrmu: jeden společný všem tvorům, dva určené bohům, jeden zvířatům (mléko) a tři pro sebe sama — totiž mysl (manas), řeč (vāc) a dech (prāṇa). Šankaráčárja v rozsáhlém komentáři k tomuto oddílu vykládá, že „pokrm“ zde značí vše zakoušené a prožívané jako nástroj i předmět zkušenosti. Celý svět samsáry se tak odhaluje jako sféra příčiny a účinku, jejímž vyústěním je poznání, že sám zakoušející je nad těmito omezeními.",
+    "vyakarana": "Podstatné jméno středního rodu v množném čísle (bahuvacana), a-kmen; karmadhāraya / dvigu-samāsa (sapta annāni = sedm pokrmů). 1. pád mn. č.: saptānnāni.",
+    "etymology": "Ze číslovky saptan (sedm) + anna (pokrm, potrava, trpné příčestí z kořene √ad, jíst + -ta → anna).",
+    "roots": [
+      "√ad"
+    ]
+  },
+  {
+    "id": "samata",
+    "headword": "Samatā",
+    "sanskrit": "समता",
+    "iast": "samatā",
+    "aliases": [
+      "samata",
+      "samatva",
+      "vyrovnanost",
+      "rovnost mysli"
+    ],
+    "category": "sadhana",
+    "czShort": "vyrovnanost, stejnoměrný postoj mysli",
+    "advaitaContext": "Samatā (a její synonymum samatva) znamená neochvějnou rovnováhu mysli v úspěchu i neúspěchu, chvále i haně, radosti i strasti, kterou Bhagavadgítá (2.48) nazývá samotnou jógou. V Šankaráčárjově výkladu Bhagavadgíty (5.19) je nejvyšší vyrovnanost bezprostředním plodem vidění téhož neposkvrněného brahman ve všech bytostech. Zatímco v přípravné fázi (karmajóga) očišťuje mysl od připoutanosti k plodům, u mudrce vyvěrá přirozeně z poznání nedvojnosti.",
+    "vyakarana": "Abstraktní podstatné jméno ženského rodu, ā-kmen; 1. pád j. č.: samatā.",
+    "etymology": "Z přídavného jména sama (rovný, stejný, vyrovnaný) + abstraktní sekundární přípona (taddhita) -tā (tal).",
+    "roots": [
+      "√sam"
+    ]
+  },
+  {
+    "id": "samanvaya",
+    "headword": "Samanvaya",
+    "sanskrit": "समन्वयः",
+    "iast": "samanvaya",
+    "aliases": [
+      "samanvaya",
+      "samanvaja",
+      "soulad pisma",
+      "harmonizace upanisad"
+    ],
+    "category": "poznani",
+    "czShort": "vnitřní soulad a jednotné zaměření všech výroků upanišad na brahman",
+    "advaitaContext": "Samanvaya tvoří ústřední hermeneutický princip Brahmasúter (1.1.4 — tat tu samanvayāt), jenž dokazuje, že nejvyšší poznávací autoritou pro brahman je právě védánta, protože všechny upanišadové texty svorně směřují k jedinému nedvojnému brahman. Šankaráčárja touto metodou vyvrací námitku mímánsy, že véda má význam pouze jako příkaz k rituální činnosti, a ukazuje, že výroky o již existujícím brahman mají samostatnou poznávací platnost. Soulad se ověřuje pomocí šesti interpretačních znaků (ṣaḍliṅga), zejména shody úvodu a závěru (upakrama-upasaṃhāra).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: samanvayaḥ.",
+    "etymology": "Z předpon sam- (spolu, úplně) + anu- (podle, v návaznosti) + slovesného kořene √i (jít) + přípony -a (ac). Doslova „dokonalé souběžné následování a skloubení smyslu“.",
+    "roots": [
+      "√i"
+    ]
+  },
+  {
+    "id": "samabuddhi",
+    "headword": "Samabuddhi",
+    "sanskrit": "समबुद्धिः",
+    "iast": "samabuddhi",
+    "aliases": [
+      "samabuddhi",
+      "vyrovnany intelekt",
+      "rovnocenna mysl"
+    ],
+    "category": "sadhana",
+    "czShort": "člověk vyrovnaného rozumu; rovnoměrný intelekt",
+    "advaitaContext": "Samabuddhi označuje v Bhagavadgítě (6.9, 12.4) rozlišovací schopnost, jež nepředpojatě a stejně nahlíží přítele i nepřítele, světce i hříšníka, protože za rozdíly těla a chování rozpoznává tentýž vědomý základ. Šankaráčárja zdůrazňuje, že takový postoj není lhostejností ani morálním relativismem, nýbrž plodem osvobození od touhy (rāga) a odporu (dveṣa). Vyrovnaný intelekt (samā buddhiḥ) je spolehlivým zrcadlem, v němž se bez zkreslení odráží čisté poznání Já.",
+    "vyakarana": "V užití o osobě přídavné jméno / podstatné jméno mužského rodu (bahuvrīhi-samāsa: samā buddhiḥ yasya saḥ = ten, jehož intelekt je vyrovnaný), i-kmen; v abstraktním smyslu karmadhāraya ženského rodu (samā buddhiḥ). 1. pád j. č.: samabuddhiḥ.",
+    "etymology": "Ze sama (rovný, stejný) + buddhi (rozlišovací intelekt, poznání, z kořene √budh, probudit se, poznat + přípona -ti / ktin).",
+    "roots": [
+      "√budh"
+    ]
+  },
+  {
+    "id": "samavaya",
+    "headword": "Samavāya",
+    "sanskrit": "समवायः",
+    "iast": "samavāya",
+    "aliases": [
+      "samavaya",
+      "samavaja",
+      "inherence",
+      "neoddelitelne spojeni"
+    ],
+    "category": "poznani",
+    "czShort": "inherence, neoddělitelný vztah (kategorie njáji-vaišéšiky)",
+    "advaitaContext": "Samavāya je ve škole njája-vaišéšika zvláštní věčný vztah neoddělitelného spojení (ayutasiddha) mezi celkem a částmi, substancí a vlastností či příčinou a účinkem. Šankaráčárja v komentáři k Brahmasútrám (2.2.13) tento pojem odmítá pro logický nekonečný regres (anavasthā): vyžaduje-li spojení dvou odlišných věcí třetí vztah zvaný samavāya, bude nutný další vztah k propojení samavāyi s těmito věcmi. Advaita-védánta místo reálné inherence uznává mezi brahman a světem pouze jednostrannou totožnost na základě klamného promítnutí (tādātmya / adhyāsa).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: samavāyaḥ.",
+    "etymology": "Z předpon sam- (spolu) + ava- (dolů, těsně) + kořene √i (jít) + přípony -a (ghañ s vṛddhi zesílením i → ai → āy). Doslova „těsné splynutí či souběh“.",
+    "roots": [
+      "√i"
+    ]
+  },
+  {
+    "id": "samavayikarana",
+    "headword": "Samavāyikāraṇa",
+    "sanskrit": "समवायिकारणम्",
+    "iast": "samavāyikāraṇa",
+    "aliases": [
+      "samavayikarana",
+      "inherentni pricina",
+      "latkova pricina"
+    ],
+    "category": "poznani",
+    "czShort": "inherentní (látková) příčina v terminologii njáji-vaišéšiky",
+    "advaitaContext": "V logice njáji a vaišéšiky znamená samavāyikāraṇa příčinu, v níž účinek vzniká vztahem inherence — například nitě jsou inherentní příčinou látky a atomy příčinou hrubé hmoty. Protože Šankaráčárja odmítá vztah inherence i atomistickou pluralitu, nahrazuje tento pojem védántským termínem upādānakāraṇa (látková příčina) ve smyslu vivarty. Brahman je zároveň působící i látkovou příčinou vesmíru (abhinnanimittopādānakāraṇa), aniž by se však samo měnilo v části či ztrácelo svou nedělitelnost.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (samavāyi ca tat kāraṇam = inherentní příčina). 1. pád j. č.: samavāyikāraṇam.",
+    "etymology": "Ze samavāyin (opatřený inherencí, od sam + ava + √i + -in) + kāraṇa (příčina, z kauzativního základu kořene √kṛ, činit + -ana / lyuṭ).",
+    "roots": [
+      "√i",
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "samasti",
+    "headword": "Samaṣṭi",
+    "sanskrit": "समष्टिः",
+    "iast": "samaṣṭi",
+    "aliases": [
+      "samasti",
+      "samasti",
+      "kosmicky celek",
+      "souhrn"
+    ],
+    "category": "tela-stavy",
+    "czShort": "vesmírný celek, makroskopický souhrn všech jednotlivin",
+    "advaitaContext": "Samaṣṭi označuje v advaita-védántě souhrnný, kosmický celek všech jemných, hrubých nebo příčinných těl, v protikladu k jednotlivému individuálnímu souboru zvanému vyaṣṭi — stejně jako les představuje celek stromů. Vědomí podmíněné celkovou (samaṣṭi) májou je Īśvara, celkovým jemným tělem Hiraṇyagarbha a celkovým hrubým tělem Virāṭ. Meditace na jednotu jednotlivce (vyaṣṭi) a vesmírného celku (samaṣṭi) rozšiřuje ztotožnění ega a připravuje mysl na rozpoznání nepodmíněného brahman.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: samaṣṭiḥ.",
+    "etymology": "Z předpony sam- (dohromady, souhrnně) + kořene √aś (dosahovat, prostupovat) + přípony -ti (ktin s cerebrální změnou ś+t → ṣṭ). Vyjadřuje souhrnné prostoupení všech částí v jediný celek.",
+    "roots": [
+      "√aś"
+    ]
+  },
+  {
+    "id": "samadhana",
+    "headword": "Samādhāna",
+    "sanskrit": "समाधानम्",
+    "iast": "samādhāna",
+    "aliases": [
+      "samadhana",
+      "soustredeni mysli",
+      "ustaleni mysli"
+    ],
+    "category": "sadhana",
+    "czShort": "soustředěné ustálení mysli; rovněž vyřešení námitky",
+    "advaitaContext": "Samādhāna je šestou a poslední ze šesti ctností duchovního bohatství (śamādiṣaṭkasampatti) v rámci čtveré přípravy žáka (sādhanacatuṣṭaya). Šankaráčárja jej vymezuje jako trvalé a neochvějné spočinutí čisté mysli v brahman (cittasya brahmaṇi sthāpanam), bez ulpívání na roztěkaných představách i bez tupé strnulosti. V komentátorské dialektice (śāstrārtha) označuje samādhāna také závěrečné a definitivní vyvrácení námitky oponenta (pūrvapakṣa).",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; 1. pád j. č.: samādhānam.",
+    "etymology": "Z předpon sam- (plně, správně) + ā- (k, pevně) + slovesného kořene √dhā (klást, držet) + přípony -ana (lyuṭ). Doslova „pevné a správné uložení či ustálení“.",
+    "roots": [
+      "√dhā"
+    ]
+  },
+  {
+    "id": "samadhivighna",
+    "headword": "Samādhivighna",
+    "sanskrit": "समाधिविघ्नः",
+    "iast": "samādhivighna",
+    "aliases": [
+      "samadhivighna",
+      "prekazky samadhi",
+      "prekazky soustredeni"
+    ],
+    "category": "sadhana",
+    "czShort": "překážka kontemplativního pohroužení (samádhi)",
+    "advaitaContext": "Klasická příručka advaita-védánty (v návaznosti na Gauḍapádovu Mándúkja-káriká 3.44–45 a Védántasáru) rozlišuje čtyři hlavní překážky kontemplativního pohroužení (samādhivighna): ospalost či netečnost mysli (laya), roztěkanost k vnějším objektům (vikṣepa), skryté emoční ztuhnutí (kaṣāya) a ulpívání na pouhém příjemném pocitu klidu v savikalpa-samádhi (rasāsvāda). Kdo se těmto překážkám nepodvolí — ospalou mysl probudí, rozptýlenou utiší a v klidu neulpívá — dospívá k čistému, nezkalenému rozpoznání nedvojného Já.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (samādheḥ vighnaḥ = překážka pohroužení). 1. pád j. č.: samādhivighnaḥ.",
+    "etymology": "Ze samādhi (soustředění, sam + ā + √dhā + ki) + vighna (překážka, narušení, z vi- + kořene √han, bít, ničit + ka s oslabením han → ghn).",
+    "roots": [
+      "√dhā",
+      "√han"
+    ]
+  },
+  {
+    "id": "samuccaya",
+    "headword": "Samuccaya",
+    "sanskrit": "समुच्चयः",
+    "iast": "samuccaya",
+    "aliases": [
+      "samuccaya",
+      "samuccaja",
+      "jnanakarmasamuccaya",
+      "kombinace poznani a cinu"
+    ],
+    "category": "karma-moksa",
+    "czShort": "sloučení, kombinace (zejména poznání a rituálního činu)",
+    "advaitaContext": "V dějinách védánty je samuccaya klíčovým pojmem sporu o jñānakarmasamuccaya — tedy o to, zda osvobození vzniká společným spojením poznání (jñāna) a obětní činnosti (karma). Ádi Šankaráčárja v úvodu komentáře k Bhagavadgítě, Īśá-upanišadě i Bṛhadāraṇjaka-upanišadě takové sloučení kategoricky vyvrací, protože čin předpokládá dualitu konatele, nástroje a výsledku, zatímco poznání nedvojnosti tuto dualitu od kořene ruší. Čin (karma) má význam pouze před poznáním jako prostředek k očištění mysli (cittaśuddhi), nikoli jako souběžná příčina mokši.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: samuccayaḥ.",
+    "etymology": "Z předpon sam- (spolu) + ud- (vzhůru, nahoru) + kořene √ci (sbírat, vršit, skládat) + přípony -a (ac). Znamená „shromáždění či spojení více prvků dohromady“.",
+    "roots": [
+      "√ci"
+    ]
+  },
+  {
+    "id": "samudaya",
+    "headword": "Samudāya",
+    "sanskrit": "समुदायः",
+    "iast": "samudāya",
+    "aliases": [
+      "samudaya",
+      "samudaja",
+      "shluk",
+      "agregat"
+    ],
+    "category": "klam",
+    "czShort": "shluk, soubor, souborný agregát prvků",
+    "advaitaContext": "Samudāya označuje soubor hmotných atomů či psychických složek (skandha), jímž buddhistické školy realismu (sarvāstivāda) vysvětlují vznik vnějšího světa i lidské osobnosti bez věčného vědomého principu. Šankaráčárja v komentáři k Brahmasútrám (2.2.18) dokazuje nemožnost takového samovolného shlukování (samudāya-anupapatti): nevědomé a pomíjivé prvky se nemohou samy od sebe uspořádat v účelný celek bez stálého, inteligentního pozorovatele. Skutečným sjednocujícím základem všech zkušeností zůstává neproměnný ātman.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: samudāyaḥ.",
+    "etymology": "Z předpon sam- (spolu) + ud- (ven, vzhůru) + ā- (k) + kořene √i (jít) + přípony -a (ghañ). Doslova „souběžné vyvstání či nakupení“.",
+    "roots": [
+      "√i"
+    ]
+  },
+  {
+    "id": "sampat",
+    "headword": "Sampat",
+    "sanskrit": "सम्पत्",
+    "iast": "sampat",
+    "aliases": [
+      "sampat",
+      "sampatti",
+      "bohatstvi",
+      "duchovni vybava",
+      "meditace prirovnanim"
+    ],
+    "category": "sadhana",
+    "czShort": "duchovní bohatství; meditativní přirovnání (sampad-upāsanā)",
+    "advaitaContext": "Sampat (též sampatti) má v Šankaráčárjových spisech dva zásadní významy: zaprvé označuje ušlechtilé duchovní vybavení mysli, jako je božské bohatství ctností v Bhagavadgítě (daivī sampat, BG 16) či šestice ctností počínajících klidem mysli (śamādiṣaṭkasampatti). Zadruhé označuje v komentáři k Bṛhadāraṇjaka-upanišadě (3.1.9) zvláštní druh upanišadové meditace (sampad-upāsanā), při níž se skromnější rituální úkon na základě společné vlastnosti vědomě povyšuje na hodnotu vznešenějšího kosmického děje. Oba významy náležejí do oblasti přípravné disciplíny očišťující nitro.",
+    "vyakarana": "Podstatné jméno ženského rodu, d-kmen (dakārānta, v nominativu t); 1. pád j. č.: sampat (před znělou souhláskou sampad).",
+    "etymology": "Z předpony sam- (plně, dokonale) + slovesného kořene √pad (jít, dospět, dosáhnout) s nulovou příponou (kvip). Znamená „dosažení plnosti, hojnost, naplnění“.",
+    "roots": [
+      "√pad"
+    ]
+  },
+  {
+    "id": "samparaya",
+    "headword": "Samparāya",
+    "sanskrit": "सम्परायः",
+    "iast": "samparāya",
+    "aliases": [
+      "samparaya",
+      "samparaja",
+      "posmrtny svet",
+      "odchod do onoho sveta"
+    ],
+    "category": "karma-moksa",
+    "czShort": "odchod na onen svět, posmrtný stav a zásvětí",
+    "advaitaContext": "V Kaṭha-upanišadě (1.2.6) říká bůh smrti Jama Načikétovi, že nevědomému člověku zaslepenému majetkem se neotevírá poznání posmrtného stavu a nejvyššího cíle (na sāmparāyaḥ pratibhāti bālam). Šankaráčárja vykládá samparāya jak jako odchod ze současného těla do dalších zrození v koloběhu samsáry, tak jako prostředky vedoucí k překročení smrti. Pouze ten, kdo prohlédne pomíjivost smyslových lákadel, zkoumá podstatu toho, co přetrvává po zániku těla.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: samparāyaḥ (odvozená varianta s vṛddhi: sāmparāyaḥ).",
+    "etymology": "Z předpon sam- (plně) + parā- (pryč, za, na druhou stranu) + kořene √i (jít) + přípony -a (ac). Doslova „odchod za hranici tohoto života“.",
+    "roots": [
+      "√i"
+    ]
+  },
+  {
+    "id": "sampradaya",
+    "headword": "Sampradāya",
+    "sanskrit": "सम्प्रदायः",
+    "iast": "sampradāya",
+    "aliases": [
+      "sampradaya",
+      "sampradaja",
+      "tradice",
+      "linie ucitelu"
+    ],
+    "category": "poznani",
+    "czShort": "nepřerušená učitelská tradice a linie předávání poznání",
+    "advaitaContext": "Sampradāya představuje živou, nepřerušenou tradici předávání védántské metodologie výkladu Písma z uskutečněného učitele na způsobilého žáka (guru-śiṣya-paramparā). Ádi Šankaráčárja v komentáři k Bhagavadgítě (13.2) důrazně varuje, že i člověk sečtělý ve všech vědách bez znalosti živé tradice (asampradāyavit) má být přehlížen jako nevědomý, neboť smysl upanišad nelze odvodit pouhou libovolnou spekulací. Právě sampradāya uchovává klíč ke správnému užití metody adhyāropa-apavāda a velkých výroků (mahāvākya).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: sampradāyaḥ.",
+    "etymology": "Z předpon sam- (úplně, věrně) + pra- (kupředu, dále) + slovesného kořene √dā (dávat, předávat) + přípony -a (ghañ s vkladným -y-). Doslova „úplné a věrné odevzdávání nauky dál“.",
+    "roots": [
+      "√dā"
+    ]
+  },
+  {
+    "id": "samprajnatasamadhi",
+    "headword": "Samprajñātasamādhi",
+    "sanskrit": "सम्प्रज्ञातसमाधिः",
+    "iast": "samprajñātasamādhi",
+    "aliases": [
+      "samprajnatasamadhi",
+      "sampradznatasamadhi",
+      "pohrouzeni s vedomim objektu"
+    ],
+    "category": "sadhana",
+    "czShort": "meditativní pohroužení s jasným vědomím předmětu",
+    "advaitaContext": "Samprajñātasamādhi (v terminologii védánty blízký savikalpa-samádhi) označuje hluboké soustředění mysli, při němž předmět meditace vystupuje zcela jasně a nezkresleně, avšak dosud přetrvává jemné rozlišení mezi meditujícím, aktem meditace a předmětem. V Patañdžaliho józe má čtyři stupně (vitarka, vicāra, ānanda, asmitā) a slouží ke ztišení rozptýlené mysli. V Šankarově advaita-védántě má tento stav hodnotu jako přípravná kázeň mysli, nikoli však jako samotné osvobození, které vyžaduje pravé poznání nedvojného brahman z upanišad.",
+    "vyakarana": "Podstatné jméno mužského rodu, i-kmen; karmadhāraya-samāsa (samprajñātaḥ samādhiḥ = pohroužení s jasným poznáním objektu). 1. pád j. č.: samprajñātasamādhiḥ.",
+    "etymology": "Ze samprajñāta (dobře poznaný, sam + pra + √jñā + -ta / kta) + samādhi (soustředění, sam + ā + √dhā + ki).",
+    "roots": [
+      "√jñā",
+      "√dhā"
+    ]
+  },
+  {
+    "id": "samprasada",
+    "headword": "Samprasāda",
+    "sanskrit": "सम्प्रसादः",
+    "iast": "samprasāda",
+    "aliases": [
+      "samprasada",
+      "vrcholny klid",
+      "hluboky spanek",
+      "pokojny jas"
+    ],
+    "category": "tela-stavy",
+    "czShort": "vrcholný klid a jas; upanišadové označení hlubokého spánku a Já v něm",
+    "advaitaContext": "V Bṛhadāraṇjaka-upanišadě (4.3.15) a Čhándógja-upanišadě (8.3.4) označuje samprasāda stav hlubokého spánku bez snů, kdy ustávají veškeré touhy a bolesti, i samotné čisté Já (ātman), jež v tomto klidu spočívá ve své vlastní povaze. Šankaráčárja v komentáři k Brahmasútrám (1.3.8) vysvětluje, že v hlubokém spánku se individuální duše dočasně zbavuje rozruchu bdění a snu a noří se do blaženosti nejvyššího Já, ačkoli závoj nevědomosti dosud nebyl zničen poznáním. Samprasāda tak poskytuje každodenní přirozenou stopu k pochopení bezstarostné povahy ātmanu.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: samprasādaḥ.",
+    "etymology": "Z předpon sam- (plně, dokonale) + pra- (zcela, kupředu) + kořene √sad (sedět, utišit se, vyjasnit se) + přípony -a (ghañ). Doslova „dokonalé vyjasnění a hluboké utišení“.",
+    "roots": [
+      "√sad"
+    ]
+  },
+  {
+    "id": "sambandha",
+    "headword": "Sambandha",
+    "sanskrit": "सम्बन्धः",
+    "iast": "sambandha",
+    "aliases": [
+      "sambandha",
+      "vztah",
+      "souvislost",
+      "spojeni"
+    ],
+    "category": "poznani",
+    "czShort": "vztah, souvislost; jedna ze čtyř vstupních podmínek spisu",
+    "advaitaContext": "V metodice védántských děl patří sambandha do čtveřice úvodních určení (anubandhacatuṣṭaya), kde vymezuje vztah mezi výkladovým textem (pratipādaka) a jeho tématem, jímž je jednota átmanu a brahman (pratipādya). Na rovině ontologie však Šankaráčárja dokazuje, že absolutní brahman je pro svou nedvojnost a nehmotnost prosté jakéhokoli skutečného vztahu (asaṅga) ke světu či k nevědomosti. Každý zdánlivý vztah mezi vědomím a objekty — zvaný tādātmya či adhyāsa — je jen klamným připsáním, jež se poznáním rozplývá.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: sambandhaḥ.",
+    "etymology": "Z předpony sam- (spolu) + slovesného kořene √bandh (vázat, spojovat) + přípony -a (ghañ). Doslova „svázání, spojení, vzájemná souvislost“.",
+    "roots": [
+      "√bandh"
+    ]
+  },
+  {
+    "id": "sambhuti",
+    "headword": "Sambhūti",
+    "sanskrit": "सम्भूतिः",
+    "iast": "sambhūti",
+    "aliases": [
+      "sambhuti",
+      "vznikani",
+      "projevene byti",
+      "hiranjagarbha"
+    ],
+    "category": "skutecnost",
+    "czShort": "vznikání, projevený kosmický řád (Hiraṇyagarbha v Īśá-upanišadě)",
+    "advaitaContext": "V závěrečných verších Īśá-upanišady (12–14) stojí sambhūti v páru s asambhūti (neprojevenou prakṛti) jako předmět hluboké meditace. Ádi Šankaráčárja ve svém komentáři vykládá sambhūti jako projeveného kosmického Pána účinků (kāryabrahman neboli Hiraṇyagarbha), zatímco asambhūti ztotožňuje s neprojevenou příčinou (avyākṛta prakṛti). Jejich sjednocené uctívání přináší překonání omezené smrti a dosažení relativní nesmrtelnosti v Hiraṇyagarbhovi, přičemž nejvyšší osvobození nadále náleží bezpřívlastkovému poznání Já.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: sambhūtiḥ.",
+    "etymology": "Z předpony sam- (plně, dohromady) + slovesného kořene √bhū (být, vznikat, stávat se) + přípony -ti (ktin). Znamená „vyvstání, zrod, rozvinuté bytí“.",
+    "roots": [
+      "√bhū"
+    ]
+  },
+  {
+    "id": "samyagjnana",
+    "headword": "Samyagjñāna",
+    "sanskrit": "सम्यग्ज्ञानम्",
+    "iast": "samyagjñāna",
+    "aliases": [
+      "samyagjnana",
+      "samjagdzñana",
+      "prave poznani",
+      "dokonale poznani"
+    ],
+    "category": "poznani",
+    "czShort": "pravé, úplné a neklamné poznání skutečnosti",
+    "advaitaContext": "Samyagjñāna je jedním z nejoblíbenějších výrazů Ádi Šankaráčárji pro osvobozující poznání jednoty átmanu a brahman, které s konečnou platností vyvrací chybný pohled (mithyājñāna). V komentáři k Brahmasútrám (1.1.2, 1.1.4) Šankara zdůrazňuje, že samyagjñāna je vždy závislé na povaze poznávané skutečnosti (vastutantra), nikoli na lidské vůli či rituálním příkazu (puruṣatantra). Proto je toto poznání jednotné, neproměnné a samo o sobě bez dalšího konání přináší osvobození.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (samyak ca tat jñānam = pravé poznání). 1. pád j. č.: samyagjñānam.",
+    "etymology": "Z příslovce / přídavného jména samyak (správně, úplně, ze sam- + √añc, obracet se spolu) + jñāna (poznání, z kořene √jñā, vědět, znát + -ana / lyuṭ).",
+    "roots": [
+      "√añc",
+      "√jñā"
+    ]
+  },
+  {
+    "id": "samyagdarsana",
+    "headword": "Samyagdarśana",
+    "sanskrit": "सम्यग्दर्शनम्",
+    "iast": "samyagdarśana",
+    "aliases": [
+      "samyagdarsana",
+      "samjagdarsana",
+      "prave videni",
+      "prave nahlednuti"
+    ],
+    "category": "poznani",
+    "czShort": "pravé nazření, přímé a neklamné vidění nedvojné skutečnosti",
+    "advaitaContext": "Samyagdarśana označuje v Šankaráčárjových komentářích (zvláště v BSBh 1.1.4 a BGBh 2.21) bezprostřední, nepochybné nazření podstaty Já, jež spálí veškeré setby karmy a ukončí ztotožnění s tělem. Na rozdíl od pouhého rozumového souhlasu jde o přímý vhled (anubhava), v němž se brahman zjevuje jako vlastní bezprostřední vědomí bez rozdílu mezi vidoucím a viděným. Z tohoto pravého vidění přirozeně plyne úplné zřeknutí se všech toužebných činů (sarvakarmasaṃnyāsa).",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (samyak ca tat darśanam = pravé vidění). 1. pád j. č.: samyagdarśanam.",
+    "etymology": "Ze samyak (správný, úplný, sam- + √añc) + darśana (vidění, náhled, z kořene √dṛś, vidět + přípona -ana / lyuṭ).",
+    "roots": [
+      "√añc",
+      "√dṛś"
+    ]
+  },
+  {
+    "id": "sargasakti",
+    "headword": "Sargaśakti",
+    "sanskrit": "सर्गशक्तिः",
+    "iast": "sargaśakti",
+    "aliases": [
+      "sargasakti",
+      "tvurci sila",
+      "sila projekce"
+    ],
+    "category": "klam",
+    "czShort": "tvůrčí síla projevování vesmíru",
+    "advaitaContext": "Sargaśakti označuje moc promítat rozmanitý vesmír jmen a tvarů, kterou v advaita-védántě nepřísluší chápat jako nezávislou druhou podstatu vedle brahman, nýbrž jako nepojmenovatelnou sílu máji (māyāśakti) závislou na Īśvarovi. V pohledu absolutní pravdy (pāramārthika) nemá brahman žádnou reálnou potřebu ani pohnutku tvořit, a zdánlivý vznik světa je přirovnáván k bezděčné hře (līlā, BS 2.1.33). Jakmile poznání odhalí prázdnotu máji, mizí i představa skutečného stvoření.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sargasya śaktiḥ = síla tvoření). 1. pád j. č.: sargaśaktiḥ.",
+    "etymology": "Ze sarga (vypuštění, stvoření, od kořene √sṛj, vypouštět, tvořit + ghañ s velarizací j → g) + śakti (moc, schopnost, od kořene √śak, moci + -ti / ktin).",
+    "roots": [
+      "√sṛj",
+      "√śak"
+    ]
+  },
+  {
+    "id": "sarvajnatva",
+    "headword": "Sarvajñatva",
+    "sanskrit": "सर्वज्ञत्वम्",
+    "iast": "sarvajñatva",
+    "aliases": [
+      "sarvajnatva",
+      "sarvadznatva",
+      "vsevedoucnost"
+    ],
+    "category": "skutecnost",
+    "czShort": "vševědoucnost (vlastnost Īśvary a čistého vědomí)",
+    "advaitaContext": "Sarvajñatva je v Brahmasútrách (1.1.3 — śāstrayonitvāt) jedním z hlavních důkazů, že příčinou vesmíru není nevědomá hmota (pradhāna) sánkhji, nýbrž vševědoucí brahman, z něhož vyvěrají i samy védy. Šankaráčárja rozlišuje vševědoucnost Īśvary na empirické rovině — jako dokonalé poznání všech jmen a tvarů skrze čistou máju — od absolutní podstaty brahman, jež je věčným světlem samotného vědomí bez rozdělení na poznávajícího a poznávané. V Mundaka-upanišadě (1.1.9) se tak Īśvarova vševědoucnost nazývá askezí samotného poznání (yasya jñānamayaṃ tapaḥ).",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; sekundární odvozenina z upapada-tatpuruṣa-samāsy sarvajña (sarvaṃ jānāti iti = vševědoucí). 1. pád j. č.: sarvajñatvam.",
+    "etymology": "Ze sarva (vše) + kořene √jñā (vědět, znát + přípona ka → -jña) + abstraktní sekundární přípony (taddhita) -tva.",
+    "roots": [
+      "√jñā"
+    ]
+  },
+  {
+    "id": "sarvamukti",
+    "headword": "Sarvamukti",
+    "sanskrit": "सर्वमुक्तिः",
+    "iast": "sarvamukti",
+    "aliases": [
+      "sarvamukti",
+      "sarvamoksa",
+      "vseobecne osvobozeni"
+    ],
+    "category": "karma-moksa",
+    "czShort": "všeobecné osvobození všech bytostí",
+    "advaitaContext": "Sarvamukti (též sarvamokṣa) označuje v poklasické advaita-védántě (zejména u Appajji Díkšity) nauku, podle níž jednotlivec po poznání splyne s Īśvarou a úplné rozplynutí v bezpřívlastkovém brahman nastane až s osvobozením všech živých bytostí. Naproti tomu převládající linie věrná Ádi Šankaráčárjovi (např. BSBh 1.4.10, 4.4.4) učí, že osvobození každého mudrce je okamžité a naprosté bez čekání na ostatní, protože mnohost bytostí existuje pouze v rámci individuální nevědomosti. Z hlediska osvobozeného nikdy nebyl nikdo svázán ani nebyl nikdo jiný, kdo by teprve čekal na svobodu.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sarveṣāṃ muktiḥ = osvobození všech). 1. pád j. č.: sarvamuktiḥ.",
+    "etymology": "Ze zájmenného přídavného jména sarva (všechen, každý) + mukti (osvobození, z kořene √muc, uvolnit + přípona -ti / ktin).",
+    "roots": [
+      "√muc"
+    ]
+  },
+  {
+    "id": "sarvavyapin",
+    "headword": "Sarvavyāpin",
+    "sanskrit": "सर्वव्यापी",
+    "iast": "sarvavyāpin",
+    "aliases": [
+      "sarvavyapin",
+      "sarvavjapi",
+      "vseprostupujici",
+      "vsepritomny"
+    ],
+    "category": "skutecnost",
+    "czShort": "všeprostupující, všudypřítomný",
+    "advaitaContext": "Sarvavyāpin označuje v upanišadách (např. Śvetāśvatara 6.11, Kaṭha 2.2.2) všudypřítomnost brahman, které prostupuje veškerým prostorem i všemi bytostmi, aniž by jimi bylo omezeno či poskvrněno. Šankaráčárja připomíná, že všudypřítomnost átmanu nelze chápat jen jako prostorovou rozlehlost hmotného typu, nýbrž jako skutečnost, že prostor sám vzniká v něm a je na něm závislý. Nic tedy nemůže existovat mimo vědomí, které je každé věci blíže než ona sama sobě.",
+    "vyakarana": "Přídavné jméno a zpodstatnělé označení mužského rodu, in-kmen (nakārānta); upapada-tatpuruṣa-samāsa (sarvaṃ vyāpnoti iti = vše prostupující). 1. pád j. č. m.: sarvavyāpī.",
+    "etymology": "Ze sarva (vše) + předpon vi- (zcela, všude) + ā- (plně) + kořene √āp (dosahovat, prostupovat) + přípony -in (ṇini).",
+    "roots": [
+      "√āp"
+    ]
+  },
+  {
+    "id": "sarvarambhaparityagin",
+    "headword": "Sarvārambhaparityāgin",
+    "sanskrit": "सर्वारम्भपरित्यागी",
+    "iast": "sarvārambhaparityāgin",
+    "aliases": [
+      "sarvarambhaparityagin",
+      "odrikajici se vsech podniku",
+      "zrekly se cinu"
+    ],
+    "category": "karma-moksa",
+    "czShort": "ten, kdo se zřekl veškerých sobeckých podniků a činů",
+    "advaitaContext": "Sarvārambhaparityāgin je charakteristikou dokonalého bhakty i mudrce překračujícího tři guny v Bhagavadgítě (12.16, 14.25). Šankaráčárja vykládá slovo ārambha jako činy poháněné touhou po viditelných či neviditelných plodech (kāmyakarma), jichž se znalec Já úplně zříká, neboť již nalezl naprostou plnost v átmanu. Nejde o lenivou nečinnost, nýbrž o stav vnitřní svobody (naiṣkarmya), v němž tělo koná jen to nejnutnější bez pocitu osobního konatelství.",
+    "vyakarana": "Podstatné / přídavné jméno mužského rodu, in-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sarveṣām ārambhāṇāṃ parityāgī = ten, kdo se zcela vzdal všech podniků). 1. pád j. č. m.: sarvārambhaparityāgī.",
+    "etymology": "Ze sarva (vše) + ārambha (podnik, započetí, ā- + √rabh + ghañ) + parityāgin (zříkající se, pari- + √tyaj, opustit + -in / ṇini).",
+    "roots": [
+      "√rabh",
+      "√tyaj"
+    ]
+  },
+  {
+    "id": "sarvastivada",
+    "headword": "Sarvāstivāda",
+    "sanskrit": "सर्वास्तिवादः",
+    "iast": "sarvāstivāda",
+    "aliases": [
+      "sarvastivada",
+      "buddhisticky realismus"
+    ],
+    "category": "poznani",
+    "czShort": "buddhistický realismus (škola vaibhāṣiků a sautrāntiků)",
+    "advaitaContext": "Sarvāstivāda („nauka, že vše — vnější i vnitřní dharmy — skutečně existuje“) zahrnuje v Šankaráčárjově komentáři k Brahmasútrám (2.2.18–27) realistické buddhistické směry uznávající existenci pomíjivých hmotných prvků i duševních shluků (skandha). Šankara rozsáhle kritizuje jejich nauku o všestranné okamžitosti (kṣaṇabhangavāda) a bezdušnosti (anātmavāda), protože při naprostém zániku každého okamžiku nelze vysvětlit paměť, rozpoznání totožnosti ani příčinný řád karmy. Bez trvalého, nepomíjivého Svědka (ātman) se rozpadá samotná možnost poznání i osvobození.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; tatpuruṣa-samāsa s citovanou větou v prvním členu („sarvam asti“ iti vādaḥ = učení „vše jest“). 1. pád j. č.: sarvāstivādaḥ.",
+    "etymology": "Ze sarva (vše) + slovesného tvaru asti (jest, 3. os. j. č. od √as) + vāda (nauka, z √vad, mluvit + ghañ).",
+    "roots": [
+      "√as",
+      "√vad"
+    ]
+  },
+  {
+    "id": "sarvesvara",
+    "headword": "Sarveśvara",
+    "sanskrit": "सर्वेश्वरः",
+    "iast": "sarveśvara",
+    "aliases": [
+      "sarvesvara",
+      "sarvesvarah",
+      "pan vseho"
+    ],
+    "category": "skutecnost",
+    "czShort": "Pán všeho, svrchovaný vládce vesmíru",
+    "advaitaContext": "Sarveśvara je upanišadový titul Īśvary (např. Mándúkja 6, Bṛhadāraṇjaka 4.4.22), označující vědomou moc, jež řídí veškerý svět, přírodní zákony i plody činů všech bytostí. V Mándúkja-upanišadě je tento titul připsán třetí čtvrtině átmanu (prājña), tedy příčinnému základu vesmíru, z něhož vše vyvěrá a do něhož se vše vrací. Šankaráčárja objasňuje, že svrchované panství Īśvary je výrazem jeho svobody od nevědomosti, na rozdíl od omezeného individuálního džívu podrobeného karmě.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sarvasya / sarveṣām īśvaraḥ = Pán všeho). 1. pád j. č.: sarveśvaraḥ.",
+    "etymology": "Ze sarva (vše, všichni) + īśvara (pán, vládce, od slovesného kořene √īś, vládnout + přípona -vara / varac).",
+    "roots": [
+      "√īś"
+    ]
+  },
+  {
+    "id": "sahopalambhaniyama",
+    "headword": "Sahopalambhaniyama",
+    "sanskrit": "सहोपलम्भनियमः",
+    "iast": "sahopalambhaniyama",
+    "aliases": [
+      "sahopalambhaniyama",
+      "pravidlo spolecneho vnimani",
+      "sahopalambha"
+    ],
+    "category": "poznani",
+    "czShort": "pravidlo nezbytného současného vnímání vědomí a předmětu",
+    "advaitaContext": "Sahopalambhaniyama je slavný argument buddhistického idealismu (vidžňánavády, zejména Dharmakírtiho), podle něhož jsou modrá barva a vědomí modré totožné, protože jsou vždy vnímány výlučně současně. Ádi Šankaráčárja v komentáři k Brahmasútrám (2.2.28) tento závěr vyvrací: pravidelná souběžnost vnímání ještě nedokazuje totožnost poznání a předmětu, nýbrž spíše to, že poznání je prostředkem (upāya), jímž se zpřítomňuje od něj odlišný vnější předmět. Advaita-védánta proto na empirické rovině hájí realitu vnějších předmětů vůči subjektivnímu idealismu, i když je z absolutního hlediska považuje za mithyā.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sahopalambhasya niyamaḥ = pravidlo souběžného vnímání). 1. pád j. č.: sahopalambhaniyamaḥ.",
+    "etymology": "Z příslovce saha (spolu) + upalambha (uchopení, vjem, upa- + √labh, uchopit + ghañ s nosovkou) + niyama (pravidlo, ni- + √yam, omezit, řídit + ac).",
+    "roots": [
+      "√labh",
+      "√yam"
+    ]
+  },
+  {
+    "id": "savikalpaka",
+    "headword": "Savikalpaka",
+    "sanskrit": "सविकल्पकम्",
+    "iast": "savikalpaka",
+    "aliases": [
+      "savikalpaka",
+      "savikalpakam",
+      "savikalpaka pratyaksa",
+      "urcene vnimani"
+    ],
+    "category": "poznani",
+    "czShort": "určené, pojmově rozčleněné vnímání",
+    "advaitaContext": "V epistemologii advaita-védánty (např. Védántaparibhášá) označuje savikalpaka (savikalpaka-pratyakṣa) běžné smyslové vnímání, které zachycuje předmět ve vztahu mezi nositelem a vlastností — například „toto je hliněný džbán“. Protikladem je neurčené, bezvztahové poznání (nirvikalpaka), jež uchopuje pouhou totožnost bez pojmových přívlastků a odpovídá přímému pochopení velkých výroků typu „To jsi ty“. Zatímco savikalpaka slouží praktickému jednání ve světě jmen a tvarů, pravá podstata brahman přesahuje všechny pojmové rozlišující konstrukce (vikalpa).",
+    "vyakarana": "Přídavné jméno (zpodstatněné ve středním rodě), a-kmen; bahuvrīhi-samāsa s příponou -ka (vikalpena sahitam = opatřené rozlišující konstrukcí). 1. pád j. č. stř. r.: savikalpakam.",
+    "etymology": "Z předpony sa- (spolu s) + vikalpa (rozlišení, pojmová konstrukce, z vi- + kořene √kḷp, tvořit, uspořádat + ghañ) + přípony -ka.",
+    "roots": [
+      "√kḷp"
+    ]
+  },
+  {
+    "id": "savikalpasamadhi",
+    "headword": "Savikalpasamādhi",
+    "sanskrit": "सविकल्पसमाधिः",
+    "iast": "savikalpasamādhi",
+    "aliases": [
+      "savikalpasamadhi",
+      "savikalpa-samadhi",
+      "pohrouzeni s rozlisenim"
+    ],
+    "category": "sadhana",
+    "czShort": "meditativní pohroužení se zachovaným rozlišením subjektu a objektu",
+    "advaitaContext": "Savikalpasamādhi je hluboký stav soustředění, v němž se mysl bez rozptýlení upíná k nedvojnému brahman, avšak stále si uchovává jemnou trojici (tripuṭī) zakoušejícího, aktu meditace a meditovaného cíle — podobně jako když člověk vidí hliněného slona a zároveň ví, že je to hlína. V praxi védántského nididhyásana slouží k upevnění mysli a k vymýcení návykových vjemů mnohosti, než dozraje v nirvikalpa-samádhi. V duchu Šankarovy tradice je však třeba pamatovat, že žádný přechodný stav samádhi sám o sobě nevytváří mokšu; osvobozuje pouze nezvratné poznání podstaty Já.",
+    "vyakarana": "Podstatné jméno mužského rodu, i-kmen; karmadhāraya-samāsa (savikalpaḥ samādhiḥ = pohroužení s rozlišováním). 1. pád j. č.: savikalpasamādhiḥ.",
+    "etymology": "Ze savikalpa (s rozlišením, sa- + vi- + √kḷp + ghañ) + samādhi (soustředění, sam + ā + √dhā + ki).",
+    "roots": [
+      "√kḷp",
+      "√dhā"
+    ]
+  },
+  {
+    "id": "sankalpa",
+    "headword": "Saṅkalpa",
+    "sanskrit": "सङ्कल्पः",
+    "iast": "saṅkalpa",
+    "aliases": [
+      "sankalpa",
+      "samkalpa",
+      "zamer",
+      "predstava",
+      "volni myslenka"
+    ],
+    "category": "tela-stavy",
+    "czShort": "tvůrčí záměr, představivost a volní podnět mysli",
+    "advaitaContext": "Saṅkalpa tvoří v advaita-védántě základní činnost mysli (manas), spolu s pochybností (vikalpa): jde o schopnost utvářet záměry, přání a mentální obrazy věcí, po nichž ego touží. Bṛhadāraṇjaka-upanišada (1.5.3) a Bhagavadgítá (6.24) ukazují, že právě ze saṅkalpy vyvěrají touhy (kāma), které pohánějí koloběh činů a znovuzrozování. Opuštění sobeckých záměrů (saṅkalpa-tyāga) utišuje mysl a odhaluje nehybného Svědka, který sám nic nechce a ničím nepostrádá.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṅkalpaḥ.",
+    "etymology": "Z předpony sam- (spolu, úplně) + slovesného kořene √kḷp (utvářet, zamýšlet, uspořádávat) + přípony -a (ghañ). Doslova „mentální zformování záměru či představy“.",
+    "roots": [
+      "√kḷp"
+    ]
+  },
+  {
+    "id": "sanksepasariraka",
+    "headword": "Saṅkṣepaśārīraka",
+    "sanskrit": "संक्षेपशारीरकम्",
+    "iast": "saṅkṣepaśārīraka",
+    "aliases": [
+      "sanksepasariraka",
+      "sanksepa sariraka",
+      "sanksepa-sariraka"
+    ],
+    "category": "poznani",
+    "czShort": "veršované shrnutí Šankarova komentáře k Brahmasútrám",
+    "advaitaContext": "Saṅkṣepaśārīraka je proslulé veršované dílo učence Sarvadžňátmana (žáka Šankarova přímého žáka Suréšvary), které ve čtyřech kapitolách a více než dvanácti stech slokách systematicky shrnuje Šankaráčárjův Śārīrakamīmāṃsābhāṣya. Dílo proslulo precizním rozborem metody lakṣaṇā při výkladu velkého výroku tat tvam asi, důrazem na čisté brahman jako sídlo i předmět nevědomosti (āśraya i viṣaya avidyā) a vymezením bezprostřední poznávací moci upanišadových slov. Patří k základním pilířům klasické post-šankarovské advaita-védánty.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (saṅkṣepaḥ śārīrakam = zkrácené/stručné podání nauky o Vtěleném [Brahmasúter]). 1. pád j. č.: saṅkṣepaśārīrakam.",
+    "etymology": "Ze saṅkṣepa (shrnutí, zkrácení, sam- + √kṣip, vrhat, stahovat + ghañ) + śārīraka (týkající se vtěleného Já, z śarīra, tělo, od √śṝ, rozpadat se + přípona -ka s vṛddhi).",
+    "roots": [
+      "√kṣip",
+      "√śṝ"
+    ]
+  },
+  {
+    "id": "sanghata",
+    "headword": "Saṅghāta",
+    "sanskrit": "सङ्घातः",
+    "iast": "saṅghāta",
+    "aliases": [
+      "sanghata",
+      "samghata",
+      "soubor",
+      "telesny agregat"
+    ],
+    "category": "tela-stavy",
+    "czShort": "složený celek, tělesně-smyslový soubor (kāryakaraṇasaṅghāta)",
+    "advaitaContext": "Saṅghāta (často ve složenině kāryakaraṇasaṅghāta, soubor těla a smyslových nástrojů) označuje v Šankaráčárjových komentářích složený organismus těla, dechů, smyslů a mysli, jenž ze své povahy slouží někomu jinému (parārtha). Podle zásady přejaté z upanišadové argumentace (např. BSBh 2.2.18, BGBh 13.6) existuje každý složený soubor věcí — podobně jako dům či lůžko — pro účel jednoduchého, nesloženého vědomého uživatele, jímž je ātman. Odloučení vědomého Svědka od tohoto tělesného souboru je podstatou správného rozlišování.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṅghātaḥ.",
+    "etymology": "Z předpony sam- (spolu, dohromady) + slovesného kořene √han (tlouci, srážet, spojovat) + přípony -a (ghañ s přeměnou h → gh a n → t dle Pāṇiniho 7.3.32). Doslova „stlučení či seskupení částí v celek“.",
+    "roots": [
+      "√han"
+    ]
+  },
+  {
+    "id": "sandhya",
+    "headword": "Sandhya",
+    "sanskrit": "सन्ध्यम्",
+    "iast": "sandhya",
+    "aliases": [
+      "sandhya",
+      "sandhyam",
+      "prechodny stav",
+      "snovy stav"
+    ],
+    "category": "tela-stavy",
+    "czShort": "pomezní, přechodný stav (snový stav mezi bděním a hlubokým spánkem)",
+    "advaitaContext": "V Bṛhadāraṇjaka-upanišadě (4.3.9) a Brahmasútrách (3.2.1 — sandhye sṛṣṭir āha hi) označuje sandhya třetí pomezní stav snění, ležící na rozhraní tohoto bdělého světa a onoho světa. Ádi Šankaráčárja v komentáři k této sútře dokazuje, že předměty zakoušené ve snu jsou pouhou klamnou iluzí (māyāmātram), neboť nemají dostatečný prostor, čas ani soulad s bdělou zkušeností. Přesto v tomto pomezním stavu září ātman svým vlastním světlem (svayaṃjyotis), nezávisle na vnějších světlech slunce či ohně.",
+    "vyakarana": "Podstatné jméno středního rodu (též přídavné jméno), a-kmen; 1. pád j. č.: sandhyam.",
+    "etymology": "Ze sandhi (styk, spoj, rozhraní, od sam- + √dhā, klást + ki) + sekundární přípona (taddhita) -ya (yat). Doslova „to, co leží na rozhraní dvou stavů“.",
+    "roots": [
+      "√dhā"
+    ]
+  },
+  {
+    "id": "samyama",
+    "headword": "Saṃyama",
+    "sanskrit": "संयमः",
+    "iast": "saṃyama",
+    "aliases": [
+      "samyama",
+      "samjama",
+      "sebeovladani",
+      "troji soustredeni"
+    ],
+    "category": "sadhana",
+    "czShort": "kázeň, sebeovládání; v józe sjednocení dháraṇy, dhjány a samádhi",
+    "advaitaContext": "Saṃyama označuje v obecném etickém významu pevné ovládnutí smyslů a mysli (indriya-saṃyama), v Patañdžaliho jógasútrách (3.4) pak souborné nasměrování koncentrace (dhāraṇā), meditace (dhyāna) a pohroužení (samādhi) na jediný předmět. Šankaráčárja v komentáři k Bhagavadgítě (např. 4.26–27) oceňuje kázeň smyslů jako nezbytnou očistu a oběť v ohni sebeovládání. Zároveň však upozorňuje, že nadpřirozené síly (vibhūti) plynoucí z jógového samjamy patří stále do sféry máji a nemají odvést hledajícího od prostého poznání nedvojného Já.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṃyamaḥ.",
+    "etymology": "Z předpony sam- (plně, pevně) + slovesného kořene √yam (držet, krotit, usměrňovat) + přípony -a (ap / ghañ bez zesílení).",
+    "roots": [
+      "√yam"
+    ]
+  },
+  {
+    "id": "samyoga",
+    "headword": "Saṃyoga",
+    "sanskrit": "संयोगः",
+    "iast": "saṃyoga",
+    "aliases": [
+      "samyoga",
+      "samjoga",
+      "styk",
+      "spojeni dvou substanci"
+    ],
+    "category": "poznani",
+    "czShort": "vnější spojení či dotyk dvou oddělených substancí",
+    "advaitaContext": "V indické filosofii (njája-vaišéšika i sánkhja) znamená saṃyoga dočasný, oddělitelný styk dvou samostatných věcí, jakým je dotyk ruky a knihy nebo v sánkhji zdánlivé spojení puruši s prakṛti. Šankaráčárja v komentáři k Brahmasútrám (2.2.7, 2.2.13) ukazuje, že mezi nehmotným, všeprostupujícím brahman a tělem či hmotou nemůže existovat žádný fyzický styk (saṃyoga), neboť bezčástečné vědomí nemá žádné ohraničení ani části. Zdánlivé spojení Já s ne-Já proto nevzniká dotykem dvou realit, nýbrž výhradně klamným připsáním (adhyāsa).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṃyogaḥ.",
+    "etymology": "Z předpony sam- (spolu) + slovesného kořene √yuj (spojovat, zapřahat) + přípony -a (ghañ s guṇou u → o a velarizací j → g).",
+    "roots": [
+      "√yuj"
+    ]
+  },
+  {
+    "id": "samvargavidya",
+    "headword": "Saṃvargavidyā",
+    "sanskrit": "संवर्गविद्या",
+    "iast": "saṃvargavidyā",
+    "aliases": [
+      "samvargavidya",
+      "samvargavidja",
+      "meditace na vaju a pranu"
+    ],
+    "category": "sadhana",
+    "czShort": "upanišadová meditace na vesmírného pohlcovatele (váju a pránu)",
+    "advaitaContext": "Saṃvargavidyā je proslulá kontemplativní nauka ze Čhándógja-upanišady (4.3), kterou mudrc Raikva předal králi Džánašrutimu a kterou Šankaráčárja rozebírá v Brahmasútrách (1.3.34, 3.3.16). Učí meditovat o větru (vāyu) jako o kosmickém pohlcovateli (saṃvarga) ohně, slunce, měsíce a vod, a analogicky o životním dechu (prāṇa) jako o pohlcovateli řeči, zraku, sluchu a mysli během spánku. Toto cvičení sjednocuje individuální a kosmickou rovinu (adhyātma a adhidaiva) v rámci uctívání saguṇabrahman a cvičí mysl k hlubšímu poznání jednoty.",
+    "vyakarana": "Podstatné jméno ženského rodu, ā-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (saṃvargasya vidyā = nauka/meditace o pohlcovateli). 1. pád j. č.: saṃvargavidyā.",
+    "etymology": "Ze saṃvarga (pohlcovatel, pohlcení, sam- + √vṛj, obracet, vtahovat k sobě + ghañ s j → g) + vidyā (poznání, meditace, od √vid, vědět + -yā / kyap).",
+    "roots": [
+      "√vṛj",
+      "√vid"
+    ]
+  },
+  {
+    "id": "samvit",
+    "headword": "Saṃvit",
+    "sanskrit": "संवित्",
+    "iast": "saṃvit",
+    "aliases": [
+      "samvit",
+      "samvid",
+      "ciste vedomi",
+      "uvedomeni"
+    ],
+    "category": "skutecnost",
+    "czShort": "čisté vědomí, neproměnné sebeuvědomění",
+    "advaitaContext": "Saṃvit (též saṃvid) je v advaita-védántě vysoce přesné označení pro čisté, samozářné vědomí, které je totožné se samotnou podstatou átmanu. Zatímco jednotlivé myšlenkové pochody (vṛtti) přicházejí a odcházejí, saṃvit zůstává jednotná, bezčástečná a nikdy není nepřítomna — ani v hlubokém spánku. Šankaráčárja i pozdější učitelé zdůrazňují, že saṃvit nikdy nemůže být objektem poznání, neboť samo osvětluje veškeré předměty i samotnou mysl.",
+    "vyakarana": "Podstatné jméno ženského rodu, d-kmen (dakārānta, v nominativu t); 1. pád j. č.: saṃvit.",
+    "etymology": "Z předpony sam- (plně, souhrnně) + slovesného kořene √vid (vědět, znát, zakoušet) s nulovou příponou (kvip). Doslova „úplné vědění, ryzí vědomí“.",
+    "roots": [
+      "√vid"
+    ]
+  },
+  {
+    "id": "samvrti",
+    "headword": "Saṃvṛti",
+    "sanskrit": "संवृतिः",
+    "iast": "saṃvṛti",
+    "aliases": [
+      "samvrti",
+      "samvrtisatya",
+      "zahalenost",
+      "konvencni pravda"
+    ],
+    "category": "klam",
+    "czShort": "zahalenost, konvenční či empirická rovina pravdy",
+    "advaitaContext": "Termín saṃvṛti (známý z buddhismu madhjamaky jako konvenční pravda, saṃvṛtisatya) užívá v tradici advaita-védánty Gauḍapáda (Mándúkja-káriká 4.57, 4.73) i Ádi Šankaráčárja k popisu zahaleného, empirického dění světa. Šankara vysvětluje, že věci vznikají a zanikají toliko v rovině saṃvṛti — tedy v rámci závoje nevědomosti a praktického dorozumívání — nikoli však ve skutečnosti absolutní (paramārtha). Na rozdíl od buddhistického nihilismu však advaita trvá na tom, že podkladem každé saṃvṛti je skutečné, nezničitelné bytí brahman.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: saṃvṛtiḥ.",
+    "etymology": "Z předpony sam- (úplně) + slovesného kořene √vṛ (zakrývat, halit) + přípony -ti (ktin). Doslova „úplné zahalení, závoj“ a odtud „zdánlivý, konvenční svět“.",
+    "roots": [
+      "√vṛ"
+    ]
+  },
+  {
+    "id": "samsaya",
+    "headword": "Saṃśaya",
+    "sanskrit": "संशयः",
+    "iast": "saṃśaya",
+    "aliases": [
+      "samsaya",
+      "samsaja",
+      "pochybnost",
+      "nejistota"
+    ],
+    "category": "poznani",
+    "czShort": "pochybnost, váhání mezi dvěma protichůdnými možnostmi",
+    "advaitaContext": "Saṃśaya označuje v epistemologii a praxi védánty nejistotu mysli kolísající mezi dvěma možnostmi („je to kůl, nebo člověk?“), jež spolu s chybným návykovým přesvědčením (viparyaya) brání stabilitě osvobozujícího poznání. Podle Bhagavadgíty (4.40) člověk sžíraný pochybnostmi nedosahuje štěstí ani zde, ani na onom světě, a proto Šankaráčárja zdůrazňuje roli logického promýšlení (manana). Právě manana odstraňuje rozumové pochybnosti (asaṃbhāvanā a saṃśaya) o shodě výroků Písma s vlastním vědomím.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṃśayaḥ.",
+    "etymology": "Z předpony sam- (spolu) + slovesného kořene √śī (ležet, spočívat — zde „ležet nerozhodně mezi dvěma póly“) + přípony -a (ac s guṇou ī → e → ay).",
+    "roots": [
+      "√śī"
+    ]
+  },
+  {
+    "id": "samsargabhava",
+    "headword": "Saṃsargābhāva",
+    "sanskrit": "संसर्गाभावः",
+    "iast": "saṃsargābhāva",
+    "aliases": [
+      "samsargabhava",
+      "vztahove nebyti",
+      "nepritomnost"
+    ],
+    "category": "poznani",
+    "czShort": "vztahové nebytí (nepřítomnost jedné věci v druhé)",
+    "advaitaContext": "V epistemologii advaita-védánty (zvláště ve Védántaparibháše v souvislosti s pramáṇou anupalabdhi) se rozlišuje vzájemná odlišnost (anyonyābhāva) a vztahová nepřítomnost (saṃsargābhāva). Saṃsargābhāva má tři druhy: předchozí nebytí před vznikem (prāgabhāva), následné nebytí po zániku (pradhvaṃsābhāva) a naprosté nebytí ve všech třech časech (atyantābhāva). Přesné pochopení těchto druhů nebytí umožňuje advaitě přesně vysvětlit, že klamný svět je v brahman naprosto neexistující (atyantābhāva) po poznání, aniž by se však rovnal logickému nic (tuccha).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (saṃsargasya abhāvaḥ = nepřítomnost spojení/vztahu). 1. pád j. č.: saṃsargābhāvaḥ.",
+    "etymology": "Ze saṃsarga (spojení, styk, sam- + √sṛj + ghañ) + abhāva (nebytí, a- + √bhū + ghañ).",
+    "roots": [
+      "√sṛj",
+      "√bhū"
+    ]
+  },
+  {
+    "id": "samsiddhi",
+    "headword": "Saṃsiddhi",
+    "sanskrit": "संसिद्धिः",
+    "iast": "saṃsiddhi",
+    "aliases": [
+      "samsiddhi",
+      "dokonalost",
+      "duchovni naplneni"
+    ],
+    "category": "karma-moksa",
+    "czShort": "plné dovršení, duchovní dokonalost a završení cesty",
+    "advaitaContext": "V Bhagavadgítě (3.20, 18.45) označuje saṃsiddhi dovršení duchovního zrání — nejprve ve smyslu způsobilosti čisté mysli k poznání (jñānaniṣṭhāyogyatā), a v nejvyšším smyslu (parā saṃsiddhi) pak samotné osvobození. Ádi Šankaráčárja v komentáři k BG 18.45–49 přesně objasňuje, že nesobeckým plněním vlastních povinností (svakarma) dosahuje člověk čistoty nitra jako předstupně, z něhož pak vyvstává dokonalost bezčinnosti (naiṣkarmyasiddhi) skrze poznání brahman. Saṃsiddhi tedy nespočívá v zázračných schopnostech, nýbrž v konečném spočinutí v pravdě Já.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: saṃsiddhiḥ.",
+    "etymology": "Z předpony sam- (plně, dokonale) + slovesného kořene √sidh (zdařit se, dovršit se) + přípony -ti (ktin s asimilací dh+t → ddh).",
+    "roots": [
+      "√sidh"
+    ]
+  },
+  {
+    "id": "samskara",
+    "headword": "Saṃskāra",
+    "sanskrit": "संस्कारः",
+    "iast": "saṃskāra",
+    "aliases": [
+      "samskara",
+      "skryty otisk",
+      "mentalni stopa",
+      "svatost"
+    ],
+    "category": "karma-moksa",
+    "czShort": "skrytý mentální otisk zkušeností; rovněž védský očistný obřad",
+    "advaitaContext": "Saṃskāra označuje v indické psychologii i védántě hluboce vrytý mentální otisk minulých zážitků, myšlenek a činů uložený v jemném těle, jenž vyvolává paměť i budoucí sklony (vāsanā). V rituální tradici pak značí posvěcující životní obřady, jimiž se zušlechťuje tělo a mysl pro studium védy. Ádi Šankaráčárja v komentáři k Brahmasútrám (1.1.4) zdůrazňuje, že zatímco mysl lze očistnými samskárami zušlechťovat, samo osvobození (mokṣa) není výsledkem žádného obřadu či zušlechtění (saṃskārya), neboť ātman je od věčnosti dokonale čistý.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṃskāraḥ.",
+    "etymology": "Z předpony sam- (dobře, úplně) + vkladného -s- (suṭ dle Pāṇiniho 6.1.137) + kořene √kṛ (činit, utvářet) + přípony -a (ghañ s vṛddhi). Doslova „zformování, zušlechtění, zanechaný otisk“.",
+    "roots": [
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "samskarya",
+    "headword": "Saṃskārya",
+    "sanskrit": "संस्कार्यम्",
+    "iast": "saṃskārya",
+    "aliases": [
+      "samskarya",
+      "samskarja",
+      "ocistitelne",
+      "zuslechtitelne"
+    ],
+    "category": "karma-moksa",
+    "czShort": "to, co lze činem očistit, zušlechtit či vylepšit",
+    "advaitaContext": "V proslulé diskusi o povaze osvobození v Brahmasútrabhášji (1.1.4) dokazuje Ádi Šankaráčárja, že každé lidské jednání (karma) přináší pouze jeden ze čtyř výsledků: vytvoření (utpādya), dosažení (āpya), přeměnu (vikārya) nebo očistné zušlechtění (saṃskārya — přidáním ctnosti či odstraněním vady, jako při leštění zrcadla). Mokša však nemůže být ani saṃskārya, protože brahman nemá žádnou vadu k odstranění ani žádný nedostatek, který by bylo třeba doplnit. Očišťuje se výhradně mysl (antaḥkaraṇa), nikoli samotné věčně čisté Já.",
+    "vyakarana": "Přídavné jméno (gerundivum / kṛtya), zpodstatněné ve středním rodě, a-kmen; 1. pád j. č. stř. r.: saṃskāryam.",
+    "etymology": "Z předpony sam- + vkladného -s- + kořene √kṛ (činit, upravovat) + přípony gerundiva -ya (ṇyat s vṛddhi ṛ → ār).",
+    "roots": [
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "samhara",
+    "headword": "Saṃhāra",
+    "sanskrit": "संहारः",
+    "iast": "saṃhāra",
+    "aliases": [
+      "samhara",
+      "rozpusteni vesmiru",
+      "zpetne vtazeni"
+    ],
+    "category": "klam",
+    "czShort": "kosmické rozpuštění, zpětné vtažení vesmíru do jeho příčiny",
+    "advaitaContext": "Saṃhāra (synonymum pralaya či laya) označuje závěrečnou fázi kosmického cyklu (vedle vzniku sṛṣṭi a trvání sthiti), při níž se všechny projevené prvky v opačném pořadí (země do vody, voda do ohně atd.) stahují zpět do neprojevené příčiny v Īśvarovi. V Brahmasútrách (1.1.2, 2.1.9) Šankaráčárja ukazuje, že při rozpuštění se účinek nevratně neztrácí v nicotě ani neposkvrňuje brahman svými vadami — právě tak, jako hrnce vrácené do hlíny nepoškozují podstatu hlíny. V meditační praxi (saṃhārakrama) slouží sledování zpětného vtažení k uvolnění ztotožnění s hrubým světem.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: saṃhāraḥ.",
+    "etymology": "Z předpony sam- (spolu, zpět) + slovesného kořene √hṛ (brát, stahovat, odnášet) + přípony -a (ghañ s vṛddhi ṛ → ār). Doslova „stažení dohromady, vtažení zpět“.",
+    "roots": [
+      "√hṛ"
+    ]
+  },
+  {
+    "id": "sakaratva",
+    "headword": "Sākāratva",
+    "sanskrit": "साकारत्वम्",
+    "iast": "sākāratva",
+    "aliases": [
+      "sakaratva",
+      "sakara",
+      "tvarnost",
+      "mit podobu"
+    ],
+    "category": "skutecnost",
+    "czShort": "tvarnost, vlastnost mít konkrétní podobu",
+    "advaitaContext": "Sākāratva označuje stav opatřenosti určitým tvarem či podobou, který náleží projeveným božstvům uctívaným při oddané meditaci (saguṇa-upāsanā), avšak nikoli nejvyšší bezpřívlastkové skutečnosti (nirākāra brahman). Ádi Šankaráčárja v komentáři k Brahmasútrám (1.1.20, 3.2.14) objasňuje, že Bůh může z milosti ke ctitelům přijímat dočasnou podobu utkanou z máji, aniž by tím byla dotčena jeho beztvará, bezmezná podstata. Jakmile je mysl uctíváním ztišena, překračuje všechny tvary k bezformému brahman.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; odvozenina z bahuvrīhi-samāsy sākāra (ākāreṇa sahitam = opatřené tvarem). 1. pád j. č.: sākāratvam.",
+    "etymology": "Z předpony sa- (s) + ākāra (tvar, podoba, ā- + √kṛ + ghañ) + abstraktní přípony (taddhita) -tva.",
+    "roots": [
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "saksat",
+    "headword": "Sākṣāt",
+    "sanskrit": "साक्षात्",
+    "iast": "sākṣāt",
+    "aliases": [
+      "saksat",
+      "primo",
+      "bezprostredne",
+      "ocividne"
+    ],
+    "category": "poznani",
+    "czShort": "přímo, bezprostředně, tváří v tvář",
+    "advaitaContext": "V slavném výroku Bṛhadāraṇjaka-upanišady (3.4.1 — yat sākṣād aparokṣād brahma) označuje sākṣāt naprostou bezprostřednost brahman, jež neleží skryto v dálce ani za zprostředkujícími symboly, nýbrž je přímým světlem našeho vlastního nitra. Šankaráčárja v komentáři vysvětluje, že sākṣāt zde značí absenci jakéhokoli prostředníka mezi poznávajícím a brahman — vše, co vnímáme, vnímáme skrze světlo átmanu, zatímco ātman je přítomen sám od sebe. Poznat brahman proto neznamená putovat k němu, ale přímým pohledem rozpoznat to, co je již bezprostředně zde.",
+    "vyakarana": "Neohebné slovo / příslovce (avyaya); v původu ustrnulý 5. pád (abl.) ze složeniny sa + akṣa (s okem, před očima) s příponou -āt.",
+    "etymology": "Z předpony sa- (s, při) + akṣa (oko, smysl, související s √akṣ, pronikat, vnímat) + ablativní příslovcová koncovka -āt. Doslova „přímo před očima, bez zprostředkování“.",
+    "roots": [
+      "√akṣ"
+    ]
+  },
+  {
+    "id": "saksatkara",
+    "headword": "Sākṣātkāra",
+    "sanskrit": "साक्षात्कारः",
+    "iast": "sākṣātkāra",
+    "aliases": [
+      "saksatkara",
+      "prime uskutečneni",
+      "prime nazreni"
+    ],
+    "category": "poznani",
+    "czShort": "přímé uskutečnění, bezprostřední poznání pravdy Já",
+    "advaitaContext": "Sākṣātkāra (zvaný též aparokṣānubhūti nebo brahmasākṣātkāra) je vrcholným cílem védántského zkoumání — bezprostřední, nepochybné rozpoznání totožnosti vlastního Já s nedvojným brahman. Podle Šankarovy školy (a zřetelně u Vivaraṇy i ve Védántasáře) vyvstává sākṣātkāra z naslouchání velkým výrokům (śravaṇa) podpořeného promýšlením a rozjímáním v čisté mysli, kdy myšlenkový pohyb v podobě nedělitelného brahman (akhaṇḍākāravṛtti) zničí závoj nevědomosti. Od této chvíle již není poznání pouhou teoretickou znalostí z knih, nýbrž nezvratnou živou skutečností.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; gati-tatpuruṣa-samāsa (sākṣāt + kāraḥ = přímé zpřítomnění). 1. pád j. č.: sākṣātkāraḥ.",
+    "etymology": "Z příslovce sākṣāt (přímo, sa + akṣa, √akṣ) + kāra (činění, uskutečnění, z kořene √kṛ, činit + ghañ).",
+    "roots": [
+      "√akṣ",
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "saksicaitanya",
+    "headword": "Sākṣicaitanya",
+    "sanskrit": "साक्षिचैतन्यम्",
+    "iast": "sākṣicaitanya",
+    "aliases": [
+      "saksicaitanya",
+      "saksicajtanja",
+      "vedomi svedka"
+    ],
+    "category": "skutecnost",
+    "czShort": "vědomí Svědka, neúčastné čisté vědomí osvětlující mysl",
+    "advaitaContext": "Sākṣicaitanya označuje v advaita-védántě čisté, neproměnné vědomí v roli tichého pozorovatele (sākṣin), které bez pohnutí a bez dotčení osvětluje všechny stavy mysli (antaḥkaraṇa), bdění, snu i hlubokého spánku. Zatímco poznávající ego (pramātṛ) podléhá změnám, pochybnostem a omylům, sākṣicaitanya zůstává nezkalené a bezprostředně zaznamenává jak přítomnost poznání, tak přítomnost nevědomosti („nevím“). Rozlišení mezi omezeným egem a univerzálním vědomím Svědka tvoří klíčový most k poznání bezpřívlastkového brahman.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (sākṣī ca tat caitanyam = vědomí, které je Svědkem). 1. pád j. č.: sākṣicaitanyam.",
+    "etymology": "Ze sākṣin (svědek, ten, kdo přímo zří, sa + akṣi + -in, √akṣ) + caitanya (vědomí, od cetana, vědomý, z kořene √cit, vnímat, být si vědom + -ya / ṣyañ).",
+    "roots": [
+      "√akṣ",
+      "√cit"
+    ]
+  },
+  {
+    "id": "saksibhasya",
+    "headword": "Sākṣibhāsya",
+    "sanskrit": "साक्षिभास्यम्",
+    "iast": "sākṣibhāsya",
+    "aliases": [
+      "saksibhasya",
+      "saksibhasja",
+      "osvetlovane primo svedkem"
+    ],
+    "category": "poznani",
+    "czShort": "přímo osvětlované vědomím Svědka (bez zprostředkování pramáṇou)",
+    "advaitaContext": "Sākṣibhāsya je zásadní epistemologický pojem advaita-védánty pro jevy, jež jsou poznávány bezprostředně světlem vědomí Svědka (sākṣin), nikoli skrze vnější smysly či úsudek (pramāṇa). Patří sem vnitřní stavy mysli jako radost, bolest, touha, samotná přítomnost mysli, kořenová nevědomost (ajñāna) i klamné předměty typu provazového hada či snových obrazů (kevalasākṣibhāsya). Protože neexistují mimo své bezprostřední uvědomování, nelze o nich pochybovat, a přitom jejich existence závisí zcela na vědomí Svědka.",
+    "vyakarana": "Přídavné jméno (zpodstatněné ve středním rodě), a-kmen; tṛtīyā-tatpuruṣa-samāsa (sākṣiṇā bhāsyam = osvětlované Svědkem). 1. pád j. č. stř. r.: sākṣibhāsyam.",
+    "etymology": "Ze sākṣin (svědek, sa + akṣi + -in, √akṣ) + bhāsya (osvětlovatelné, gerundivum z kauzativu kořene √bhās, zářit + ṇyat).",
+    "roots": [
+      "√akṣ",
+      "√bhās"
+    ]
+  },
+  {
+    "id": "sattvikajnana",
+    "headword": "Sāttvikajñāna",
+    "sanskrit": "सात्त्विकज्ञानम्",
+    "iast": "sāttvikajñāna",
+    "aliases": [
+      "sattvikajnana",
+      "satvicke poznani",
+      "poznani jednoty"
+    ],
+    "category": "poznani",
+    "czShort": "sattvické poznání vidící jediné nepomíjivé bytí ve všech bytostech",
+    "advaitaContext": "V Bhagavadgítě (18.20) vymezuje Kršna sāttvikajñāna jako poznání, jímž člověk ve všech rozličných bytostech zří jediné nepomíjivé, nedělené bytí v tom, co se jeví rozdělené (avibhaktaṃ vibhakteṣu). Ádi Šankaráčárja v komentáři vysvětluje, že toto poznání je vlastním viděním nedvojnosti (advaitadarśana), na rozdíl od rádžasického poznání, které považuje duše v jednotlivých tělech za oddělené, a támasického poznání ulpívajícího na těle jako na celku. Ztělesňuje nejčistší stupeň rozlišovacího intelektu otevřeného pravdě brahman.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (sāttvikaṃ ca tat jñānam = sattvické poznání). 1. pád j. č.: sāttvikajñānam.",
+    "etymology": "Ze sāttvika (náležející sattvě, ze sattva, √as + -tva + přípona -ika / ṭhak s vṛddhi) + jñāna (poznání, z kořene √jñā + lyuṭ).",
+    "roots": [
+      "√as",
+      "√jñā"
+    ]
+  },
+  {
+    "id": "sadhaka",
+    "headword": "Sādhaka",
+    "sanskrit": "साधकः",
+    "iast": "sādhaka",
+    "aliases": [
+      "sadhaka",
+      "duchovni hledajici",
+      "aspirant",
+      "usilujici"
+    ],
+    "category": "sadhana",
+    "czShort": "duchovní aspirant, usilující žák na cestě k osvobození",
+    "advaitaContext": "Sādhaka označuje způsobilého duchovního žáka, jenž systematicky pěstuje očistu mysli (cittaśuddhi), čtverou přípravu (sādhanacatuṣṭaya) a trojí cestu poznání (śravaṇa, manana, nididhyāsana). V tradici Ádi Šankaráčárji není sādhaka tím, kdo by si měl osvobození „vyrobit“ úsilím, nýbrž tím, kdo odstraňuje mentální překážky — rozptýlenost, pochybnost a hluboké návyky ztotožnění s tělem —, aby mohl jasně přijmout učení Písma. Jakmile dosáhne neotřesitelného poznání Já, přestává být pouhým usilujícím (sādhaka) a stává se dovršeným (siddha).",
+    "vyakarana": "Podstatné jméno mužského rodu (činitelské), a-kmen; 1. pád j. č.: sādhakaḥ (ž. r. sādhikā).",
+    "etymology": "Ze slovesného kořene √sādh (dospívat k cíli, uskutečňovat, dovršovat) + činitelská přípona -aka (ṇvul).",
+    "roots": [
+      "√sādh"
+    ]
+  },
+  {
+    "id": "sadhana",
+    "headword": "Sādhanā",
+    "sanskrit": "साधना",
+    "iast": "sādhanā",
+    "aliases": [
+      "sadhana",
+      "duchovni praxe",
+      "prostredky",
+      "duchovni disciplina"
+    ],
+    "category": "sadhana",
+    "czShort": "duchovní praxe, kázeň a prostředek k dosažení cíle",
+    "advaitaContext": "Sādhanā (a v neutru sādhana jako „prostředek“) označuje veškeré vědomé duchovní úsilí zaměřené na realizaci nejvyššího smyslu lidského života (mokṣa). V Šankarově advaita-védántě se sādhanā člení na nepřímé prostředky očišťující nitro (bahiraṅga-sādhana: nesobecké činy, uctívání, studium) a přímé prostředky poznání (antaraṅga-sādhana: čtverá příprava a trojice śravaṇa, manana, nididhyāsana). Veškerá sādhanā má instrumentální povahu: slouží k odložení nevědomosti a zaniká v okamžiku přímého poznání brahman.",
+    "vyakarana": "Podstatné jméno ženského rodu, ā-kmen (sādhanā), či středního rodu, a-kmen (sādhanam, prostředek); 1. pád j. č.: sādhanā / sādhanam.",
+    "etymology": "Ze slovesného kořene √sādh (uskutečňovat, vést k cíli) + přípona -ana (lyuṭ, v ženském rodě -anā).",
+    "roots": [
+      "√sādh"
+    ]
+  },
+  {
+    "id": "sadhu",
+    "headword": "Sādhu",
+    "sanskrit": "साधुः",
+    "iast": "sādhu",
+    "aliases": [
+      "sadhu",
+      "ctnostny",
+      "mudrc",
+      "svetec"
+    ],
+    "category": "sadhana",
+    "czShort": "ctnostný, ušlechtilý člověk; světec a odříkavý mudrc",
+    "advaitaContext": "Sādhu označuje v indické tradici i v Šankaráčárjových spisech (např. BGBh 4.8, 9.30) člověka ušlechtilého chování, oddaného dharmě, nezávislého na světských vášních a žijícího v souladu s nejvyšší pravdou. V užším smyslu značí odříkavého asketu a světce, jehož společnost (satsaṅga / sādhusaṅga) je v příručkách advaita-védánty (jako Vivekačúḍámaṇi) vyzdvihována jako jeden z nejvzácnějších darů vedoucích k probuzení touhy po osvobození. Jako přídavné jméno pak sādhu znamená „správný, přímý, vedoucí k cíli“.",
+    "vyakarana": "Podstatné jméno mužského rodu i přídavné jméno, u-kmen (ukārānta); 1. pád j. č. m.: sādhuḥ.",
+    "etymology": "Ze slovesného kořene √sādh (vést přímou cestou k cíli, dovršovat) + přípona -u (uṇādi). Doslova „přímý, správný, uskutečňující dobro“.",
+    "roots": [
+      "√sādh"
+    ]
+  },
+  {
+    "id": "sadhya",
+    "headword": "Sādhya",
+    "sanskrit": "साध्यम्",
+    "iast": "sādhya",
+    "aliases": [
+      "sadhya",
+      "sadhja",
+      "dokazovane",
+      "cil k dosazeni"
+    ],
+    "category": "poznani",
+    "czShort": "dokazovaný pojem v úsudku; rovněž cíl, jejž je třeba uskutečnit",
+    "advaitaContext": "V indické logice (anumāna) je sādhya dokazovaná vlastnost — například oheň na hoře, o jehož přítomnosti usuzujeme z kouře (hetu). V ontologii advaita-védánty staví Ádi Šankaráčárja důrazný protiklad mezi tím, co má být teprve vyrobeno či dosaženo činem (sādhyavastu — plody rituálů, nebe), a již existující, věčně dovršenou skutečností (siddhavastu — brahman). Protože mokša není sādhya, ale věčně přítomné siddha, nemůže být předmětem příkazu ke konání, nýbrž pouze předmětem poznání.",
+    "vyakarana": "Přídavné jméno (gerundivum / kṛtya), zpodstatněné ve středním rodě, a-kmen; 1. pád j. č. stř. r.: sādhyam.",
+    "etymology": "Ze slovesného kořene √sādh (dokázat, uskutečnit) + přípona gerundiva -ya (ṇyat). Doslova „to, co má být dokázáno či vykonáno“.",
+    "roots": [
+      "√sādh"
+    ]
+  },
+  {
+    "id": "samanadhikaranya",
+    "headword": "Sāmānādhikaraṇya",
+    "sanskrit": "सामानाधिकरण्यम्",
+    "iast": "sāmānādhikaraṇya",
+    "aliases": [
+      "samanadhikaranya",
+      "samanadhikaranjam",
+      "shoda v podkladu",
+      "gramaticka apozice"
+    ],
+    "category": "poznani",
+    "czShort": "gramatická a významová shoda slov odkazujících k témuž podkladu",
+    "advaitaContext": "Sāmānādhikaraṇya je stěžejní hermeneutický nástroj Ádi Šankaráčárji při výkladu velkých upanišadových výroků jako „To jsi ty“ (tat tvam asi), v nichž slova různého bezprostředního významu stojí v témže pádě a označují jedinou totožnou skutečnost. Advaita rozlišuje běžnou apozici vlastností (viśeṣaṇa-viśeṣya, jako „modrý lotos“) a vyvracející apozici (bādhāyāṃ sāmānādhikaraṇyam, jako „ten sloup je muž“), jež odstraňuje protichůdné omezující rysy (upādhi) obou slov. Právě tímto způsobem odhaluje výrok tat tvam asi nedělitelnou jednotu vědomí (akhaṇḍārtha) za zdánlivě omezeným džívou a vševědoucím Īśvarou.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; sekundární odvozenina (taddhita) z bahuvrīhi-samāsy samānādhikaraṇa (samānam adhikaraṇaṃ yayoḥ = mající společný podklad/pád). 1. pád j. č.: sāmānādhikaraṇyam.",
+    "etymology": "Ze samāna (společný, stejný) + adhikaraṇa (podklad, nositel, adhi- + √kṛ + lyuṭ) + abstraktní přípona -ya (ṣyañ s vṛddhi samāna → sāmāna).",
+    "roots": [
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "samanya",
+    "headword": "Sāmānya",
+    "sanskrit": "सामान्यम्",
+    "iast": "sāmānya",
+    "aliases": [
+      "samanya",
+      "samanja",
+      "obecnost",
+      "univerzalie"
+    ],
+    "category": "poznani",
+    "czShort": "obecnost, univerzálie; v advaitě nejvyšší všeprostupující bytí",
+    "advaitaContext": "V kategorii vaišéšiky znamená sāmānya obecnou podstatu či druh (jāti), který spojuje jednotliviny, jako „kravství“ v jednotlivých kravách. Ádi Šankaráčárja v komentáři k Bṛhadāraṇjaka-upanišadě (2.4.7–9, přirovnání s bubnem a lasturou) přejímá tento pojem v hlubokém metafyzickém smyslu a označuje samotné brahman za nejvyšší, nejširší obecnost (mahāsāmānya) — čiré bytí-vědomí, v němž jsou zahrnuty všechny nižší obecnosti i jednotliviny. Stejně jako jednotlivé tóny nelze uchopit mimo obecný zvuk bubnu, nelze žádnou věc poznat ani uchopit mimo brahman.",
+    "vyakarana": "Podstatné jméno středního rodu (též přídavné jméno), a-kmen; 1. pád j. č.: sāmānyam.",
+    "etymology": "Ze samāna (společný, stejný) + sekundární přípona (taddhita) -ya (ṣyañ s vṛddhi samāna → sāmāna). Doslova „společná povaha, obecnost“.",
+    "roots": [
+      "√sam"
+    ]
+  },
+  {
+    "id": "samanyalaksana",
+    "headword": "Sāmānyalakṣaṇā",
+    "sanskrit": "सामान्यलक्षणा",
+    "iast": "sāmānyalakṣaṇā",
+    "aliases": [
+      "samanyalaksana",
+      "mimosmyslove vnimani obecnosti",
+      "obecny znak"
+    ],
+    "category": "poznani",
+    "czShort": "zvláštní vnímání všech jednotlivin skrze jejich obecný znak (njája)",
+    "advaitaContext": "V logice njáji označuje sāmānyalakṣaṇā (sāmānyalakṣaṇā pratyāsatti) mimořádný smyslový styk, jímž mysl skrze spatření obecnosti „kouřovosti“ v jediném kouři údajně současně uchopuje všechny kouře všech časů a míst, což má zdůvodnit neporušitelnou souvislost (vyāpti) v úsudku. Epistemologická tradice advaita-védánty (např. Védántaparibhášá) tuto komplikovanou domněnku odmítá jako zbytečnou, neboť k rozpoznání obecné souvislosti postačí pozorování společného výskytu bez protipříkladu (bhūyodarśana). V obecnějším významu (ve středním rodě sāmānyalakṣaṇam) pak termín znamená obecný vymezující znak nějaké třídy věcí.",
+    "vyakarana": "Podstatné jméno ženského rodu, ā-kmen; bahuvrīhi-samāsa (sāmānyaṃ lakṣaṇaṃ yasyāḥ sā = styk, jehož znakem je obecnost). 1. pád j. č.: sāmānyalakṣaṇā.",
+    "etymology": "Ze sāmānya (obecnost, od samāna + -ya) + lakṣaṇa (znak, určení, z kořene √lakṣ, označovat, všímat si + lyuṭ).",
+    "roots": [
+      "√lakṣ"
+    ]
+  },
+  {
+    "id": "samipya",
+    "headword": "Sāmīpya",
+    "sanskrit": "सामीप्यम्",
+    "iast": "sāmīpya",
+    "aliases": [
+      "samipya",
+      "samipja",
+      "blizkost bohu",
+      "blizkost pana"
+    ],
+    "category": "karma-moksa",
+    "czShort": "přebývání v bezprostřední blízkosti Pána (stupeň postupného osvobození)",
+    "advaitaContext": "Sāmīpya je druhým ze čtyř stupňů postupného, duálního osvobození (sālokya, sāmīpya, sārūpya, sāyujya) spojovaného s uctíváním osobního Boha (saguṇa-upāsanā) a oddaností. Znamená trvalé přebývání ctitelovy duše v bezprostřední blízkosti Pána v jeho nebeském světě. Z hlediska Ádi Šankaráčárji zůstává i tento vznešený stav v rovině saguṇabrahman a jemné duality mezi ctitelem a Pánem, a proto jej advaita překonává úplným osvobozením v poznání bezrozdílné jednoty (kaivalya / sadyomukti).",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; 1. pád j. č.: sāmīpyam.",
+    "etymology": "Ze samīpa (blízký, ze sam- + īpa, historicky ze *sam-ap-a, √āp) + sekundární abstraktní přípona (taddhita) -ya (ṣyañ s vṛddhi sa → sā).",
+    "roots": [
+      "√āp"
+    ]
+  },
+  {
+    "id": "sayujya",
+    "headword": "Sāyujya",
+    "sanskrit": "सायुज्यम्",
+    "iast": "sāyujya",
+    "aliases": [
+      "sayujya",
+      "sajudzdza",
+      "splynuti s bozstvem",
+      "sjednoceni"
+    ],
+    "category": "karma-moksa",
+    "czShort": "úplné sjednocení a splynutí s uctívaným božstvem",
+    "advaitaContext": "Sāyujya představuje nejvyšší ze čtyř klasických stupňů osvobození na cestě meditativního uctívání (sālokya, sāmīpya, sārūpya, sāyujya), kdy meditující zcela splývá s božstvem či s Hiraṇyagarbhou v brahmalóce. Šankaráčárja v komentáři k Bṛhadāraṇjaka-upanišadě (1.5.23) rozlišuje mezi sāyujya dosaženým uctíváním (upāsanā), jež vede k postupnému vysvobození (kramamukti) na konci kosmického cyklu, a absolutním osvobozením skrze poznání nedvojného brahman. V nejvyšším smyslu se totiž ātman nemusí s brahman „spojovat“, neboť s ním nikdy nebyl skutečně rozdělen.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; sekundární odvozenina ze sayuj (spojený, druh). 1. pád j. č.: sāyujyam.",
+    "etymology": "Z předpony sa- (spolu) + kořene √yuj (spojit, sdružit) + sekundární přípona (taddhita) -ya (ṣyañ s vṛddhi sa → sā).",
+    "roots": [
+      "√yuj"
+    ]
+  },
+  {
+    "id": "sarupya",
+    "headword": "Sārūpya",
+    "sanskrit": "सारूप्यम्",
+    "iast": "sārūpya",
+    "aliases": [
+      "sarupya",
+      "sarupja",
+      "stejnost podoby",
+      "podobnost bohu"
+    ],
+    "category": "karma-moksa",
+    "czShort": "dosažení téže božské podoby a vlastností jako uctívaný Pán",
+    "advaitaContext": "Sārūpya označuje třetí stupeň postupného osvobození v tradici upásany a bhakti, při němž duše v božském světě získává podobu a vznešené vlastnosti srovnatelné s uctívaným božstvem (s výjimkou moci tvořit a řídit vesmír, BS 4.4.17). Ve védántské tradici Šankaráčárji tento stav dokládá platnost zákona „čím člověk v meditaci žije, tím se stává“ (yatkratur bhavati, ChUp 3.14.1), zůstává však stále v oblasti podmíněného saguṇabrahman. Teprve poznání nirguṇabrahman ruší i samotný pojem podoby (rūpa) a přináší nepodmíněnou svobodu.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; sekundární odvozenina z bahuvrīhi-samāsy sarūpa (samānaṃ rūpaṃ yasya = mající stejnou podobu). 1. pád j. č.: sārūpyam.",
+    "etymology": "Ze sa- (stejný) + rūpa (podoba, tvar, od √rūp) + sekundární abstraktní přípona (taddhita) -ya (ṣyañ s vṛddhi sa → sā).",
+    "roots": [
+      "√rūp"
+    ]
+  },
+  {
+    "id": "salokya",
+    "headword": "Sālokya",
+    "sanskrit": "सालोक्यम्",
+    "iast": "sālokya",
+    "aliases": [
+      "salokya",
+      "salokja",
+      "pobyt v bozskem svete"
+    ],
+    "category": "karma-moksa",
+    "czShort": "přebývání v témže světě jako uctívané božstvo",
+    "advaitaContext": "Sālokya je prvním ze čtyř stupňů postupného osvobození dosahovaného oddaným uctíváním osobního božstva či brahmalóky, kdy ctitel po odchodu z těla dosahuje téhož duchovního světa (loka) jako uctívaný Pán. Šankaráčárja v komentáři k Bṛhadāraṇjaka-upanišadě (1.5.23) a Brahmasútrám (4.3–4.4) uznává tento stav jako plod ctnostné meditace (upāsanā), ale důsledně jej odlišuje od přímé mokši. Každý svět (loka) totiž spadá do sféry jmen a tvarů a představuje pouze mezistupeň k úplnému poznání nedvojného Já.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; sekundární odvozenina ze saloka (přebývající v témže světě). 1. pád j. č.: sālokyam.",
+    "etymology": "Z předpony sa- (společný, týž) + loka (svět, prostor, od kořene √lok, hledět, zářit) + abstraktní přípona (taddhita) -ya (ṣyañ s vṛddhi sa → sā).",
+    "roots": [
+      "√lok"
+    ]
+  },
+  {
+    "id": "sankhya",
+    "headword": "Sāṅkhya",
+    "sanskrit": "साङ्ख्यम्",
+    "iast": "sāṅkhya",
+    "aliases": [
+      "sankhya",
+      "samkhya",
+      "sankhja",
+      "rozlisujici poznani"
+    ],
+    "category": "poznani",
+    "czShort": "klasický dualistický systém Kapilův; v Gítě cesta rozlišujícího poznání",
+    "advaitaContext": "Slovo sāṅkhya má v komentářích Ádi Šankaráčárji dva přísně rozlišované významy. V Brahmasútrách (1.1.5, 2.2.1–10) označuje dualistickou filosofii Kapilovu, kterou Šankara považuje za hlavního protivníka (pradhānamalla) a vyvrací její tezi, že nevědomá pralátka (pradhāna) dokáže sama od sebe účelně stvořit vesmír, i její nauku o mnohosti purušů. Naproti tomu v komentáři k Bhagavadgítě (2.39, 3.3) vykládá Šankara sāṅkhya v původním upanišadovém smyslu jako přímou cestu rozlišujícího poznání nedvojného Já (jñānaniṣṭhā), provázenou zřeknutím se činů.",
+    "vyakarana": "Podstatné jméno středního rodu (v mužském rodě sāṅkhyaḥ = stoupenec sánkhji), a-kmen; 1. pád j. č.: sāṅkhyam.",
+    "etymology": "Ze saṅkhyā (výčet, rozvážné zhodnocení, rozlišující intelekt, ze sam- + √khyā, vykládat, pojmenovávat + -ā) + sekundární přípona (taddhita) -a (aṇ s vṛddhi sa → sā).",
+    "roots": [
+      "√khyā"
+    ]
+  },
+  {
+    "id": "sankhyayoga",
+    "headword": "Sāṅkhyayoga",
+    "sanskrit": "साङ्ख्ययोगः",
+    "iast": "sāṅkhyayoga",
+    "aliases": [
+      "sankhyayoga",
+      "sankhjajoga",
+      "joga poznani"
+    ],
+    "category": "sadhana",
+    "czShort": "jóga rozlišujícího poznání (název 2. kapitoly Bhagavadgíty)",
+    "advaitaContext": "Sāṅkhyayoga nese jako svůj tradiční název klíčová druhá kapitola Bhagavadgíty, v níž Kršna poprvé odhaluje nezničitelnou podstatu ātmanu a klade základy jak cestě poznání, tak cestě nesobeckého činu. Ádi Šankaráčárja ve svém komentáři vykládá sāṅkhyayoga jako pevné spočinutí v pravém rozlišování mezi neproměnným Já a pomíjivým tělem (sāṅkhyabuddhi), jež je vrcholným cílem, k němuž karma-jóga připravuje mysl. Obě cesty — sánkhja i jóga (BG 5.4–5) — tvoří v Šankarově výkladu jeden souvislý celek jako cíl (poznání) a přípravný prostředek (očista činem).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; karmadhāraya-samāsa (sāṅkhyam eva yogaḥ = cesta spočívající v poznání) či ṣaṣṭhī-tatpuruṣa (sāṅkhyasya yogaḥ). 1. pád j. č.: sāṅkhyayogaḥ.",
+    "etymology": "Ze sāṅkhya (rozlišující poznání, sam- + √khyā + -a s vṛddhi) + yoga (sjednocení, disciplína, z kořene √yuj, spojovat + ghañ).",
+    "roots": [
+      "√khyā",
+      "√yuj"
+    ]
+  },
+  {
+    "id": "siddhanta",
+    "headword": "Siddhānta",
+    "sanskrit": "सिद्धान्तः",
+    "iast": "siddhānta",
+    "aliases": [
+      "siddhanta",
+      "konecny zaver",
+      "ustanovena nauka"
+    ],
+    "category": "poznani",
+    "czShort": "doložený konečný závěr, ustavená doktrína školy",
+    "advaitaContext": "V tradiční dialektické struktuře Šankaráčárjových komentářů (adhikaraṇa) tvoří siddhānta závěrečné, důkazy Písma a rozumu neotřesitelně podložené stanovisko advaita-védánty, které následuje po uvedení a vyvrácení námitky oponenta (pūrvapakṣa). Siddhānta nikdy není dogmatickým tvrzením, nýbrž výsledkem důkladného zkoumání (vicāra), které zohledňuje všechny námitky a ukazuje soulad s upanišadami, logikou i přímou zkušeností (anubhava). Znalec a zastánce tohoto závěru se označuje jako siddhāntin.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; karmadhāraya-samāsa (siddhaḥ antaḥ = dovršený, prokázaný konečný závěr). 1. pád j. č.: siddhāntaḥ.",
+    "etymology": "Ze siddha (prokázaný, dovršený, trpné příčestí z kořene √sidh + -ta) + anta (konec, závěr, rozhodnutí).",
+    "roots": [
+      "√sidh"
+    ]
+  },
+  {
+    "id": "siddharthavakyapramana",
+    "headword": "Siddhārthavākyapramāṇa",
+    "sanskrit": "सिद्धार्थवाक्यप्रमाणम्",
+    "iast": "siddhārthavākyapramāṇa",
+    "aliases": [
+      "siddharthavakyapramana",
+      "platnost vyroku o jsouci veci",
+      "siddhavastu"
+    ],
+    "category": "poznani",
+    "czShort": "poznávací platnost výroku vypovídajícího o již existující skutečnosti",
+    "advaitaContext": "Siddhārthavākyapramāṇa je rozhodující hermeneutický princip, jímž Ádi Šankaráčárja v Brahmasútrabhášji (1.1.4) hájí samostatnou autoritu upanišad proti rituální mímánse (kāryārthavāda). Mímánsisté tvrdili, že védské věty mají smysl jen tehdy, přikazují-li nějaký čin, a že výroky popisující již existující věc (siddhārtha) nemají samostatnou hodnotu. Šankara však poukazuje na běžnou zkušenost — například sdělení „toto je provaz, nikoli had“ okamžitě odstraňuje strach bez jakéhokoli příkazu k jednání — a dokazuje, že výroky upanišad o věčně jsoucím brahman bezprostředně přinášejí osvobození.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (siddhārthavākyānāṃ pramāṇam = platnost vět o již existující skutečnosti). 1. pád j. č.: siddhārthavākyapramāṇam.",
+    "etymology": "Ze siddha (již dovršený, √sidh) + artha (skutečnost, význam, √arth) + vākya (výrok, √vac + ṇyat) + pramāṇa (poznávací prostředek, pra- + √mā + lyuṭ).",
+    "roots": [
+      "√sidh",
+      "√arth",
+      "√vac",
+      "√mā"
+    ]
+  },
+  {
+    "id": "siddhi",
+    "headword": "Siddhi",
+    "sanskrit": "सिद्धिः",
+    "iast": "siddhi",
+    "aliases": [
+      "siddhi",
+      "dovršení",
+      "duchovni uspech",
+      "nadprirozena moc"
+    ],
+    "category": "sadhana",
+    "czShort": "dovršenost, logický důkaz; duchovní dovršení či nadpřirozená schopnost",
+    "advaitaContext": "Siddhi má v literatuře védánty a jógy dvojí polohu: na jedné straně označuje nadpřirozené schopnosti (aṣṭasiddhi, jako zmenšení či vznášení) získané jógou či askezí, na druhé straně konečné duchovní dovršení v osvobození — odtud názvy slavných spisů advaita-védánty jako Naiṣkarmyasiddhi či Advaitasiddhi. Ádi Šankaráčárja v komentáři k Bhagavadgítě a Brahmasútrám staví nejvyšší siddhi výlučně do roviny poznání pravdy Já a varuje před ulpíváním na okultních mocnostech. Veškeré zázračné síly totiž náležejí do pomíjivé sféry máji a pro osvobození představují spíše překážku.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: siddhiḥ.",
+    "etymology": "Ze slovesného kořene √sidh (zdařit se, dospět k cíli, prokázat) + přípona -ti (ktin s asimilací dh+t → ddh).",
+    "roots": [
+      "√sidh"
+    ]
+  },
+  {
+    "id": "sukha",
+    "headword": "Sukha",
+    "sanskrit": "सुखम्",
+    "iast": "sukha",
+    "aliases": [
+      "sukha",
+      "sukham",
+      "stesti",
+      "prijemny pocit",
+      "radost"
+    ],
+    "category": "tela-stavy",
+    "czShort": "příjemný pocit, relativní štěstí a radost",
+    "advaitaContext": "Sukha označuje v každodenní zkušenosti pocit potěšení vznikající ze splnění touhy a kontaktu smyslů s příjemným objektem (viṣayasukha), jenž je vždy pomíjivý a provázený svým opakem — strastí (duḥkha). Advaita-védánta učí, že v každém okamžiku prožívané radosti není jejím pravým zdrojem vnější předmět, nýbrž krátké ztišení toužící mysli, v němž se zrcadlí vrozená blaženost samotného átmanu (svarūpānanda). Rozpoznání této skutečnosti vede k odpoutanosti od pomíjivých radostí a k zakotvení v trvalém, nepodmíněném klidu.",
+    "vyakarana": "Podstatné jméno středního rodu (též přídavné jméno), a-kmen; bahuvrīhi-samāsa (původně: śobhanaṃ khaṃ yasya = mající dobrou osu/prostor). 1. pád j. č.: sukham.",
+    "etymology": "Z předpony su- (dobrý, lehký, příznivý) + kha (otvor, prostor, náboj kola, od √khan, kopat, hloubit). Původně „hladce jedoucí vůz s dobrým nábojem“, přeneseně „pohoda, štěstí“.",
+    "roots": [
+      "√khan"
+    ]
+  },
+  {
+    "id": "susuptasthana",
+    "headword": "Suṣuptasthāna",
+    "sanskrit": "सुषुप्तस्थानः",
+    "iast": "suṣuptasthāna",
+    "aliases": [
+      "susuptasthana",
+      "sfera hlubokeho spanku",
+      "pradzna"
+    ],
+    "category": "tela-stavy",
+    "czShort": "ten, jehož sférou je hluboký spánek (přídomek prádžni v Mándúkji)",
+    "advaitaContext": "V pátém verši Mándúkja-upanišady otevírá výraz suṣuptasthāna vymezení třetí čtvrtiny átmanu zvané Prājña — vědomí ztotožněného s příčinným tělem a hlubokým spánkem beze snů a touhy. Ádi Šankaráčárja v komentáři vysvětluje, že v tomto stavu se rozmanité pohyby mysli bdění a snu sjednocují v nerozlišenou hmotu vědomí (prajñānaghana), ponořenou v závoji nevědomosti a zakoušející tichou blaženost. Analýza suṣuptasthány je nezbytným krokem k odlišení spánkového zatmění od čtvrtého, věčně bdělého stavu turīya.",
+    "vyakarana": "Přídavné / zpodstatnělé jméno mužského rodu, a-kmen; bahuvrīhi-samāsa (suṣuptaṃ sthānaṃ yasya saḥ = ten, jehož polem/místem je hluboký spánek). 1. pád j. č.: suṣuptasthānaḥ.",
+    "etymology": "Ze suṣupta (hluboce spící, su- + √svap, spát + -ta s cerebrální změnou s → ṣ) + sthāna (místo, pole působnosti, z kořene √sthā, stát + lyuṭ).",
+    "roots": [
+      "√svap",
+      "√sthā"
+    ]
+  },
+  {
+    "id": "suksmabhuta",
+    "headword": "Sūkṣmabhūta",
+    "sanskrit": "सूक्ष्मभूतम्",
+    "iast": "sūkṣmabhūta",
+    "aliases": [
+      "suksmabhuta",
+      "jemny zivel",
+      "nesmiseny prvek",
+      "tanmatra"
+    ],
+    "category": "tela-stavy",
+    "czShort": "jemný, dosud nesmíšený prvek (prostor, vzduch, oheň, voda, země)",
+    "advaitaContext": "Sūkṣmabhūta (zvaný též apañcīkṛtabhūta či tanmātra) označuje pět prvotních, jemných a dosud nezkřížených živlů — prostor (ākāśa), vzduch (vāyu), oheň (tejas), vodu (ap) a zemi (pṛthivī) — vyvěrajících postupně z brahman skrze máju (TaittUp 2.1.1). V Šankarově kosmologii vzniká z těchto jemných prvků nejprve jemné tělo (sūkṣmaśarīra) včetně smyslů, prán a mysli, a teprve jejich následným pětičlenným smíšením (pañcīkaraṇa) povstávají hrubé smyslově vnímatelné prvky. Protože i jemné prvky jsou účinky máji, nemají nezávislou skutečnost mimo brahman.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (sūkṣmaṃ ca tat bhūtam = jemný prvek). 1. pád j. č.: sūkṣmabhūtam.",
+    "etymology": "Ze sūkṣma (jemný, nepatrný, z kořene √sūc, naznačovat/být ostrý + -ma) + bhūta (jsoucno, živel, trpné příčestí z kořene √bhū, být, vzniknout + -ta).",
+    "roots": [
+      "√sūc",
+      "√bhū"
+    ]
+  },
+  {
+    "id": "sutra",
+    "headword": "Sūtra",
+    "sanskrit": "सूत्रम्",
+    "iast": "sūtra",
+    "aliases": [
+      "sutra",
+      "sutram",
+      "aforismus",
+      "nit",
+      "brahmasutra"
+    ],
+    "category": "poznani",
+    "czShort": "stručný naukový aforismus; doslova nit spojující myšlenky",
+    "advaitaContext": "Sūtra je vrcholně úsporný sanskrtský aforismus, jenž v několika slovech bez jakékoli nadbytečnosti shrnuje bohatý význam a jako nit navléká květiny upanišadových výroků (vedāntavākyakusuma-grathanārthatvāt, BSBh 1.1.2). V advaita-védántě zaujímají ústřední místo Bádarájaṇovy Brahmasútry (též Vedāntasūtra či Śārīrakasūtra), jeden ze tří pilířů prasthānatrayī, k nimž napsal Ádi Šankaráčárja svůj nejrozsáhlejší komentář. V upanišadové symbolice (BṛhUp 3.7.2) označuje sūtra rovněž kosmickou „nit“ vánku (vāyu / Hiraṇyagarbha), jež proplétá tento i onen svět.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; 1. pád j. č.: sūtram.",
+    "etymology": "Ze slovesného kořene √siv (šít, spřádat, spojovat) nebo √sūtr (navlékat, spojovat) + nástrojová přípona -tra (ṣṭran). Doslova „nit, šňůra, spojující vodítko“.",
+    "roots": [
+      "√siv",
+      "√sūtr"
+    ]
+  },
+  {
+    "id": "sutratman",
+    "headword": "Sūtrātman",
+    "sanskrit": "सूत्रात्मा",
+    "iast": "sūtrātman",
+    "aliases": [
+      "sutratman",
+      "sutratma",
+      "nitove ja",
+      "vesmirny dech"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Nitové Já, kosmický životní princip proplétající všechna jemná těla (Hiraṇyagarbha)",
+    "advaitaContext": "Sūtrātman označuje v advaita-védántě (v návaznosti na Bṛhadāraṇjaka-upanišadu 3.7.2) vědomí spojené s celkem všech jemných těl ve vesmíru (samaṣṭi-sūkṣmaśarīra), totožné s Hiraṇyagarbhou a kosmickou pránou. Stejně jako jediná nit (sūtra) drží pohromadě všechny perly náhrdelníku, tak Sūtrātman prostupuje a oživuje všechny individuální bytosti zevnitř. Šankaráčárja vysvětluje, že nad Sūtrātmanem jako kosmickým účinkem stojí ještě jeho Vnitřní vládce (antaryāmin — Īśvara) a nad veškerým omezením pak jediné bezpřívlastkové brahman.",
+    "vyakarana": "Podstatné jméno mužského rodu, an-kmen (nakārānta); karmadhāraya-samāsa (sūtraṃ cāsau ātmā = Já, jež je nití) nebo ṣaṣṭhī-tatpuruṣa (sūtrasya ātmā). 1. pád j. č.: sūtrātmā.",
+    "etymology": "Ze sūtra (nit, √siv + -tra) + ātman (Já, dech, podstata, tradičně od √at, trvale plynout/prostupovat, nebo √an, dýchat).",
+    "roots": [
+      "√siv",
+      "√at"
+    ]
+  },
+  {
+    "id": "srsti",
+    "headword": "Sṛṣṭi",
+    "sanskrit": "सृष्टिः",
+    "iast": "sṛṣṭi",
+    "aliases": [
+      "srsti",
+      "srstih",
+      "stvoreni",
+      "kosmicka projekce",
+      "vyzareni"
+    ],
+    "category": "klam",
+    "czShort": "kosmická projekce, projevení vesmíru z brahman skrze máju",
+    "advaitaContext": "V advaita-védántě není sṛṣṭi stvořením hmoty „z ničeho“, nýbrž zdánlivým vyvstáním jmen a tvarů z brahman prostřednictvím nevyslovitelné síly máji (vivarta) — podobně jako pavouk ze sebe vypouští vlákno (MuṇḍUp 1.1.7). Ádi Šankaráčárja v komentáři k Brahmasútrám (1.4.14, 2.1.33) zdůrazňuje, že samotné upanišadové líčení stvoření (sṛṣṭivākya) nemá za hlavní cíl podat kosmologii, nýbrž posloužit jako pedagogický prostředek (upāya) k pochopení naprosté jednoty účinku a příčiny. Z nejvyššího hlediska (ajātivāda) se v bezčasovém brahman žádné skutečné stvoření nikdy neudálo.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: sṛṣṭiḥ.",
+    "etymology": "Ze slovesného kořene √sṛj (vypouštět, vysílat, tvořit) + přípona -ti (ktin s cerebrální změnou j+t → ṣṭ). Doslova „vypuštění, vyzáření“.",
+    "roots": [
+      "√sṛj"
+    ]
+  },
+  {
+    "id": "srstikrama",
+    "headword": "Sṛṣṭikrama",
+    "sanskrit": "सृष्टिक्रमः",
+    "iast": "sṛṣṭikrama",
+    "aliases": [
+      "srstikrama",
+      "rad stvoreni",
+      "posloupnost zivlu"
+    ],
+    "category": "klam",
+    "czShort": "posloupnost kosmického vyvstávání pěti živlů",
+    "advaitaContext": "Sṛṣṭikrama popisuje klasické upanišadové pořadí vyvstávání vesmíru (Taittiríja-upanišada 2.1.1, rozebírané v Brahmasútrách 2.3.1–14): z átmanu vzniká prostor (ākāśa), z prostoru vzduch (vāyu), ze vzduchu oheň (agni), z ohně voda (ap) a z vody země (pṛthivī). Šankaráčárja slaďuje různá upanišadová líčení (například trojčlenné v Čhándógje s pětičlenným v Taittiríje) a ukazuje, že při zániku probíhá návrat v přesně opačném pořadí (saṃhārakrama). Tento řád má platnost v empirické rovině a ukazuje postupné zhrubování od nejjemnějšího prostoru až k pevné hmotě, přičemž všechny stupně zůstávají závislé na jediném vědomí.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sṛṣṭeḥ kramaḥ = pořadí vyvstávání). 1. pád j. č.: sṛṣṭikramaḥ.",
+    "etymology": "Ze sṛṣṭi (vyvstání, √sṛj + -ti) + krama (krok, posloupnost, řád, z kořene √kram, kráčet, postupovat + ac).",
+    "roots": [
+      "√sṛj",
+      "√kram"
+    ]
+  },
+  {
+    "id": "srstidrstivada",
+    "headword": "Sṛṣṭidṛṣṭivāda",
+    "sanskrit": "सृष्टिदृष्टिवादः",
+    "iast": "sṛṣṭidṛṣṭivāda",
+    "aliases": [
+      "srstidrstivada",
+      "srstydrstivada",
+      "nauka o predchazejicim stvoreni"
+    ],
+    "category": "klam",
+    "czShort": "nauka, že vesmír je nejprve stvořen Īśvarou a poté vnímán bytostmi",
+    "advaitaContext": "Sṛṣṭidṛṣṭivāda je pedagogické hledisko advaita-védánty určené pro pokročilé i začínající žáky, podle něhož Īśvara nejprve v empirickém řádu (vyāvahārika) promítá objektivní svět živlů a těl (sṛṣṭi), který teprve následně vnímají jednotlivé duše (dṛṣṭi). Oproti radikálnímu postoji dṛṣṭisṛṣṭivāda (podle něhož svět existuje toliko v okamžiku svého vnímání, jako sen) odpovídá sṛṣṭidṛṣṭivāda výkladu Brahmasúter a lépe zachovává řád karmy, etiky a společného světa před osvobozením. Obě hlediska jsou však v Šankarově tradici jen prozatímními modely, jež ústí do nejvyšší pravdy nezrozenosti (ajātivāda).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (sṛṣṭipūrvikāyāḥ dṛṣṭeḥ vādaḥ = učení o vnímání následujícím po stvoření). 1. pád j. č.: sṛṣṭidṛṣṭivādaḥ.",
+    "etymology": "Ze sṛṣṭi (stvoření, √sṛj + -ti) + dṛṣṭi (vidění, vnímání, √dṛś + -ti) + vāda (učení, √vad + ghañ).",
+    "roots": [
+      "√sṛj",
+      "√dṛś",
+      "√vad"
+    ]
+  },
+  {
+    "id": "soyam-devadattah",
+    "headword": "So'yaṃ Devadattaḥ",
+    "sanskrit": "सोऽयं देवदत्तः",
+    "iast": "so'yaṃ devadattaḥ",
+    "aliases": [
+      "soyam devadattah",
+      "so yam devadatta",
+      "to je ten devadatta"
+    ],
+    "category": "poznani",
+    "czShort": "„To je tentýž Dévadatta“ — klasický příklad částečně přeneseného významu",
+    "advaitaContext": "Věta so'yaṃ devadattaḥ („Tohle je tentýž Dévadatta“, vyslovená při opětovném setkání s člověkem kdysi viděným jinde) je v advaita-védántě klasickým vzorem částečně vylučujícího přeneseného významu (bhāgatyāgalakṣaṇā / jahadajahallakṣaṇā). Aby věta dávala smysl, musíme opustit protichůdné časové a místní přívlastky („tehdy a tam“ u slova saḥ a „teď a tady“ u slova ayam) a podržet jedinou totožnou osobu Dévadatty. Přesně toutéž metodou vykládá Šankarova tradice velký výrok tat tvam asi („To jsi ty“): odložíme-li protichůdné přídomky vševědoucnosti a omezenosti, zůstane ryzí, nedělené vědomí.",
+    "vyakarana": "Celá jmenná věta (vākya) v 1. pádě j. č. m.: ukazovací zájmeno saḥ (ten tam) + sandhi (avagraha) + ukazovací zájmeno ayam (tento zde) + vlastní jméno devadattaḥ (m., a-kmen, tṛtīyā-tatpuruṣa: devena dattaḥ = bohem daný).",
+    "etymology": "Zájmena tad (nom. m. saḥ) a idam (nom. m. ayam) + deva (bůh, z √div, zářit) + datta (daný, trpné příčestí z √dā + -ta).",
+    "roots": [
+      "√div",
+      "√dā"
+    ]
+  },
+  {
+    "id": "soham",
+    "headword": "So'ham",
+    "sanskrit": "सोऽहम्",
+    "iast": "so'ham",
+    "aliases": [
+      "soham",
+      "so ham",
+      "to jsem ja",
+      "hamsa"
+    ],
+    "category": "sadhana",
+    "czShort": "„Já jsem To“ — kontemplativní formule nedvojné totožnosti",
+    "advaitaContext": "So'ham („To [brahman] jsem já“) vychází přímo ze šestnáctého verše Īśá-upanišady (yo'sāvasau puruṣaḥ so'ham asmi) a slouží v tradici advaita-védánty jako výstižné ztělesnění poznání totožnosti individuálního Já s absolutnem. Ádi Šankaráčárja v komentáři k Īśá-upanišadě vysvětluje, že nejde o domýšlivé ztotožnění omezeného těla s Bohem, nýbrž o odložení klamné totožnosti s egem a rozpoznání ryzího vědomí, jež oživuje slunce i vlastní nitro. V kontemplativní praxi se formule so'ham často pojí s přirozeným rytmem dechu (ajapājapa) a obráceně tvoří posvátné slovo haṃsa.",
+    "vyakarana": "Jmenná věta totožnosti ze dvou zájmen v 1. pádě j. č.: saḥ (ukazovací zájmeno tad, m.) + aham (osobní zájmeno asmad) se sandhi (saḥ + aham → so'ham s avagrahou).",
+    "etymology": "Zájmenné kmeny ta- (ten, To — odkazující na nejvyšší brahman) a aham (já, první osoba), spojené pravidlem visarga-sandhi.",
+    "roots": []
+  },
+  {
+    "id": "sopadhika",
+    "headword": "Sopādhika",
+    "sanskrit": "सोपाधिकम्",
+    "iast": "sopādhika",
+    "aliases": [
+      "sopadhika",
+      "saupadhika",
+      "sopadhikam",
+      "podmineny privlastkem"
+    ],
+    "category": "klam",
+    "czShort": "podmíněný omezujícím přívlastkem (upādhi)",
+    "advaitaContext": "Sopādhika (a jeho sekundární podoba saupādhika) označuje v advaita-védántě takový stav či jev, jenž nevychází z vlastní podstaty skutečnosti (svābhāvika), nýbrž ze zdánlivého omezení vnějším přívlastkem (upādhi) — jako když bezbarvý křišťál vypadá rudě v blízkosti červeného květu. Veškerá omezenost džívu, jeho konatelství, zakoušení bolesti i samotný rozdíl mezi džívou a Īśvarou jsou podle Šankaráčárji (BSBh 2.3.40, 3.2.11) čistě sopādhika. Po poznání nepodmíněné povahy átmanu (nirupādhika) tyto připsané hranice mizí, aniž by se cokoli v absolutnu změnilo.",
+    "vyakarana": "Přídavné jméno (zpodstatněné ve středním rodě), a-kmen; bahuvrīhi-samāsa s příponou -ka (upādhinā sahitam = opatřené omezujícím přívlastkem). 1. pád j. č. stř. r.: sopādhikam.",
+    "etymology": "Z předpony sa- (s, spolu s) + upādhi (omezující přívlastek, upa- + ā- + kořen √dhā, klást + ki) + přípona -ka.",
+    "roots": [
+      "√dhā"
+    ]
+  },
+  {
+    "id": "skandha",
+    "headword": "Skandha",
+    "sanskrit": "स्कन्धः",
+    "iast": "skandha",
+    "aliases": [
+      "skandha",
+      "pancas kandha",
+      "buddhisticke slozky",
+      "skupina"
+    ],
+    "category": "tela-stavy",
+    "czShort": "složka, skupina (zejména pět buddhistických složek osobnosti)",
+    "advaitaContext": "V polemice Ádi Šankaráčárji s buddhismem v Brahmasútrabhášji (2.2.18) označuje skandha pět pomíjivých složek lidské existence (pañcaskandha): tělesnou formu (rūpa), vědomí-vjem (vijñāna), cítění (vedanā), rozlišování (saṃjñā) a volní formace (saṃskāra). Buddhisté těmito neustále plynoucími skupinami vysvětlují osobu bez trvalého Já, avšak Šankara namítá, že jednotlivé pomíjivé složky se nemohou samy spojit v souvislý celek zkušenosti bez trvalého, nevzniklého Svědka (ātman). Ve védántské systematice jsou tyto proměnlivé prvky řazeny do oblasti ne-Já (anātman), konkrétně do pěti obalů (pañcakośa).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: skandhaḥ.",
+    "etymology": "Z kořene √skand (skákat, vyrážet) či uṇādi odvozeniny označující původně rameno, kmen stromu, větev a přeneseně soubornou skupinu či oddíl.",
+    "roots": [
+      "√skand"
+    ]
+  },
+  {
+    "id": "sthanu",
+    "headword": "Sthāṇu",
+    "sanskrit": "स्थाणुः",
+    "iast": "sthāṇu",
+    "aliases": [
+      "sthanu",
+      "kul",
+      "parez",
+      "priklad klamu"
+    ],
+    "category": "klam",
+    "czShort": "kůl, suchý pařez — klasický příklad smyslového klamu; též nehybný",
+    "advaitaContext": "Sthāṇu figuruje v celé tradici advaita-védánty vedle provazu a hada jako typický příklad klamného připsání (sthāṇupuruṣabhrama): za šera člověk zamění nehybný kůl za stojícího muže či zloděje a propadne strachu. Ádi Šankaráčárja tento příměr využívá k ilustraci rozdílu mezi nevědomostí a poznáním: jakmile světlo odhalí pravou povahu kůlu, domnělý muž beze stopy mizí, aniž by musel někam odejít. Jako přídavné jméno v Bhagavadgítě (2.24) znamená sthāṇu rovněž „pevný, nehybný“, vystihující neměnnost átmanu.",
+    "vyakarana": "Podstatné jméno mužského rodu (též přídavné jméno), u-kmen (ukārānta); 1. pád j. č.: sthāṇuḥ.",
+    "etymology": "Ze slovesného kořene √sthā (stát, trvat nehybně) + přípona -nu (uṇādi s cerebrální změnou n → ṇ). Doslova „to, co stojí nehybně“.",
+    "roots": [
+      "√sthā"
+    ]
+  },
+  {
+    "id": "sthiti",
+    "headword": "Sthiti",
+    "sanskrit": "स्थितिः",
+    "iast": "sthiti",
+    "aliases": [
+      "sthiti",
+      "trvani",
+      "udrzovani vesmiru",
+      "pevne spocinuti"
+    ],
+    "category": "klam",
+    "czShort": "trvání a udržování vesmíru; rovněž pevné spočinutí mysli v Já",
+    "advaitaContext": "Sthiti označuje v kosmologii Brahmasúter (1.1.2 — janmādy asya yataḥ) prostřední ze tří kosmických dějů (sṛṣṭi, sthiti, laya): nepřetržité udržování projeveného vesmíru v bytí mocí Īśvary. Každý předmět trvá jen natolik, nakolik spočívá v jediném bytí brahman, podobně jako vlna trvá jen na povrchu oceánu. V kontemplativní praxi (např. BGBh 2.72 — brāhmī sthitiḥ) pak sthiti značí neotřesitelné spočinutí mudrce v poznání brahman.",
+    "vyakarana": "Podstatné jméno ženského rodu, i-kmen; 1. pád j. č.: sthitiḥ.",
+    "etymology": "Ze slovesného kořene √sthā (stát, trvat, spočívat) + přípona -ti (ktin se zeslabením ā → i).",
+    "roots": [
+      "√sthā"
+    ]
+  },
+  {
+    "id": "sthulabhuk",
+    "headword": "Sthūlabhuk",
+    "sanskrit": "स्थूलभुक्",
+    "iast": "sthūlabhuk",
+    "aliases": [
+      "sthulabhuk",
+      "sthulabhuj",
+      "poživatel hrubych predmetu",
+      "vaisvanara"
+    ],
+    "category": "tela-stavy",
+    "czShort": "zakoušející hrubých smyslových předmětů (přídomek Vaiśvānary)",
+    "advaitaContext": "Sthūlabhuk je přesný přídomek první čtvrtiny átmanu zvané Vaiśvānara (Viśva) ve třetím verši Mándúkja-upanišady, jenž zakouší hrubé hmotné předměty bdělého stavu prostřednictvím vnějších smyslů. Ádi Šankaráčárja v komentáři staví sthūlabhuk do kontrastu s druhou čtvrtinou Taijasa, jež zakouší jemné snové otisky (praviviktabhuk), a třetí čtvrtinou Prājña, jež v hlubokém spánku zakouší blaženost (ānandabhuk). Postupným rozborem těchto tří rolí zakoušejícího vede upanišada žáka ke čtvrtému, nedvojnému Já (turīya), jež samo nikoho a nic „nepožívá“.",
+    "vyakarana": "Podstatné / přídavné jméno mužského rodu, j-kmen (sthūlabhuj, v 1. pádě j. č. j → k); upapada-tatpuruṣa-samāsa (sthūlaṃ bhuṅkte iti = ten, kdo zakouší hrubé). 1. pád j. č.: sthūlabhuk.",
+    "etymology": "Ze sthūla (hrubý, hmotný, od √sthūl / √sthā) + kořene √bhuj (požívat, zakoušet) s nulovou příponou (kvip).",
+    "roots": [
+      "√sthā",
+      "√bhuj"
+    ]
+  },
+  {
+    "id": "sthulabhuta",
+    "headword": "Sthūlabhūta",
+    "sanskrit": "स्थूलभूतम्",
+    "iast": "sthūlabhūta",
+    "aliases": [
+      "sthulabhuta",
+      "hruby zivel",
+      "pañcīkṛtabhūta"
+    ],
+    "category": "tela-stavy",
+    "czShort": "hrubý, smyslově vnímatelný živel vzniklý pětičlenným smíšením",
+    "advaitaContext": "Sthūlabhūta (též pañcīkṛtabhūta) označuje pět smyslově vnímatelných hrubých živlů — prostor, vzduch, oheň, vodu a zemi — jež vznikají vzájemným smíšením (pañcīkaraṇa) pěti jemných prvků tak, že každý hrubý živel obsahuje polovinu své vlastní jemné podstaty a po jedné osmině ostatních čtyř. Z těchto hrubých živlů se skládá celý vnější hmotný vesmír i jednotlivá hrubá fyzická těla (sthūlaśarīra). V praxi védántského rozlišování se hrubé živly postupně vracejí do svých jemných příčin, až je rozpoznán jejich jediný neměnný základ v brahman.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (sthūlaṃ ca tat bhūtam = hrubý prvek). 1. pád j. č.: sthūlabhūtam.",
+    "etymology": "Ze sthūla (hrubý, rozměrný, související s √sthā) + bhūta (jsoucno, živel, trpné příčestí z √bhū, být, vzniknout + -ta).",
+    "roots": [
+      "√sthā",
+      "√bhū"
+    ]
+  },
+  {
+    "id": "sphota",
+    "headword": "Sphoṭa",
+    "sanskrit": "स्फोटः",
+    "iast": "sphoṭa",
+    "aliases": [
+      "sphota",
+      "sfota",
+      "nedelitelna vyznamova jednotka slova"
+    ],
+    "category": "poznani",
+    "czShort": "nedělitelná, náhle vyvstávající významová jednota slova (teorie gramatiků)",
+    "advaitaContext": "Sphoṭa je slavná jazykově-filosofická koncepce sanskrtských gramatiků (Patañdžali, Bhartṛhari), podle níž význam slova nevyvstává z jednotlivých po sobě jdoucích hlásek, nýbrž z nedělitelné, nadčasové zvukové podstaty (sphoṭa), která se náhle rozzáří v mysli posluchače po vyslovení poslední hlásky. Ádi Šankaráčárja v komentáři k Brahmasútrám (1.3.28) tuto teorii v návaznosti na mímánsu (Upavarṣa) odmítá jako zbytečný postulát: k pochopení významu plně postačují samotné hlásky (varṇa) spojené paměťovými stopami v jediném aktu intelektu. Tím Šankara zachovává průzračnou jednoduchost teorie védského slova (śabdapramāṇa), aniž by musel vedle brahman zavádět další neviditelnou entitu.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: sphoṭaḥ.",
+    "etymology": "Ze slovesného kořene √sphuṭ (puknout, rozvinout se, náhle se zjevit) + přípona -a (ghañ s guṇou u → o). Doslova „náhlé vytrysknutí či rozbřesk významu“.",
+    "roots": [
+      "√sphuṭ"
+    ]
+  },
+  {
+    "id": "smarta",
+    "headword": "Smārta",
+    "sanskrit": "स्मार्तः",
+    "iast": "smārta",
+    "aliases": [
+      "smarta",
+      "tradice smartu",
+      "podle smrti"
+    ],
+    "category": "sadhana",
+    "czShort": "opírající se o smṛti; příslušník klasické ortodoxní tradice spjaté se Šankarou",
+    "advaitaContext": "Smārta označuje v širším smyslu rituály a etická pravidla opírající se o texty smṛti (domácí obřady, dharmové zákony), v dějinách hinduismu pak klasický ortodoxní proud spjatý s reformou Ádi Šankaráčárji a jeho čtyřmi kláštery (maṭha). Smártovská tradice spojuje filosofii čisté advaita-védánty s neexkluzivním uctíváním pěti podob téhož nejvyššího brahman (pañcāyatanapūjā: Višnu, Šiva, Déví, Súrja, Ganéša). Takové harmonické uctívání chrání před sektářstvím a plynule připravuje mysl na pochopení bezpřívlastkového nedvojného absolutna.",
+    "vyakarana": "Přídavné jméno a zpodstatnělé označení mužského rodu, a-kmen; 1. pád j. č. m.: smārtaḥ (stř. r. smārtam).",
+    "etymology": "Sekundární odvozenina (taddhita) ze slova smṛti (paměť, tradice, z kořene √smṛ, pamatovat + -ti) + přípona -a (aṇ s vṛddhi ṛ → ār).",
+    "roots": [
+      "√smṛ"
+    ]
+  },
+  {
+    "id": "svagatabheda",
+    "headword": "Svagatabheda",
+    "sanskrit": "स्वगतभेदः",
+    "iast": "svagatabheda",
+    "aliases": [
+      "svagatabheda",
+      "vnitrni rozdilnost",
+      "rozdil v sobe samem"
+    ],
+    "category": "klam",
+    "czShort": "vnitřní rozlišenost částí v rámci téhož celku",
+    "advaitaContext": "Svagatabheda představuje třetí druh rozdílnosti (vedle sajātīya a vijātīya bheda), ilustrovaný vnitřními rozdíly mezi kořeny, kmenem, větvemi a listy jediného stromu. V tradičním výkladu výroku Čhándógja-upanišady (6.2.1 — ekam eva advitīyam) vylučuje právě zesilovací částice eva jakékoli vnitřní členění brahman (svagatabheda): brahman nemá žádné části, orgány ani oddělené vlastnosti, které by se lišily od jeho podstaty. Tím se advaita-védánta radikálně liší od višistádvaity, jež pojímá duše a hmotu jako vnitřní „tělo“ či přívlastky Boha.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; karmadhāraya-samāsa (svagataḥ bhedaḥ = rozdíl obsažený v sobě samém), kde svagata je dvitīyā-tatpuruṣa (svaṃ gataḥ). 1. pád j. č.: svagatabhedaḥ.",
+    "etymology": "Ze sva (vlastní, sám) + gata (vstupující, obsažený, √gam + -ta) + bheda (rozdíl, dělení, z kořene √bhid + ghañ).",
+    "roots": [
+      "√gam",
+      "√bhid"
+    ]
+  },
+  {
+    "id": "svatahpramanya",
+    "headword": "Svataḥprāmāṇya",
+    "sanskrit": "स्वतःप्रामाण्यम्",
+    "iast": "svataḥprāmāṇya",
+    "aliases": [
+      "svatahpramanya",
+      "svatah pramanja",
+      "vnitrni platnost poznani"
+    ],
+    "category": "poznani",
+    "czShort": "vnitřní, ze sebe samé plynoucí platnost pravdivého poznání",
+    "advaitaContext": "Svataḥprāmāṇya je základní epistemologický princip, jejž advaita-védánta (v souladu s mímánsou, proti njájovskému parataḥprāmāṇya) přijímá pro vznik i pochopení pravdivosti poznání: každé poznání vzniká a je uchopeno jako pravdivé ze sebe samého, dokud není prokázána závada jeho příčiny či vyvrácení pozdějším poznáním. Tento princip má pro Šankarovu tradici zásadní význam pro autoritu véd (apauruṣeyatva): výpovědi upanišad o brahman nepotřebují vnější potvrzení lidským úsudkem ani smysly, neboť jsou samy o sobě bezprostředně platné a neomylné. Omyl (aprāmāṇya) naproti tomu vždy vyžaduje vnější příčinu, tedy vadu (doṣa) v poznávacím nástroji.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; pañcamī-tatpuruṣa-samāsa (svataḥ prāmāṇyam = platnost plynoucí ze sebe samé). 1. pád j. č.: svataḥprāmāṇyam.",
+    "etymology": "Z příslovce svatas (ze sebe samého, sva + přípona -tas / tasil) + prāmāṇya (platnost poznání, z pramāṇa, pra- + √mā + lyuṭ + sekundární přípona -ya / ṣyañ s vṛddhi).",
+    "roots": [
+      "√mā"
+    ]
+  },
+  {
+    "id": "svatahsiddha",
+    "headword": "Svataḥsiddha",
+    "sanskrit": "स्वतःसिद्धम्",
+    "iast": "svataḥsiddha",
+    "aliases": [
+      "svatahsiddha",
+      "samozrejme jsouci",
+      "samo sebou prokazane"
+    ],
+    "category": "skutecnost",
+    "czShort": "samo sebou prokázané, bezprostředně zřejmé a nepotřebující důkaz",
+    "advaitaContext": "V komentáři k Brahmasútrám (1.1.1, 2.3.7) označuje Ádi Šankaráčárja samotný ātman jako svataḥsiddha — skutečnost zřejmou sama o sobě, kterou nelze nikdy popřít, neboť ten, kdo by ji popíral, je sám tímto ātmanem (ya eva hi nirākartā tad eva tasya svarūpam). Každý logický důkaz (pramāṇa) již předpokládá přítomnost vědomého subjektu, a proto vědomí není předmětem dokazování, nýbrž základem veškerého dokazování. Úkolem upanišad proto není dokazovat, že Já existuje, ale odstranit mylné představy, jež na toto samozřejmé Já klademe.",
+    "vyakarana": "Přídavné jméno (zpodstatněné ve středním rodě), a-kmen; pañcamī-tatpuruṣa-samāsa (svataḥ siddham = prokázané ze sebe samého). 1. pád j. č. stř. r.: svataḥsiddham.",
+    "etymology": "Ze svatas (ze sebe samého, sva + -tas) + siddha (prokázaný, ustanovený, trpné příčestí z kořene √sidh + -ta).",
+    "roots": [
+      "√sidh"
+    ]
+  },
+  {
+    "id": "svadharma",
+    "headword": "Svadharma",
+    "sanskrit": "स्वधर्मः",
+    "iast": "svadharma",
+    "aliases": [
+      "svadharma",
+      "vlastni povinnost",
+      "vlastni dharma"
+    ],
+    "category": "karma-moksa",
+    "czShort": "vlastní povinnost odpovídající přirozenosti a životnímu postavení",
+    "advaitaContext": "Svadharma je ústřední etický pojem Bhagavadgíty (3.35, 18.47), kde Kršna učí, že lépe je plnit vlastní povinnost třeba nedokonale než cizí dokonale, neboť jednání v souladu s vlastní přirozeností nezatěžuje mysl vnitřním rozporem. Ádi Šankaráčárja v komentáři vysvětluje, že věrné a nesobecké plnění svadharmy v duchu odevzdání Īśvarovi očišťuje mysl od sobeckých vášní (cittaśuddhi) a připravuje člověka k cestě poznání. Jakmile však aspirant dozraje k naprosté odpoutanosti a poznání nedvojného Já, překračuje všechny vnější povinnosti varny a ášramu v duchu svobody (BG 18.66).",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (svasya dharmaḥ = vlastní povinnost/řád). 1. pád j. č.: svadharmaḥ.",
+    "etymology": "Ze sva (vlastní) + dharma (řád, povinnost, opora, z kořene √dhṛ, držet, nést + přípona -ma / man).",
+    "roots": [
+      "√dhṛ"
+    ]
+  },
+  {
+    "id": "svapnajnana",
+    "headword": "Svapnajñāna",
+    "sanskrit": "स्वप्नज्ञानम्",
+    "iast": "svapnajñāna",
+    "aliases": [
+      "svapnajnana",
+      "svapnadznana",
+      "snove poznani",
+      "snovy vjem"
+    ],
+    "category": "tela-stavy",
+    "czShort": "snové poznání a zážitek snových předmětů",
+    "advaitaContext": "V slavné polemice s buddhistickým idealismem v Brahmasútrabhášji (2.2.29 — vaidharmyāc ca na svapnādivat) zkoumá Ádi Šankaráčárja rozdíl mezi bdělým vnímáním a snovým poznáním (svapnajñāna). Zatímco buddhisté tvrdili, že bdění se nijak neliší od snu a neexistují žádné vnější objekty, Šankara zdůrazňuje zřetelný empirický rozdíl: snové vjemy jsou vyvráceny ihned po probuzení, vznikají v mysli přemožené spánkem a jsou pouhou vzpomínkovou projekcí bez opory ve smyslech. Přesto však na vyšší, absolutní rovině (srov. Mándúkja-káriká) slouží svapnajñāna jako příměr ukazující, že i bdělý svět je vyvrácen probuzením do poznání brahman.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; saptamī-tatpuruṣa-samāsa (svapne jñānam = poznání ve snu). 1. pád j. č.: svapnajñānam.",
+    "etymology": "Ze svapna (sen, spánek, z kořene √svap, spát + přípona -na / nan) + jñāna (poznání, z kořene √jñā + lyuṭ).",
+    "roots": [
+      "√svap",
+      "√jñā"
+    ]
+  },
+  {
+    "id": "svaprakasa",
+    "headword": "Svaprakāśa",
+    "sanskrit": "स्वप्रकाशः",
+    "iast": "svaprakāśa",
+    "aliases": [
+      "svaprakasa",
+      "svaprakasatva",
+      "samozarny",
+      "sebeosvetlujici"
+    ],
+    "category": "skutecnost",
+    "czShort": "samozářný, sebeosvětlující (povaha čistého vědomí)",
+    "advaitaContext": "Svaprakāśa (abstraktně svaprakāśatva) je zásadní definiční vlastností ātmanu-vědomí v advaita-védántě: vědomí k tomu, aby bylo zřejmé, nepotřebuje žádné druhé vědomí ani poznávací nástroj, stejně jako slunce nepotřebuje svítilnu, aby bylo viděno. Klasická definice advaitinského učitele Čitsukhy vymezuje svaprakāśa jako „to, co nemůže být objektem poznání (avedya), a přesto je bezprostředně přístupné zkušenosti (aparokṣavyavahārayogya)“. Kdyby vědomí potřebovalo k osvětlení jiné vědomí, nastal by nekonečný regres (anavasthā); právě jeho samozářnost zaručuje nepochybnou bezprostřednost Já.",
+    "vyakarana": "Přídavné jméno a zpodstatnělé označení mužského rodu, a-kmen; bahuvrīhi-samāsa (svaḥ prakāśaḥ yasya = mající světlo sám v sobě) či karmadhāraya. 1. pád j. č. m.: svaprakāśaḥ (abstr. svaprakāśatvam).",
+    "etymology": "Ze sva (vlastní, sám) + prakāśa (světlo, záře, z pra- + slovesného kořene √kāś, svítit, zářit + ghañ).",
+    "roots": [
+      "√kāś"
+    ]
+  },
+  {
+    "id": "svabhava",
+    "headword": "Svabhāva",
+    "sanskrit": "स्वभावः",
+    "iast": "svabhāva",
+    "aliases": [
+      "svabhava",
+      "vlastni prirozenost",
+      "podstata",
+      "svabhavavada"
+    ],
+    "category": "skutecnost",
+    "czShort": "vlastní, nezcizitelná přirozenost a povaha",
+    "advaitaContext": "Svabhāva označuje v Šankaráčárjových spisech nezměnitelnou vlastní přirozenost nějaké věci — stejně jako žár je neoddělitelnou přirozeností ohně, tak čisté vědomí a nedvojnost tvoří nezcizitelnou podstatu brahman. Gauḍapáda (Mándúkja-káriká 4.9) definuje pravou přirozenost (prakṛti / svabhāva) jako to, co je nevytvořené, nezávislé a nikdy se nemění. V Bhagavadgítě (5.14, 18.41) pak svabhāva v empirické rovině značí vrozenou soustavu sklonů danou gunami prakṛti, zatímco učení materialistů zvané svabhāvavāda (popírající Īśvaru i karmu ve prospěch slepé náhody) advaita-védánta odmítá.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (svasya bhāvaḥ = vlastní bytí/povaha). 1. pád j. č.: svabhāvaḥ.",
+    "etymology": "Ze sva (vlastní, sám) + bhāva (bytí, povaha, stav, z kořene √bhū, být + ghañ s vṛddhi).",
+    "roots": [
+      "√bhū"
+    ]
+  },
+  {
+    "id": "svayamjyotis",
+    "headword": "Svayaṃjyotis",
+    "sanskrit": "स्वयञ्ज्योतिः",
+    "iast": "svayaṃjyotis",
+    "aliases": [
+      "svayamjyotis",
+      "svajamdzjotis",
+      "samozarne svetlo"
+    ],
+    "category": "skutecnost",
+    "czShort": "zářící vlastním světlem, samozářné světlo Já",
+    "advaitaContext": "Svayaṃjyotis je slavný upanišadový pojem z rozmluvy Jádžňavalkji s králem Džanakou v Bṛhadāraṇjaka-upanišadě (4.3.6–9): když zapadne slunce, zhasne měsíc, oheň i řeč, jakým světlem člověk vidí? Odpovědí je „svým vlastním Já“ (ātmaivāsya jyotir bhavati), jež ve snu i v bdění září samo sebou jako samozářné světlo vědomí (atra ayaṃ puruṣaḥ svayaṃjyotir bhavati). Ádi Šankaráčárja tento oddíl komentuje jako vrcholný důkaz odlišnosti čistého, samozářného ātmanu od těla, smyslů i všech vnějších světel.",
+    "vyakarana": "Přídavné / podstatné jméno (m. i stř. r.), s-kmen (sakārānta); bahuvrīhi-samāsa (svayam eva jyotiḥ yasya saḥ = ten, jenž je sám sobě světlem) nebo karmadhāraya. 1. pád j. č.: svayaṃjyotiḥ.",
+    "etymology": "Z příslovce svayam (sám od sebe) + jyotis (světlo, záře, z kořene √jyut / √dyut, zářit, svítit + přípona -is / isi).",
+    "roots": [
+      "√jyut"
+    ]
+  },
+  {
+    "id": "svayambhu",
+    "headword": "Svayambhū",
+    "sanskrit": "स्वयम्भूः",
+    "iast": "svayambhū",
+    "aliases": [
+      "svayambhu",
+      "svajambhu",
+      "samojsouci",
+      "ze sebe vznikly"
+    ],
+    "category": "skutecnost",
+    "czShort": "samojsoucí, nezávisle existující ze sebe samého",
+    "advaitaContext": "V Īśá-upanišadě (8) a Kaṭha-upanišadě (2.1.1) označuje svayambhū nejvyšší brahman či svrchovaného Pána, jenž existuje sám ze sebe (svayam eva bhavati), aniž by měl jakoukoli vyšší příčinu. Ádi Šankaráčárja v komentáři ke Kaṭha-upanišadě vysvětluje, že svayambhū značí absolutní svrchovanost a nezávislost Parameśvary, jenž stvořil smysly obrácené ven, takže jen vzácný mudrc obracející pohled dovnitř zří nesmrtelné Já. Na kosmologické rovině bývá tímto titulem nazýván také prvorozený tvůrce Brahmá (Hiraṇyagarbha).",
+    "vyakarana": "Podstatné / přídavné jméno mužského rodu, ū-kmen (ūkārānta); upapada-tatpuruṣa-samāsa (svayaṃ bhavati iti = jsoucí sám ze sebe). 1. pád j. č.: svayambhūḥ.",
+    "etymology": "Z příslovce svayam (sám o sobě) + slovesného kořene √bhū (být, existovat) s nulovou příponou (kvip).",
+    "roots": [
+      "√bhū"
+    ]
+  },
+  {
+    "id": "svarupa",
+    "headword": "Svarūpa",
+    "sanskrit": "स्वरूपम्",
+    "iast": "svarūpa",
+    "aliases": [
+      "svarupa",
+      "svarupam",
+      "vlastni podstata",
+      "prava povaha"
+    ],
+    "category": "skutecnost",
+    "czShort": "vlastní podstata, pravá a nezcizitelná povaha věci",
+    "advaitaContext": "Svarūpa označuje v advaita-védántě ryzí, vlastní podstatu ātmanu-brahman prostou všech vnějších přívlastků (upādhi), rolí a klamných promítnutí. Šankaráčárja v komentáři k Brahmasútrám (1.1.4, 4.4.1) učí, že osvobození (mokṣa) není dosažením cizího místa ani získáním nové vlastnosti, nýbrž pouhým spočinutím ve vlastní pravé podstatě (svarūpāvasthāna). Každý omyl totiž spočívá v zakrytí svarūpy a v připsání cizí povahy (pararūpa), a poznání pouze obnovuje jasný pohled na to, čím jsme od věčnosti.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (svasya rūpam = vlastní podoba/podstata). 1. pád j. č.: svarūpam.",
+    "etymology": "Ze sva (vlastní, sám) + rūpa (podoba, tvar, podstata, od kořene √rūp, utvářet).",
+    "roots": [
+      "√rūp"
+    ]
+  },
+  {
+    "id": "svarupajnana",
+    "headword": "Svarūpajñāna",
+    "sanskrit": "स्वरूपज्ञानम्",
+    "iast": "svarūpajñāna",
+    "aliases": [
+      "svarupajnana",
+      "svarupadznana",
+      "podstatne vedomi",
+      "bytostne poznani"
+    ],
+    "category": "poznani",
+    "czShort": "podstatné vědomí tvořící samu bytostnou povahu Já",
+    "advaitaContext": "V epistemologii advaita-védánty je klíčové rozlišení mezi vědomím jako samotnou neproměnnou podstatou brahman (svarūpajñāna) a proměnlivým myšlenkovým poznáním v mysli (vṛttijñāna). Zatímco svarūpajñāna je věčné, nepočátečné a jako samo o sobě bezpředmětné nemůže zničit nevědomost (neboť ji stejně jako světlo v hlubokém spánku tiše osvětluje), vṛttijñāna v podobě poznání z upanišad (akhaṇḍākāravṛtti) rozptyluje závoj nevědomosti a poté samo mizí. Po odstranění klamu tak zůstává jediné, bezpřestání zářící svarūpajñāna.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; karmadhāraya-samāsa (svarūpam eva jñānam = vědomí, které je samou podstatou) či ṣaṣṭhī-tatpuruṣa. 1. pád j. č.: svarūpajñānam.",
+    "etymology": "Ze svarūpa (vlastní podstata, sva + √rūp) + jñāna (vědomí, poznání, z kořene √jñā + lyuṭ).",
+    "roots": [
+      "√rūp",
+      "√jñā"
+    ]
+  },
+  {
+    "id": "svarupalaksana",
+    "headword": "Svarūpalakṣaṇa",
+    "sanskrit": "स्वरूपलक्षणम्",
+    "iast": "svarūpalakṣaṇa",
+    "aliases": [
+      "svarupalaksana",
+      "svarupa-laksana",
+      "podstatna definice brahman"
+    ],
+    "category": "poznani",
+    "czShort": "podstatná, vnitřní definice brahman (satyaṃ jñānam anantam)",
+    "advaitaContext": "Svarūpalakṣaṇa vymezuje brahman jeho vlastní nezcizitelnou podstatou, nikoli skrze vnější a dočasný vztah k vesmíru (jako taṭasthalakṣaṇa v BS 1.1.2). Klasickým vzorem podstatné definice je výrok Taittiríja-upanišady (2.1.1) „brahman je pravda, poznání, nekonečnost“ (satyaṃ jñānam anantaṃ brahma), jejž Ádi Šankaráčárja vykládá nikoli jako výčet tří oddělených vlastností, nýbrž jako trojí nepřímé odlišení od všeho neskutečného, nevědomého a omezeného. Svarūpalakṣaṇa tak obrací mysl přímo k nedělitelné podstatě samotného bytí-vědomí.",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (svarūpasya lakṣaṇam = vymezení vlastní podstaty) či karmadhāraya (svarūpam eva lakṣaṇam). 1. pád j. č.: svarūpalakṣaṇam.",
+    "etymology": "Ze svarūpa (vlastní podstata, sva + √rūp) + lakṣaṇa (vymezující znak, definice, z kořene √lakṣ, označovat, všímat si + lyuṭ).",
+    "roots": [
+      "√rūp",
+      "√lakṣ"
+    ]
+  },
+  {
+    "id": "svarupananda",
+    "headword": "Svarūpānanda",
+    "sanskrit": "स्वरूपानन्दः",
+    "iast": "svarūpānanda",
+    "aliases": [
+      "svarupananda",
+      "podstatna blazenost",
+      "blazenost ja"
+    ],
+    "category": "skutecnost",
+    "czShort": "podstatná, bezpříčinná blaženost vlastní povahy átmanu",
+    "advaitaContext": "Svarūpānanda označuje nepodmíněnou, nevyčerpatelnou blaženost, jež tvoří samotnou podstatu brahman (TaittUp 2.8, BṛhUp 3.9.28 — vijñānam ānandaṃ brahma), v protikladu ke smyslovému potěšení ze vnějších předmětů (viṣayānanda). Ádi Šankaráčárja v komentáři k Taittiríja-upanišadě vysvětluje, že všechny stupňované radosti lidí, králů i bohů jsou jen nepatrnými odlesky této jediné podstatné blaženosti, prosvítajícími v čisté mysli zbavené tužeb. Znalec brahman proto nehledá blaženost jako vnější zážitek, nýbrž rozpoznává, že plnost a mír jsou jeho vlastním bytím.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; karmadhāraya-samāsa (svarūpam eva ānandaḥ = blaženost, jež je vlastní podstatou). 1. pád j. č.: svarūpānandaḥ.",
+    "etymology": "Ze svarūpa (vlastní podstata, sva + √rūp) + ānanda (blaženost, z ā- + slovesného kořene √nand, radovat se + ghañ).",
+    "roots": [
+      "√rūp",
+      "√nand"
+    ]
+  },
+  {
+    "id": "svarga",
+    "headword": "Svarga",
+    "sanskrit": "स्वर्गः",
+    "iast": "svarga",
+    "aliases": [
+      "svarga",
+      "svargaloka",
+      "nebe",
+      "nebesky svet"
+    ],
+    "category": "karma-moksa",
+    "czShort": "nebeský svět jako pomíjivý plod záslužných činů",
+    "advaitaContext": "Svarga představuje ve védské rituální tradici (karmakāṇḍa) vytoužený svět radosti, jejž člověk dosahuje po smrti zásluhou obětních a dobročinných skutků (puṇyakarma). Ádi Šankaráčárja však v souladu s Muṇḍaka-upanišadou (1.2.7–10) a Bhagavadgítou (9.21 — kṣīṇe puṇye martyalokaṃ viśanti) jasně vymezuje svargu jako pouhou součást koloběhu samsáry: po vyčerpání nashromážděných zásluh duše z nebe nevyhnutelně klesá zpět do smrtelného světa. Právě poznání pomíjivosti nebeských odměn probouzí v hledajícím pravou odpoutanost (vairāgya) a touhu po věčné svobodě mokši.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; upapada-tatpuruṣa-samāsa (svar gacchati yatra / suṣṭhu arjati = místo světla/blaženosti). 1. pád j. č.: svargaḥ.",
+    "etymology": "Z védského svar (slunce, nebeské světlo, od √svar, zářit) + kořene √gam (jít, dosahovat + ḍa → -ga).",
+    "roots": [
+      "√svar",
+      "√gam"
+    ]
+  },
+  {
+    "id": "svatantrya",
+    "headword": "Svātantrya",
+    "sanskrit": "स्वातन्त्र्यम्",
+    "iast": "svātantrya",
+    "aliases": [
+      "svatantrya",
+      "svatantrja",
+      "nezavislost",
+      "svrchovana svoboda"
+    ],
+    "category": "skutecnost",
+    "czShort": "úplná nezávislost, samostatnost a svrchovaná svoboda",
+    "advaitaContext": "Svātantrya označuje v advaita-védántě naprostou nezávislost skutečnosti, která ke svému bytí ani ke svému zjevení nepotřebuje nic jiného (ananyādhīnatva), což náleží výlučně nedvojnému brahman a jeho moci jako Īśvary. Individuální ego si klamně přisvojuje absolutní nezávislost v konání, ačkoli je ve skutečnosti svázáno gunami prakṛti a karmou (srov. BSBh 2.3.41). Pravá svoboda (svātantrya) se proto neuskutečňuje prosazováním sobecké vůle, nýbrž rozpoznáním vlastní totožnosti s neomezeným, ničím nepodmíněným ātmanem.",
+    "vyakarana": "Abstraktní podstatné jméno středního rodu, a-kmen; sekundární odvozenina z bahuvrīhi-samāsy svatantra (svam eva tantraṃ yasya = mající vlastní řád/oporu v sobě). 1. pád j. č.: svātantryam.",
+    "etymology": "Ze sva (vlastní) + tantra (osnova, řád, vedení, z kořene √tan, napínat, tkát + -tra) + sekundární abstraktní přípona -ya (ṣyañ s vṛddhi sva → svā).",
+    "roots": [
+      "√tan"
+    ]
+  },
+  {
+    "id": "svadhyaya",
+    "headword": "Svādhyāya",
+    "sanskrit": "स्वाध्यायः",
+    "iast": "svādhyāya",
+    "aliases": [
+      "svadhyaya",
+      "svadhjaja",
+      "studium ved",
+      "sebestudium pisma"
+    ],
+    "category": "sadhana",
+    "czShort": "pravidelné studium a recitace védských písem",
+    "advaitaContext": "Svādhyāya je základní každodenní disciplína studia a recitace véd (a v širším smyslu posvátných písem vedoucích k osvobození), vyzdvihovaná v Taittiríja-upanišadě (1.9, 1.11), Bhagavadgítě (16.1, 17.15) i v józe (kriyāyoga). Ádi Šankaráčárja v úvodu komentáře k Brahmasútrám (1.1.1) připomíná, že pouhá recitace z paměti ještě nestačí, nýbrž svādhyāya přirozeně vrcholí zkoumáním smyslu (arthavicāra) v upanišadách a rozborem brahman (brahmajijñāsā). Pravidelné studium Písma čistí mysl a udržuje živou pozornost obrácenou k nejvyšší pravdě.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (svasya adhyāyaḥ = vlastní studium/recitace) či karmadhāraya. 1. pád j. č.: svādhyāyaḥ.",
+    "etymology": "Ze sva (vlastní) + adhyāya (studium, čtení, z adhi- + kořene √i, jít, procházet, studovat + ghañ s vṛddhi i → ai → āy).",
+    "roots": [
+      "√i"
+    ]
+  },
+  {
+    "id": "svapyaya",
+    "headword": "Svāpyaya",
+    "sanskrit": "स्वाप्ययः",
+    "iast": "svāpyaya",
+    "aliases": [
+      "svapyaya",
+      "svapjaja",
+      "svapita",
+      "ponoreni do vlastniho ja"
+    ],
+    "category": "tela-stavy",
+    "czShort": "ponoření a vstřebání do vlastního Já v hlubokém spánku",
+    "advaitaContext": "Svāpyaya vychází ze slavného etymologického výkladu slova svapiti („spí“) v Čhándógja-upanišadě (6.8.1 — svam apīto bhavati, „vstoupil do svého vlastního Já“) a tvoří téma důležitého oddílu Brahmasúter (1.1.9 — svāpyayāt). Ádi Šankaráčárja zde dokazuje, že příčinou vesmíru není nevědomá pralátka (pradhāna) sánkhji, neboť v hlubokém spánku nevstupuje vědomá duše do neživé hmoty, nýbrž spočívá dočasně zbavena omezení mysli ve svém vlastním pravém Já, jímž je jediné čisté Bytí (sat). Tento každodenní návrat k sobě dokládá, že podstata džívu je nerozlučně totožná s brahman.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; saptamī-tatpuruṣa-samāsa (sve / svātmani apyayaḥ = rozplynutí/vstup do sebe samého). 1. pád j. č.: svāpyayaḥ.",
+    "etymology": "Ze sva (vlastní Já) + apyaya (vstřebání, návrat do zdroje, z api- + slovesného kořene √i, jít + ac).",
+    "roots": [
+      "√i"
+    ]
+  },
+  {
+    "id": "svabhavika",
+    "headword": "Svābhāvika",
+    "sanskrit": "स्वाभाविकम्",
+    "iast": "svābhāvika",
+    "aliases": [
+      "svabhavika",
+      "prirozeny",
+      "vnitrne vlastni"
+    ],
+    "category": "skutecnost",
+    "czShort": "přirozený, bytostný, plynoucí ze samotné podstaty (nikoli z přívlastků)",
+    "advaitaContext": "Svābhāvika stojí v komentářích Ádi Šankaráčárji v ostrém protikladu k aupādhika (podmíněný přívlastkem): co je svābhāvika, nelze nikdy od věci oddělit ani zničit, jako horkost od ohně. Šankara (např. BSBh 2.3.40, BGBh 13.2) tímto argumentem vyvrací představu, že by připoutanost, utrpení či konatelství (kartṛtva) náležely k přirozené podstatě átmanu — kdyby totiž byly svābhāvika, žádné osvobození by nikdy nebylo možné. Skutečně bytostnou (svābhāvika) povahou Já je pouze čisté, svobodné, nedvojné vědomí.",
+    "vyakarana": "Přídavné jméno (zpodstatněné ve středním rodě), a-kmen; 1. pád j. č. stř. r.: svābhāvikam.",
+    "etymology": "Sekundární odvozenina (taddhita) ze svabhāva (vlastní přirozenost, sva + √bhū + ghañ) + přípona -ika (ṭhak s vṛddhi sva → svā).",
+    "roots": [
+      "√bhū"
+    ]
+  },
+  {
+    "id": "hamsa",
+    "headword": "Haṃsa",
+    "sanskrit": "हंसः",
+    "iast": "haṃsa",
+    "aliases": [
+      "hamsa",
+      "divoka husa",
+      "paramahamsa",
+      "nejvyssi ja"
+    ],
+    "category": "skutecnost",
+    "czShort": "divoká labuť či husa; symbol čistého átmanu a nejvyššího askety",
+    "advaitaContext": "V upanišadách (Śvetāśvatara 1.6, Kaṭha 2.2.2 — haṃsaḥ śuciṣat) symbolizuje haṃsa čistý, nezávislý ātman, jenž jako mýtická labuť oddělující mléko od vody (nīrakṣīraviveka) rozlišuje věčné od pomíjivého a zůstává nedotčen vodami samsáry. Ádi Šankaráčárja v komentářích tradičně vykládá slovo haṃsa také ze spojení „ten, jenž ničí (hanti) nevědomost“ nebo „ten, jenž prostupuje a kráčí vším“ (sarvatra gacchati). Z téhož obrazu vzešel čestný titul nejvyššího řádu odříkavých mnichů advaita-védánty — paramahaṃsa.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: haṃsaḥ.",
+    "etymology": "Klasicky z uṇādi odvozeniny od slovesného kořene √has (smát se, zářit) s nosovkou, v tradiční védántské nirukti též vykládáno od √han (ničit nevědomost / jít) či přeskupením formule so'ham (aham + saḥ → haṃsa).",
+    "roots": [
+      "√han",
+      "√has"
+    ]
+  },
+  {
+    "id": "hari",
+    "headword": "Hari",
+    "sanskrit": "हरिः",
+    "iast": "hari",
+    "aliases": [
+      "hari",
+      "harih",
+      "visnu",
+      "odnimatel utrpeni"
+    ],
+    "category": "skutecnost",
+    "czShort": "Višnu, nejvyšší Pán odnímající nevědomost a strasti samsáry",
+    "advaitaContext": "Hari je jedním z nejuctívanějších jmen nejvyššího Pána (Višnua / Nárájany), jež Ádi Šankaráčárja v komentáři k Viṣṇusahasranāmabhāṣyi i ve svých hymnech (např. Hari-m-īḍe-stotra) vysvětluje z kořene √hṛ jako toho, kdo odnímá kořenovou nevědomost i všechna utrpení koloběhu zrozování. V duchu nedvojné védánty není Hari omezeným sektářským božstvem, nýbrž samým všeprostupujícím brahman, které je v hloubi srdce totožné s naším vlastním vědomím (ātman). Oddaná vzpomínka na Hariho tak čistí nitro a přivádí hledajícího ke konečnému poznání nedvojnosti.",
+    "vyakarana": "Podstatné jméno mužského rodu, i-kmen; 1. pád j. č.: hariḥ.",
+    "etymology": "Ze slovesného kořene √hṛ (odnímat, odnášet, uchvacovat) + přípona -i (in / uṇādi). Tradičně vykládáno: harati saṃsāram ajñānam iti hariḥ („ten, kdo odnímá samsáru a nevědomost“).",
+    "roots": [
+      "√hṛ"
+    ]
+  },
+  {
+    "id": "harsa",
+    "headword": "Harṣa",
+    "sanskrit": "हर्षः",
+    "iast": "harṣa",
+    "aliases": [
+      "harsa",
+      "bujara radost",
+      "rozjareni",
+      "vzruseni"
+    ],
+    "category": "tela-stavy",
+    "czShort": "rozjaření, vznětlivá světská radost a vzrušení mysli",
+    "advaitaContext": "V Bhagavadgítě (12.15 — harṣāmarṣabhayodvegair muktaḥ) a v Šankaráčárjových komentářích označuje harṣa vznětlivé duševní pohnutí při získání žádoucího předmětu, jež narušuje rovnováhu mysli stejně jako jeho protiklad — zármutek (śoka) či hněv (amarṣa). Šankara vysvětluje, že takové radostné vzrušení prozrazuje skrytou připoutanost a nedostatek vnitřní plnosti, neboť se ihned mění ve strach ze ztráty. Osvobozený mudrc je prost harši i žalu, protože spočívá v klidné, neměnné blaženosti vlastního Já.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: harṣaḥ.",
+    "etymology": "Ze slovesného kořene √hṛṣ (těšit se, vzrušovat se, zježit se radostí) + přípona -a (ghañ s guṇou ṛ → ar).",
+    "roots": [
+      "√hṛṣ"
+    ]
+  },
+  {
+    "id": "hardavidya",
+    "headword": "Hārdavidyā",
+    "sanskrit": "हार्दविद्या",
+    "iast": "hārdavidyā",
+    "aliases": [
+      "hardavidya",
+      "hardavidja",
+      "daharavidya",
+      "meditace v srdci"
+    ],
+    "category": "sadhana",
+    "czShort": "upanišadová meditace na brahman přebývající v jeskyni srdce",
+    "advaitaContext": "Hārdavidyā (úzce spjatá s daharavidyā v Čhándógja-upanišadě 8.1 a s naukami Taittiríja a Kaṭha-upanišady) představuje kontemplativní nauku zaměřenou na nejvyšší Já sídlící v jemném prostoru srdce (hṛdayākāśa). Ádi Šankaráčárja v komentáři k Brahmasútrám (1.3.14–21) dokazuje, že nepatrný prostor v srdci, o němž upanišada mluví, neznamená omezený fyzický orgán ani jednotlivou duši, nýbrž nejvyšší všeprostupující brahman nahlížené v sídle čistého intelektu. Tato meditace obrací pozornost od vnějšího světa dovnitř a připravuje přímé poznání nedvojného Já.",
+    "vyakarana": "Podstatné jméno ženského rodu, ā-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (hārdasya [brahmaṇaḥ] vidyā = poznání/meditace o tom, jenž dlí v srdci). 1. pád j. č.: hārdavidyā.",
+    "etymology": "Ze hārda (dlící v srdci, srdeční, sekundární odvozenina z hṛd / hṛdaya + -a / aṇ s vṛddhi ṛ → ār) + vidyā (poznání, meditace, √vid + -yā).",
+    "roots": [
+      "√hṛ",
+      "√vid"
+    ]
+  },
+  {
+    "id": "hita",
+    "headword": "Hitā",
+    "sanskrit": "हिता",
+    "iast": "hitā",
+    "aliases": [
+      "hita",
+      "hita nadi",
+      "jemne drahy spanku"
+    ],
+    "category": "tela-stavy",
+    "czShort": "jemné dráhy (hitā nāḍyaḥ) vedoucí ze srdce, jimiž se duše stahuje v hlubokém spánku",
+    "advaitaContext": "V Bṛhadāraṇjaka-upanišadě (2.1.19, 4.3.20) a Čhándógja-upanišadě (8.6.3) označuje hitā (v množném čísle hitāḥ nāḍyaḥ) sedmdesát dva tisíc nesmírně jemných energetických drah vybíhajících ze srdce do osrdečníku (purītat), kudy se podle upanišadového líčení individuální vědomí stahuje do stavu hlubokého spánku. Ádi Šankaráčárja v komentáři k Brahmasútrám (3.2.7 — tadabhāvo nāḍīṣu tacchruter ātmani ca) harmonizuje zdánlivě různé výpovědi Písma: dráhy hitā a osrdečník tvoří bezprostřední zprostředkující dráhu, zatímco konečným místem odpočinku v hlubokém spánku je vždy jediné nejvyšší brahman (sat).",
+    "vyakarana": "Podstatné / přídavné jméno ženského rodu, ā-kmen (nejčastěji v 1. pádě mn. č. hitāḥ); 1. pád j. č.: hitā.",
+    "etymology": "Tradičně jako trpné příčestí z kořene √dhā (položený, uložený, příznivě uspořádaný, dhā + -ta → hita dle Pāṇiniho 7.4.42) či od √hi (pohánět, vést).",
+    "roots": [
+      "√dhā"
+    ]
+  },
+  {
+    "id": "hiranyagarbha",
+    "headword": "Hiraṇyagarbha",
+    "sanskrit": "हिरण्यगर्भः",
+    "iast": "hiraṇyagarbha",
+    "aliases": [
+      "hiranyagarbha",
+      "hiranjagarbha",
+      "zlate luno",
+      "kosmicka mysl"
+    ],
+    "category": "tela-stavy",
+    "czShort": "Zlaté lůno, kosmický celek všech jemných těl a prvorozený tvůrce (Brahmá)",
+    "advaitaContext": "Hiraṇyagarbha (zvaný též Sūtrātman, Prāṇa či Kāryabrahman) je v advaita-védántě kosmické vědomí podmíněné souhrnem všech jemných těl vesmíru (samaṣṭi-sūkṣmaśarīra), odpovídající na individuální rovině snovému stavu Taijasa. Ádi Šankaráčárja jej v komentářích (např. BṛhUpBh 1.4.1, MuṇḍUpBh 1.1.1) popisuje jako prvorozenou bytost vesmíru (prathamaja), obdařenou nejvyšším poznáním a silou činů, z níž pramení veškerá životní síla i mnohost živých bytostí. Přestože je nejvznešenějším projevem v rámci máji a cílem postupného osvobození (kramamukti), zůstává stále stvořeným účinkem (kārya) podřízeným bezpřívlastkovému brahman.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; bahuvrīhi-samāsa (hiraṇyamayaḥ garbhaḥ yasya saḥ = ten, jenž má zlaté/zářivé lůno či zárodek) nebo karmadhāraya. 1. pád j. č.: hiraṇyagarbhaḥ.",
+    "etymology": "Ze hiraṇya (zlato, zlatá záře — symbol poznání a světla) + garbha (lůno, zárodek, plod, z kořene √gṛbh / √grah, pojímat, držet v sobě).",
+    "roots": [
+      "√grah"
+    ]
+  },
+  {
+    "id": "hiranmaya",
+    "headword": "Hiraṇmaya",
+    "sanskrit": "हिरण्मयम्",
+    "iast": "hiraṇmaya",
+    "aliases": [
+      "hiranmaya",
+      "hiranyamaya",
+      "zlaty",
+      "zarivy"
+    ],
+    "category": "skutecnost",
+    "czShort": "zlatý, zářivý (upanišadový symbol čistého světla intelektu či slunečního kotouče)",
+    "advaitaContext": "Přídavné jméno hiraṇmaya se vyskytuje ve dvou proslulých verších upanišad komentovaných Ádi Šankaráčárjou: v Īśá-upanišadě (15 — hiraṇmayena pātreṇa satyasyāpihitaṃ mukham), kde „zlatá číše“ znamená oslnivý závoj vnějšího lesku zakrývající tvář pravdy, a v Muṇḍaka-upanišadě (2.2.10 — hiraṇmaye pare kośe virajaṃ brahma niṣkalam), kde „nejvyšší zlatý obal“ označuje prosvětlený prostor srdce a ryzí intelekt (buddhi), v němž se odhaluje neposkvrněné brahman. Šankara oba výrazy vykládá nikoli doslovně jako drahý kov, nýbrž jako obraz jasného světla (jyotirmaya) odhalujícího věčnou skutečnost.",
+    "vyakarana": "Přídavné jméno trojrodé, a-kmen; 1. pád j. č. stř. r.: hiraṇmayam.",
+    "etymology": "Ze hiraṇya (zlato, světlo, v kmeni před příponou zkráceno na hiraṇ dle Pāṇiniho 6.4.174) + sekundární látková přípona (taddhita) -maya (mayaṭ).",
+    "roots": [
+      "√hṛ"
+    ]
+  },
+  {
+    "id": "hrdaya",
+    "headword": "Hṛdaya",
+    "sanskrit": "हृदयम्",
+    "iast": "hṛdaya",
+    "aliases": [
+      "hrdaya",
+      "hrdajam",
+      "srdce",
+      "duchovni srdce",
+      "sidlo intelektu"
+    ],
+    "category": "tela-stavy",
+    "czShort": "duchovní srdce, sídlo jemného intelektu a přímého poznání Já",
+    "advaitaContext": "V upanišadách (Bṛhadāraṇjaka 4.3.7, Kaṭha 2.3.17, Čhándógja 8.3.3) označuje hṛdaya nejniternější duchovní střed lidské bytosti, kde se soustřeďuje čistý intelekt (buddhi) a kde lze bezprostředně rozpoznat světlo ātmanu. Ádi Šankaráčárja důrazně upozorňuje, že neomezený ātman není fyzicky uvězněn ve svalovém orgánu hrudi, nýbrž v jeskyni srdce (hṛdayaguhā) se čisté vědomí nejzřetelněji odráží jakožto vnitřní pocit „já“. Bṛhadāraṇjaka-upanišada (5.3.1) navíc podává slavnou duchovní etymologii tří slabik hṛ-da-ya: vše k němu přichází (harati), vše dává (dadāti) a vše z něj vychází (yāti).",
+    "vyakarana": "Podstatné jméno středního rodu, a-kmen; 1. pád j. č.: hṛdayam.",
+    "etymology": "Z prastarého kmene hṛd (srdce) + přípona -aya; tradiční upanišadová nirukti (BṛhUp 5.3.1) jej odvozuje ze tří kořenů √hṛ (přinášet), √dā (dávat) a √i / √yā (jít).",
+    "roots": [
+      "√hṛ",
+      "√dā",
+      "√yā"
+    ]
+  },
+  {
+    "id": "hrdayagranthi",
+    "headword": "Hṛdayagranthi",
+    "sanskrit": "हृदयग्रन्थिः",
+    "iast": "hṛdayagranthi",
+    "aliases": [
+      "hrdayagranthi",
+      "hrdajagranthi",
+      "uzel srdce",
+      "cit-jada-granthi"
+    ],
+    "category": "klam",
+    "czShort": "uzel srdce — klamné spřažení vědomí s myslí, nevědomostí a touhou",
+    "advaitaContext": "Hṛdayagranthi pochází ze slavného verše Muṇḍaka-upanišady (2.2.8 — bhidyate hṛdayagranthiś chidyante sarvasaṃśayāḥ): „Jakmile je spatřeno nejvyšší a nižší brahman, rozetne se uzel srdce, rozptýlí se všechny pochybnosti a vyčerpají se všechny činy.“ Ádi Šankaráčárja v komentáři vykládá tento uzel jako hluboce utaženou pletenici sklonů nevědomosti (avidyāvāsanā), touhy (kāma) a klamného ztotožnění vědomého Já s nevědomým intelektem (cidjaḍagranthi), jež poutá člověka v srdci-mysli. Protože uzel je utvořen toliko nevědomostí, nerozvazuje se silou vůle ani rituály, nýbrž se jedním rázem rozetne jasným poznáním nedvojného Já.",
+    "vyakarana": "Podstatné jméno mužského rodu, i-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (hṛdayasya granthiḥ = uzel srdce). 1. pád j. č.: hṛdayagranthiḥ.",
+    "etymology": "Ze hṛdaya (srdce, mysl) + granthi (uzel, pouto, ze slovesného kořene √granth, vázat, splétat + přípona -i / in).",
+    "roots": [
+      "√hṛ",
+      "√granth"
+    ]
+  },
+  {
+    "id": "hrdayakasa",
+    "headword": "Hṛdayākāśa",
+    "sanskrit": "हृदयाकाशः",
+    "iast": "hṛdayākāśa",
+    "aliases": [
+      "hrdayakasa",
+      "hrdajakasa",
+      "prostor srdce",
+      "daharakasa"
+    ],
+    "category": "skutecnost",
+    "czShort": "jemný vnitřní prostor srdce (symbol bezmezného brahman v nitru)",
+    "advaitaContext": "Hṛdayākāśa (synonymum daharākāśa, TaittUp 1.6.1, ChUp 8.1.1) označuje v upanišadách jemný vnitřní prostor uvnitř srdce, jenž slouží jako nejvznešenější sídlo pro meditaci na nejvyšší brahman. Šankaráčárja vysvětluje, že tento prostor je přirovnán k bezmeznému vnějšímu prostoru (mahākāśa), aby žák pochopil, že v hlubině jeho vlastního nitra nepřebývá nic malého ani omezeného, nýbrž nekonečné vědomí (cidākāśa) zahrnující nebe i zemi. Rozpoznání totožnosti vnitřního prostoru srdce s prostorem vědomí odstraňuje představu vzdálenosti mezi člověkem a absolutnem.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (hṛdayasya ākāśaḥ = prostor srdce). 1. pád j. č.: hṛdayākāśaḥ.",
+    "etymology": "Ze hṛdaya (srdce) + ākāśa (prostor, éter, z ā- + kořene √kāś, zářit, být průzračně otevřen + ghañ).",
+    "roots": [
+      "√hṛ",
+      "√kāś"
+    ]
+  },
+  {
+    "id": "hrsikesa",
+    "headword": "Hṛṣīkeśa",
+    "sanskrit": "हृषीकेशः",
+    "iast": "hṛṣīkeśa",
+    "aliases": [
+      "hrsikesa",
+      "hrsikesah",
+      "pan smyslu",
+      "krsna"
+    ],
+    "category": "skutecnost",
+    "czShort": "Pán a vládce smyslů (jméno Kršny a Īśvary)",
+    "advaitaContext": "Hṛṣīkeśa je význačné oslovení Kršny v Bhagavadgítě (např. BG 1.15, 11.36, 18.1), které Ádi Šankaráčárja v komentáři k Viṣṇusahasranámě i Bhagavadgítě vykládá jako „Pán všech smyslových orgánů“ (hṛṣīkāṇām indriyāṇām īśaḥ). V rovině advaita-védánty poukazuje toto jméno na vnitřní vědomí (pratyagātman / Īśvara), jež oživuje a řídí smysly, samo však zůstává smyslům nepostižitelné (KenaUp 1.2). Odevzdání smyslů a mysli jejich pravému Pánu (Hṛṣīkeśa) vrací člověku vnitřní vládu a připravuje jej k sebepoznání.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (hṛṣīkāṇām īśaḥ = vládce smyslů). 1. pád j. č.: hṛṣīkeśaḥ.",
+    "etymology": "Ze hṛṣīka (smyslový orgán, tradičně související s √hṛṣ, radovat se/vzněcovat se) + īśa (pán, vládce, od kořene √īś, vládnout + ka).",
+    "roots": [
+      "√hṛṣ",
+      "√īś"
+    ]
+  },
+  {
+    "id": "hetu",
+    "headword": "Hetu",
+    "sanskrit": "हेतुः",
+    "iast": "hetu",
+    "aliases": [
+      "hetu",
+      "duvod",
+      "logicky prostredek",
+      "pricina"
+    ],
+    "category": "poznani",
+    "czShort": "logický důvod v úsudku (střední pojem); rovněž příčina",
+    "advaitaContext": "Hetu (synonymum liṅga) tvoří v indické logice (anumāna) nosný důvod úsudku — například kouř na hoře, z něhož na základě neporušitelné souvislosti (vyāpti) usuzujeme na přítomnost ohně. Ádi Šankaráčárja v Brahmasútrabhášji (1.1.2, 2.1.11) pečlivě vymezuje meze rozumového zdůvodňování (tarka / hetu): úsudek je neocenitelný při vyvracení chybných nauk a při promýšlení (manana), avšak pro nadsmyslové, bezznakové brahman nemůže být samostatným pramenem poznání, protože brahman nemá žádný vnější rozlišující znak (liṅga). Proto v poznání nejvyšší skutečnosti slouží hetu vždy jako pomocník ve službě upanišadového zjevení (śrutyanugṛhītatarka).",
+    "vyakarana": "Podstatné jméno mužského rodu, u-kmen (ukārānta); 1. pád j. č.: hetuḥ.",
+    "etymology": "Ze slovesného kořene √hi (pohánět, podněcovat, vést k cíli) + přípona -tu (tun s guṇou i → e). Doslova „to, co pohání či vede k závěru nebo účinku“.",
+    "roots": [
+      "√hi"
+    ]
+  },
+  {
+    "id": "hetvabhasa",
+    "headword": "Hetvābhāsa",
+    "sanskrit": "हेत्वाभासः",
+    "iast": "hetvābhāsa",
+    "aliases": [
+      "hetvabhasa",
+      "logicky klam",
+      "zdanlivy duvod"
+    ],
+    "category": "poznani",
+    "czShort": "zdánlivý důvod, logický klam v úsudku",
+    "advaitaContext": "Hetvābhāsa označuje v indické logice (njája i védántská dialektika) klamný důvod, jenž se na první pohled tváří jako platný logický prostředek (hetu), avšak trpí některou ze zásadních logických vad — nejčastěji nejednoznačností (anaikāntika), vnitřním rozporem (viruddha), nedoložeností (asiddha), vyvráceností silnějším důkazem (bādhita) či vyrovnáním protidůvodem (satpratipakṣa). Ádi Šankaráčárja i pozdější mistři advaita-védánty (např. Śrīharṣa či Madhusūdana Sarasvatī) mistrovsky odhalují hetvābhásy v důkazech dualistů, sánkhjovců a realistů. Rozpoznání logických klamů chrání proces promýšlení (manana) před povrchními námitkami proti nedvojnosti.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; ṣaṣṭhī-tatpuruṣa-samāsa (hetoḥ ābhāsaḥ = pouhé zdání důvodu) či karmadhāraya (hetuvān ābhāsaḥ). 1. pád j. č.: hetvābhāsaḥ.",
+    "etymology": "Ze hetu (logický důvod, √hi + -tu) + ābhāsa (zdání, odlesk, klamný vzhled, z ā- + kořene √bhās, zdát se, svítit + ghañ).",
+    "roots": [
+      "√hi",
+      "√bhās"
+    ]
+  },
+  {
+    "id": "heya",
+    "headword": "Heya",
+    "sanskrit": "हेयम्",
+    "iast": "heya",
+    "aliases": [
+      "heya",
+      "heja",
+      "zavrzitelne",
+      "odlozitelne"
+    ],
+    "category": "karma-moksa",
+    "czShort": "to, co má být odloženo, překonáno či odmítnuto",
+    "advaitaContext": "V komentáři k Brahmasútrám (1.1.4) a Upadéšasáhasrí vyzdvihuje Ádi Šankaráčárja zásadní pravdu, že ātman-brahman není ani něčím, co je třeba opustit či odstranit (heya), ani něčím cizím, co je třeba získat (upādeya). Všechna lidská úsilí, přání i rituální příkazy (vidhi-niṣedha) se pohybují v oblasti dvojice heya (zavržitelné zlo, utrpení) a upādeya (žádoucí dobro), jež vyvěrá z nevědomosti. Jakmile poznání odhalí, že nedvojné Já je věčně přítomné a dokonalé, ustává křečovité odmítání i honba za ziskem.",
+    "vyakarana": "Přídavné jméno (gerundivum / kṛtya), zpodstatněné ve středním rodě, a-kmen; 1. pád j. č. stř. r.: heyam.",
+    "etymology": "Ze slovesného kořene √hā (opouštět, zanechávat, odkládat) + přípona gerundiva -ya (yat s přeměnou ā → e dle Pāṇiniho 6.4.65).",
+    "roots": [
+      "√hā"
+    ]
+  },
+  {
+    "id": "hlada",
+    "headword": "Hlāda",
+    "sanskrit": "ह्लादः",
+    "iast": "hlāda",
+    "aliases": [
+      "hlada",
+      "ahlada",
+      "poteseni",
+      "cira radost"
+    ],
+    "category": "skutecnost",
+    "czShort": "hluboké potěšení, osvěžující radost a blaženost",
+    "advaitaContext": "Hlāda (často ve spojení s āhlāda) označuje v sanskrtské literatuře i védántských komentářích hluboké, osvěžující potěšení mysli, jež je odleskem podstatné blaženosti (ānanda) čistého vědomí. Zatímco smyslová potěšení jsou těkavá a mísí se se strachem a únavou, ryzí vnitřní klid přináší mysli trvalé občerstvení (prahlāda / āhlāda), v němž se zrcadlí samotná radostná podstata brahman. V terminologii sánkhji je hlāda rovněž uváděn jako klíčový znak kvality sattva, na rozdíl od neklidu rádžasu a strnulosti támasu.",
+    "vyakarana": "Podstatné jméno mužského rodu, a-kmen; 1. pád j. č.: hlādaḥ.",
+    "etymology": "Ze slovesného kořene √hlād (občerstvovat se, těšit se, radovat se) + přípona -a (ghañ).",
+    "roots": [
+      "√hlād"
+    ]
+  },
+  {
+    "id": "tulavidya",
+    "headword": "Tūlāvidyā",
+    "sanskrit": "तूलाविद्या",
+    "iast": "tūlāvidyā",
+    "aliases": [
+      "tulavidya",
+      "tula-avidya"
+    ],
+    "category": "klam",
+    "czShort": "dílčí (druhotná) nevědomost zakrývající jednotlivé předměty",
+    "advaitaContext": "V po-šankarovské i tradiční advaita-védántě označuje dílčí, lokální nevědomost o konkrétních jevech (např. neznalost lana, na něž se promítá had), na rozdíl od kořenové kosmické nevědomosti (mūlāvidyā). Zatímco dílčí tūlāvidyā mizí běžným smyslovým poznáním, kořenovou nevědomost ruší jedině přímé poznání Brahman.",
+    "vyakarana": "podst. jm., žen. rod (-ā); karmadhāraya: tūla („dílčí, druhotný / lehký jako chmýří“) + avidyā („nevědomost“)",
+    "etymology": "tūla + a- + vidyā (√vid „vědět, poznávat“)",
+    "roots": [
+      "√vid"
+    ]
+  },
+  {
+    "id": "samskaralesa",
+    "headword": "Saṃskāraleśa",
+    "sanskrit": "संस्कारलेशः",
+    "iast": "saṃskāraleśa",
+    "aliases": [
+      "samskaralesa",
+      "avidyalesa"
+    ],
+    "category": "karma-moksa",
+    "czShort": "jemný zbytkový otisk nevědomosti a prārabdha-karmy u osvobozeného zaživa",
+    "advaitaContext": "Šankara (Brahmasūtra-bhāṣya 4.1.15) vysvětluje pokračování tělesného života džívanmukty po poznání Brahman přirovnáním k hrnčířskému kruhu, který se setrvačností ještě chvíli točí. Právě tento neškodný zbytkový otisk minulých sklonů (saṃskāraleśa) udržuje tělo až do vyčerpání prārabdha-karmy, aniž by mudrce znovu spoutával.",
+    "vyakarana": "podst. jm., muž. rod (-a); ṣaṣṭhī-tatpuruṣa: saṃskāra („jemný otisk“) + leśa („nepatrný zbytek, stopa“)",
+    "etymology": "sam- + √kṛ („činit, utvářet“) + leśa (√liś „být malý, zmenšovat se“)",
+    "roots": [
+      "√kṛ"
+    ]
+  },
+  {
+    "id": "apavarga",
+    "headword": "Apavarga",
+    "sanskrit": "अपवर्गः",
+    "iast": "apavarga",
+    "aliases": [
+      "apavargah"
+    ],
+    "category": "karma-moksa",
+    "czShort": "konečné osvobození, úplné vysvobození z utrpení a koloběhu zrození",
+    "advaitaContext": "Klasický védántský i indický filosofický synonym pro mokṣu — dovršení a odvržení pout samsáry. V Šankarově advaitě není apavarga nově vyrobeným stavem po smrti, nýbrž bezprostředním rozpoznáním věčné svobody vlastního Já (Ātman), které nikdy nebylo spoutáno.",
+    "vyakarana": "podst. jm., muž. rod (-a); odvozenina s předponou apa- od kořene √vṛj",
+    "etymology": "apa- („pryč, odložení“) + √vṛj („odvrátit, uvolnit, dovršit“)",
+    "roots": [
+      "√vṛj"
+    ]
+  },
+  {
+    "id": "jnananistha",
+    "headword": "Jñānaniṣṭhā",
+    "sanskrit": "ज्ञाननिष्ठा",
+    "iast": "jñānaniṣṭhā",
+    "aliases": [
+      "jnananistha",
+      "jnana-nistha"
+    ],
+    "category": "sadhana",
+    "czShort": "neotřesitelné zakotvení a spočinutí v poznání Brahman",
+    "advaitaContext": "Vrcholný pojem Šankarova komentáře k Bhagavadgítě (zvl. 3.3 a 18.50–55): jde o zralé, nerozptýlené spočinutí v přímém poznání jednoty Já s Brahman, k němuž dozrává očištěná mysl karmajógou a zřeknutím se konatelství (sarvakarmasaṃnyāsa). Podle Šankary je jñānaniṣṭhā přímou bránou k osvobození.",
+    "vyakarana": "podst. jm., žen. rod (-ā); saptamī-tatpuruṣa: jñāna („poznání“) + niṣṭhā („pevné spočinutí, oddanost“)",
+    "etymology": "√jñā („poznávat“) + ni- + √sthā („pevně stát, spočívat“)",
+    "roots": [
+      "√jñā",
+      "√sthā"
+    ]
+  },
+  {
+    "id": "samatva",
+    "headword": "Samatva",
+    "sanskrit": "समत्वम्",
+    "iast": "samatva",
+    "aliases": [
+      "samatvam"
+    ],
+    "category": "sadhana",
+    "czShort": "vnitřní vyrovnanost mysli v úspěchu i neúspěchu, v radosti i strasti",
+    "advaitaContext": "Bhagavadgítá (2.48) vymezuje samotnou podstatu jógy slovy „samatvaṃ yoga ucyate“ — jóga se nazývá vyrovnaností. Šankara ukazuje, že tato klidná rovnováha vyrůstá z odevzdání plodů činů Pánu a vrcholí pohledem mudrce, který ve všech bytostech vidí totéž jediné Já (samadarśana).",
+    "vyakarana": "podst. jm., stř. rod (-a); abstraktum s příponou -tva od příd. jm. sama („rovný, vyrovnaný“)",
+    "etymology": "sama („stejný, vyrovnaný“) + přípona -tva",
+    "roots": [
+      "√as"
+    ]
+  }
+]

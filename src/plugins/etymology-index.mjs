@@ -79,24 +79,39 @@ function formatShortVerseLabel(h2Text) {
 function loadGlossaryTerms(rootDir) {
   const dir = path.join(rootDir, 'src', 'data', 'slovnik');
   if (!fs.existsSync(dir)) return [];
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+  const allFiles = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+  // Core 108 soubory (01–06) načti první, aby měly vždy přednost při deduplikaci
+  const coreFiles = allFiles.filter((f) => /^0[1-6]-/.test(f));
+  const extFiles = allFiles.filter((f) => !/^0[1-6]-/.test(f));
+  const seen = new Set();
   const terms = [];
-  for (const f of files) {
-    const arr = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-    for (const t of arr) {
-      terms.push({
-        id: t.id,
-        h: t.headword,
-        i: t.iast,
-        d: t.sanskrit,
-        a: Array.isArray(t.aliases) ? t.aliases : [],
-        t: t.czShort,
-        e: t.etymology || '',
-        v: t.vyakarana || '',
-        m: t.amarakosha || '',
-        c: t.advaitaContext || '',
-        r: extractRoots(t.etymology || ''),
-      });
+  for (const [list, isCore] of [[coreFiles, true], [extFiles, false]]) {
+    for (const f of list) {
+      const arr = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      for (const t of arr) {
+        const key = stripDiacritics(t.headword || t.iast).replace(/[^a-z]/g, '');
+        if (!isCore && seen.has(key)) continue;
+        seen.add(key);
+        const roots =
+          Array.isArray(t.roots) && t.roots.length
+            ? t.roots
+            : extractRoots(t.etymology || '');
+        const entry = {
+          id: t.id,
+          h: t.headword,
+          i: t.iast,
+          d: t.sanskrit,
+          a: Array.isArray(t.aliases) ? t.aliases : [],
+          t: t.czShort,
+          e: t.etymology || '',
+          v: t.vyakarana || '',
+          m: t.amarakosha || '',
+          c: t.advaitaContext || '',
+          r: roots,
+        };
+        if (!isCore) entry.k = false;
+        terms.push(entry);
+      }
     }
   }
   terms.sort((a, b) => stripDiacritics(a.h).localeCompare(stripDiacritics(b.h), 'en'));

@@ -243,7 +243,12 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             </details>`
           : '';
 
-      const slovnikHref = withHl('/slovnik/#' + g.id, g.h);
+      const slovnikHref =
+        g.k === false
+          ? '/slovnik/?mode=all&q=' + encodeURIComponent(g.h)
+          : withHl('/slovnik/#' + g.id, g.h);
+      const badgeLabel = g.k === false ? 'Šankarův lexikon' : '★ Slovník 108';
+      const footLabel = g.k === false ? 'Otevřít ve Velkém Šankarově lexikonu →' : 'Úplné heslo ve Slovníku pojmů →';
 
       return `<li class="ety-card ety-card-glossary">
         <div class="ety-card-top">
@@ -254,14 +259,14 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           </div>
           <div class="ety-top-right">
             ${rootsHtml}
-            <span class="ety-badge ety-badge-glossary">Slovník pojmů</span>
+            <span class="ety-badge ety-badge-glossary">${badgeLabel}</span>
           </div>
         </div>
         <p class="ety-detail-row"><strong>Překlad:</strong> ${escapeHtml(g.t)}</p>
         <p class="ety-detail-row"><strong>Etymologie:</strong> ${escapeHtml(g.e)}</p>
         ${extraDetails}
         <div class="ety-card-foot">
-          <a class="ety-source-link ety-source-primary" href="${escapeHtml(slovnikHref)}" data-ety-hl="${escapeHtml(g.h)}">Úplné heslo ve Slovníku pojmů →</a>
+          <a class="ety-source-link ety-source-primary" href="${escapeHtml(slovnikHref)}">${footLabel}</a>
         </div>
       </li>`;
     }
@@ -342,13 +347,13 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           <div class="ety-status" aria-live="polite">Kapesní překladač a etymologie sanskrtských pojmů</div>
           <div class="ety-subbar-links">
             <a class="ety-all-link" id="ety-dhatu-link" href="/sanskrt/">1 017 kořenů &amp; mluvnice →</a>
-            <a class="ety-all-link" href="/slovnik/">Slovník pojmů (108) →</a>
+            <a class="ety-all-link" href="/slovnik/">Slovník &amp; Lexikon (1 080) →</a>
           </div>
         </div>
         <div class="ety-scroll-area">
           <div class="ety-empty">
             <p class="ety-empty-lead">
-              Okamžitě <strong>rozloží dlouhé složeniny (samāsa)</strong> s určením jejich druhu a rozborem každého členu, stejně jako <strong>jakýkoli slovesný či jmenný tvar</strong> (1 017 kořenů × 153 000+ tvarů, předpony, pády i <em>sandhi</em>) s přímými odkazy do Kořenů, Časovače a Skloňovače — a pod tím prohledá <strong>108 hesel Slovníku</strong> a <strong>11 495 slov</strong> ze všech 48 knih.
+              Okamžitě <strong>rozloží dlouhé složeniny (samāsa)</strong> s určením jejich druhu a rozborem každého členu, stejně jako <strong>jakýkoli slovesný či jmenný tvar</strong> (1 017 kořenů × 153 000+ tvarů, předpony, pády i <em>sandhi</em>) s přímými odkazy do Kořenů, Časovače a Skloňovače — a pod tím prohledá <strong>1 080 hesel Velkého Šankarova lexikonu</strong> a <strong>11 495 slov</strong> ze všech 48 knih.
             </p>
             <div class="ety-chips">
               <span class="ety-chips-label">Vyzkoušejte:</span>
