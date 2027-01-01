@@ -154,7 +154,12 @@ const jsonLd = {
           if (sourceEl) sourceEl.textContent = v.source;
           if (themeEl) themeEl.textContent = v.theme;
           if (devaEl) devaEl.textContent = v.devanagari;
-          if (iastEl) iastEl.textContent = v.iast;
+          if (iastEl) {
+            iastEl.textContent = v.iast;
+            if (typeof window.__enhanceSanskritVerses === 'function') {
+              window.__enhanceSanskritVerses(iastEl);
+            }
+          }
           if (transEl) transEl.textContent = v.translation;
           if (urlEl) urlEl.setAttribute('href', v.url);
           if (dateEl) {

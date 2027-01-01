@@ -781,27 +781,44 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       window.__openEtymologySearch = openPanel;
 
       // ======================================================================
-      // ŽIVÁ KLIKACÍ SLOVA V IAST PŘEPISU ŠLÓK VŠECH 48 KNIH
+      // ŽIVÁ KLIKACÍ SLOVA V IAST PŘEPISU ŠLÓK NAPŘÍČ CELOU KNIHOVNOU
       // (pouze IAST, kde jsou slova oddělena mezerami — nikoli slepené dévanágarí)
       // ======================================================================
-      function enhanceClickableSanskritVerses() {
-        const containers = document.querySelectorAll('.mula-iast, .colophon-iast, .mangala-iast');
+      const IAST_SELECTOR = [
+        '.mula-iast',
+        '.colophon-iast',
+        '.mangala-iast',
+        '.sample-iast',
+        '.dw-iast',
+        '.vd-iast',
+        '.mv-iast',
+        '.dr-iast',
+        '.topic-iast',
+        '.ss-iast',
+      ].join(', ');
+
+      function enhanceClickableSanskritVerses(targetEl) {
+        const containers = targetEl
+          ? [targetEl]
+          : Array.from(document.querySelectorAll(IAST_SELECTOR));
         if (!containers.length) return;
 
         // Přidat nenápadný tip jednou na stránku k prvnímu .mula-box
-        const firstMula = document.querySelector('.mula-box');
-        if (firstMula && !firstMula.querySelector('.skt-click-tip')) {
-          const tip = document.createElement('div');
-          tip.className = 'skt-click-tip';
-          tip.setAttribute('data-pagefind-ignore', '');
-          tip.innerHTML = '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu pro okamžitý překlad a etymologii';
-          firstMula.insertBefore(tip, firstMula.firstChild);
+        if (!targetEl) {
+          const firstMula = document.querySelector('.mula-box');
+          if (firstMula && !firstMula.querySelector('.skt-click-tip')) {
+            const tip = document.createElement('div');
+            tip.className = 'skt-click-tip';
+            tip.setAttribute('data-pagefind-ignore', '');
+            tip.innerHTML = '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu pro okamžitý překlad a etymologii';
+            firstMula.insertBefore(tip, firstMula.firstChild);
+          }
         }
 
         const wordRe = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+/g;
 
         containers.forEach((container) => {
-          if (container.dataset.sktEnhanced) return;
+          if (!targetEl && container.dataset.sktEnhanced) return;
           container.dataset.sktEnhanced = '1';
 
           const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
@@ -832,6 +849,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               span.className = 'skt-click-word';
               span.setAttribute('role', 'button');
               span.setAttribute('tabindex', '0');
+              span.setAttribute('onclick', '');
               span.setAttribute('data-skt-word', word);
               span.title = 'Klikněte pro překlad a etymologii: ' + word;
               span.textContent = word;
@@ -848,13 +866,16 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         });
       }
 
+      window.__enhanceSanskritVerses = enhanceClickableSanskritVerses;
+
       document.addEventListener('click', (e) => {
-        const wordEl = e.target && e.target.closest ? e.target.closest('.skt-click-word') : null;
+        const rawTarget = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target;
+        const wordEl = rawTarget && rawTarget.closest ? rawTarget.closest('.skt-click-word') : null;
         if (!wordEl) return;
-        const sel = window.getSelection ? window.getSelection().toString() : '';
-        if (sel && sel.trim().length > 0) return;
         const word = wordEl.getAttribute('data-skt-word') || wordEl.textContent.trim();
         if (!word) return;
+        const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (sel.length > 0 && sel !== word) return;
         const mulaBox = wordEl.closest('.mula-box');
         const ctx = extractVerseSamasaContext(mulaBox, word);
         openPanel(word, ctx, true);
@@ -925,8 +946,14 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (ftBtn) {
           const q = ftBtn.getAttribute('data-ety-fulltext') || '';
           closePanel();
-          const inp = document.getElementById('sls-starlight-input') || document.getElementById('sls-topbar-input');
+          const inp =
+            document.getElementById('sls-starlight-input') ||
+            document.getElementById('sls-topbar-input') ||
+            document.getElementById('site-search-input');
           if (inp) {
+            if (inp.id === 'site-search-input') {
+              inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
             inp.focus();
             inp.value = q;
             inp.dispatchEvent(new Event('input', { bubbles: true }));

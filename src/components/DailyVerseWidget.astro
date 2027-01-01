@@ -60,6 +60,10 @@ const initial = verses[dayOfYear % verses.length];
     setText('dw-deva', v.devanagari);
     setText('dw-iast', v.iast);
     setText('dw-translation', v.translation);
+    const iastEl = document.getElementById('dw-iast');
+    if (iastEl && typeof window.__enhanceSanskritVerses === 'function') {
+      window.__enhanceSanskritVerses(iastEl);
+    }
     const link = document.getElementById('dw-url');
     if (link) link.setAttribute('href', v.url);
   })();
