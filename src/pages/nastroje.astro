@@ -422,30 +422,34 @@ const jsonLd = {
         </p>
 
         <div class="workshop-4grid">
-          <div class="w4-item">
+          <a class="w4-item" href="/sanskrt/#koreny">
             <h4>6.1 Databáze kořenů (Zlatých 108 + 1 017 √dhātu)</h4>
             <p>
               Dvourežimový katalog: <strong>108 pilířových kořenů advaita-védánty</strong> s 435 kontextovými překlady předpon + přepínač na <strong>kompletní literární Dhātupāṭhu (1 017 doložených √dhātu)</strong> pokrývající 100 % kořenů z našich 48 knih i klasického sanskrtu.
             </p>
-          </div>
-          <div class="w4-item">
+            <span class="w4-link">Otevřít databázi 1 017 kořenů →</span>
+          </a>
+          <a class="w4-item" href="/sanskrt/#casovac">
             <h4>6.2 Interaktivní časovač (Tiṅanta · 10 tříd)</h4>
             <p>
               Vyhledávání podle kořene i rychlá volba všech 10 slovesných tříd (<em>gaṇa</em> I–X). Přepíná 5 časů/způsobů (<em>Laṭ, Laṅ, Loṭ, Vidhiliṅ, Lṛṭ</em>) a 3 rody (<em>Parasmaipada, Ātmanepada, Karmaṇi</em> pasivum) — v dévanágarí, s barevně odlišeným kmenem/koncovkou a <strong>živým českým překladem vybraného času</strong>.
             </p>
-          </div>
-          <div class="w4-item">
+            <span class="w4-link">Otevřít časovač 10 tříd →</span>
+          </a>
+          <a class="w4-item" href="/sanskrt/#sklonovac">
             <h4>6.3 Interaktivní skloňovač (Subanta · 8 pádů)</h4>
             <p>
               <strong>16 pilířových vzorů védánty</strong> včetně nepravidelných kmenů <em>ātman</em>, <em>brahman</em> a zájmen mahāvākyí (<em>aham</em>, <em>tvam</em>, <em>tad</em>). U pravidelných vzorů zadáte <strong>libovolné vlastní slovo</strong> a skloňovač automaticky uplatní Pāṇiniho pravidlo <strong>ṇatva</strong> (<em>n → ṇ</em>, např. <em>śāstreṇa</em>).
             </p>
-          </div>
-          <div class="w4-item">
+            <span class="w4-link">Otevřít skloňovač 8 pádů →</span>
+          </a>
+          <a class="w4-item" href="/sanskrt/#gramatika">
             <h4>6.4 Základy mluvnice pro četbu šlók</h4>
             <p>
               Interaktivní <strong>Sandhi kalkulačka</strong> (<em>Svara-sandhi</em> i <em>Visarga-sandhi</em>), tabulka stupňování samohlásek <strong>Guṇa &amp; Vṛddhi</strong>, <strong>6 druhů složenin (<em>Samāsa</em>)</strong> a filtrovatelný přehled všech <strong>20 slovesných předpon (<em>Upasarga</em>)</strong>.
             </p>
-          </div>
+            <span class="w4-link">Otevřít základy mluvnice &amp; sandhi →</span>
+          </a>
         </div>
 
         <div class="tb-try-block">
@@ -1156,14 +1160,31 @@ const jsonLd = {
   }
 
   .w4-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     background: var(--paper);
     border: 1px solid var(--border-soft);
     border-radius: 8px;
     padding: 15px 17px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  }
+
+  .w4-item:hover {
+    transform: translateY(-2px);
+    border-color: #6f3b63;
+    box-shadow: 0 6px 18px rgba(111, 59, 99, 0.1);
+  }
+
+  :global(:root[data-theme='dark']) .w4-item:hover {
+    border-color: #c88db9;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
 
   .w4-item h4 {
-    margin: 0 0 6px;
+    margin: 0;
     font-family: var(--font-ui);
     font-size: 0.9rem;
     font-weight: 700;
@@ -1175,6 +1196,19 @@ const jsonLd = {
     font-size: 0.88rem;
     color: var(--ink);
     line-height: 1.55;
+  }
+
+  .w4-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #6f3b63;
+  }
+
+  :global(:root[data-theme='dark']) .w4-link {
+    color: #dfa8d1;
   }
 
   .tb-try-block {
