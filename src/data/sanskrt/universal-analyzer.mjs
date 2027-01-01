@@ -1436,8 +1436,10 @@ export class UniversalSanskritAnalyzer {
     const wholeDict = typeof dictLookup === 'function' ? dictLookup(ascii, ascii, ascii) : null;
     // Cvi-složeniny (sādhāraṇīkaroti, ekībhavati, viṣayīkaroti…) rozpoznej vždy jako první!
     const cviMatch = ascii.length >= 6 ? this.samasaAnalyzer.analyzeCvi(ascii, cleanedIast, this.verbAnalyzer) : null;
-    // Běžný samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné prosté sloveso ani zájmeno/částici
-    const isStrongSimpleVerb = Boolean(topVerb && topVerb.score >= 115 && !cleanedIast.includes('-'));
+    // Běžný samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné prosté sloveso/příčestí ani zájmeno/částici
+    const isStrongSimpleVerb = Boolean(
+      topVerb && !cleanedIast.includes('-') && (topVerb.score >= 115 || (topVerb.score >= 100 && ascii.length <= 7))
+    );
     const isPronounOrIndecl = Boolean(nomMatch && (nomMatch.kind === 'pronoun' || nomMatch.kind === 'indeclinable'));
     const samasaMatch =
       cviMatch ||
@@ -1528,27 +1530,68 @@ export class UniversalSanskritAnalyzer {
 //     Např. varṇayati -> „popisuje, líčí“ · prāhur -> „řekli / říkají“ · dṛśyante -> „jsou viděni“
 // ----------------------------------------------------------------------------
 const IRREG_CZ_VERBS = {
-  být: { p1s: 'jsem', p2s: 'jsi', p3s: 'je', p1p: 'jsme', p2p: 'jste', p3p: 'jsou', pastS: 'byl', pastP: 'byli', futS: 'bude', futP: 'budou', impS: 'buď!', impP: 'buďte!', passS: 'je', passP: 'jsou' },
-  jít: { p1s: 'jdu', p2s: 'jdeš', p3s: 'jde', p1p: 'jdeme', p2p: 'jdete', p3p: 'jdou', pastS: 'šel', pastP: 'šli', futS: 'půjde', futP: 'půjdou', impS: 'jdi!', impP: 'jděte!' },
-  vědět: { p1s: 'vím', p2s: 'víš', p3s: 'ví', p1p: 'víme', p2p: 'víte', p3p: 'vědí', pastS: 'věděl', pastP: 'věděli', passS: 'je znám', passP: 'jsou známi' },
-  znát: { p1s: 'znám', p2s: 'znáš', p3s: 'zná', p1p: 'známe', p2p: 'znáte', p3p: 'znají', pastS: 'znal', pastP: 'znali', passS: 'je poznán', passP: 'jsou poznáni' },
-  vidět: { p1s: 'vidím', p2s: 'vidíš', p3s: 'vidí', p1p: 'vidíme', p2p: 'vidíte', p3p: 'vidí', pastS: 'viděl', pastP: 'viděli', passS: 'je viděn / jeví se', passP: 'jsou viděni / jeví se' },
-  slyšet: { p1s: 'slyším', p2s: 'slyšíš', p3s: 'slyší', p1p: 'slyšíme', p2p: 'slyšíte', p3p: 'slyší', pastS: 'slyšel', pastP: 'slyšeli', passS: 'je slyšen', passP: 'jsou slyšeni' },
-  říci: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', passS: 'je řečen / nazývá se', passP: 'jsou řečeni' },
-  říct: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', passS: 'je řečen', passP: 'jsou řečeni' },
-  mluvit: { p1s: 'mluvím', p2s: 'mluvíš', p3s: 'mluví', p1p: 'mluvíme', p2p: 'mluvíte', p3p: 'mluví', pastS: 'mluvil / pravil', pastP: 'mluvili / pravili', passS: 'je vysloven / nazývá se', passP: 'jsou vysloveni' },
-  činit: { p1s: 'činím', p2s: 'činíš', p3s: 'činí', p1p: 'činíme', p2p: 'činíte', p3p: 'činí', pastS: 'činil / učinil', pastP: 'činili / učinili', passS: 'je činěn / koná se', passP: 'jsou činěni' },
-  konat: { p1s: 'konám', p2s: 'konáš', p3s: 'koná', p1p: 'konáme', p2p: 'konáte', p3p: 'konají', pastS: 'konal', pastP: 'konali', passS: 'je konán', passP: 'jsou konáni' },
-  stát: { p1s: 'stojím', p2s: 'stojíš', p3s: 'stojí', p1p: 'stojíme', p2p: 'stojíte', p3p: 'stojí', pastS: 'stál', pastP: 'stáli', impS: 'stůj!', impP: 'stůjte!' },
-  dát: { p1s: 'dávám', p2s: 'dáváš', p3s: 'dává', p1p: 'dáváme', p2p: 'dáváte', p3p: 'dávají', pastS: 'dal', pastP: 'dali', passS: 'je dán', passP: 'jsou dáni' },
-  moci: { p1s: 'mohu', p2s: 'můžeš', p3s: 'může', p1p: 'můžeme', p2p: 'můžete', p3p: 'mohou', pastS: 'mohl', pastP: 'mohli' },
-  chtít: { p1s: 'chci', p2s: 'chceš', p3s: 'chce', p1p: 'chceme', p2p: 'chcete', p3p: 'chtějí', pastS: 'chtěl', pastP: 'chtěli' },
-  žít: { p1s: 'žiji', p2s: 'žiješ', p3s: 'žije', p1p: 'žijeme', p2p: 'žijete', p3p: 'žijí', pastS: 'žil', pastP: 'žili' },
-  chránit: { p1s: 'chráním', p2s: 'chráníš', p3s: 'chrání', p1p: 'chráníme', p2p: 'chráníte', p3p: 'chrání', pastS: 'chránil', pastP: 'chránili', passS: 'je chráněn', passP: 'jsou chráněni' },
-  přijímat: { p1s: 'přijímám', p2s: 'přijímáš', p3s: 'přijímá', p1p: 'přijímáme', p2p: 'přijímáte', p3p: 'přijímají', pastS: 'přijímal', pastP: 'přijímali' },
-  poznat: { p1s: 'poznávám', p2s: 'poznáváš', p3s: 'poznává', p1p: 'poznáváme', p2p: 'poznáváte', p3p: 'poznávají', pastS: 'poznal', pastP: 'poznali', passS: 'je poznán', passP: 'jsou poznáni' },
-  stávat: { p1s: 'stávám', p2s: 'stáváš', p3s: 'stává', p1p: 'stáváme', p2p: 'stáváte', p3p: 'stávají', pastS: 'stával', pastP: 'stávali' },
+  být: { p1s: 'jsem', p2s: 'jsi', p3s: 'je', p1p: 'jsme', p2p: 'jste', p3p: 'jsou', pastS: 'byl', pastP: 'byli', futS: 'bude', futP: 'budou', impS: 'buď!', impP: 'buďte!', passS: 'je', passP: 'jsou', pp: 'stavší se / jsoucí', presP: 'jsoucí' },
+  jít: { p1s: 'jdu', p2s: 'jdeš', p3s: 'jde', p1p: 'jdeme', p2p: 'jdete', p3p: 'jdou', pastS: 'šel', pastP: 'šli', futS: 'půjde', futP: 'půjdou', impS: 'jdi!', impP: 'jděte!', pp: 'odešlý / došlý', presP: 'jdoucí' },
+  vědět: { p1s: 'vím', p2s: 'víš', p3s: 'ví', p1p: 'víme', p2p: 'víte', p3p: 'vědí', pastS: 'věděl', pastP: 'věděli', passS: 'je znám', passP: 'jsou známi', pp: 'poznaný / známý', presP: 'vědoucí' },
+  znát: { p1s: 'znám', p2s: 'znáš', p3s: 'zná', p1p: 'známe', p2p: 'znáte', p3p: 'znají', pastS: 'znal', pastP: 'znali', passS: 'je poznán', passP: 'jsou poznáni', pp: 'poznaný / známý', presP: 'znající' },
+  vidět: { p1s: 'vidím', p2s: 'vidíš', p3s: 'vidí', p1p: 'vidíme', p2p: 'vidíte', p3p: 'vidí', pastS: 'viděl', pastP: 'viděli', passS: 'je viděn / jeví se', passP: 'jsou viděni / jeví se', pp: 'viděný / spatřený', presP: 'vidící' },
+  slyšet: { p1s: 'slyším', p2s: 'slyšíš', p3s: 'slyší', p1p: 'slyšíme', p2p: 'slyšíte', p3p: 'slyší', pastS: 'slyšel', pastP: 'slyšeli', passS: 'je slyšen', passP: 'jsou slyšeni', pp: 'slyšený / vyslechnutý', presP: 'slyšící' },
+  říci: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', passS: 'je řečen / nazývá se', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
+  říct: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', passS: 'je řečen', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
+  říkat: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'říkal', pastP: 'říkali', passS: 'je řečen', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
+  mluvit: { p1s: 'mluvím', p2s: 'mluvíš', p3s: 'mluví', p1p: 'mluvíme', p2p: 'mluvíte', p3p: 'mluví', pastS: 'mluvil / pravil', pastP: 'mluvili / pravili', passS: 'je vysloven / nazývá se', passP: 'jsou vysloveni', pp: 'řečený / vyslovený', presP: 'mluvící' },
+  vyslovovat: { p1s: 'vyslovuji', p2s: 'vyslovuješ', p3s: 'vyslovuje', p1p: 'vyslovujeme', p2p: 'vyslovujete', p3p: 'vyslovují', pastS: 'vyslovoval', pastP: 'vyslovovali', pp: 'vyslovený', presP: 'vyslovující' },
+  vykládat: { p1s: 'vykládám', p2s: 'vykládáš', p3s: 'vykládá', p1p: 'vykládáme', p2p: 'vykládáte', p3p: 'vykládají', pastS: 'vykládal', pastP: 'vykládali', pp: 'vyložený', presP: 'vykládající' },
+  činit: { p1s: 'činím', p2s: 'činíš', p3s: 'činí', p1p: 'činíme', p2p: 'činíte', p3p: 'činí', pastS: 'činil / učinil', pastP: 'činili / učinili', passS: 'je činěn / koná se', passP: 'jsou činěni', pp: 'učiněný / vykonaný', presP: 'činící' },
+  konat: { p1s: 'konám', p2s: 'konáš', p3s: 'koná', p1p: 'konáme', p2p: 'konáte', p3p: 'konají', pastS: 'konal', pastP: 'konali', passS: 'je konán', passP: 'jsou konáni', pp: 'vykonaný / konaný', presP: 'konající' },
+  stát: { p1s: 'stojím', p2s: 'stojíš', p3s: 'stojí', p1p: 'stojíme', p2p: 'stojíte', p3p: 'stojí', pastS: 'stál', pastP: 'stáli', impS: 'stůj!', impP: 'stůjte!', pp: 'stojící / zakotvený', presP: 'stojící' },
+  dát: { p1s: 'dávám', p2s: 'dáváš', p3s: 'dává', p1p: 'dáváme', p2p: 'dáváte', p3p: 'dávají', pastS: 'dal', pastP: 'dali', passS: 'je dán', passP: 'jsou dáni', pp: 'daný', presP: 'dávající' },
+  moci: { p1s: 'mohu', p2s: 'můžeš', p3s: 'může', p1p: 'můžeme', p2p: 'můžete', p3p: 'mohou', pastS: 'mohl', pastP: 'mohli', pp: 'schopný', presP: 'mohoucí' },
+  chtít: { p1s: 'chci', p2s: 'chceš', p3s: 'chce', p1p: 'chceme', p2p: 'chcete', p3p: 'chtějí', pastS: 'chtěl', pastP: 'chtěli', pp: 'chtěný / žádaný', presP: 'chtějící' },
+  žít: { p1s: 'žiji', p2s: 'žiješ', p3s: 'žije', p1p: 'žijeme', p2p: 'žijete', p3p: 'žijí', pastS: 'žil', pastP: 'žili', pp: 'prožitý', presP: 'žijící' },
+  chránit: { p1s: 'chráním', p2s: 'chráníš', p3s: 'chrání', p1p: 'chráníme', p2p: 'chráníte', p3p: 'chrání', pastS: 'chránil', pastP: 'chránili', passS: 'je chráněn', passP: 'jsou chráněni', pp: 'chráněný', presP: 'chránící' },
+  přijímat: { p1s: 'přijímám', p2s: 'přijímáš', p3s: 'přijímá', p1p: 'přijímáme', p2p: 'přijímáte', p3p: 'přijímají', pastS: 'přijímal', pastP: 'přijímali', pp: 'přijatý', presP: 'přijímající' },
+  poznat: { p1s: 'poznávám', p2s: 'poznáváš', p3s: 'poznává', p1p: 'poznáváme', p2p: 'poznáváte', p3p: 'poznávají', pastS: 'poznal', pastP: 'poznali', passS: 'je poznán', passP: 'jsou poznáni', pp: 'poznaný', presP: 'poznávající' },
+  stávat: { p1s: 'stávám', p2s: 'stáváš', p3s: 'stává', p1p: 'stáváme', p2p: 'stáváte', p3p: 'stávají', pastS: 'stával', pastP: 'stávali', pp: 'stavší se', presP: 'stávající se' },
+  osvobodit: { p1s: 'osvobozuji', p2s: 'osvobozuješ', p3s: 'osvobozuje', p1p: 'osvobozujeme', p2p: 'osvobozujete', p3p: 'osvobozují', pastS: 'osvobodil', pastP: 'osvobodili', pp: 'osvobozený', presP: 'osvobozující' },
+  propustit: { p1s: 'propouštím', p2s: 'propouštíš', p3s: 'propouští', p1p: 'propouštíme', p2p: 'propouštíte', p3p: 'propouští', pastS: 'propustil', pastP: 'propustili', pp: 'propuštěný / osvobozený', presP: 'propouštějící' },
+  dosáhnout: { p1s: 'dosahuji', p2s: 'dosahuješ', p3s: 'dosahuje', p1p: 'dosahujeme', p2p: 'dosahujete', p3p: 'dosahují', pastS: 'dosáhl', pastP: 'dosáhli', pp: 'dosažený', presP: 'dosahující' },
 };
+
+function makeCzParticiple(rawInf, mode) {
+  const parts = String(rawInf || '').trim().split(/\s+/);
+  if (!parts.length) return '';
+  const verb = parts[0].toLowerCase();
+  const ir = IRREG_CZ_VERBS[verb];
+
+  if (mode === 'pp') {
+    if (ir && ir.pp) return ir.pp;
+    if (verb.endsWith('ovat') && verb.length >= 6) return verb.slice(0, -4) + 'ovaný';
+    if (verb.endsWith('at') && verb.length >= 4) return verb.slice(0, -2) + 'aný';
+    if (verb.endsWith('it') && verb.length >= 4) {
+      const st = verb.slice(0, -2);
+      return st.endsWith('n') ? st + 'ěný' : st + 'ený';
+    }
+    if (verb.endsWith('ět') && verb.length >= 4) return verb.slice(0, -2) + 'ěný';
+    if (verb.endsWith('nout') && verb.length >= 6) return verb.slice(0, -4) + 'nutý';
+    return '';
+  }
+  if (mode === 'presP') {
+    if (ir && ir.presP) return ir.presP;
+    if (verb.endsWith('ovat') && verb.length >= 6) return verb.slice(0, -4) + 'ující';
+    if (verb.endsWith('at') && verb.length >= 4) return verb.slice(0, -2) + 'ající';
+    if ((verb.endsWith('it') || verb.endsWith('ět') || verb.endsWith('et')) && verb.length >= 4) return verb.slice(0, -2) + 'ící';
+    if (verb.endsWith('nout') && verb.length >= 6) return verb.slice(0, -4) + 'noucí';
+    return '';
+  }
+  if (mode === 'gerundive') {
+    const ppRaw = makeCzParticiple(rawInf, 'pp');
+    const pp = ppRaw ? ppRaw.split(/\s*\/\s*/)[0].trim() : '';
+    if (pp) return `má být ${pp.replace(/ý$/, '')} (hodný toho, aby byl ${pp})`;
+    return `má být (${rawInf})`;
+  }
+  return '';
+}
 
 function inflectOneCzInf(rawInf, personNum, isPl, tense, isPass) {
   const parts = String(rawInf || '').trim().split(/\s+/);
@@ -1646,10 +1689,29 @@ function inflectOneCzInf(rawInf, personNum, isPl, tense, isPass) {
 function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel) {
   if (!root || !root.meaning) return '';
   const tl = String(tenseLabel || '').toLowerCase();
-  const isPart = /příčest|gerundiv/.test(tl);
-  if (isPart) return '';
+  const isGerundive = /gerundiv/.test(tl);
+  const isPastPart = /příčestí minul/.test(tl);
+  const isPresPart = /příčestí přít/.test(tl);
   const isGer = /přechodník|gerundium/.test(tl);
   const isInf = /infinitiv/.test(tl);
+
+  const infs = String(root.meaning)
+    .replace(/\([^)]*\)/g, '')
+    .split(/[,;]/)
+    .map((x) => x.trim())
+    .filter((x) => /^[a-záčďéěíňóřšťúůýž]+(\s+s[ei])?$/i.test(x))
+    .slice(0, 3);
+
+  if (isPastPart || isPresPart || isGerundive) {
+    const mode = isGerundive ? 'gerundive' : isPastPart ? 'pp' : 'presP';
+    const forms = [];
+    for (const inf of infs) {
+      const f = makeCzParticiple(inf, mode);
+      if (f && !forms.some((prev) => prev.includes(f) || f.includes(prev))) forms.push(f);
+      if (forms.length >= (isGerundive ? 1 : 2)) break;
+    }
+    return forms.join(', ');
+  }
 
   let personNum = 3;
   let isPl = false;
@@ -1661,15 +1723,8 @@ function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel) {
   const isPass = voice === 'PASS' || /pasiv/i.test(tl);
   const effTense = isInf ? 'inf' : isGer ? 'ger' : tense || 'lat';
 
-  const infs = String(root.meaning)
-    .replace(/\([^)]*\)/g, '')
-    .split(/[,;]/)
-    .map((x) => x.trim())
-    .filter((x) => /^[a-záčďéěíňóřšťúůýž]+(\s+s[ei])?$/i.test(x))
-    .slice(0, 2);
-
   const forms = [];
-  for (const inf of infs) {
+  for (const inf of infs.slice(0, 2)) {
     const f = inflectOneCzInf(inf, personNum, isPl, effTense, isPass);
     if (f && !forms.includes(f)) forms.push(f);
   }
