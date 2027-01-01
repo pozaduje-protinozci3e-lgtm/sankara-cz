@@ -1080,7 +1080,8 @@ export function renderUniversalGrammarCard(result, rawQuery) {
         <ol class="ug-members-list">${membersHtml}</ol>
       </div>
       <div class="ug-links">
-        <a class="ug-link ug-link-sec" href="${esc(p.gramatikaUrl)}">Přehled 6 druhů složenin (Samāsa) &amp; sandhi →</a>
+        <a class="ug-link ug-link-sec" href="${esc(p.gramatikaUrl)}">Přehled 6 druhů složenin (Samāsa) →</a>
+        ${p.sandhiNotes.length ? `<a class="ug-link ug-link-sec" href="${esc(p.sandhiUrl || '/sanskrt/#sandhi')}">Sandhi kalkulačka →</a>` : ''}
       </div>`;
   } else if (p.kind === 'verb') {
     badgeTitle = '✦ SLOVESNÝ TVAR · POSTUPNÝ ROZKLAD KE KOŘENI √DHĀTU';

@@ -903,7 +903,8 @@ export class SamasaAnalyzer {
       wholeMeaning: dictEntry?.meaning || '',
       sandhiNotes,
       members,
-      gramatikaUrl: '/sanskrt/#gramatika',
+      gramatikaUrl: '/sanskrt/#samasa',
+      sandhiUrl: '/sanskrt/#sandhi',
     };
   }
 }
