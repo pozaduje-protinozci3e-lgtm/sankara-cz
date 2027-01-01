@@ -673,7 +673,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           chosen.sort((a, b) => a.pos - b.pos);
           const covered = chosen.reduce((acc, c) => acc + c.len, 0);
           if (chosen.length >= 2 && covered >= clean.length * 0.6 && chosen[0].pos <= 1) {
-            currentStemHint = 'rozložena složenina na ' + chosen.length + ' členy';
+            currentStemHint = 'navíc ' + chosen.length + ' dílčí hesla ze slovníku';
             for (let k = 0; k < chosen.length; k++) {
               scored.push({ kind: 'word', score: 900 - k * 20, item: chosen[k].w });
             }

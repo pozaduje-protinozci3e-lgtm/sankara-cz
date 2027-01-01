@@ -103,11 +103,11 @@ const SAMASA_LEXICON = [
   ['pratyakṣa', 'pratyakṣa', 'příd. / podst. jm.', 'přímý, smyslové vnímání', { kind: 'adj', pat: 'a-n' }],
   ['niḥśreyasa', 'niḥśreyasa', 'podst. jm. (stř.)', 'nejvyšší dobro, osvobození', { kind: 'noun', pat: 'a-n' }],
   ['ānantarya', 'ānantarya', 'podst. jm. (stř.)', 'bezprostřední následnost', { kind: 'noun', pat: 'a-n' }],
-  ['tat', 'tad', 'zájmeno', 'to, ono, Brahman', { kind: 'pron', pat: 'tad-n' }],
-  ['tad', 'tad', 'zájmeno (sandhi t→d)', 'to, ono, Brahman', { kind: 'pron', pat: 'tad-n' }],
-  ['mat', 'asmad', 'zájmeno 1. os.', 'můj, mně', { kind: 'pron', pat: 'aham' }],
-  ['mad', 'asmad', 'zájmeno 1. os.', 'můj, mně', { kind: 'pron', pat: 'aham' }],
-  ['tvat', 'yuṣmad', 'zájmeno 2. os.', 'tvůj, tebe', { kind: 'pron', pat: 'tvam' }],
+  ['tat', 'tad', 'zájmeno', 'to, ono, Brahman', { kind: 'pron', pat: 'tad-n', firstOnly: true }],
+  ['tad', 'tad', 'zájmeno (sandhi t→d)', 'to, ono, Brahman', { kind: 'pron', pat: 'tad-n', firstOnly: true }],
+  ['mat', 'asmad', 'zájmeno 1. os.', 'můj, mně', { kind: 'pron', pat: 'aham', firstOnly: true }],
+  ['mad', 'asmad', 'zájmeno 1. os.', 'můj, mně', { kind: 'pron', pat: 'aham', firstOnly: true }],
+  ['tvat', 'yuṣmad', 'zájmeno 2. os.', 'tvůj, tebe', { kind: 'pron', pat: 'tvam', firstOnly: true }],
 
   // Slovesná příčestí a dějové členy
   ['sat', 'sat', 'příčestí / podst. jm.', 'Jsoucno, čisté Bytí (√as)', { kind: 'part', rootId: 'as' }],
@@ -288,8 +288,8 @@ const SAMASA_LEXICON = [
   ['gāmin', '-gāmin (√gam)', 'slovesný člen (upapada)', 'kráčející, vedoucí k (√gam)', { kind: 'upapada', pat: 'in-m', rootId: 'gam' }],
   ['tva', '-tva', 'abstraktní přípona (stř.)', 'povaha / stav „býti čím“ (-ost)', { kind: 'suffix', pat: 'a-n' }],
   ['tā', '-tā', 'abstraktní přípona (žen.)', 'povaha / stav „býti čím“ (-ost)', { kind: 'suffix', pat: 'aa-f' }],
-  ['vat', '-vat', 'přivlastňovací přípona (matup)', 'obdařený čím, mající (např. mithyājñānavat)', { kind: 'suffix', pat: 'vat-m' }],
-  ['mat', '-mat', 'přivlastňovací přípona (matup)', 'obdařený čím, nadaný čím (např. buddhimat)', { kind: 'suffix', pat: 'vat-m' }],
+  ['vat', '-vat (m. -vān, stř. -vat)', 'přivlastňovací přípona (matup)', 'obdařený čím, mající (např. mithyājñānavat / bhagavān)', { kind: 'suffix', pat: 'vat-m' }],
+  ['mat', '-mat (m. -mān, stř. -mat)', 'přivlastňovací přípona (matup)', 'obdařený čím, nadaný čím (např. śaktimat / śaktimān = nadaný silou)', { kind: 'suffix', pat: 'vat-m' }],
 ];
 
 // Dvojice pro automatické rozpoznání Dvandva (slučovací složeniny A + B)
@@ -311,7 +311,13 @@ const LAST_MEMBER_INFLECTIONS = [
   { suf: 'tvat', stemAdd: 'tva', caseLabel: '5. pád j. č. stř. (-tvāt · „protože má povahu…“)' },
   { suf: 'tvam', stemAdd: 'tva', caseLabel: '1./2. pád j. č. stř. (-tvam · abstraktní stav)' },
   { suf: 'tve', stemAdd: 'tva', caseLabel: '7. pád j. č. stř. (-tve · „při / v povaze…“)' },
-  // Souhláskové kmeny (-as: cetasaḥ/manasaḥ; -vat/-mat: mithyājñānavataḥ; -in: arthinā/dehinaḥ)
+  // Souhláskové kmeny (-as: cetasaḥ/manasaḥ; -vat/-mat: śaktimān/mithyājñānavataḥ; -in: arthinā/dehinaḥ)
+  { suf: 'mantah', stemAdd: 'mat', caseLabel: '1. pád mn. č. muž. (-mantaḥ · kmen -mat)' },
+  { suf: 'vantah', stemAdd: 'vat', caseLabel: '1. pád mn. č. muž. (-vantaḥ · kmen -vat)' },
+  { suf: 'mantam', stemAdd: 'mat', caseLabel: '2. pád j. č. muž. (-mantam · akuzativ kmene -mat)' },
+  { suf: 'vantam', stemAdd: 'vat', caseLabel: '2. pád j. č. muž. (-vantam · akuzativ kmene -vat)' },
+  { suf: 'man', stemAdd: 'mat', caseLabel: '1. pád j. č. muž. (-mān · nominativ kmene -mat)' },
+  { suf: 'van', stemAdd: 'vat', caseLabel: '1. pád j. č. muž. (-vān · nominativ kmene -vat)' },
   { suf: 'asah', stemAdd: 'as', caseLabel: '5./6. pád j. č. (-asaḥ · genitiv / ablativ kmene na -as)' },
   { suf: 'asa', stemAdd: 'as', caseLabel: '3. pád j. č. (-asā · instrumentál kmene na -as)' },
   { suf: 'asi', stemAdd: 'as', caseLabel: '7. pád j. č. (-asi · lokativ kmene na -as)' },
@@ -393,21 +399,27 @@ function buildLongVowelMask(iast) {
 export class SamasaAnalyzer {
   constructor(extraVocabRows = []) {
     this.lexMap = new Map();
+    this.endSuffixMap = new Map();
     for (const [comp, lemma, pos, meaning, opts = {}] of SAMASA_LEXICON) {
       const k = toAsciiKey(comp);
       if (!k) continue;
+      const entry = {
+        key: k,
+        comp,
+        lemma,
+        pos,
+        meaning,
+        kind: opts.kind || 'noun',
+        pat: opts.pat || null,
+        rootId: opts.rootId || null,
+        firstOnly: Boolean(opts.firstOnly),
+        core: true,
+      };
+      if (entry.kind === 'suffix') {
+        this.endSuffixMap.set(k, entry);
+      }
       if (!this.lexMap.has(k)) {
-        this.lexMap.set(k, {
-          key: k,
-          comp,
-          lemma,
-          pos,
-          meaning,
-          kind: opts.kind || 'noun',
-          pat: opts.pat || null,
-          rootId: opts.rootId || null,
-          core: true,
-        });
+        this.lexMap.set(k, entry);
       }
     }
     if (Array.isArray(extraVocabRows) && extraVocabRows.length) {
@@ -661,6 +673,7 @@ export class SamasaAnalyzer {
           const tryEmit = (lex, nextPos, nextReq, sandhiOut, extraPenalty = 0) => {
             if (!lex) return;
             const okPos =
+              (lex.firstOnly && i > 0 ? false : true) &&
               (lex.kind === 'upapada' && !isLast && lex.key.length <= 2 ? false : true) &&
               (lex.kind === 'suffix' && !isLast && lex.key !== 'tva' ? false : true) &&
               (lex.kind === 'neg' && i > 0 && lex.key === 'an' ? false : true) &&
@@ -702,8 +715,9 @@ export class SamasaAnalyzer {
             });
           };
 
-          // 1. Přímá shoda celého segmentu `surface`
-          const directLex = this.lexMap.get(surface);
+          // 1. Přímá shoda celého segmentu `surface` (na konci upřednostni koncové přípony -mat / -vat před zájmenem mat)
+          const directLex =
+            (isLast && i > 0 && this.endSuffixMap.get(surface)) || this.lexMap.get(surface);
           if (directLex) {
             tryEmit(directLex, j, '', null, 0);
 
@@ -787,6 +801,13 @@ export class SamasaAnalyzer {
     const last = parts[parts.length - 1].lex;
     const effectiveLast = last.kind === 'suffix' && parts.length >= 3 ? parts[parts.length - 2].lex : last;
 
+    if (last.kind === 'suffix' && (last.key === 'mat' || last.key === 'vat')) {
+      return {
+        type: 'Matup-složenina (-mat / -vat)',
+        desc: 'přivlastňovací tvar s příponou -mat / -vat („obdařený čím, nadaný čím“; 1. pád muž. -mān / -vān, stř. -mat / -vat)',
+      };
+    }
+
     if (first.kind === 'num') {
       return { type: 'Dvigu', desc: 'číslovková složenina — 1. člen je číslovka udávající ucelený soubor' };
     }
@@ -842,6 +863,11 @@ export class SamasaAnalyzer {
     const caseShort = wholeCase && !wholeCase.startsWith('základní') ? ` [${wholeCase.split(' (')[0]}]` : '';
     const encNote = enclitic === 'api' ? ' (a také / i)' : '';
 
+    const lastPart = parts[parts.length - 1];
+    if (lastPart.lex.kind === 'suffix' && (lastPart.lex.key === 'mat' || lastPart.lex.key === 'vat') && parts.length >= 2) {
+      return `obdařený / nadaný čím: ${glosses.slice(0, -1).join(' · ')}${caseShort}${encNote}`;
+    }
+
     if (samasaType === 'Dvandva + Tatpuruṣa' && glosses.length >= 3) {
       if (glosses.length === 3) {
         return `${glosses[2]} ← (${glosses[0]} a ${glosses[1]})${caseShort}${encNote}`;
@@ -884,11 +910,7 @@ export class SamasaAnalyzer {
     }
 
     // Tatpuruṣa / Karmadhāraya + Tatpuruṣa: čti zprava doleva (tradiční pořadí určování v sanskrtu!)
-    const lastPart = parts[parts.length - 1];
     if (lastPart.lex.kind === 'suffix' && parts.length >= 2) {
-      if (lastPart.lex.key === 'vat' || lastPart.lex.key === 'mat') {
-        return `obdařený / mající: ${glosses.slice(0, -1).join(' ')}${caseShort}${encNote}`;
-      }
       return `povaha / stav: ${glosses.slice(0, -1).join(' ')}${caseShort}${encNote}`;
     }
     if (parts.length === 2) {
@@ -976,6 +998,9 @@ export class SamasaAnalyzer {
     }
 
     const lastPart = parts[parts.length - 1];
+    if (!finalSuf && lastPart.lex.kind === 'suffix' && (lastPart.lex.key === 'mat' || lastPart.lex.key === 'vat')) {
+      wholeCase = 'základní kmen / 1.–2. pád stř. (-mat / -vat; 1. pád muž. -mān / -vān)';
+    }
     const hasNatva =
       (finalSuf === 'ena' || finalSuf === 'anam' || finalSuf === 'ani' || finalSuf === 'ina' || finalSuf === 'una') &&
       needsNatva(lastPart.lex.lemma.replace(/[aāiīuū]$/, ''));
@@ -1001,14 +1026,15 @@ export class SamasaAnalyzer {
         });
       }
       if (lex.pat) {
-        const isCust = !['aham', 'tvam', 'tad-n'].includes(lex.pat);
-        const targetForm = isFinal && finalSuf ? toAsciiKey(lex.lemma.replace(/[aāiīuū]$/, '') + finalSuf) : '';
+        const isCust = !['aham', 'tvam', 'tad-n', 'vat-m'].includes(lex.pat) && lex.kind !== 'suffix';
+        const cleanLemma = lex.lemma.replace(/^-|\s*\(.*\)$/g, '');
+        const targetForm = isFinal && finalSuf && isCust ? toAsciiKey(cleanLemma.replace(/[aāiīuū]$/, '') + finalSuf) : '';
         const params = new URLSearchParams();
         params.set('pattern', lex.pat);
-        if (isCust) params.set('word', lex.lemma);
+        if (isCust) params.set('word', cleanLemma);
         if (targetForm) params.set('form', targetForm);
         links.push({
-          label: isFinal && finalSuf ? 'Skloňovač (vč. pádu)' : 'Skloňovač',
+          label: isFinal && finalSuf && isCust ? 'Skloňovač (vč. pádu)' : 'Skloňovač',
           href: `/sanskrt/?${params.toString()}#sklonovac`,
           kind: 'decl',
         });
