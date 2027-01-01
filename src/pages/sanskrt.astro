@@ -1477,7 +1477,7 @@ const jsonLd = {
         conjVoice = r?.pada === 'A' ? 'A' : 'P';
         conjTense = 'lat';
         renderConjugator();
-        document.getElementById('casovac')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('casovac')?.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
 
       quickRootBtns.forEach((b) => {
@@ -1497,7 +1497,7 @@ const jsonLd = {
           const r = ROOT_MAP.get(id);
           conjVoice = r?.pada === 'A' ? 'A' : 'P';
           renderConjugator();
-          document.getElementById('casovac')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('casovac')?.scrollIntoView({ behavior: 'auto', block: 'start' });
         });
       });
 
@@ -1979,6 +1979,15 @@ const jsonLd = {
             sandhiModeBtns.forEach((x) => x.classList.toggle('is-active', x.dataset.sandhiMode === sandhiMode));
             populateSandhiSelects();
           }
+
+          // Okamžité dosazení pozice na cílovou kotvu bez rolování po vykreslení tabulek
+          const hashId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+          if (hashId) {
+            const targetEl = document.getElementById(hashId);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
+          }
         } catch {}
       })();
     </script>
@@ -2026,7 +2035,7 @@ const jsonLd = {
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: auto; }
 
   body.page {
     margin: 0;
@@ -2935,6 +2944,7 @@ const jsonLd = {
 
   .gram-card {
     margin-bottom: 20px;
+    scroll-margin-top: 84px;
   }
 
   .gram-card h3 {
