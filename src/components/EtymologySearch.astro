@@ -823,8 +823,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           while ((match = wordRe.exec(text)) !== null) {
             const word = match[0];
             if (word.length < 2) continue;
-            // Přeskoč ryze česká slova s českou diakritikou (ě, ř, ů, ž, č)
-            if (/[ěěřůžčĚŘŮŽČ]/.test(word)) continue;
+            // Přeskoč ryze česká slova s českou diakritikou (ě, ř, ů, ž, č, š, ď, ť, ň, ý, é, ó, ú)
+            if (/[ěěřůžčšďťňýéóúĚŘŮŽČŠĎŤŇÝÉÓÚ]/.test(word)) continue;
             hasWord = true;
             wrappedAny = true;
             if (match.index > lastIdx) {
@@ -868,45 +868,55 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         return depth > 0;
       }
 
-      // Klikací IAST v závorkách v Bodě 3 (český překlad Šankarovy bhāṣyi) celé Prasthānatrayi
-      function enhancePrasthanatrayiBhashyaIast() {
+      // Klikací IAST v závorkách (<em>...</em>) všude v českých textech a překladech na webu
+      function enhanceParentheticalIastEverywhere() {
         const p = window.location.pathname || '';
-        if (!/^\/(kapitola-\d+|brahmasutra|upanisady)\//.test(p)) return false;
-        const root = document.querySelector('.sl-markdown-content');
+        if (/^\/en(\/|$)/.test(p)) return false;
+        const root = document.querySelector('.sl-markdown-content') || document.querySelector('main');
         if (!root) return false;
 
-        let foundAny = false;
-        const headings = root.querySelectorAll('h3');
-        headings.forEach((h3) => {
-          const title = (h3.textContent || '').trim();
-          if (!/^3\.\s.*p[řr]eklad/i.test(title)) return;
+        const SKIP_ANCESTORS = [
+          '.mula-box',
+          '.colophon-box',
+          '.samasa-box',
+          '.pdf-edition-banner',
+          '.reading-comfort-bar',
+          '.skt-click-tip',
+          '.skt-click-word',
+          '.controls-panel',
+          '.search-panel',
+          'nav',
+          'header',
+          'footer',
+          'h1',
+          'h2',
+          'h3',
+          'h4',
+          'h5',
+          'h6',
+          'a',
+          'button',
+          'summary',
+          'code',
+          'pre',
+        ].join(', ');
 
-          const startNode = h3.closest('.sl-heading-wrapper') || h3;
-          let el = startNode.nextElementSibling;
-          let steps = 0;
-          while (el && steps < 120) {
-            if (
-              el.matches('h2, h3, .mula-box') ||
-              (el.classList && el.classList.contains('sl-heading-wrapper') && el.querySelector('h2, h3'))
-            ) {
-              break;
-            }
-            const ems = el.querySelectorAll ? el.querySelectorAll('em') : [];
-            ems.forEach((em) => {
-              if (em.dataset.sktEnhanced) return;
-              if (em.closest('a, button, .skt-click-word, .skt-click-tip')) return;
-              if (em.querySelector('a, button')) return;
-              if (!isEmInsideParens(em)) return;
-              const raw = (em.textContent || '').trim();
-              if (raw.length < 2) return;
-              if (/[ěěřůžčĚŘŮŽČ„“]/.test(raw)) return;
-              if (/^Komentář/i.test(raw)) return;
-              if (wrapIastContainer(em, false)) {
-                foundAny = true;
-              }
-            });
-            el = el.nextElementSibling;
-            steps++;
+        const CZECH_CHARS_RE = /[ěěřůžčšďťňýéóúĚŘŮŽČŠĎŤŇÝÉÓÚ„“]/;
+        const CZECH_LABEL_RE = /^(Komentář|např\.|viz\s|tj\.|srv\.|srov\.|dosl\.|doslova\s|neboli\s|kap\.|verš|str\.)/i;
+
+        let foundAny = false;
+        const ems = root.querySelectorAll('em');
+        ems.forEach((em) => {
+          if (em.dataset.sktEnhanced) return;
+          if (em.closest(SKIP_ANCESTORS)) return;
+          if (em.querySelector('a, button, .skt-click-word')) return;
+          if (!isEmInsideParens(em)) return;
+          const raw = (em.textContent || '').trim();
+          if (raw.length < 2) return;
+          if (CZECH_CHARS_RE.test(raw)) return;
+          if (CZECH_LABEL_RE.test(raw)) return;
+          if (wrapIastContainer(em, false)) {
+            foundAny = true;
           }
         });
         return foundAny;
@@ -921,12 +931,12 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           wrapIastContainer(container, Boolean(targetEl));
         });
 
-        let hasBhashyaIast = false;
+        let hasParenIast = false;
         if (!targetEl) {
-          hasBhashyaIast = enhancePrasthanatrayiBhashyaIast();
+          hasParenIast = enhanceParentheticalIastEverywhere();
         }
 
-        if (!containers.length && !hasBhashyaIast) return;
+        if (!containers.length && !hasParenIast) return;
 
         // Přidat nenápadný tip jednou na stránku k prvnímu .mula-box
         if (!targetEl) {
@@ -935,8 +945,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             const tip = document.createElement('div');
             tip.className = 'skt-click-tip';
             tip.setAttribute('data-pagefind-ignore', '');
-            tip.innerHTML = hasBhashyaIast
-              ? '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu (verše i závorky v překladu bhāṣyi) pro okamžitý překlad a etymologii'
+            tip.innerHTML = hasParenIast
+              ? '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu (ve verších i v závorkách v textu) pro okamžitý překlad a etymologii'
               : '<span class="sct-glyph" lang="sa" translate="no">अ</span> Klikněte na libovolné slovo v IAST přepisu pro okamžitý překlad a etymologii';
             firstMula.insertBefore(tip, firstMula.firstChild);
           }
