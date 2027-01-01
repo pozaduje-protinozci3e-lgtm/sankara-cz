@@ -104,6 +104,7 @@ const CURATED_NOUNS = [
   ['nabhas', 'as-n', 'střední (-as)', 'nebe, prostor, obloha'],
   ['payas', 'as-n', 'střední (-as)', 'voda, mléko'],
   ['saras', 'as-n', 'střední (-as)', 'jezero, tůň'],
+  ['chandas', 'as-n', 'střední (-as)', 'védský hymnus, posvátné metrum (mn. č. chandāṃsi)'],
 
   // Kmeny na -in (yogin / sākṣin / dehin)
   ['yogin', 'in-m', 'mužský (-in)', 'jogín, uskutečňovatel jógy a sjednocení'],
@@ -213,6 +214,8 @@ const CURATED_NOUNS = [
   ['candra', 'a-m', 'mužský (-a)', 'měsíc'],
   ['samudra', 'a-m', 'mužský (-a)', 'oceán'],
   ['vṛkṣa', 'a-m', 'mužský (-a)', 'strom'],
+  ['aśvattha', 'a-m', 'mužský (-a)', 'posvátný fíkovník aśvattha, symbol kosmického stromu bytí („nevydrží ani do zítřka“)'] ,
+  ['pravāla', 'a-m', 'mužský (-a)', 'výhonek, mladý pupen'],
   ['yajña', 'a-m', 'mužský (-a)', 'oběť, posvátný úkon'],
   ['āśrama', 'a-m', 'mužský (-a)', 'životní stadium, poustevna'],
   ['varṇa', 'a-m', 'mužský (-a)', 'stav, barva, hláska'],
@@ -262,6 +265,10 @@ const CURATED_NOUNS = [
   ['hṛdaya', 'a-n', 'střední (-a)', 'srdce, duchovní střed bytosti'],
   ['kaumāra', 'a-n', 'střední (-a)', 'dětství, chlapecký věk (BG 2.13)'],
   ['yauvana', 'a-n', 'střední (-a)', 'mládí, jinošský věk (BG 2.13)'],
+  ['avyaya', 'a-n', 'příd. / podst. jm. (-a)', 'neubývající, nepomíjivý, nehynoucí, neměnný (a- + vyaya z vi + √i)'],
+  ['parṇa', 'a-n', 'střední (-a)', 'list, listoví (v BG 15.1 obraz védských hymnů na stromu saṃsāry)'],
+  ['mūla', 'a-n', 'střední (-a)', 'kořen, původ, prvotní základ'],
+  ['śastra', 'a-n', 'střední (-a)', 'zbraň, meč, sekera (asaṅgaśastra = zbraň odpoutanosti)'],
   ['turīya', 'a-n', 'střední (-a)', 'Čtvrtý — čisté nedvojné Vědomí za třemi stavy'],
   ['mitra', 'a-n', 'střední (-a)', 'přítel'],
   ['kula', 'a-n', 'střední (-a)', 'rod, rodina'],
@@ -291,6 +298,7 @@ const CURATED_NOUNS = [
   ['kriyā', 'aa-f', 'ženský (-ā)', 'činnost, úkon, rituál'],
   ['dayā', 'aa-f', 'ženský (-ā)', 'soucit'],
   ['kṣamā', 'aa-f', 'ženský (-ā)', 'trpělivost, odpuštění'],
+  ['śākhā', 'aa-f', 'ženský (-ā)', 'větev, odnož'],
   ['gītā', 'aa-f', 'ženský (-ā)', 'píseň (Bhagavadgítá)'],
 
   // Mužské kmeny na -i (muni)
@@ -390,11 +398,13 @@ const CURATED_PRONOUNS = [
   ['etāni', 'etad', 'tad-n', '1./2. pád mn. č. (střední)', 'právě tato'],
   ['eteṣām', 'etad', 'tad-n', '6. pád mn. č. (muž./stř.)', 'právě těchto'],
 
-  // tad — ženský rod + sa (mužský rod bez visargy před souhláskou)
+  // tad — mužský i ženský rod (rozlišujeme krátké tam = muž. „jej“ vs. dlouhé tām = žen. „ji“)
   ['sa', 'tad', 'tad-n', '1. pád j. č. (mužský · sandhi)', 'on, ten (saḥ ztrácí visargu před souhláskou)'],
   ['saḥ', 'tad', 'tad-n', '1. pád j. č. (mužský)', 'on, ten (často so ’ham = saḥ + aham)'],
+  ['tam', 'tad', 'tad-n', '2. pád j. č. (mužský)', 'jej, jeho, toho (při dlouhém tām ženský rod: ji, tu)'],
+  ['tān', 'tad', 'tad-n', '2. pád mn. č. (mužský)', 'je, ty (mužský rod)'],
   ['sā', 'tad', 'tad-n', '1. pád j. č. (ženský)', 'ona, ta'],
-  ['tām', 'tad', 'tad-n', '2. pád j. č. (ženský)', 'ji, tu'],
+  ['tām', 'tad', 'tad-n', '2. pád j. č. (ženský)', 'ji, tu (s dlouhým ā; krátké tam/taṃ je muž. „jej, toho“ )'],
   ['tayā', 'tad', 'tad-n', '3. pád j. č. (ženský)', 'jí, tou'],
   ['tasyai', 'tad', 'tad-n', '4. pád j. č. (ženský)', 'jí, té'],
   ['tasyāḥ', 'tad', 'tad-n', '5./6. pád j. č. (ženský)', 'od ní / její, té'],
@@ -555,6 +565,7 @@ export class UniversalSanskritAnalyzer {
     this.samasaAnalyzer = new SamasaAnalyzer(samasaVocabRows, samasaCorpus);
     this.nominalMap = new Map(); // asciiForm -> Array<NominalHit>
     this.pronounMap = new Map(); // asciiForm -> PronounHit
+    this.pronounExactMap = new Map(); // iastForm (bez ṃ/ṁ -> m, ale se zachováním délky ā/ī/ū) -> PronounHit
     this.indeclMap = new Map(); // asciiForm -> IndeclHit
     this._buildNominalIndex();
   }
@@ -697,17 +708,22 @@ export class UniversalSanskritAnalyzer {
       }
     }
 
-    // 3. Doplňková zájmena (idam, etad, yad, kim, sarva, ženský rod tad)
+    // 3. Doplňková zájmena (idam, etad, yad, kim, sarva, mužský i ženský rod tad)
     for (const [formIast, lemma, patId, gramInfo, meaning] of CURATED_PRONOUNS) {
+      const exactKey = formIast.toLowerCase().replace(/[ṃṁ]/g, 'm');
+      const rec = {
+        lemma,
+        patternId: patId,
+        formIast,
+        cases: [gramInfo],
+        meaning,
+      };
+      if (!this.pronounExactMap.has(exactKey)) {
+        this.pronounExactMap.set(exactKey, rec);
+      }
       const fk = toAsciiKey(formIast);
       if (!this.pronounMap.has(fk)) {
-        this.pronounMap.set(fk, {
-          lemma,
-          patternId: patId,
-          formIast,
-          cases: [gramInfo],
-          meaning,
-        });
+        this.pronounMap.set(fk, rec);
       }
     }
 
@@ -756,7 +772,24 @@ export class UniversalSanskritAnalyzer {
   _analyzeNominal(ascii, cleanedIast, dictLookup) {
     const cands = this._nominalSandhiCandidates(ascii);
 
-    // 1. Zájmeno (Sarvanāma) — přesná shoda
+    // 1. Zájmeno (Sarvanāma) — nejprve přesná shoda délky samohlásek (taṃ/tam = muž. „jej“ vs. tām = žen. „ji“!)
+    const exactPronKey = cleanedIast.toLowerCase().replace(/[ṃṁ]/g, 'm');
+    const exactPr = this.pronounExactMap.get(exactPronKey);
+    if (exactPr) {
+      return {
+        kind: 'pronoun',
+        score: 120,
+        formIast: exactPr.formIast,
+        formDeva: iastToDeva(exactPr.formIast),
+        lemma: exactPr.lemma,
+        lemmaDeva: iastToDeva(exactPr.lemma.split(' ')[0]),
+        cases: exactPr.cases,
+        meaning: exactPr.meaning,
+        sandhi: null,
+        sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(exactPr.patternId)}&form=${encodeURIComponent(toAsciiKey(exactPr.formIast))}#sklonovac`,
+      };
+    }
+
     for (const c of cands) {
       const pr = this.pronounMap.get(c.word);
       if (pr) {
@@ -853,10 +886,13 @@ export class UniversalSanskritAnalyzer {
                 : rawBase + rule.stemAdd;
             const stemAscii = rawBase + toAsciiKey(rule.stemAdd);
 
-            // Ověř buď jednoznačnou sanskrtskou koncovku, nebo přítomnost kmene v slovníku knihovny / 5 500členném slovníku
+            // Ověř buď jednoznačnou sanskrtskou koncovku, nebo přítomnost kmene v slovníku knihovny / 4 500členném slovníku / 19 000 korpusu
             const dictEntry = typeof dictLookup === 'function' ? dictLookup(stemAscii, c.word, ascii) : null;
             const lexFallback = this.samasaAnalyzer.lexMap.get(stemAscii) || null;
-            if (!rule.strong && !dictEntry && !lexFallback && !/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(cleanedIast)) {
+            const corpusFallback = this.samasaAnalyzer.corpusMap
+              ? this.samasaAnalyzer.corpusMap[c.word] || this.samasaAnalyzer.corpusMap[stemAscii] || null
+              : null;
+            if (!rule.strong && !dictEntry && !lexFallback && !corpusFallback && !/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(cleanedIast)) {
               continue;
             }
             const prettyStem = dictEntry?.word || lexFallback?.lemma || iastCand;
@@ -867,7 +903,7 @@ export class UniversalSanskritAnalyzer {
 
             return {
               kind: 'noun',
-              score: (dictEntry || lexFallback ? 96 : 74) - c.penalty * 4,
+              score: (dictEntry || lexFallback || corpusFallback ? 98 : 74) - c.penalty * 4,
               formIast: c.penalty === 0 ? cleanedIast : c.word,
               formDeva: iastToDeva(c.penalty === 0 ? cleanedIast : c.word),
               stem: prettyStem,
@@ -875,7 +911,7 @@ export class UniversalSanskritAnalyzer {
               gender: lexFallback?.pos || rule.gender,
               patternId: chosenPat,
               cases: [rule.caseText],
-              meaning: dictEntry?.meaning || lexFallback?.meaning || '',
+              meaning: dictEntry?.meaning || lexFallback?.meaning || (corpusFallback ? corpusFallback[0] : ''),
               natva: natvaNote,
               sandhi: c.sandhi,
               sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(chosenPat)}&word=${encodeURIComponent(prettyStem)}&form=${encodeURIComponent(c.word)}#sklonovac`,
@@ -957,7 +993,10 @@ export class UniversalSanskritAnalyzer {
         primary = nomMatch;
         secondary = verbRes;
       }
-    } else if (nomMatch.score > verbRes.score) {
+    } else if (
+      nomMatch.score > verbRes.score ||
+      (nomMatch.meaning && !verbRes.root.core && verbRes.tense === 'lan')
+    ) {
       primary = nomMatch;
       secondary = verbRes;
     }

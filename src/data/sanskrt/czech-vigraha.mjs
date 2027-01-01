@@ -714,7 +714,8 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
     const last = nodes[nodes.length - 1];
     if (
       (last.kind === 'suffix' && (last.rawKey === 'mat' || last.rawKey === 'vat')) ||
-      ['purvaka', 'laksana', 'sahita', 'artha', 'arthin', 'matra', 'apeksa'].includes(last.rawKey) ||
+      ['purvaka', 'laksana', 'sahita', 'arthin', 'matra', 'apeksa'].includes(last.rawKey) ||
+      (last.rawKey === 'artha' && outerSuffixes.length === 0) ||
       last.kind === 'upapada'
     ) {
       outerSuffixes.unshift(nodes.pop());

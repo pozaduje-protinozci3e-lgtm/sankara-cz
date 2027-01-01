@@ -285,6 +285,8 @@ const SAMASA_LEXICON = [
   ['hara', '-hara (√hṛ)', 'slovesný člen (upapada)', 'odnímající, ničící (√hṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'hr' }],
   ['dhara', '-dhara (√dhṛ)', 'slovesný člen (upapada)', 'nesoucí, udržující (√dhṛ)', { kind: 'upapada', pat: 'a-m', rootId: 'dhr' }],
   ['darśin', '-darśin (√dṛś)', 'slovesný člen (upapada)', 'vidoucí, nazírající (√dṛś)', { kind: 'upapada', pat: 'in-m', rootId: 'drs' }],
+  ['vid', '-vid (√vid)', 'slovesný člen (upapada)', 'znalec, znající (√vid)', { kind: 'upapada', rootId: 'vid' }],
+  ['vit', '-vid (√vid · sandhi d→t)', 'slovesný člen (upapada)', 'znalec, znající (√vid)', { kind: 'upapada', rootId: 'vid' }],
   ['vādin', '-vādin (√vad)', 'slovesný člen (upapada)', 'zastánce nauky (√vad)', { kind: 'upapada', pat: 'in-m', rootId: 'vad' }],
   ['gāmin', '-gāmin (√gam)', 'slovesný člen (upapada)', 'kráčející, vedoucí k (√gam)', { kind: 'upapada', pat: 'in-m', rootId: 'gam' }],
   ['tva', '-tva', 'abstraktní přípona (stř.)', 'povaha / stav „býti čím“ (-ost)', { kind: 'suffix', pat: 'a-n' }],
@@ -669,6 +671,8 @@ export class SamasaAnalyzer {
         const maxJ = Math.min(n, i + 16);
 
         for (let j = i + (req ? 1 : 2); j <= maxJ; j++) {
+          // Nikdy nedovol rozkladači spolknout celý vstup jako jediný nerozložený kus
+          if (i === 0 && j === n && !req) continue;
           const rawSeg = stemWord.slice(i, j);
           const surface = req + rawSeg;
           const isLast = j === n;

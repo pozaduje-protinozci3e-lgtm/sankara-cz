@@ -468,6 +468,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           if (cut !== -1) {
             before = before.slice(cut + 1).replace(/^[\s.,;:!?—–„“"‚‘()]+/, '').trim();
           }
+          before = before.replace(/^[\s.,;:!?—–„“"‚‘()]+|[\s„“"‚‘()]+$/g, '').trim();
           // Zkrať zleva, pokud je věta příliš dlouhá (> 110 znaků)
           if (before.length > 110) {
             const commaIdx = before.lastIndexOf(', ', before.length - 12);
@@ -568,13 +569,15 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         }
 
         // 3. Pro texty 4bodového formátu (Bhagavadgítá, Brahmasútra): vyhledej shodu v závorkách (*...*) komentáře téhož verše!
+        //    Nejprve hledej PŘESNOU shodu slova (např. vedavit ≠ veda), teprve poté prefixovou!
         if (qNorm.length >= 3 && verseParagraphs.length) {
+          let fallbackHit = null;
           for (const para of verseParagraphs) {
             const ems = para.querySelectorAll('em, i');
             for (const emEl of ems) {
               const emNorm = norm(emEl.textContent).replace(/[^a-z\s]/g, ' ');
               const tokens = emNorm.split(/\s+/).filter(Boolean);
-              if (tokens.some((tk) => tk === qNorm || (qNorm.length >= 5 && (tk.startsWith(qNorm) || qNorm.startsWith(tk))))) {
+              if (tokens.some((tk) => tk === qNorm)) {
                 const czBefore = extractClauseBeforeEm(emEl);
                 if (czBefore) {
                   return [{
@@ -586,8 +589,25 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
                   }];
                 }
               }
+              if (
+                !fallbackHit &&
+                qNorm.length >= 5 &&
+                tokens.some((tk) => tk.length >= 5 && (tk.startsWith(qNorm) || qNorm.startsWith(tk)))
+              ) {
+                const czBefore = extractClauseBeforeEm(emEl);
+                if (czBefore) {
+                  fallbackHit = {
+                    w: emEl.textContent.replace(/\s+/g, ' ').trim(),
+                    d: '',
+                    t: czBefore,
+                    e: 'Doslovný kontextový překlad z českého komentáře k tomuto verši na stránce (v přesném pádu věty).',
+                    r: [],
+                  };
+                }
+              }
             }
           }
+          if (fallbackHit) return [fallbackHit];
         }
         return [];
       }
