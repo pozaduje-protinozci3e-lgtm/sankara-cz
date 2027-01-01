@@ -189,76 +189,105 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
       </section>
 
       <section class="highlights-section" aria-labelledby="highlights-heading">
-        <div class="highlights-head">
-          <div>
-            <p class="section-eyebrow">Jedinečný studijní nástroj · zdarma a bez reklam</p>
-            <h2 id="highlights-heading">Co vše Vám digitální knihovna sankara.cz nabízí</h2>
+        <div class="highlights-shell">
+          <div class="highlights-head">
+            <div>
+              <p class="section-eyebrow">Jedinečný studijní nástroj · zdarma a bez reklam</p>
+              <h2 id="highlights-heading">Co vše Vám digitální knihovna sankara.cz nabízí</h2>
+            </div>
+            <div class="highlights-head-links">
+              <a class="all-books hl-tools-pill" href="/nastroje/">6 nástrojů studia podrobně →</a>
+            </div>
           </div>
-          <div class="highlights-head-links">
-            <a class="all-books hl-tools-pill" href="/nastroje/">4 nástroje studia podrobně →</a>
+
+          <!-- Podokno 1: 6 klíčových nástrojů studia (3 × 2) -->
+          <div class="highlights-subbox highlights-subbox-tools">
+            <div class="hl-subbox-head">
+              <span class="hl-subbox-badge">6 klíčových nástrojů pro studium sanskrtských textů</span>
+              <a class="hl-subbox-link" href="/nastroje/">Podrobný průvodce všemi 6 nástroji s ukázkami →</a>
+            </div>
+
+            <div class="highlights-grid">
+              <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
+                <div class="hl-tool-pill">1. studijní nástroj</div>
+                <span class="hl-tag">698 stran · zvýraznění v textu</span>
+                <h3>Plnotextové vyhledávání &amp; konkordance</h3>
+                <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a okamžitým tučným zvýrazněním hledaného výrazu v cílovém textu.</p>
+                <span class="hl-link">Vyhledávat v celé knihovně →</span>
+              </a>
+
+              <button type="button" class="hl-card hl-emerald" data-ety-open>
+                <div class="hl-tool-pill">2. studijní nástroj</div>
+                <span class="hl-tag">108 hesel + 11 495 slov · √dhātu</span>
+                <h3>Kapesní překlad &amp; etymologie</h3>
+                <p>Okamžitý překlad a etymologický rozbor jakéhokoli sanskrtského slova na jediné kliknutí — včetně klikacích kořenů <em>√dhātu</em>, <em>Vyākaraṇy</em> a <em>Amarakoši</em>.</p>
+                <span class="hl-link">Otevřít kapesní etymologii →</span>
+              </button>
+
+              <a class="hl-card hl-sienna" href="/nastroje/#odkazy">
+                <div class="hl-tool-pill">3. studijní nástroj</div>
+                <span class="hl-tag">Křížové citace v závorkách</span>
+                <h3>Interaktivní odkazy v textech</h3>
+                <p>Tisíce živých prokliků v závorkách napříč 48 díly — jedním kliknutím na citovaný verš či sútru skočíte na paralelní místo v <em>Upanišadách</em>, <em>Gítě</em> i <em>Brahmasútře</em>.</p>
+                <span class="hl-link">Ukázka živých odkazů →</span>
+              </a>
+
+              <a class="hl-card hl-amber" href="/nastroje/#iast-bhasya">
+                <div class="hl-tool-pill">4. studijní nástroj</div>
+                <span class="hl-tag">Prasthānatrayī · 115 000+ IAST výrazů</span>
+                <h3>Živý IAST ve verších i v bhāṣyi Šankary</h3>
+                <p>Každé sanskrtské slovo v IAST přepisu veršů i v závorkách českého překladu Šankarových komentářů (<em>Prasthānatrayī</em> i celá knihovna) na kliknutí otevře překlad a etymologii.</p>
+                <span class="hl-link">Vyzkoušet na ukázce bhāṣyi →</span>
+              </a>
+
+              <a class="hl-card hl-teal" href="/slovnik/">
+                <div class="hl-tool-pill">5. studijní nástroj</div>
+                <span class="hl-tag">108 hesel · 6bodová metodika</span>
+                <h3>Slovník pojmů advaita-védánty</h3>
+                <p>Odborný výkladový slovník pilířových pojmů Šankarovy tradice (<em>Ātman, Brahman, Māyā, Adhyāsa, Mokṣa</em>) s mluvnicí, kořeny, <em>Amarakošou</em> a živými odkazy do písem.</p>
+                <span class="hl-link">Otevřít Slovník pojmů →</span>
+              </a>
+
+              <a class="hl-card hl-plum" href="/sanskrt/">
+                <div class="hl-tool-pill">6. studijní nástroj</div>
+                <span class="hl-tag">1 017 √dhātu · 10 tříd · 8 pádů</span>
+                <h3>Studijní dílna sanskrtu</h3>
+                <p>108 zlatých kořenů védánty i kompletní Dhātupāṭha (1 017 √dhātu), živý časovač všech 10 tříd, skloňovač 16 vzorů (<em>ṇatva</em>), <em>sandhi</em> kalkulačka, <em>samāsa</em> a <em>upasarga</em>.</p>
+                <span class="hl-link">Otevřít dílnu sanskrtu →</span>
+              </a>
+            </div>
           </div>
-        </div>
 
-        <div class="highlights-grid">
-          <a class="hl-card hl-ochre" href="#vyhledavani" data-focus-search>
-            <div class="hl-tool-pill">1. studijní nástroj</div>
-            <span class="hl-tag">698 stran · živé křížové odkazy</span>
-            <h3>Plnotextové vyhledávání &amp; konkordance</h3>
-            <p>Bleskové vyhledávání česky, v IAST i v dévanágarí s plynulým scrollováním všech shod a tisíce živých prokliků mezi verši, sútrami a upanišadami.</p>
-            <span class="hl-link">Vyhledávat v celé knihovně →</span>
-          </a>
+          <!-- Podokno 2: Studijní cesty, recitace a kontemplace (3 × 1) -->
+          <div class="highlights-subbox highlights-subbox-extras">
+            <div class="hl-subbox-head">
+              <span class="hl-subbox-badge">Studijní vedení, autentický poslech &amp; kontemplace</span>
+              <a class="hl-subbox-link" href="/knihovna/">48 kompletních děl · 112 PDF + 48 EPUB zdarma →</a>
+            </div>
 
-          <button type="button" class="hl-card hl-emerald" data-ety-open>
-            <div class="hl-tool-pill">2. studijní nástroj</div>
-            <span class="hl-tag">108 hesel + 11 495 slov · √dhātu</span>
-            <h3>Kapesní překlad &amp; etymologie</h3>
-            <p>Okamžitý překlad a etymologický rozbor jakéhokoli sanskrtského slova na jediné kliknutí z každého verše — včetně klikacích kořenů <em>√dhātu</em>, <em>Vyākaraṇy</em> a <em>Amarakoši</em>.</p>
-            <span class="hl-link">Otevřít kapesní etymologii →</span>
-          </button>
+            <div class="highlights-grid">
+              <a class="hl-card hl-slate" href="/studijni-cesty/">
+                <span class="hl-tag">3 stupně · Sādhana · 48 děl &amp; PDF</span>
+                <h3>Studijní cesty &amp; průvodci</h3>
+                <p>Promyšlená cesta od základů (<em>Tattvabodha, Ātmabodha</em>) po <em>Prasthānatrayī</em>, včetně průvodce <em>Sādhana-catuṣṭaya</em>, <em>Klenotů védánty</em>, <em>Verše dne</em> a 112 PDF ke stažení.</p>
+                <span class="hl-link">Otevřít Studijní cesty →</span>
+              </a>
 
-          <a class="hl-card hl-teal" href="/slovnik/">
-            <div class="hl-tool-pill">3. studijní nástroj</div>
-            <span class="hl-tag">108 hesel · 6bodová metodika</span>
-            <h3>Slovník pojmů advaita-védánty</h3>
-            <p>Odborný výkladový slovník pilířových pojmů Šankarovy tradice (<em>Ātman, Brahman, Māyā, Adhyāsa, Mokṣa</em>) s mluvnicí, kořeny i citacemi z <em>Amarakoši</em>.</p>
-            <span class="hl-link">Otevřít Slovník pojmů →</span>
-          </a>
+              <a class="hl-card hl-crimson" href="/stotry/">
+                <span class="hl-tag">Indické hlasy · plovoucí přehrávač</span>
+                <h3>Autentická sanskrtská recitace</h3>
+                <p>Tradiční indické recitace <em>Bhagavadgíty</em>, vybraných upanišad, prakaran i všech 16 stoter s přehrávačem, který hraje plynule i při listování mezi verši.</p>
+                <span class="hl-link">Poslechnout recitace a stotry →</span>
+              </a>
 
-          <a class="hl-card hl-plum" href="/sanskrt/">
-            <div class="hl-tool-pill">4. studijní nástroj</div>
-            <span class="hl-tag">1 017 √dhātu · 10 tříd · 8 pádů</span>
-            <h3>Studijní dílna sanskrtu</h3>
-            <p>108 zlatých kořenů védánty i kompletní Dhātupāṭha (1 017 √dhātu), živý časovač všech 10 tříd, skloňovač 16 vzorů (<em>ṇatva</em>), <em>sandhi</em> kalkulačka, <em>samāsa</em> a <em>upasarga</em>.</p>
-            <span class="hl-link">Otevřít dílnu sanskrtu →</span>
-          </a>
-
-          <a class="hl-card hl-sienna" href="/knihovna/">
-            <span class="hl-tag">4 větve · čistá sampradāya</span>
-            <h3>48 kompletních děl Ádi Šankaráčárji</h3>
-            <p>Celá <em>Prasthānatrayī</em> (Bhagavadgítá, Brahmasútra, 12 Upanišad), 16 <em>Prakaraṇa-grantha</em>, 2 <em>Itihāsa-bhāṣya</em> a 16 stoter v jediném nekomerčním archivu.</p>
-            <span class="hl-link">Otevřít strom knihovny →</span>
-          </a>
-
-          <a class="hl-card hl-slate" href="/pdf-soubory/">
-            <span class="hl-tag">112 PDF + 48 EPUB · Archive.org</span>
-            <h3>Knižní edice zdarma ke stažení</h3>
-            <p>Typografické knihy s barevnými obálkami, klikatelným obsahem a chytrými odkazy — dělené i <strong>10 souborných svazků</strong> a e-knihy pro čtečky, trvale archivované.</p>
-            <span class="hl-link">Stáhnout PDF &amp; EPUB →</span>
-          </a>
-
-          <a class="hl-card hl-crimson" href="/stotry/">
-            <span class="hl-tag">Indické hlasy · plovoucí přehrávač</span>
-            <h3>Autentická sanskrtská recitace</h3>
-            <p>Tradiční indické recitace <em>Bhagavadgíty</em>, vybraných upanišad, prakaran i všech 16 stoter s přehrávačem, který hraje plynule i při listování mezi verši.</p>
-            <span class="hl-link">Poslechnout recitace a stotry →</span>
-          </a>
-
-          <a class="hl-card hl-indigo" href="/platno-vedomi/">
-            <span class="hl-tag">Plátno · Mapa vědomí · Sādhana</span>
-            <h3>Interaktivní kontemplace &amp; průvodci</h3>
-            <p>Živé <em>Plátno vědomí</em>, klikací <em>Mapa vědomí</em> pěti obalů (<em>pañca-kośa</em>), podrobný průvodce <em>Sādhana-catuṣṭaya</em>, <em>Klenoty védánty</em> i <em>Verš dne</em>.</p>
-            <span class="hl-link">Vstoupit do Plátna vědomí →</span>
-          </a>
+              <a class="hl-card hl-indigo" href="/platno-vedomi/">
+                <span class="hl-tag">Plátno · Mapa vědomí · Pañca-kośa</span>
+                <h3>Plátno vědomí &amp; kontemplace</h3>
+                <p>Živé interaktivní <em>Plátno vědomí</em> s barevnými vrstvami, klikací <em>Mapa vědomí</em> pěti obalů (<em>pañca-kośa</em>) a každodenní tiché rozjímání nad šlókami.</p>
+                <span class="hl-link">Vstoupit do Plátna vědomí →</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1969,9 +1998,18 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     color: #79c7a3;
   }
 
-  /* Přednosti knihovny — klikací okna před metodikou */
+  /* Přednosti knihovny — společné okno 3×3 (horní podokno 6 nástrojů + spodní podokno 3 doplňky) */
   .highlights-section {
     margin: 26px 0 28px;
+  }
+
+  .highlights-shell {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 12px;
+    padding: 22px 24px 24px;
+    box-shadow: 0 8px 26px rgba(74, 37, 17, 0.05);
   }
 
   .highlights-head {
@@ -1979,7 +2017,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     justify-content: space-between;
     align-items: flex-end;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
+    padding-bottom: 12px;
     margin-bottom: 18px;
     gap: 16px;
   }
@@ -1999,7 +2037,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   }
 
   .hl-tools-pill {
-    padding: 5px 12px;
+    padding: 6px 14px;
     border-radius: 999px;
     background: var(--mula-bg, #fbf4ea);
     border: 1px solid var(--border, #dfd0b8);
@@ -2009,9 +2047,61 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     border-color: var(--heading, #7c3f1d);
   }
 
+  .highlights-subbox {
+    border-radius: 10px;
+    padding: 16px 18px 18px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .highlights-subbox-tools {
+    background: #faf5eb;
+    border-color: #dec9a8;
+    margin-bottom: 16px;
+  }
+
+  .highlights-subbox-extras {
+    background: #f6f4ef;
+    border-color: #dcd4c6;
+  }
+
+  .hl-subbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 13px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+    font-family: var(--font-ui);
+  }
+
+  .hl-subbox-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--heading);
+  }
+
+  .highlights-subbox-extras .hl-subbox-badge {
+    color: var(--muted);
+  }
+
+  .hl-subbox-link {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  .hl-subbox-link:hover {
+    text-decoration: underline;
+  }
+
   .highlights-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
 
@@ -2040,6 +2130,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   }
 
   .hl-sienna { background: #fffdf8; border-top-color: #7c3f1d; }
+  .hl-amber { background: #fdf9f0; border-top-color: #b45309; }
   .hl-emerald { background: #f6fbf8; border-top-color: #1b5e43; }
   .hl-ochre { background: #fdfaf2; border-top-color: #9e6b24; }
   .hl-teal { background: #f4faf9; border-top-color: #1f656e; }
@@ -2066,11 +2157,31 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
   .hl-ochre .hl-tool-pill { color: #7e4e10; border-color: #b47c2d; background: #fbf1dc; }
   .hl-emerald .hl-tool-pill { color: #144d36; border-color: #2c7a59; background: #e2f3ea; }
+  .hl-sienna .hl-tool-pill { color: #6e3516; border-color: #a65c32; background: #f8e9dc; }
+  .hl-amber .hl-tool-pill { color: #92400e; border-color: #c26a27; background: #fcecd6; }
   .hl-teal .hl-tool-pill { color: #165159; border-color: #2e7c86; background: #dff1f3; }
   .hl-plum .hl-tool-pill { color: #5b2c50; border-color: #8b507d; background: #f4e6f1; }
 
+  :root[data-theme='dark'] .highlights-shell {
+    background: #1c1814;
+    border-color: #3d3228;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  :root[data-theme='dark'] .highlights-subbox-tools {
+    background: #231d17;
+    border-color: #463729;
+  }
+
+  :root[data-theme='dark'] .highlights-subbox-extras {
+    background: #1f1c19;
+    border-color: #383028;
+  }
+
   :root[data-theme='dark'] .hl-ochre .hl-tool-pill { color: #f3cc86; border-color: #c79546; background: rgba(217, 167, 86, 0.16); }
   :root[data-theme='dark'] .hl-emerald .hl-tool-pill { color: #9ee0be; border-color: #5ca984; background: rgba(106, 184, 146, 0.16); }
+  :root[data-theme='dark'] .hl-sienna .hl-tool-pill { color: #f0b987; border-color: #c67d47; background: rgba(212, 140, 70, 0.16); }
+  :root[data-theme='dark'] .hl-amber .hl-tool-pill { color: #f6c47d; border-color: #d68b38; background: rgba(217, 134, 48, 0.18); }
   :root[data-theme='dark'] .hl-teal .hl-tool-pill { color: #9de0e7; border-color: #5eaab3; background: rgba(110, 186, 194, 0.16); }
   :root[data-theme='dark'] .hl-plum .hl-tool-pill { color: #e8b7dc; border-color: #b47aa6; background: rgba(200, 141, 185, 0.16); }
 
@@ -2084,6 +2195,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   }
 
   .hl-sienna .hl-tag { color: #7c3f1d; }
+  .hl-amber .hl-tag { color: #9a470c; }
   .hl-emerald .hl-tag { color: #1b5e43; }
   .hl-ochre .hl-tag { color: #8c5a14; }
   .hl-teal .hl-tag { color: #1f656e; }
@@ -2116,6 +2228,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     color: var(--heading);
   }
 
+  .hl-amber .hl-link { color: #9a470c; }
   .hl-emerald .hl-link { color: #1b5e43; }
   .hl-teal .hl-link { color: #1f656e; }
   .hl-plum .hl-link { color: #6f3b63; }
@@ -2130,6 +2243,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
   }
 
   :root[data-theme='dark'] .hl-sienna { background: #221c16; border-top-color: #d48c46; }
+  :root[data-theme='dark'] .hl-amber { background: #241c14; border-top-color: #e0913d; }
   :root[data-theme='dark'] .hl-emerald { background: #19231e; border-top-color: #6ab892; }
   :root[data-theme='dark'] .hl-ochre { background: #231e16; border-top-color: #d9a756; }
   :root[data-theme='dark'] .hl-teal { background: #182325; border-top-color: #6ebac2; }
@@ -2140,6 +2254,8 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
 
   :root[data-theme='dark'] .hl-sienna .hl-tag,
   :root[data-theme='dark'] .hl-sienna .hl-link { color: #e6ac72; }
+  :root[data-theme='dark'] .hl-amber .hl-tag,
+  :root[data-theme='dark'] .hl-amber .hl-link { color: #f0b36a; }
   :root[data-theme='dark'] .hl-emerald .hl-tag,
   :root[data-theme='dark'] .hl-emerald .hl-link { color: #8fd4b2; }
   :root[data-theme='dark'] .hl-ochre .hl-tag,
@@ -2219,19 +2335,20 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
     color: var(--heading);
   }
 
-  @media (max-width: 1120px) {
-    .highlights-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
   @media (max-width: 980px) {
+    .highlights-grid,
     .guides-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 580px) {
+    .highlights-shell {
+      padding: 16px 14px 18px;
+    }
+    .highlights-subbox {
+      padding: 13px 12px 14px;
+    }
     .highlights-grid,
     .guides-grid {
       grid-template-columns: 1fr;
