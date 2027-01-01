@@ -90,7 +90,7 @@ const padaLabelMap: Record<string, string> = {
   U: 'Ubhayapada (P/A)',
 };
 
-// Kompaktní data pro klientský časovač (jen pole potřebná pro konjugaci a živý český překlad)
+// Kompaktní data pro klientský časovač a inteligentní analyzátor tvarů
 const clientRootsData = allRoots.map((r) => ({
   id: r.id,
   root: r.root,
@@ -104,9 +104,15 @@ const clientRootsData = allRoots.map((r) => ({
   perf3: r.perf3,
   fut3: r.fut3,
   pp: r.pp,
+  ger: r.ger,
+  inf: r.inf,
+  caus: r.caus,
+  desid: r.desid,
+  pass: r.pass,
+  prefixes: r.prefixes.map((p) => ({ pre: p.pre || '', form: p.form, cz: p.cz })),
   conj: r.conj,
   czTenses: (czechTenses as Record<string, any>)[r.id] || null,
-  search: stripDiacritics(`${r.root} ${r.id} ${r.deva} ${r.pres3} ${r.impf3} ${r.perf3} ${r.fut3} ${r.pp} ${r.ganaLabel} ${r.meaning}`),
+  search: stripDiacritics(`${r.root} ${r.id} ${r.deva} ${r.pres3} ${r.impf3} ${r.perf3} ${r.fut3} ${r.pp} ${r.ger} ${r.inf} ${r.ganaLabel} ${r.meaning}`),
 }));
 
 const jsonLd = {
@@ -263,8 +269,8 @@ const jsonLd = {
                 class="search-input"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Hledejte kořen (budh, jna, ghat, khand), dévanágarí (बुध्), český význam (poznat, klam) nebo předponu…"
-                aria-label="Filtrovat sanskrtské kořeny"
+                placeholder="Zadejte libovolný tvar z textu (prahur, proktam, dṛśyante, प्राहुर्), kořen (budh, jna) nebo český význam…"
+                aria-label="Filtrovat sanskrtské kořeny nebo analyzovat slovesný tvar"
               />
               <button type="button" id="root-search-clear" class="search-clear" hidden aria-label="Vymazat filtr">×</button>
             </div>
@@ -273,6 +279,24 @@ const jsonLd = {
               <button type="button" id="roots-reset-all" class="btn-subtle" hidden>Zrušit filtr</button>
             </div>
           </div>
+
+          <!-- Rychlé ukázky inteligentního rozboru tvarů z textů -->
+          <div class="smart-examples-row" data-pagefind-ignore>
+            <span class="se-lbl">✦ Inteligentní rozbor — zadejte tvar přímo z textu (vč. časů, osob, rodů, předpon i sandhi):</span>
+            <div class="se-chips">
+              <button type="button" class="se-chip" data-try-form="prahur">prahur</button>
+              <button type="button" class="se-chip" data-try-form="proktam">proktam</button>
+              <button type="button" class="se-chip" data-try-form="dṛśyante">dṛśyante</button>
+              <button type="button" class="se-chip" data-try-form="vyāpnoti">vyāpnoti</button>
+              <button type="button" class="se-chip" data-try-form="upādāya">upādāya</button>
+              <button type="button" class="se-chip" data-try-form="kuryād">kuryād</button>
+              <button type="button" class="se-chip" data-try-form="vidur">vidur</button>
+              <button type="button" class="se-chip" data-try-form="paśyanty">paśyanty</button>
+            </div>
+          </div>
+
+          <!-- Výsledek inteligentního morfologického rozboru (Vyākaraṇa) -->
+          <div id="smart-analysis-panel" class="smart-analysis-panel" hidden></div>
 
           <!-- Chytrý můstek: když vyhledávání v 108 najde shody v kompletních 1 017 -->
           <div id="ext-bridge-banner" class="ext-bridge-banner" hidden></div>
@@ -440,9 +464,9 @@ const jsonLd = {
           </div>
         </div>
 
-        <p id="roots-empty" class="empty-msg" hidden>
+        <div id="roots-empty" class="empty-msg" hidden>
           Tomuto filtru neodpovídá žádný kořen. Zkuste zrušit filtr abecedy či třídy, nebo přepněte na kompletní Dhātupāṭhu (1 017 kořenů).
-        </p>
+        </div>
       </section>
 
       <!-- ================================================================== -->
@@ -468,8 +492,8 @@ const jsonLd = {
                 class="search-input"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Vyhledejte libovolný z 1 017 kořenů k časování (budh, jna, khad, pac, div), dévanágarí (ज्ञा) nebo česky…"
-                aria-label="Vyhledat kořen k časování ze všech 1 017 kořenů"
+                placeholder="Zadejte kořen (budh, jna) nebo libovolný tvar z textu (prahur, dṛśyante, kuryād, uvāca, प्राहुर्) ze všech 1 017 kořenů…"
+                aria-label="Vyhledat kořen nebo analyzovat slovesný tvar ze všech 1 017 kořenů"
                 aria-expanded="false"
                 aria-controls="conj-search-results"
               />
@@ -908,6 +932,7 @@ const jsonLd = {
         iastToDeva,
         conjugateRoot,
       } from '../data/sanskrt/grammar-engine.mjs';
+      import { SanskritFormAnalyzer, toAsciiKey } from '../data/sanskrt/form-analyzer.mjs';
 
       const dataEl = document.getElementById('sanskrt-conj-data');
       const ROOTS: any[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
@@ -915,6 +940,7 @@ const jsonLd = {
 
       let ALL_DHATU: any[] | null = null;
       let allDhatuPromise: Promise<any[]> | null = null;
+      let FORM_ANALYZER: SanskritFormAnalyzer | null = null;
 
       function stripDiacritics(str: string): string {
         return String(str || '')
@@ -941,12 +967,23 @@ const jsonLd = {
             })
             .then((arr: any[]) => {
               for (const item of arr) {
-                item.search = stripDiacritics(
-                  `${item.root} ${(item.aliases || []).join(' ')} ${item.id} ${item.deva} ${item.pres3} ${item.pp || ''} ${item.meaning} ${item.ganaLabel} ${item.derived || ''}`
-                );
-                if (!ROOT_MAP.has(item.id)) {
+                const coreRec = ROOT_MAP.get(item.id);
+                if (coreRec) {
+                  // Doplň detailní pole Zlatých 108 (perf3, ger, inf, desid, prefixes, czTenses)
+                  if (coreRec.perf3) item.perf3 = coreRec.perf3;
+                  if (coreRec.ger) item.ger = coreRec.ger;
+                  if (coreRec.inf) item.inf = coreRec.inf;
+                  if (coreRec.desid) item.desid = coreRec.desid;
+                  if (coreRec.prefixes) item.prefixes = coreRec.prefixes;
+                  if (coreRec.czTenses) item.czTenses = coreRec.czTenses;
+                  if (item.derived) coreRec.derived = item.derived;
+                  if (item.libCount) coreRec.libCount = item.libCount;
+                } else {
                   ROOT_MAP.set(item.id, item);
                 }
+                item.search = stripDiacritics(
+                  `${item.root} ${(item.aliases || []).join(' ')} ${item.id} ${item.deva} ${item.pres3} ${item.pp || ''} ${item.ger || ''} ${item.inf || ''} ${item.meaning} ${item.ganaLabel} ${item.derived || ''}`
+                );
               }
               ALL_DHATU = arr;
               return arr;
@@ -954,6 +991,13 @@ const jsonLd = {
             .catch(() => ROOTS);
         }
         return allDhatuPromise;
+      }
+
+      async function ensureAnalyzer(): Promise<SanskritFormAnalyzer> {
+        if (FORM_ANALYZER) return FORM_ANALYZER;
+        const pool = await ensureAllDhatu();
+        FORM_ANALYZER = new SanskritFormAnalyzer(pool);
+        return FORM_ANALYZER;
       }
 
       // ======================================================================
@@ -967,6 +1011,7 @@ const jsonLd = {
       const extLoadMoreWrap = document.getElementById('ext-load-more-wrap');
       const extLoadMoreBtn = document.getElementById('ext-load-more-btn') as HTMLButtonElement | null;
       const extBridgeBanner = document.getElementById('ext-bridge-banner');
+      const smartAnalysisPanel = document.getElementById('smart-analysis-panel');
       const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-root-mode]'));
       const libOnlyWrap = document.getElementById('lib-only-wrap');
       const libOnlyCheck = document.getElementById('lib-only-check') as HTMLInputElement | null;
@@ -1094,11 +1139,216 @@ const jsonLd = {
         });
       }
 
+      let analysisReqSeq = 0;
+
+      function openHeaderFulltext(query: string) {
+        const inp = document.querySelector<HTMLInputElement>('.ls-input');
+        if (inp) {
+          inp.focus();
+          inp.value = query;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.scrollIntoView({ behavior: 'auto', block: 'center' });
+          return;
+        }
+        window.location.href = '/?q=' + encodeURIComponent(query);
+      }
+
+      function renderEmptyWithHelpers(rawQuery: string) {
+        if (!rootsEmpty) return;
+        const cleanQ = rawQuery.trim();
+        if (!cleanQ) {
+          rootsEmpty.innerHTML =
+            'Tomuto filtru neodpovídá žádný kořen. Zkuste zrušit filtr abecedy či třídy, nebo přepněte na kompletní Dhātupāṭhu (1 017 kořenů).';
+          return;
+        }
+        rootsEmpty.innerHTML = `<div class="empty-smart">
+          <p class="es-msg">Pro výraz <strong>„${escapeHtml(cleanQ)}“</strong> nebyl nalezen přímý slovesný kořen ani vyčasovaný tvar v 1 017 √dhātu — pravděpodobně jde o podstatné jméno, složeninu (<em>samāsa</em>) nebo specifický tvar.</p>
+          <div class="es-actions">
+            <button type="button" class="rc-btn rc-btn-ety" data-empty-ety="${escapeHtml(cleanQ)}"><span lang="sa" translate="no">अ</span> Hledat „${escapeHtml(cleanQ)}“ v kapesní etymologii</button>
+            <button type="button" class="rc-btn rc-btn-conj" data-empty-ft="${escapeHtml(cleanQ)}">Hledat „${escapeHtml(cleanQ)}“ ve fulltextu 48 knih →</button>
+          </div>
+        </div>`;
+        rootsEmpty.querySelector<HTMLButtonElement>('[data-empty-ety]')?.addEventListener('click', () => {
+          openEtymology(cleanQ);
+        });
+        rootsEmpty.querySelector<HTMLButtonElement>('[data-empty-ft]')?.addEventListener('click', () => {
+          openHeaderFulltext(cleanQ);
+        });
+      }
+
+      function renderSmartAnalysisCards(rawQuery: string, analyses: any[]) {
+        if (!smartAnalysisPanel) return;
+        const itemsHtml = analyses
+          .map((a, idx) => {
+            const preEq = a.prefixes.length
+              ? a.prefixes
+                  .map(
+                    (p: any) =>
+                      `<span class="sa-pill-pre" title="${escapeHtml(p.sense || '')}">${escapeHtml(p.pre)}</span><span class="sa-op">+</span>`
+                  )
+                  .join('')
+              : '';
+            const preExplain = a.prefixes.length
+              ? `<div class="sa-detail-row"><strong>Předpona:</strong> ${a.prefixes
+                  .map(
+                    (p: any) =>
+                      `<code>${escapeHtml(p.pre)}</code> <span class="sa-deva-sm" lang="sa" translate="no">(${escapeHtml(p.deva)})</span> ${escapeHtml(p.sense || '')}`
+                  )
+                  .join(' · ')}</div>`
+              : '';
+            const sandhiHtml = a.sandhiNotes.length
+              ? `<div class="sa-detail-row"><strong>Sandhi:</strong> ${escapeHtml(a.sandhiNotes.join(' · '))}</div>`
+              : '';
+            const hintHtml = a.derivedHint
+              ? `<div class="sa-detail-row sa-hint-row"><strong>Kontext v textech:</strong> ${escapeHtml(a.derivedHint)}</div>`
+              : '';
+            const noteHtml = a.extraNote
+              ? `<div class="sa-detail-row sa-note-row"><strong>Poznámka:</strong> ${escapeHtml(a.extraNote)}</div>`
+              : '';
+            const caseTag = a.caseNote ? `<span class="sa-tag sa-tag-case">${escapeHtml(a.caseNote)}</span>` : '';
+            const personTag = a.personLabel ? `<span class="sa-tag sa-tag-person">${escapeHtml(a.personLabel)}</span>` : '';
+            const voiceTag = a.voiceLabel ? `<span class="sa-tag sa-tag-voice">${escapeHtml(a.voiceLabel)}</span>` : '';
+            const tenseBtnLabel =
+              a.conjugatorTarget.highlightForm
+                ? `Otevřít v časovači (${a.tense === 'lat' ? 'Laṭ' : a.tense === 'lan' ? 'Laṅ' : a.tense === 'lot' ? 'Loṭ' : a.tense === 'vidhilin' ? 'Vidhiliṅ' : 'Lṛṭ'} · ${a.conjugatorTarget.voice === 'PASS' ? 'Pasivum' : a.conjugatorTarget.voice}) ↓`
+                : `Vyčasovat ${a.root.root} v časovači ↓`;
+
+            return `<div class="sa-item ${idx === 0 ? 'is-primary' : 'is-alt'}">
+              <div class="sa-eq-row">
+                <span class="sa-input-word">${escapeHtml(a.rawInput)}</span>
+                <span class="sa-op">=</span>
+                ${preEq}
+                <span class="sa-base-form"><strong>${escapeHtml(a.baseIast)}</strong> <span class="sa-deva-sm" lang="sa" translate="no">${escapeHtml(a.baseDeva)}</span></span>
+                <span class="sa-arrow">→</span>
+                <span class="sa-root-chip"><strong>${escapeHtml(a.root.root)}</strong> <span class="sa-deva-sm" lang="sa" translate="no">${escapeHtml(a.root.deva)}</span></span>
+                <span class="sa-gana-chip">${escapeHtml(a.root.ganaLabel)}</span>
+              </div>
+              <div class="sa-tags">
+                <span class="sa-tag sa-tag-tense">${escapeHtml(a.tenseLabel)}</span>
+                ${personTag}
+                ${caseTag}
+                ${voiceTag}
+              </div>
+              <p class="sa-meaning"><strong>Význam kořene ${escapeHtml(a.root.root)}:</strong> ${escapeHtml(a.root.meaning)}</p>
+              ${preExplain}
+              ${hintHtml}
+              ${sandhiHtml}
+              ${noteHtml}
+              <div class="sa-actions">
+                <button type="button" class="rc-btn rc-btn-conj" data-sa-conj="${idx}">${escapeHtml(tenseBtnLabel)}</button>
+                <button type="button" class="rc-btn rc-btn-ety" data-sa-ety-word="${escapeHtml(rawQuery.trim())}"><span lang="sa" translate="no">अ</span> Hledat „${escapeHtml(rawQuery.trim())}“ v knihovně</button>
+                <button type="button" class="rc-btn rc-btn-ety" data-sa-ety-root="${escapeHtml(a.root.root)}"><span lang="sa" translate="no">अ</span> Výskyty ${escapeHtml(a.root.root)}</button>
+              </div>
+            </div>`;
+          })
+          .join('');
+
+        smartAnalysisPanel.innerHTML = `<div class="sa-header">
+            <span class="sa-eyebrow">✦ Inteligentní morfologický rozbor tvaru (Vyākaraṇa)</span>
+            <span class="sa-sub">Automaticky rozpoznáno napříč 1 017 kořeny, všemi časy, rody, předponami i sandhi</span>
+          </div>
+          <div class="sa-list">${itemsHtml}</div>`;
+        smartAnalysisPanel.hidden = false;
+
+        smartAnalysisPanel.querySelectorAll<HTMLButtonElement>('[data-sa-conj]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const a = analyses[Number(btn.dataset.saConj)];
+            if (a) {
+              jumpToConjugator(
+                a.conjugatorTarget.rootId,
+                a.conjugatorTarget.tense,
+                a.conjugatorTarget.voice,
+                a.conjugatorTarget.highlightForm
+              );
+            }
+          });
+        });
+        smartAnalysisPanel.querySelectorAll<HTMLButtonElement>('[data-sa-ety-word]').forEach((btn) => {
+          btn.addEventListener('click', () => openEtymology(btn.dataset.saEtyWord || ''));
+        });
+        smartAnalysisPanel.querySelectorAll<HTMLButtonElement>('[data-sa-ety-root]').forEach((btn) => {
+          btn.addEventListener('click', () => openEtymology(btn.dataset.saEtyRoot || ''));
+        });
+      }
+
+      async function runSmartRootAnalysis(rawQuery: string, directShownCount: number) {
+        const seq = ++analysisReqSeq;
+        if (!smartAnalysisPanel) return;
+        const trimmed = rawQuery.trim();
+        if (trimmed.length < 2) {
+          smartAnalysisPanel.hidden = true;
+          return;
+        }
+
+        const analyzer = await ensureAnalyzer();
+        if (seq !== analysisReqSeq) return; // Zastaralý požadavek
+
+        const analyses = analyzer.analyze(trimmed);
+        const qAscii = toAsciiKey(trimmed);
+
+        // Pokud uživatel napsal jen holé jméno kořene (např. "bhu", "jna", "budh") a přímé karty jsou vidět, nezdvojuj banner
+        const isBareRootMatch =
+          directShownCount > 0 &&
+          analyses.length > 0 &&
+          analyses.some((a) => toAsciiKey(a.root.root) === qAscii || a.rootId === qAscii);
+
+        if (!analyses.length || isBareRootMatch) {
+          smartAnalysisPanel.hidden = true;
+          if (directShownCount === 0 && rootsEmpty) {
+            renderEmptyWithHelpers(trimmed);
+            rootsEmpty.hidden = false;
+          }
+          return;
+        }
+
+        renderSmartAnalysisCards(trimmed, analyses);
+
+        // Pokud přímé textové filtrování nenašlo 0 karet (např. "prahur", "proktam", "bhavanti"),
+        // skryj hlášku "nenalezeno" a zobraz rovnou odpovídající karty kořenů pod rozborem!
+        if (directShownCount === 0) {
+          if (rootsEmpty) rootsEmpty.hidden = true;
+          if (extBridgeBanner) extBridgeBanner.hidden = true;
+          const matchedIds = new Set(analyses.map((a) => a.rootId));
+
+          if (activeMode === 'core') {
+            let coreMatched = 0;
+            for (const card of rootCards) {
+              if (matchedIds.has(card.dataset.rootId || '')) {
+                card.hidden = false;
+                coreMatched++;
+              }
+            }
+            // Pokud rozpoznaný kořen patří do rozšířené Dhātupāṭhy (např. √ah), zobraz jeho kartu v extGrid!
+            const extOnlyRoots = analyses.map((a) => a.root).filter((r) => !r.core);
+            if (extOnlyRoots.length && extPanel && extGrid) {
+              extPanel.hidden = false;
+              if (extLoading) extLoading.hidden = true;
+              if (extLoadMoreWrap) extLoadMoreWrap.hidden = true;
+              extGrid.innerHTML = extOnlyRoots.map(renderExtCardHtml).join('');
+            }
+            if (rootsCount) {
+              rootsCount.innerHTML = `✦ Rozpoznán slovesný tvar → <strong>${analyses.length}</strong> ${analyses.length === 1 ? 'kořen' : 'kořeny'} (z 1 017 √dhātu)`;
+            }
+          } else {
+            if (extGrid) {
+              extFiltered = analyses.map((a) => a.root);
+              extGrid.innerHTML = extFiltered.map(renderExtCardHtml).join('');
+              extRenderedCount = extFiltered.length;
+              if (extLoadMoreWrap) extLoadMoreWrap.hidden = true;
+            }
+            if (rootsCount) {
+              rootsCount.innerHTML = `✦ Rozpoznán slovesný tvar → <strong>${analyses.length}</strong> ${analyses.length === 1 ? 'kořen' : 'kořeny'} z Dhātupāṭhy`;
+            }
+          }
+        }
+      }
+
       async function applyRootFilters() {
         const q = stripDiacritics(activeQuery.trim().replace(/^√\s*/, ''));
         if (searchClear) searchClear.hidden = activeQuery.length === 0;
         const isFiltered = activeLetter !== 'all' || activeGana !== 'all' || q.length > 0 || (activeMode === 'all' && libOnly);
         if (resetAllBtn) resetAllBtn.hidden = !isFiltered;
+        if (!q && smartAnalysisPanel) smartAnalysisPanel.hidden = true;
 
         if (activeMode === 'core') {
           if (rootsGridCore) rootsGridCore.hidden = false;
@@ -1122,8 +1372,21 @@ const jsonLd = {
           if (rootsCount) {
             rootsCount.innerHTML = `Zobrazeno <strong>${shown}</strong> ze ${rootCards.length} zlatých kořenů`;
           }
-          if (rootsEmpty) rootsEmpty.hidden = shown > 0;
+          if (rootsEmpty) {
+            if (shown === 0 && !q) {
+              renderEmptyWithHelpers('');
+              rootsEmpty.hidden = false;
+            } else {
+              rootsEmpty.hidden = true;
+            }
+          }
           checkBridgeInAll(q, shown);
+          if (q.length >= 2) {
+            runSmartRootAnalysis(activeQuery, shown);
+          } else if (shown === 0 && rootsEmpty) {
+            renderEmptyWithHelpers(activeQuery);
+            rootsEmpty.hidden = false;
+          }
         } else {
           if (rootsGridCore) rootsGridCore.hidden = true;
           if (extBridgeBanner) extBridgeBanner.hidden = true;
@@ -1153,7 +1416,20 @@ const jsonLd = {
           if (rootsCount) {
             rootsCount.innerHTML = `Zobrazeno <strong>${extFiltered.length}</strong> z ${all.length} kořenů Dhātupāṭhy`;
           }
-          if (rootsEmpty) rootsEmpty.hidden = extFiltered.length > 0;
+          if (rootsEmpty) {
+            if (extFiltered.length === 0 && !q) {
+              renderEmptyWithHelpers('');
+              rootsEmpty.hidden = false;
+            } else {
+              rootsEmpty.hidden = true;
+            }
+          }
+          if (q.length >= 2) {
+            runSmartRootAnalysis(activeQuery, extFiltered.length);
+          } else if (extFiltered.length === 0 && rootsEmpty) {
+            renderEmptyWithHelpers(activeQuery);
+            rootsEmpty.hidden = false;
+          }
         }
       }
 
@@ -1208,6 +1484,19 @@ const jsonLd = {
       searchInput?.addEventListener('input', () => {
         activeQuery = searchInput.value;
         applyRootFilters();
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-try-form]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const form = chip.dataset.tryForm || '';
+          activeLetter = 'all';
+          activeGana = 'all';
+          alphaBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.letter === 'all'));
+          ganaBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.gana === 'all'));
+          if (searchInput) searchInput.value = form;
+          activeQuery = form;
+          applyRootFilters();
+        });
       });
 
       searchClear?.addEventListener('click', () => {
@@ -1270,6 +1559,7 @@ const jsonLd = {
       let conjRootId = 'bhu';
       let conjTense = 'lat';
       let conjVoice = 'P';
+      let highlightConjForm = '';
 
       const PERSON_LABELS = [
         { title: '3. osoba (on/ona/ono)', skt: 'Prathama-puruṣa' },
@@ -1431,7 +1721,9 @@ const jsonLd = {
               .map(([stem, end]: [string, string]) => {
                 const full = `${stem}${end}`;
                 const deva = iastToDeva(full);
-                return `<td>
+                const isHit = Boolean(highlightConjForm && toAsciiKey(full) === highlightConjForm);
+                return `<td class="${isHit ? 'is-matched-cell' : ''}">
+                  ${isHit ? '<div class="cell-hit-tag">✦ hledaný tvar</div>' : ''}
                   <div class="cell-deva" lang="sa" translate="no">${escapeHtml(deva)}</div>
                   <div class="cell-iast"><span class="stem-part">${escapeHtml(stem)}</span><span class="end-part">${escapeHtml(end)}</span></div>
                 </td>`;
@@ -1450,6 +1742,7 @@ const jsonLd = {
 
       conjSelect?.addEventListener('change', () => {
         conjRootId = conjSelect.value;
+        highlightConjForm = '';
         const r = ROOT_MAP.get(conjRootId);
         if (r) conjVoice = r.pada === 'A' ? 'A' : 'P';
         renderConjugator();
@@ -1458,6 +1751,7 @@ const jsonLd = {
       tenseBtns.forEach((b) => {
         b.addEventListener('click', () => {
           conjTense = b.dataset.tense || 'lat';
+          highlightConjForm = '';
           renderConjugator();
         });
       });
@@ -1466,16 +1760,18 @@ const jsonLd = {
         b.addEventListener('click', () => {
           if (b.disabled) return;
           conjVoice = b.dataset.voice || 'P';
+          highlightConjForm = '';
           renderConjugator();
         });
       });
 
-      function jumpToConjugator(rootId: string) {
+      function jumpToConjugator(rootId: string, tense?: string, voice?: string, hlForm?: string) {
         if (!ROOT_MAP.has(rootId)) return;
         conjRootId = rootId;
         const r = ROOT_MAP.get(rootId);
-        conjVoice = r?.pada === 'A' ? 'A' : 'P';
-        conjTense = 'lat';
+        conjTense = tense && ['lat', 'lan', 'lot', 'vidhilin', 'lrt'].includes(tense) ? tense : 'lat';
+        conjVoice = voice && ['P', 'A', 'PASS'].includes(voice) ? voice : r?.pada === 'A' ? 'A' : 'P';
+        highlightConjForm = hlForm || '';
         renderConjugator();
         document.getElementById('casovac')?.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
@@ -1484,6 +1780,7 @@ const jsonLd = {
         b.addEventListener('click', () => {
           const id = b.dataset.quickRoot || 'bhu';
           conjRootId = id;
+          highlightConjForm = '';
           const r = ROOT_MAP.get(id);
           conjVoice = r?.pada === 'A' ? 'A' : 'P';
           renderConjugator();
@@ -1494,6 +1791,7 @@ const jsonLd = {
         row.addEventListener('click', () => {
           const id = row.dataset.loadRoot || 'bhu';
           conjRootId = id;
+          highlightConjForm = '';
           const r = ROOT_MAP.get(id);
           conjVoice = r?.pada === 'A' ? 'A' : 'P';
           renderConjugator();
@@ -1512,7 +1810,7 @@ const jsonLd = {
         if (r) openEtymology(r.root);
       });
 
-      // Živé vyhledávání kořenů přímo v časovači
+      // Živé vyhledávání kořenů i libovolných slovesných tvarů přímo v časovači
       let conjSearchMatches: any[] = [];
       let conjSearchIdx = -1;
 
@@ -1522,11 +1820,18 @@ const jsonLd = {
         conjSearchIdx = -1;
       }
 
-      function selectConjRootFromSearch(rootId: string) {
-        const r = ROOT_MAP.get(rootId);
+      function selectConjItemFromSearch(item: any) {
+        const r = item?.root || ROOT_MAP.get(item?.id || item);
         if (!r) return;
         conjRootId = r.id;
-        conjVoice = r.pada === 'A' ? 'A' : 'P';
+        if (item?.conjugatorTarget) {
+          conjTense = item.conjugatorTarget.tense || 'lat';
+          conjVoice = item.conjugatorTarget.voice || (r.pada === 'A' ? 'A' : 'P');
+          highlightConjForm = item.conjugatorTarget.highlightForm || '';
+        } else {
+          conjVoice = r.pada === 'A' ? 'A' : 'P';
+          highlightConjForm = '';
+        }
         renderConjugator();
         if (conjSearchInput) conjSearchInput.value = `${r.root} (${r.pres3})`;
         if (conjSearchClear) conjSearchClear.hidden = false;
@@ -1543,12 +1848,18 @@ const jsonLd = {
         }
 
         const pool = await ensureAllDhatu();
+        const analyzer = await ensureAnalyzer();
         // Zkontroluj, zda uživatel mezitím nezměnil dotaz
         if (conjSearchInput && conjSearchInput.value !== rawQuery) return;
 
-        // Priorita: přesná shoda kořene (zlatých 108 má malý bonus +5) -> začátek -> shoda kdekoli
+        // 1. Inteligentní morfologický rozbor zadaného tvaru (např. prahur, dṛśyante, kuryād, proktam)
+        const analyzedHits = rawQuery.trim().length >= 2 ? analyzer.analyze(rawQuery.trim()) : [];
+        const analyzedIds = new Set(analyzedHits.map((a) => a.rootId));
+
+        // 2. Přímé vyhledávání v 1 017 kořenech
         const scored: { r: any; score: number }[] = [];
         for (const r of pool) {
+          if (analyzedIds.has(r.id)) continue;
           const idClean = stripDiacritics(r.id.replace(/^ext-/, ''));
           const rootClean = stripDiacritics(r.root.replace(/^√/, ''));
           const presClean = stripDiacritics(r.pres3);
@@ -1562,15 +1873,44 @@ const jsonLd = {
           }
         }
         scored.sort((a, b) => b.score - a.score);
-        conjSearchMatches = scored.slice(0, 18).map((x) => x.r);
+
+        // Sloučení: pokud je přímá shoda exact kořene (score >= 100), dej ji jako první, jinak rozbor tvaru navrch!
+        const directTop = scored.filter((x) => x.score >= 100).map((x) => ({ kind: 'direct', root: x.r }));
+        const analyzedItems = analyzedHits.map((a) => ({ kind: 'analyzed', root: a.root, analysis: a, conjugatorTarget: a.conjugatorTarget }));
+        const directRest = scored.filter((x) => x.score < 100).slice(0, 16).map((x) => ({ kind: 'direct', root: x.r }));
+
+        conjSearchMatches = [...directTop, ...analyzedItems, ...directRest].slice(0, 18);
         conjSearchIdx = conjSearchMatches.length ? 0 : -1;
 
         if (!conjSearchMatches.length) {
-          conjSearchResults.innerHTML = `<div class="csr-empty">Nenalezen žádný z ${pool.length} kořenů pro „${escapeHtml(rawQuery.trim())}“.</div>`;
+          conjSearchResults.innerHTML = `<div class="csr-empty">
+            <span>Pro „${escapeHtml(rawQuery.trim())}“ nebyl nalezen kořen ani slovesný tvar v 1 017 √dhātu.</span>
+            <button type="button" class="csr-ety-fallback" data-csr-ety="${escapeHtml(rawQuery.trim())}">अ Hledat v kapesní etymologii →</button>
+          </div>`;
+          conjSearchResults.querySelector<HTMLButtonElement>('[data-csr-ety]')?.addEventListener('click', () => {
+            closeConjSearch();
+            openEtymology(rawQuery.trim());
+          });
         } else {
           conjSearchResults.innerHTML = conjSearchMatches
-            .map(
-              (r, i) => `<button type="button" class="csr-item ${i === 0 ? 'is-focused' : ''}" role="option" data-csr-id="${escapeHtml(r.id)}">
+            .map((item, i) => {
+              const r = item.root;
+              if (item.kind === 'analyzed') {
+                const a = item.analysis;
+                const preTxt = a.prefixes.map((p: any) => p.pre).join('');
+                const gramTxt = [a.tenseLabel.split(' · ')[0], a.personLabel || a.caseNote || ''].filter(Boolean).join(' · ');
+                return `<button type="button" class="csr-item csr-item-analyzed ${i === 0 ? 'is-focused' : ''}" role="option" data-csr-idx="${i}">
+                  <span class="csr-left">
+                    <span class="csr-smart-badge">✦ tvar</span>
+                    <strong class="csr-root">${escapeHtml(r.root)}</strong>
+                    <span class="csr-deva" lang="sa" translate="no">${escapeHtml(r.deva)}</span>
+                    <span class="csr-analysis-eq">${escapeHtml(preTxt + a.baseIast)}</span>
+                    <span class="csr-gana">${escapeHtml(gramTxt)}</span>
+                  </span>
+                  <span class="csr-mean">${escapeHtml(r.meaning)}</span>
+                </button>`;
+              }
+              return `<button type="button" class="csr-item ${i === 0 ? 'is-focused' : ''}" role="option" data-csr-idx="${i}">
                 <span class="csr-left">
                   <strong class="csr-root">${escapeHtml(r.root)}</strong>
                   <span class="csr-deva" lang="sa" translate="no">${escapeHtml(r.deva)}</span>
@@ -1579,13 +1919,14 @@ const jsonLd = {
                   ${r.core ? '<span class="csr-star" title="Zlatých 108 védánty">★</span>' : ''}
                 </span>
                 <span class="csr-mean">${escapeHtml(r.meaning)}</span>
-              </button>`
-            )
+              </button>`;
+            })
             .join('');
 
-          conjSearchResults.querySelectorAll<HTMLButtonElement>('[data-csr-id]').forEach((btn) => {
+          conjSearchResults.querySelectorAll<HTMLButtonElement>('[data-csr-idx]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              selectConjRootFromSearch(btn.dataset.csrId || 'bhu');
+              const chosen = conjSearchMatches[Number(btn.dataset.csrIdx)];
+              if (chosen) selectConjItemFromSearch(chosen);
             });
           });
         }
@@ -1595,7 +1936,7 @@ const jsonLd = {
       }
 
       conjSearchInput?.addEventListener('focus', () => {
-        ensureAllDhatu();
+        ensureAnalyzer();
       });
 
       conjSearchInput?.addEventListener('input', () => {
@@ -1616,7 +1957,7 @@ const jsonLd = {
         } else if (e.key === 'Enter') {
           e.preventDefault();
           const chosen = conjSearchMatches[Math.max(0, conjSearchIdx)];
-          if (chosen) selectConjRootFromSearch(chosen.id);
+          if (chosen) selectConjItemFromSearch(chosen);
           return;
         } else if (e.key === 'Escape') {
           e.preventDefault();
@@ -3761,6 +4102,293 @@ const jsonLd = {
 
   .cta-btn-secondary:hover {
     border-color: var(--heading);
+  }
+
+  /* Inteligentní morfologický rozbor tvaru (Vyākaraṇa) */
+  .smart-examples-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--phil-bg);
+    border: 1px solid rgba(27, 94, 67, 0.18);
+  }
+  .se-lbl {
+    font-family: var(--font-ui);
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .se-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .se-chip {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--title);
+    background: var(--paper);
+    border: 1px solid rgba(27, 94, 67, 0.28);
+    border-radius: 999px;
+    padding: 2px 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .se-chip:hover {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  .smart-analysis-panel {
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(27, 94, 67, 0.35);
+    border-left: 5px solid var(--green);
+    background: var(--phil-bg);
+    padding: 14px 16px;
+    box-shadow: 0 6px 20px rgba(27, 94, 67, 0.08);
+  }
+  .smart-analysis-panel :global(.sa-header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 14px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(27, 94, 67, 0.18);
+  }
+  .smart-analysis-panel :global(.sa-eyebrow) {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .smart-analysis-panel :global(.sa-sub) {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .smart-analysis-panel :global(.sa-list) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .smart-analysis-panel :global(.sa-item) {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .smart-analysis-panel :global(.sa-item.is-primary) {
+    border-color: rgba(27, 94, 67, 0.42);
+  }
+  .smart-analysis-panel :global(.sa-item.is-alt) {
+    opacity: 0.92;
+  }
+  .smart-analysis-panel :global(.sa-eq-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 8px;
+    font-size: 1.02rem;
+  }
+  .smart-analysis-panel :global(.sa-input-word) {
+    font-weight: 700;
+    color: var(--title);
+    background: var(--accent-soft);
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .smart-analysis-panel :global(.sa-op),
+  .smart-analysis-panel :global(.sa-arrow) {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .smart-analysis-panel :global(.sa-pill-pre) {
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--heading);
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+  .smart-analysis-panel :global(.sa-base-form) {
+    color: var(--ink);
+  }
+  .smart-analysis-panel :global(.sa-root-chip) {
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(27, 94, 67, 0.35);
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-size: 1.04rem;
+  }
+  .smart-analysis-panel :global(.sa-deva-sm) {
+    font-family: var(--font-deva);
+    font-weight: 400;
+    opacity: 0.9;
+    margin-left: 2px;
+  }
+  .smart-analysis-panel :global(.sa-gana-chip) {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .smart-analysis-panel :global(.sa-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .smart-analysis-panel :global(.sa-tag) {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .smart-analysis-panel :global(.sa-tag-tense) {
+    background: var(--green);
+    color: #fff;
+  }
+  .smart-analysis-panel :global(.sa-tag-person),
+  .smart-analysis-panel :global(.sa-tag-case) {
+    background: var(--accent-soft);
+    color: var(--title);
+    border: 1px solid var(--border);
+  }
+  .smart-analysis-panel :global(.sa-tag-voice) {
+    background: var(--paper-warm);
+    color: var(--muted);
+    border: 1px solid var(--border-soft);
+  }
+  .smart-analysis-panel :global(.sa-meaning) {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .smart-analysis-panel :global(.sa-detail-row) {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 3px 0;
+    line-height: 1.45;
+  }
+  .smart-analysis-panel :global(.sa-detail-row code) {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: var(--heading);
+    background: var(--mula-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .smart-analysis-panel :global(.sa-hint-row) {
+    color: var(--green);
+  }
+  .smart-analysis-panel :global(.sa-note-row) {
+    color: var(--title);
+  }
+  .smart-analysis-panel :global(.sa-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border-soft);
+  }
+
+  /* Smart fallback v empty-msg */
+  .empty-msg :global(.empty-smart) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .empty-msg :global(.es-msg) {
+    margin: 0;
+    max-width: 680px;
+  }
+  .empty-msg :global(.es-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Zvýrazněný rozpoznaný tvar v dropdownu časovače a v 3x3 tabulce */
+  .conj-search-results :global(.csr-item-analyzed) {
+    background: var(--phil-bg);
+    border-left: 3px solid var(--green);
+  }
+  .conj-search-results :global(.csr-smart-badge) {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: var(--green);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .conj-search-results :global(.csr-analysis-eq) {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .conj-search-results :global(.csr-ety-fallback) {
+    margin-left: 10px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(27, 94, 67, 0.35);
+    border-radius: 6px;
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+  .conj-search-results :global(.csr-ety-fallback:hover) {
+    background: var(--green);
+    color: #fff;
+  }
+
+  :global(td.is-matched-cell) {
+    background: var(--phil-bg) !important;
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+    position: relative;
+  }
+  :global(.cell-hit-tag) {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--green);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-bottom: 4px;
   }
 
   /* Responsive */
