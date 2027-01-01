@@ -65,6 +65,11 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       cet: { w: 'cet / ced', d: 'चेत्', t: 'jestliže, pokud', e: 'Podmínková spojka (avyaya).' },
       ced: { w: 'ced / cet', d: 'चेद्', t: 'jestliže, pokud (znělý sandhi tvar)', e: 'Podmínková spojka (avyaya).' },
       kim: { w: 'kim', d: 'किम्', t: 'co? jaký? zda?', e: 'Tázací zájmeno stř. rodu kim.' },
+      ma: { w: 'mā', d: 'मा', t: 'mě, mne (védský 2. pád od aham) · ne-, nikoli (zákazová částice)', e: 'V upanišadové mantře asato mā sad gamaya jde o védský zkrácený tvar zájmena mām („mě“); v klasickém sanskrtu také zákazová částice (avyaya, např. mā śucaḥ = netruchli).' },
+      gamaya: { w: 'gamaya', d: 'गमय', t: 'veď, doveď, přiveď (2. os. j. č. rozkaz. zp. kauzativa)', e: 'Kauzativní imperativ (loṭ) od slovesného kořene √gam (jít) → gamayati (vést, působit pohyb) → gamaya (veď!).', r: ['√gam'], badge: 'Slovesný tvar' },
+      mrtyor: { w: 'mṛtyor (mṛtyoḥ)', d: 'मृत्योः', t: 'ze smrti, od smrti (5. pád / ablativ j. č.)', e: 'Sandhi tvar od mṛtyoḥ (visarga před znělou hláskou → -r); 5. pád od mṛtyu (smrt, pomíjivost, nevědomost) z kořene √mṛ (umírat).', r: ['√mṛ'], badge: 'Slovní rozbor' },
+      mamrtam: { w: 'māmṛtam (mā + amṛtam)', d: 'मामृतम् (मा + अमृतम्)', t: 'mě k Nesmrtelnosti (sandhi spojení)', e: 'Spojení zájmena mā (mě) + amṛtam (nesmrtelnost, nektar pravého poznání Brahman: záporná předpona a- + mṛta z kořene √mṛ).', r: ['√mṛ'], badge: 'Sandhi spojení' },
+      santih: { w: 'śāntiḥ', d: 'शान्तिः', t: 'mír, hluboké utišení, spočinutí v Já', e: 'Podstatné jméno ž. rodu od kořene √śam (utišit se, zklidnit) + přípona -ti. Trojí zvolání tiší trojí strast (tāpatraya: tělesně-duševní, od bytostí a kosmickou).', r: ['√śam'], badge: 'Slovní rozbor' },
     };
 
     const CHIPS = [
@@ -364,6 +369,10 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           add(clean.slice(0, -1) + 'h', 96);
           add(clean.slice(0, -1), 94);
         }
+        // Znělé sandhi koncové -d -> -t (např. sad -> sat, jagad -> jagat, etad -> etat)
+        if (clean.endsWith('d') && clean.length >= 3) {
+          add(clean.slice(0, -1) + 't', 97);
+        }
         // Sandhi -o -> -aḥ / -a (např. dehino -> dehinaḥ, ātmabodho -> ātmabodhaḥ)
         if (clean.endsWith('o') && clean.length >= 4) {
           add(clean.slice(0, -1) + 'ah', 96);
@@ -539,7 +548,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             m.kind === 'verse'
               ? renderContextCard(m.item, '★ Z tohoto verše')
               : m.kind === 'particle'
-                ? renderContextCard(m.item, 'Částice / zájmeno')
+                ? renderContextCard(m.item, m.item.badge || 'Částice / zájmeno')
                 : m.kind === 'glossary'
                   ? renderGlossaryCard(m.item)
                   : renderWordCard(m.item)
@@ -776,7 +785,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       // (pouze IAST, kde jsou slova oddělena mezerami — nikoli slepené dévanágarí)
       // ======================================================================
       function enhanceClickableSanskritVerses() {
-        const containers = document.querySelectorAll('.mula-iast, .colophon-iast');
+        const containers = document.querySelectorAll('.mula-iast, .colophon-iast, .mangala-iast');
         if (!containers.length) return;
 
         // Přidat nenápadný tip jednou na stránku k prvnímu .mula-box
