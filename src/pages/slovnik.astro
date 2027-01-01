@@ -46,6 +46,13 @@ function stripDiacritics(str: string): string {
     .toLowerCase();
 }
 
+function withHlHref(href: string, term: string): string {
+  if (!href || !term || !href.startsWith('/')) return href;
+  const [beforeHash, hashPart] = href.split('#');
+  const sep = beforeHash.includes('?') ? '&' : '?';
+  return `${beforeHash}${sep}hl=${encodeURIComponent(term)}${hashPart ? '#' + hashPart : ''}`;
+}
+
 const allTerms: GlossaryTerm[] = [
   ...(batch01 as GlossaryTerm[]),
   ...(batch02 as GlossaryTerm[]),
@@ -332,7 +339,7 @@ const jsonLd = {
                           <div class="refs-pills">
                             {term.refs.map((r) => {
                               const resolved = resolveGlossaryRef(r);
-                              return <a class="ref-pill" href={resolved.href}>{resolved.label} →</a>;
+                              return <a class="ref-pill" href={withHlHref(resolved.href, term.headword)}>{resolved.label} →</a>;
                             })}
                           </div>
                         </footer>
@@ -484,6 +491,24 @@ const jsonLd = {
               window.location.hash = id;
             }
           });
+        });
+
+        // Při prokliku na text v knihovně z výkladu hesla doplň ?hl=<heslo>, aby se hledaný pojem v cílovém textu zvýraznil
+        const glossaryList = document.getElementById('glossary-list');
+        glossaryList?.addEventListener('click', (e) => {
+          const link = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+          if (!link) return;
+          const card = link.closest('.term-card');
+          const headEl = card && card.querySelector('h3');
+          const term = (headEl ? headEl.textContent.trim() : '') || query.trim();
+          if (!term) return;
+          try {
+            const u = new URL(link.getAttribute('href') || '', window.location.origin);
+            if (u.origin === window.location.origin && u.pathname !== window.location.pathname && !u.searchParams.has('hl')) {
+              u.searchParams.set('hl', term);
+              link.setAttribute('href', u.pathname + u.search + u.hash);
+            }
+          } catch {}
         });
 
         // Podpora ?q=... v URL (např. sdílené vyhledávání)

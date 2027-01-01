@@ -178,6 +178,20 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       return 0;
     }
 
+    function withHl(rawHref, term) {
+      if (!rawHref || !term) return rawHref;
+      const cleanTerm = String(term).trim();
+      if (cleanTerm.length < 2) return rawHref;
+      try {
+        const u = new URL(rawHref, window.location.origin);
+        if (u.origin !== window.location.origin) return rawHref;
+        u.searchParams.set('hl', cleanTerm);
+        return u.pathname + u.search + u.hash;
+      } catch {
+        return rawHref;
+      }
+    }
+
     function renderGlossaryCard(g) {
       const rootsHtml = (g.r || [])
         .slice(0, 4)
@@ -192,6 +206,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               ${g.m ? `<p class="ety-detail-row"><strong>Amarakośa:</strong> ${escapeHtml(g.m)}</p>` : ''}
             </details>`
           : '';
+
+      const slovnikHref = withHl('/slovnik/#' + g.id, g.h);
 
       return `<li class="ety-card ety-card-glossary">
         <div class="ety-card-top">
@@ -209,7 +225,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         <p class="ety-detail-row"><strong>Etymologie:</strong> ${escapeHtml(g.e)}</p>
         ${extraDetails}
         <div class="ety-card-foot">
-          <a class="ety-source-link ety-source-primary" href="/slovnik/#${escapeHtml(g.id)}">Úplné heslo ve Slovníku pojmů →</a>
+          <a class="ety-source-link ety-source-primary" href="${escapeHtml(slovnikHref)}" data-ety-hl="${escapeHtml(g.h)}">Úplné heslo ve Slovníku pojmů →</a>
         </div>
       </li>`;
     }
@@ -225,10 +241,12 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           ? `<span class="ety-count-badge" title="Počet výskytů tohoto slova v knihovně">${w.n}× v knihovně</span>`
           : '';
 
+      const hlTerm = w.w || '';
+      const primaryHref = withHl(w.u, hlTerm);
       const extraLinks = Array.isArray(w.o) && w.o.length
         ? w.o
             .slice(0, 3)
-            .map(([label, href]) => `<a class="ety-source-link" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
+            .map(([label, href]) => `<a class="ety-source-link" href="${escapeHtml(withHl(href, hlTerm))}" data-ety-hl="${escapeHtml(hlTerm)}">${escapeHtml(label)}</a>`)
             .join('')
         : '';
 
@@ -247,7 +265,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         ${w.e ? `<p class="ety-detail-row"><strong>Etymologie:</strong> ${w.e}</p>` : ''}
         <div class="ety-card-foot">
           <span class="ety-foot-label">Výskyt:</span>
-          <a class="ety-source-link ety-source-primary" href="${escapeHtml(w.u)}">${escapeHtml(w.s)} →</a>
+          <a class="ety-source-link ety-source-primary" href="${escapeHtml(primaryHref)}" data-ety-hl="${escapeHtml(hlTerm)}">${escapeHtml(w.s)} →</a>
           ${extraLinks}
         </div>
       </li>`;
@@ -924,7 +942,21 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           input.focus();
           return;
         }
-        if (e.target.closest('a')) {
+        const anchor = e.target.closest('a');
+        if (anchor) {
+          const hlTerm = anchor.getAttribute('data-ety-hl') || '';
+          if (hlTerm && typeof window.__sankaraHighlight === 'function') {
+            try {
+              const targetUrl = new URL(anchor.getAttribute('href') || '', window.location.origin);
+              if (targetUrl.origin === window.location.origin && targetUrl.pathname === window.location.pathname) {
+                closePanel();
+                if (targetUrl.hash) window.location.hash = targetUrl.hash;
+                window.__sankaraHighlight(hlTerm, targetUrl.hash);
+                e.preventDefault();
+                return;
+              }
+            } catch {}
+          }
           closePanel();
         }
       });
@@ -1610,11 +1642,18 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
   }
 
   /* Živá klikací slova přímo v sanskrtských šlókách (Blok 1) */
+  .mula-box:has(.skt-click-tip) {
+    row-gap: 0.7rem;
+  }
+
   .skt-click-tip {
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-self: start;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 10px;
+    margin: 0;
     padding: 3px 10px;
     border-radius: 999px;
     background: rgba(27, 94, 67, 0.08);

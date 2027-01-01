@@ -477,8 +477,22 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
           const links = getNavLinks();
           if (activeIndex >= 0 && links[activeIndex]) {
             e.preventDefault();
+            const rawHref = links[activeIndex].getAttribute('href') || '/';
+            const q = input.value.trim();
             closePanel();
-            window.location.href = links[activeIndex].getAttribute('href') || '/';
+            if (q) {
+              try {
+                const targetUrl = new URL(rawHref, window.location.origin);
+                if (targetUrl.origin === window.location.origin && targetUrl.pathname === window.location.pathname) {
+                  if (targetUrl.hash) window.location.hash = targetUrl.hash;
+                  applyOneTimeHighlight(q, targetUrl.hash);
+                  return;
+                }
+                window.location.href = withHlParam(rawHref, q);
+                return;
+              } catch {}
+            }
+            window.location.href = rawHref;
           } else {
             e.preventDefault();
             clearTimeout(debounceTimer);
@@ -611,14 +625,44 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
         };
 
         tryHighlightTerms([qNorm]);
+        // Pokud obsahuje spojovník (složeniny jako ātma-jñānam), zkus bez spojovníku i rozděleně
+        if (!hlMarks.length && qNorm.includes('-')) {
+          tryHighlightTerms([qNorm.replace(/-/g, '')]);
+          if (!hlMarks.length) {
+            const hParts = qNorm.split('-').filter((w) => w.length >= 3);
+            if (hParts.length) tryHighlightTerms(hParts);
+          }
+        }
+        // Fonetické varianty IAST <-> český přepis (adhyāsa <-> adhjása, māyā <-> májá, jīva <-> džíva, jñāna <-> džňána)
+        if (!hlMarks.length) {
+          const variants = new Set();
+          if (qNorm.includes('y')) variants.add(qNorm.replace(/y/g, 'j'));
+          if (qNorm.includes('j')) {
+            variants.add(qNorm.replace(/j/g, 'y'));
+            variants.add(qNorm.replace(/j/g, 'dz'));
+          }
+          if (qNorm.includes('dz')) variants.add(qNorm.replace(/dz/g, 'j'));
+          variants.delete(qNorm);
+          const vList = Array.from(variants).filter((v) => v.length >= 3);
+          if (vList.length) tryHighlightTerms(vList);
+        }
         // Pokud víceslovná fráze nenašla shodu jako celek, zvýrazníme jednotlivá slova (>= 3 znaky)
         if (!hlMarks.length && qNorm.includes(' ')) {
           const parts = qNorm.split(' ').filter((w) => w.length >= 3);
           if (parts.length) tryHighlightTerms(parts);
         }
-        // Zkus i bez posledního písmene (sandhi / pádová koncovka např. kaumāram -> kaumāra)
-        if (!hlMarks.length && qNorm.length >= 5) {
-          tryHighlightTerms([qNorm.slice(0, -1)]);
+        // Zkus sanskrtský kmen bez pádové/sandhi koncovky (např. dhīraḥ -> dhīra, kaumāram -> kaumāra, mokṣaḥ -> mokṣa)
+        if (!hlMarks.length && qNorm.length >= 4) {
+          const stems = new Set();
+          const base = qNorm.replace(/(ebhyah|abhyam|anam|inam|unam|asya|bhih|ena|aya|ah|am|an|ih|uh|at|as|au|h|m|s|o|e)$/, '');
+          if (base.length >= 3 && base !== qNorm) {
+            stems.add(base);
+            if (base.includes('y')) stems.add(base.replace(/y/g, 'j'));
+            if (base.includes('j')) stems.add(base.replace(/j/g, 'dz'));
+          }
+          if (qNorm.length >= 5) stems.add(qNorm.slice(0, -1));
+          const sList = Array.from(stems).filter((s) => s.length >= 3);
+          if (sList.length) tryHighlightTerms(sList);
         }
 
         if (!hlMarks.length) return;
@@ -697,7 +741,10 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
         closePanel();
       });
 
-      // Zpracování ?hl=... při příchodu z fulltextu (a okamžité vyčištění z adresního řádku)
+      window.__sankaraHighlight = applyOneTimeHighlight;
+      window.__sankaraWithHl = withHlParam;
+
+      // Zpracování ?hl=... při příchodu z jakéhokoli vyhledávání (a okamžité vyčištění z adresního řádku)
       (() => {
         try {
           const params = new URLSearchParams(window.location.search);

@@ -392,6 +392,21 @@ const jsonLd = {
         });
 
         input?.addEventListener('input', apply);
+
+        // Při prokliku na pramen po vyhledávání v otázkách doplň ?hl=<dotaz>
+        document.querySelector('.faq-list')?.addEventListener('click', (e) => {
+          const link = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+          if (!link) return;
+          const q = (input?.value || '').trim();
+          if (q.length < 2) return;
+          try {
+            const u = new URL(link.getAttribute('href') || '', window.location.origin);
+            if (u.origin === window.location.origin && !u.searchParams.has('hl')) {
+              u.searchParams.set('hl', q);
+              link.setAttribute('href', u.pathname + u.search + u.hash);
+            }
+          } catch {}
+        });
       })();
     </script>
   </body>
