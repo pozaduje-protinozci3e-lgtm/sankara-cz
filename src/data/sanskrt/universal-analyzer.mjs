@@ -1,0 +1,1155 @@
+// ============================================================================
+// Univerzální gramatický analyzátor sanskrtu pro celý web sankara.cz
+// (Fulltextové vyhledávání + Kapesní překlad & etymologie)
+//
+// Rozpozná libovolný sanskrtský tvar zadaný s diakritikou, bez diakritiky
+// i v dévanágarí:
+//   1. SLOVESA (všech 1 017 √dhātu × ~153 000 vyčasovaných tvarů + příčestí,
+//      gerundia, infinitivy, gerundiva, kauzativa, desiderativa, perfekta,
+//      aoristy, až 3 předpony a sandhi) -> postupný rozklad až ke kořeni √dhātu
+//      + přímé odkazy do Kořenů a Časovače (se zvýrazněním tvaru)
+//   2. PODSTATNÁ A PŘÍDAVNÁ JMÉNA (Subanta · 16 vzorů + 200+ pilířových pojmů
+//      védánty + algoritmický rozbor libovolného skloňovaného tvaru vč. ṇatva
+//      a vnějšího sandhi) -> pád, číslo, rod, vzor + odkaz do Skloňovače
+//   3. ZÁJMENA (Sarvanāma: aham, tvam, tad, idam, etad, yad, kim, sarva…)
+//   4. NEOHEBNÉ ČÁSTICE A PŘÍSLOVCE (Avyaya: eva, iti, api, yathā, tathā, nanu…)
+// ============================================================================
+
+import {
+  CASE_META,
+  DECLENSION_PATTERNS,
+  iastToDeva,
+} from './grammar-engine.mjs';
+import {
+  SanskritFormAnalyzer,
+  devaToIast,
+  toAsciiKey,
+} from './form-analyzer.mjs';
+
+const NUM_LABELS = ['jednotné číslo (j. č.)', 'dvojné číslo (duál)', 'množné číslo (mn. č.)'];
+const NUM_SHORT = ['j. č.', 'duál', 'mn. č.'];
+
+// Běžná česká slova bez diakritiky, aby fulltext v češtině nespouštěl falešné sanskrtské rozbory
+const CZECH_STOPWORDS = new Set([
+  'jak', 'proc', 'kdy', 'kde', 'kdo', 'co', 'byt', 'mit', 'dat', 'jit', 'rict', 'videt', 'vedet',
+  'cesta', 'svet', 'mysl', 'telo', 'duse', 'zivot', 'smrt', 'pravda', 'laska', 'klid', 'mir',
+  'sila', 'sen', 'cas', 'slovo', 'kniha', 'kapitola', 'vers', 'komentar', 'preklad', 'poznani',
+  'vedomi', 'svoboda', 'utrpeni', 'bolest', 'radost', 'clovek', 'buh', 'pan', 'ucitel', 'zak',
+  'skola', 'text', 'vyznam', 'pojem', 'slovnik', 'koren', 'tabulka', 'stranka', 'uvod', 'zaver',
+  'proto', 'nebo', 'ale', 'tak', 'jen', 'take', 'pouze', 'jeste', 'uz', 'pak', 'zde', 'tam',
+  'stale', 'nikdy', 'vzdy', 'vse', 'nic', 'neco', 'nekdo', 'nikdo', 'jiny', 'muj', 'tvuj', 'nas',
+  'vas', 'jeho', 'jeji', 'jejich', 'tento', 'tato', 'toto', 'ktery', 'jaky', 'velky', 'maly',
+  'dobry', 'zly', 'novy', 'stary', 'prvni', 'druhy', 'treti', 'cely', 'kazdy', 'zadny', 'mnoho',
+  'malo', 'vice', 'mene', 'dobre', 'spatne', 'snadno', 'tezko', 'primo', 'nahore', 'dole',
+  'venku', 'uvnitr', 'pred', 'pod', 'nad', 'mezi', 'bez', 'proti', 'podle', 'kolem', 'skrz',
+  'pres', 'pri', 'pro', 'od', 'do', 've', 'ze', 'ke', 'se', 'si', 'je', 'jsou', 'byl', 'byla',
+  'bylo', 'byli', 'bude', 'budou', 'maji', 'mel', 'muze', 'musi', 'chce', 'chtel', 'vi', 'vedi',
+  'rika', 'dela', 'vidi', 'slysi', 'citi', 'mysli', 'veri', 'hleda', 'nasel', 'pise', 'cte',
+  'studuje', 'uci', 'chape', 'rozumim', 'dekuji', 'prosim', 'ahoj', 'meditace', 'joga', 'otazka',
+  'odpoved', 'duch', 'srdce', 'hlava', 'oko', 'oci', 'ruka', 'noha', 'voda', 'ohen', 'zeme',
+  'vzduch', 'prostor', 'nebe', 'slunce', 'mesic', 'noc', 'den', 'rok', 'lidsky', 'bozsky',
+  'vecny', 'nekonecny', 'cisty', 'tichy', 'jasny', 'temny', 'klam', 'iluze', 'sen', 'spanek',
+  'bdeni', 'smysl', 'smysly', 'touha', 'hnev', 'strach', 'zal', 'ctnost', 'cin', 'ciny', 'osud',
+  'vule', 'rozum', 'intelekt', 'ego', 'osobnost', 'podstata', 'skutecnost', 'realita', 'jednota',
+  'dvojnost', 'nedvojnost', 'osvobozeni', 'spasa', 'mistr', 'mudrc', 'svetec', 'bhasya', 'pismo',
+]);
+
+// ----------------------------------------------------------------------------
+// 1. Pravidlo ṇatva (Pāṇini 8.4.1–2) pro skloňování kmenů
+// ----------------------------------------------------------------------------
+function needsNatva(base) {
+  const m = String(base || '').match(/.*[rṛṝṣ]([^rṛṝṣ]*)$/);
+  if (!m) return false;
+  return !/[cjñśṭḍṇtdnls]/.test(m[1]);
+}
+
+function extractStemBase(word, stemEnd) {
+  const clean = String(word || '').trim().toLowerCase();
+  if (!clean) return '';
+  if (stemEnd && clean.endsWith(stemEnd) && clean.length > stemEnd.length) {
+    return clean.slice(0, -stemEnd.length);
+  }
+  return clean;
+}
+
+// ----------------------------------------------------------------------------
+// 2. Kurátorovaná zásobárna klíčových jmen advaita-védánty (~180 pilířových kmenů)
+//    [stem, patternId, genderLabel, meaningCz]
+// ----------------------------------------------------------------------------
+const CURATED_NOUNS = [
+  // Nepravidelné kmeny na -an (atman / brahman)
+  ['ātman', 'atman', 'mužský (-an)', 'Já, nejvyšší Vědomí, pravá podstata bytosti'],
+  ['paramātman', 'atman', 'mužský (-an)', 'Nejvyšší Já, absolutní Vědomí'],
+  ['jīvātman', 'atman', 'mužský (-an)', 'individuální já, vtělená bytost'],
+  ['pratyagātman', 'atman', 'mužský (-an)', 'vnitřní Já, bezprostřední svědek'],
+  ['brahman', 'brahman', 'střední (-an)', 'Brahman, nekonečné nedvojné Absolutno'],
+  ['karman', 'brahman', 'střední (-an)', 'čin, jednání, zákon příčiny a následku'],
+  ['nāman', 'brahman', 'střední (-an)', 'jméno, pojmenování (nāma-rūpa)'],
+  ['janman', 'brahman', 'střední (-an)', 'zrození, původ, existence'],
+  ['vyoman', 'brahman', 'střední (-an)', 'nebe, prostor, éter'],
+  ['dharman', 'brahman', 'střední (-an)', 'řád, vlastnost, přirozenost'],
+
+  // Střední kmeny na -as (manas)
+  ['manas', 'as-n', 'střední (-as)', 'mysl (rozvažující, pochybující složka vnitřního nástroje)'],
+  ['cetas', 'as-n', 'střední (-as)', 'mysl, vědomí, nitro'],
+  ['tapas', 'as-n', 'střední (-as)', 'askeze, duchovní žár, soustředěné úsilí'],
+  ['tejas', 'as-n', 'střední (-as)', 'zář, jas, oheň, duchovní síla'],
+  ['tamas', 'as-n', 'střední (-as)', 'temnota, netečnost (třetí z guṇ)'],
+  ['rajas', 'as-n', 'střední (-as)', 'vášeň, aktivita, neklid (druhá z guṇ)'],
+  ['ojas', 'as-n', 'střední (-as)', 'životní síla, jas, energie'],
+  ['śiras', 'as-n', 'střední (-as)', 'hlava, vrchol'],
+  ['yaśas', 'as-n', 'střední (-as)', 'sláva, věhlas'],
+  ['vayas', 'as-n', 'střední (-as)', 'věk, mládí, životní síla'],
+  ['nabhas', 'as-n', 'střední (-as)', 'nebe, prostor, obloha'],
+  ['payas', 'as-n', 'střední (-as)', 'voda, mléko'],
+  ['saras', 'as-n', 'střední (-as)', 'jezero, tůň'],
+
+  // Kmeny na -in (yogin / sākṣin / dehin)
+  ['yogin', 'in-m', 'mužský (-in)', 'jogín, uskutečňovatel jógy a sjednocení'],
+  ['sākṣin', 'in-m', 'mužský (-in)', 'svědek, čisté pozorující Vědomí'],
+  ['dehin', 'in-m', 'mužský (-in)', 'vtělený, nositel těla (jīva / Já v těle)'],
+  ['śarīrin', 'in-m', 'mužský (-in)', 'vtělená bytost, obyvatel těla'],
+  ['jñānin', 'in-m', 'mužský (-in)', 'mudrc, ten, kdo dosáhl poznání Brahman'],
+  ['sannyāsin', 'in-m', 'mužský (-in)', 'odříkavec, poutník na cestě úplného zřeknutí'],
+  ['tyāgin', 'in-m', 'mužský (-in)', 'ten, kdo se zřekl plodů činů'],
+  ['prāṇin', 'in-m', 'mužský (-in)', 'živá bytost, tvor nadaný dechem'],
+  ['svāmin', 'in-m', 'mužský (-in)', 'pán, mistr, svrchovaný vládce sebe sama'],
+  ['saṃsārin', 'in-m', 'mužský (-in)', 'bytost putující koloběhem znovuzrozování'],
+  ['adhikārin', 'in-m', 'mužský (-in)', 'způsobilý žák zralý ke studiu védánty'],
+  ['mantrin', 'in-m', 'mužský (-in)', 'rádce, znalec manter'],
+  ['balin', 'in-m', 'mužský (-in)', 'silný, mocný'],
+
+  // Kmeny na -vat / -mat (bhagavat)
+  ['bhagavat', 'vat-m', 'mužský (-vat)', 'Vznešený, Pán nadaný šesti svrchovanými dokonalostmi'],
+  ['ātmanvat', 'vat-m', 'mužský (-vat)', 'sebeovládaný, zakotvený v Já'],
+  ['buddhimat', 'vat-m', 'mužský (-mat)', 'moudrý, obdařený rozlišujícím intelektem'],
+  ['dhīmat', 'vat-m', 'mužský (-mat)', 'moudrý, prozíravý'],
+  ['śrīmat', 'vat-m', 'mužský (-mat)', 'vznešený, požehnaný, zářící'],
+
+  // Kmeny na -ṛ (kartṛ / draṣṭṛ)
+  ['kartṛ', 'r-m', 'mužský (-ṛ)', 'konatel, činitel'],
+  ['bhoktṛ', 'r-m', 'mužský (-ṛ)', 'zakusitel, prožívající'],
+  ['draṣṭṛ', 'r-m', 'mužský (-ṛ)', 'vidoucí, pozorovatel'],
+  ['pramātṛ', 'r-m', 'mužský (-ṛ)', 'poznávající subjekt'],
+  ['śrotṛ', 'r-m', 'mužský (-ṛ)', 'posluchač, slyšící'],
+  ['mantṛ', 'r-m', 'mužský (-ṛ)', 'myslící, rozjímající'],
+  ['vijñātṛ', 'r-m', 'mužský (-ṛ)', 'poznávající, vědoucí'],
+  ['pitṛ', 'r-m', 'mužský (-ṛ)', 'otec, předek'],
+  ['bhrātṛ', 'r-m', 'mužský (-ṛ)', 'bratr'],
+
+  // Mužské kmeny na -a (deva)
+  ['deva', 'a-m', 'mužský (-a)', 'bůh, zářící božstvo, zářivá bytost'],
+  ['jīva', 'a-m', 'mužský (-a)', 'individuální duše, živá bytost podmíněná upādhi'],
+  ['īśvara', 'a-m', 'mužský (-a)', 'Pán, Stvořitel, Brahman s tvořivou mocí māyi'],
+  ['deha', 'a-m', 'mužský (-a)', 'tělo (hrubé, jemné i příčinné)'],
+  ['ahaṅkāra', 'a-m', 'mužský (-a)', 'ego, jáství, pocit „já konám“'],
+  ['prāṇa', 'a-m', 'mužský (-a)', 'životní dech, vitální energie'],
+  ['kośa', 'a-m', 'mužský (-a)', 'pouzdro, obal (pět obalů Já — pañcakośa)'],
+  ['guṇa', 'a-m', 'mužský (-a)', 'vlastnost, složka prakṛti (sattva, rajas, tamas)'],
+  ['dharma', 'a-m', 'mužský (-a)', 'řád, povinnost, přirozenost, spravedlnost'],
+  ['adharma', 'a-m', 'mužský (-a)', 'bezpráví, narušení řádu'],
+  ['mokṣa', 'a-m', 'mužský (-a)', 'osvobození z koloběhu znovuzrozování'],
+  ['bandha', 'a-m', 'mužský (-a)', 'pouto, svázanost nevědomostí'],
+  ['saṃsāra', 'a-m', 'mužský (-a)', 'koloběh zrození a smrti, pomíjivý svět'],
+  ['ānanda', 'a-m', 'mužský (-a)', 'blaženost, bezmezná plnost bytí'],
+  ['veda', 'a-m', 'mužský (-a)', 'Véda, posvátné vědění, zjevení'],
+  ['vedānta', 'a-m', 'mužský (-a)', 'védánta, dovršení Véd (upanišady a jejich filosofie)'],
+  ['śiṣya', 'a-m', 'mužský (-a)', 'žák, uchazeč o poznání'],
+  ['ācārya', 'a-m', 'mužský (-a)', 'učitel, duchovní mistr tradice'],
+  ['artha', 'a-m', 'mužský (-a)', 'význam, smysl, cíl, účel, věc'],
+  ['loka', 'a-m', 'mužský (-a)', 'svět, rovina existence, lidé'],
+  ['kāla', 'a-m', 'mužský (-a)', 'čas'],
+  ['deśa', 'a-m', 'mužský (-a)', 'místo, prostor'],
+  ['ākāśa', 'a-m', 'mužský (-a)', 'prostor, éter (první z pěti živlů)'],
+  ['prakāśa', 'a-m', 'mužský (-a)', 'světlo, jas, sebeosvětlující záře Vědomí'],
+  ['svapna', 'a-m', 'mužský (-a)', 'sen, snový stav vědomí'],
+  ['adhyāsa', 'a-m', 'mužský (-a)', 'projekce, připsání vlastností jednoho na druhé'],
+  ['ābhāsa', 'a-m', 'mužský (-a)', 'odlesk, zdánlivý obraz vědomí'],
+  ['vivarta', 'a-m', 'mužský (-a)', 'zdánlivá proměna bez skutečné změny podkladu'],
+  ['pariṇāma', 'a-m', 'mužský (-a)', 'skutečná hmotná proměna (např. mléka v tvaroh)'],
+  ['vikāra', 'a-m', 'mužský (-a)', 'modifikace, proměna, pouhé jméno a tvar'],
+  ['bheda', 'a-m', 'mužský (-a)', 'rozdíl, odlišnost, mnohost'],
+  ['abheda', 'a-m', 'mužský (-a)', 'nerozdílnost, jednota'],
+  ['yoga', 'a-m', 'mužský (-a)', 'jóga, sjednocení, duchovní kázeň'],
+  ['viveka', 'a-m', 'mužský (-a)', 'rozlišování mezi věčným a pomíjivým'],
+  ['anubhava', 'a-m', 'mužský (-a)', 'přímá zkušenost, vnitřní prožitek'],
+  ['bodha', 'a-m', 'mužský (-a)', 'probuzení, jasné poznání, vědomí'],
+  ['puruṣa', 'a-m', 'mužský (-a)', 'Duch, Vědomí, člověk, Nejvyšší bytost'],
+  ['nāśa', 'a-m', 'mužský (-a)', 'zánik, zničení'],
+  ['dhīra', 'a-m', 'mužský (-a)', 'mudrc, pevný a neotřesitelný člověk'],
+  ['paṇḍita', 'a-m', 'mužský (-a)', 'mudrc, učenec vidoucí jednotu Já'],
+  ['śabda', 'a-m', 'mužský (-a)', 'slovo, zvuk, svědectví písma'],
+  ['prapañca', 'a-m', 'mužský (-a)', 'rozvinutý svět jevů a mnohosti'],
+  ['upadeśa', 'a-m', 'mužský (-a)', 'poučení, bezprostřední učení mistra'],
+  ['viṣaya', 'a-m', 'mužský (-a)', 'předmět smyslů, objekt vnímání'],
+  ['kāma', 'a-m', 'mužský (-a)', 'touha, žádost'],
+  ['krodha', 'a-m', 'mužský (-a)', 'hněv'],
+  ['lobha', 'a-m', 'mužský (-a)', 'chamtivost'],
+  ['moha', 'a-m', 'mužský (-a)', 'zaslepenost, zmatení, klam'],
+  ['śoka', 'a-m', 'mužský (-a)', 'žal, zármutek'],
+  ['rāga', 'a-m', 'mužský (-a)', 'lpění, přitažlivost, vášeň'],
+  ['dveṣa', 'a-m', 'mužský (-a)', 'odpor, nenávist'],
+  ['śama', 'a-m', 'mužský (-a)', 'uklidnění mysli'],
+  ['dama', 'a-m', 'mužský (-a)', 'ovládnutí smyslů'],
+  ['abhyāsa', 'a-m', 'mužský (-a)', 'vytrvalá duchovní praxe'],
+  ['saṃskāra', 'a-m', 'mužský (-a)', 'jemný mentální otisk minulých činů'],
+  ['saṃśaya', 'a-m', 'mužský (-a)', 'pochybnost'],
+  ['vikalpa', 'a-m', 'mužský (-a)', 'myšlenková konstrukce, pojmové dělení'],
+  ['pratyaya', 'a-m', 'mužský (-a)', 'představa, myšlenka, pojem'],
+  ['pakṣa', 'a-m', 'mužský (-a)', 'stanovisko, strana sporu'],
+  ['siddhānta', 'a-m', 'mužský (-a)', 'konečný prokázaný závěr (nauka védánty)'],
+  ['pūrvapakṣa', 'a-m', 'mužský (-a)', 'námitka oponenta v disputaci'],
+  ['dṛṣṭānta', 'a-m', 'mužský (-a)', 'přirovnání, názorný příklad'],
+  ['vāda', 'a-m', 'mužský (-a)', 'nauka, filosofický výklad, rozprava'],
+  ['doṣa', 'a-m', 'mužský (-a)', 'chyba, nedostatek, poskvrna'],
+  ['kṛṣṇa', 'a-m', 'mužský (-a)', 'Kršna, Pán Bhagavadgíty'],
+  ['arjuna', 'a-m', 'mužský (-a)', 'Ardžuna, žák v Bhagavadgítě'],
+  ['śiva', 'a-m', 'mužský (-a)', 'Šiva, blahodárný, čisté Vědomí'],
+  ['rāma', 'a-m', 'mužský (-a)', 'Ráma, potěšení v Já'],
+  ['sūrya', 'a-m', 'mužský (-a)', 'slunce'],
+  ['candra', 'a-m', 'mužský (-a)', 'měsíc'],
+  ['samudra', 'a-m', 'mužský (-a)', 'oceán'],
+  ['vṛkṣa', 'a-m', 'mužský (-a)', 'strom'],
+  ['yajña', 'a-m', 'mužský (-a)', 'oběť, posvátný úkon'],
+  ['āśrama', 'a-m', 'mužský (-a)', 'životní stadium, poustevna'],
+  ['varṇa', 'a-m', 'mužský (-a)', 'stav, barva, hláska'],
+  ['kṣetrajña', 'a-m', 'mužský (-a)', 'znalec pole (vědomý svědek těla a mysli)'],
+
+  // Střední kmeny na -a (jñāna)
+  ['jñāna', 'a-n', 'střední (-a)', 'poznání, přímé vědění o Brahman'],
+  ['ajñāna', 'a-n', 'střední (-a)', 'nevědomost, nepoznání Já'],
+  ['vijñāna', 'a-n', 'střední (-a)', 'rozlišující poznání, přímý uskutečněný vhled'],
+  ['śarīra', 'a-n', 'střední (-a)', 'tělo (pomíjivé, rozpadající se)'],
+  ['indriya', 'a-n', 'střední (-a)', 'smysl, smyslový orgán'],
+  ['citta', 'a-n', 'střední (-a)', 'mysl, paměť, vědomá složka nitra'],
+  ['antaḥkaraṇa', 'a-n', 'střední (-a)', 'vnitřní nástroj (manas, buddhi, citta, ahaṅkāra)'],
+  ['sattva', 'a-n', 'střední (-a)', 'čistota, jas, harmonie (první z guṇ)'],
+  ['duḥkha', 'a-n', 'střední (-a)', 'utrpení, strast, nespokojenost'],
+  ['sukha', 'a-n', 'střední (-a)', 'štěstí, radost, blaho'],
+  ['satya', 'a-n', 'střední (-a)', 'pravda, skutečnost, neproměnné Bytí'],
+  ['asatya', 'a-n', 'střední (-a)', 'nepravda, klamné zdání'],
+  ['śāstra', 'a-n', 'střední (-a)', 'písmo, posvátná nauka, traktát'],
+  ['sūtra', 'a-n', 'střední (-a)', 'sútra, hutný aforismus (např. Brahmasútra)'],
+  ['bhāṣya', 'a-n', 'střední (-a)', 'bhášja, výkladový komentář (např. Šankarův)'],
+  ['pramāṇa', 'a-n', 'střední (-a)', 'platný zdroj poznání'],
+  ['prameya', 'a-n', 'střední (-a)', 'předmět poznání'],
+  ['pratyakṣa', 'a-n', 'střední (-a)', 'přímé smyslové vnímání'],
+  ['anumāna', 'a-n', 'střední (-a)', 'úsudek, logické vyvození'],
+  ['vākya', 'a-n', 'střední (-a)', 'věta, výrok (mahāvākya — Velký výrok)'],
+  ['mahāvākya', 'a-n', 'střední (-a)', 'Velký výrok upanišad o jednotě Átman a Brahman'],
+  ['rūpa', 'a-n', 'střední (-a)', 'tvar, podoba, forma'],
+  ['bhūta', 'a-n', 'střední (-a)', 'živel (pět prvků), živá bytost'],
+  ['tattva', 'a-n', 'střední (-a)', 'skutečnost, pravá podstata, princip'],
+  ['kāraṇa', 'a-n', 'střední (-a)', 'příčina'],
+  ['kārya', 'a-n', 'střední (-a)', 'účinek, následek; to, co má být vykonáno'],
+  ['phala', 'a-n', 'střední (-a)', 'plod, ovoce, výsledek činu'],
+  ['bīja', 'a-n', 'střední (-a)', 'semeno, zárodek'],
+  ['jala', 'a-n', 'střední (-a)', 'voda'],
+  ['adhiṣṭhāna', 'a-n', 'střední (-a)', 'skutečný podklad (na nějž se promítá iluze)'],
+  ['pratibimba', 'a-n', 'střední (-a)', 'odraz (např. vědomí v mysli)'],
+  ['dvaita', 'a-n', 'střední (-a)', 'dvojnost, dualita'],
+  ['advaita', 'a-n', 'střední (-a)', 'nedvojnost, jednota bez druhého'],
+  ['ekatva', 'a-n', 'střední (-a)', 'jednota, jedinost'],
+  ['dhyāna', 'a-n', 'střední (-a)', 'meditace, soustředěné rozjímání'],
+  ['vairāgya', 'a-n', 'střední (-a)', 'nelpění, odvrácení od pomíjivých požitků'],
+  ['dāna', 'a-n', 'střední (-a)', 'dar, štědrost'],
+  ['bhaya', 'a-n', 'střední (-a)', 'strach, bázeň'],
+  ['caitanya', 'a-n', 'střední (-a)', 'čisté Vědomí'],
+  ['kṣetra', 'a-n', 'střední (-a)', 'pole (tělo a mysl jako předmět poznání)'],
+  ['hṛdaya', 'a-n', 'střední (-a)', 'srdce, duchovní střed bytosti'],
+  ['kaumāra', 'a-n', 'střední (-a)', 'dětství, chlapecký věk (BG 2.13)'],
+  ['yauvana', 'a-n', 'střední (-a)', 'mládí, jinošský věk (BG 2.13)'],
+  ['turīya', 'a-n', 'střední (-a)', 'Čtvrtý — čisté nedvojné Vědomí za třemi stavy'],
+  ['mitra', 'a-n', 'střední (-a)', 'přítel'],
+  ['kula', 'a-n', 'střední (-a)', 'rod, rodina'],
+  ['ātmatva', 'a-n', 'střední (-a)', 'povaha Já'],
+  ['brahmatva', 'a-n', 'střední (-a)', 'povaha Brahman'],
+  ['nityatva', 'a-n', 'střední (-a)', 'věčnost'],
+  ['kartṛtva', 'a-n', 'střední (-a)', 'konatelství, pocit „já jsem konatel“'],
+  ['bhoktṛtva', 'a-n', 'střední (-a)', 'prožívatelství, pocit „já zakouším“'],
+
+  // Ženské kmeny na -ā (māyā / vidyā)
+  ['māyā', 'aa-f', 'ženský (-ā)', 'májá, klamná a tvořivá moc zdání'],
+  ['vidyā', 'aa-f', 'ženský (-ā)', 'poznání, vědění, duchovní nauka'],
+  ['avidyā', 'aa-f', 'ženský (-ā)', 'nevědomost, prvotní nepoznání skutečnosti'],
+  ['prajñā', 'aa-f', 'ženský (-ā)', 'moudrost, jasný vhled, vědomí'],
+  ['śraddhā', 'aa-f', 'ženský (-ā)', 'důvěra, víra v pravdu písem a mistra'],
+  ['vāsanā', 'aa-f', 'ženský (-ā)', 'jemný sklon, utajený otisk přání v mysli'],
+  ['kalpanā', 'aa-f', 'ženský (-ā)', 'výtvor mysli, představa, projekce'],
+  ['avasthā', 'aa-f', 'ženský (-ā)', 'stav vědomí (bdění, sen, hluboký spánek)'],
+  ['chāyā', 'aa-f', 'ženský (-ā)', 'stín, odlesk'],
+  ['jarā', 'aa-f', 'ženský (-ā)', 'stáří (BG 2.13)'],
+  ['titikṣā', 'aa-f', 'ženský (-ā)', 'trpělivá snášenlivost protikladů bez nářku'],
+  ['upāsanā', 'aa-f', 'ženský (-ā)', 'kontemplace, oddané rozjímání'],
+  ['jijñāsā', 'aa-f', 'ženský (-ā)', 'touha po poznání (brahma-jijñāsā)'],
+  ['sādhanā', 'aa-f', 'ženský (-ā)', 'duchovní praxe, prostředek k poznání'],
+  ['bhāvanā', 'aa-f', 'ženský (-ā)', 'rozjímání, vnitřní představa, postoj mysli'],
+  ['icchā', 'aa-f', 'ženský (-ā)', 'přání, vůle, touha'],
+  ['kriyā', 'aa-f', 'ženský (-ā)', 'činnost, úkon, rituál'],
+  ['dayā', 'aa-f', 'ženský (-ā)', 'soucit'],
+  ['kṣamā', 'aa-f', 'ženský (-ā)', 'trpělivost, odpuštění'],
+  ['gītā', 'aa-f', 'ženský (-ā)', 'píseň (Bhagavadgítá)'],
+
+  // Mužské kmeny na -i (muni)
+  ['muni', 'i-m', 'mužský (-i)', 'tichý mudrc, zřec'],
+  ['ṛṣi', 'i-m', 'mužský (-i)', 'zřec védských manter'],
+  ['agni', 'i-m', 'mužský (-i)', 'oheň'],
+  ['samādhi', 'i-m', 'mužský (-i)', 'hluboké pohroužení, sjednocení mysli'],
+  ['upādhi', 'i-m', 'mužský (-i)', 'podmiňující přívažek (zdánlivě omezuje Já)'],
+  ['hari', 'i-m', 'mužský (-i)', 'Hari (Višnu), ten, kdo snímá nevědomost'],
+  ['pati', 'i-m', 'mužský (-i)', 'pán, vládce'],
+  ['vidhi', 'i-m', 'mužský (-i)', 'příkaz písma, předpis'],
+
+  // Ženské kmeny na -i (buddhi / śruti)
+  ['buddhi', 'i-f', 'ženský (-i)', 'intelekt, rozlišující mysl, rozhodovací schopnost'],
+  ['śruti', 'i-f', 'ženský (-i)', 'šruti — zjevené védské písmo (upanišady)'],
+  ['smṛti', 'i-f', 'ženský (-i)', 'smrti — tradice (Bhagavadgítá), paměť'],
+  ['mukti', 'i-f', 'ženský (-i)', 'vysvobození, svoboda (jīvanmukti)'],
+  ['bhakti', 'i-f', 'ženský (-i)', 'oddanost, láska k Nejvyššímu'],
+  ['śānti', 'i-f', 'ženský (-i)', 'mír, hluboký vnitřní klid'],
+  ['śakti', 'i-f', 'ženský (-i)', 'síla, moc, tvůrčí schopnost'],
+  ['prakṛti', 'i-f', 'ženský (-i)', 'prapříroda, tvořivá přírodní síla (tři guṇy)'],
+  ['vṛtti', 'i-f', 'ženský (-i)', 'myšlenkový pohyb, vlna mysli'],
+  ['suṣupti', 'i-f', 'ženský (-i)', 'hluboký beze snový spánek'],
+  ['utpatti', 'i-f', 'ženský (-i)', 'vznik, zrod'],
+  ['sthiti', 'i-f', 'ženský (-i)', 'trvání, pevné spočinutí'],
+  ['prāpti', 'i-f', 'ženský (-i)', 'dosažení, nabytí'],
+  ['gati', 'i-f', 'ženský (-i)', 'cesta, cíl, stav, odchod'],
+  ['mati', 'i-f', 'ženský (-i)', 'mysl, úsudek, pochopení'],
+  ['dṛṣṭi', 'i-f', 'ženský (-i)', 'pohled, vidění, náhled'],
+  ['sṛṣṭi', 'i-f', 'ženský (-i)', 'stvoření, vyzařování světa'],
+  ['yukti', 'i-f', 'ženský (-i)', 'logický důvod, rozumné zdůvodnění'],
+  ['bhrānti', 'i-f', 'ženský (-i)', 'blud, klam, omyl'],
+  ['kīrti', 'i-f', 'ženský (-i)', 'sláva'],
+  ['dhṛti', 'i-f', 'ženský (-i)', 'vytrvalost, pevnost'],
+  ['kṣānti', 'i-f', 'ženský (-i)', 'trpělivost, snášenlivost'],
+  ['nivṛtti', 'i-f', 'ženský (-i)', 'odvrácení od zevního, cesta návratu k Já'],
+  ['pravṛtti', 'i-f', 'ženský (-i)', 'činné zapojení do světa'],
+  ['avagati', 'i-f', 'ženský (-i)', 'úplné bezprostřední poznání'],
+
+  // Ženské kmeny na -ī (devī / nadī)
+  ['devī', 'ii-f', 'ženský (-ī)', 'bohyně, zářící božská moc'],
+  ['nadī', 'ii-f', 'ženský (-ī)', 'řeka'],
+  ['pṛthivī', 'ii-f', 'ženský (-ī)', 'země (pátý živel)'],
+  ['vāṇī', 'ii-f', 'ženský (-ī)', 'řeč, hlas'],
+
+  // Mužské kmeny na -u (guru)
+  ['guru', 'u-m', 'mužský (-u)', 'duchovní učitel, ten, kdo rozptyluje temnotu nevědomosti'],
+  ['hetu', 'u-m', 'mužský (-u)', 'příčina, důvod, logický argument'],
+  ['vāyu', 'u-m', 'mužský (-u)', 'vzduch, vítr, životní dech'],
+  ['mṛtyu', 'u-m', 'mužský (-u)', 'smrt'],
+  ['sādhu', 'u-m', 'mužský (-u)', 'ctnostný, dobrý člověk, světec'],
+  ['viṣṇu', 'u-m', 'mužský (-u)', 'Višnu, Všeprostupující'],
+  ['śatru', 'u-m', 'mužský (-u)', 'nepřítel'],
+  ['bindu', 'u-m', 'mužský (-u)', 'kapka, bod'],
+  ['prabhu', 'u-m', 'mužský (-u)', 'Pán, všemocný vládce'],
+];
+
+// ----------------------------------------------------------------------------
+// 3. Zájmena (Sarvanāma) — úplná tabulka nejčastějších tvarů v textech
+//    [formIast, lemma, patternId, gramInfo, meaningCz]
+// ----------------------------------------------------------------------------
+const CURATED_PRONOUNS = [
+  // idam (tento / toto)
+  ['ayam', 'idam', 'tad-n', '1. pád j. č. (mužský)', 'tento (zde, bezprostředně přítomný)'],
+  ['idam', 'idam', 'tad-n', '1./2. pád j. č. (střední)', 'toto (zde přítomné, tento svět)'],
+  ['iyam', 'idam', 'tad-n', '1. pád j. č. (ženský)', 'tato'],
+  ['imam', 'idam', 'tad-n', '2. pád j. č. (mužský)', 'tohoto'],
+  ['imām', 'idam', 'tad-n', '2. pád j. č. (ženský)', 'tuto'],
+  ['anena', 'idam', 'tad-n', '3. pád j. č. (muž./stř.)', 'tímto, skrze tohoto'],
+  ['anayā', 'idam', 'tad-n', '3. pád j. č. (ženský)', 'touto'],
+  ['asmai', 'idam', 'tad-n', '4. pád j. č. (muž./stř.)', 'tomuto'],
+  ['asmāt', 'idam', 'tad-n', '5. pád j. č. (muž./stř.)', 'od tohoto, z tohoto'],
+  ['asya', 'idam', 'tad-n', '6. pád j. č. (muž./stř.)', 'tohoto, jeho'],
+  ['asyāḥ', 'idam', 'tad-n', '5./6. pád j. č. (ženský)', 'této, od této'],
+  ['asmin', 'idam', 'tad-n', '7. pád j. č. (muž./stř.)', 'v tomto (např. dehino ’smin dehe — v tomto těle)'],
+  ['asyām', 'idam', 'tad-n', '7. pád j. č. (ženský)', 'v této'],
+  ['ime', 'idam', 'tad-n', '1. pád mn. č. (muž.) / 1./2. duál', 'tito / tyto dva'],
+  ['imān', 'idam', 'tad-n', '2. pád mn. č. (mužský)', 'tyto'],
+  ['imāni', 'idam', 'tad-n', '1./2. pád mn. č. (střední)', 'tato (všechna)'],
+  ['ebhiḥ', 'idam', 'tad-n', '3. pád mn. č. (muž./stř.)', 'těmito'],
+  ['ebhyaḥ', 'idam', 'tad-n', '4./5. pád mn. č. (muž./stř.)', 'těmto / od těchto'],
+  ['eṣām', 'idam', 'tad-n', '6. pád mn. č. (muž./stř.)', 'těchto, jejich'],
+  ['eṣu', 'idam', 'tad-n', '7. pád mn. č. (muž./stř.)', 'v těchto'],
+
+  // etad (právě tento)
+  ['eṣaḥ', 'etad', 'tad-n', '1. pád j. č. (mužský)', 'právě tento (v sandhi často eṣa)'],
+  ['eṣa', 'etad', 'tad-n', '1. pád j. č. (mužský · sandhi)', 'právě tento (eṣaḥ před souhláskou)'],
+  ['etat', 'etad', 'tad-n', '1./2. pád j. č. (střední)', 'právě toto'],
+  ['etad', 'etad', 'tad-n', '1./2. pád j. č. (střední · sandhi)', 'právě toto (před znělou hláskou)'],
+  ['eṣā', 'etad', 'tad-n', '1. pád j. č. (ženský)', 'právě tato'],
+  ['etam', 'etad', 'tad-n', '2. pád j. č. (mužský)', 'právě tohoto'],
+  ['etena', 'etad', 'tad-n', '3. pád j. č. (muž./stř.)', 'právě tímto'],
+  ['etasmāt', 'etad', 'tad-n', '5. pád j. č. (muž./stř.)', 'právě z tohoto'],
+  ['etasya', 'etad', 'tad-n', '6. pád j. č. (muž./stř.)', 'právě tohoto'],
+  ['etasmin', 'etad', 'tad-n', '7. pád j. č. (muž./stř.)', 'právě v tomto'],
+  ['ete', 'etad', 'tad-n', '1. pád mn. č. (mužský)', 'právě tito'],
+  ['etāni', 'etad', 'tad-n', '1./2. pád mn. č. (střední)', 'právě tato'],
+  ['eteṣām', 'etad', 'tad-n', '6. pád mn. č. (muž./stř.)', 'právě těchto'],
+
+  // tad — ženský rod + sa (mužský rod bez visargy před souhláskou)
+  ['sa', 'tad', 'tad-n', '1. pád j. č. (mužský · sandhi)', 'on, ten (saḥ ztrácí visargu před souhláskou)'],
+  ['saḥ', 'tad', 'tad-n', '1. pád j. č. (mužský)', 'on, ten (často so ’ham = saḥ + aham)'],
+  ['sā', 'tad', 'tad-n', '1. pád j. č. (ženský)', 'ona, ta'],
+  ['tām', 'tad', 'tad-n', '2. pád j. č. (ženský)', 'ji, tu'],
+  ['tayā', 'tad', 'tad-n', '3. pád j. č. (ženský)', 'jí, tou'],
+  ['tasyai', 'tad', 'tad-n', '4. pád j. č. (ženský)', 'jí, té'],
+  ['tasyāḥ', 'tad', 'tad-n', '5./6. pád j. č. (ženský)', 'od ní / její, té'],
+  ['tasyām', 'tad', 'tad-n', '7. pád j. č. (ženský)', 'v ní, v té'],
+  ['tāḥ', 'tad', 'tad-n', '1./2. pád mn. č. (ženský)', 'ony, ty'],
+  ['tāsām', 'tad', 'tad-n', '6. pád mn. č. (ženský)', 'jich, těch (ž.)'],
+  ['tāsu', 'tad', 'tad-n', '7. pád mn. č. (ženský)', 'v nich, v těch (ž.)'],
+
+  // yad (který / jenž)
+  ['yaḥ', 'yad', 'tad-n', '1. pád j. č. (mužský)', 'který, jenž, kdo (v sandhi často yo)'],
+  ['yat', 'yad', 'tad-n', '1./2. pád j. č. (střední)', 'které, jež, co; spojka „že / poněvadž“'],
+  ['yad', 'yad', 'tad-n', '1./2. pád j. č. (střední · sandhi)', 'které, jež, co'],
+  ['yā', 'yad', 'tad-n', '1. pád j. č. (ženský)', 'která, jež'],
+  ['yam', 'yad', 'tad-n', '2. pád j. č. (mužský)', 'kterého, jehož'],
+  ['yena', 'yad', 'tad-n', '3. pád j. č. (muž./stř.)', 'kterým, jímž, skrze nějž'],
+  ['yasmai', 'yad', 'tad-n', '4. pád j. č. (muž./stř.)', 'kterému, jemuž'],
+  ['yasmāt', 'yad', 'tad-n', '5. pád j. č. (muž./stř.)', 'ze kterého, od něhož; poněvadž'],
+  ['yasya', 'yad', 'tad-n', '6. pád j. č. (muž./stř.)', 'kterého, jehož'],
+  ['yasmin', 'yad', 'tad-n', '7. pád j. č. (muž./stř.)', 've kterém, v němž'],
+  ['ye', 'yad', 'tad-n', '1. pád mn. č. (mužský)', 'kteří, již'],
+  ['yān', 'yad', 'tad-n', '2. pád mn. č. (mužský)', 'které, jež'],
+  ['yāni', 'yad', 'tad-n', '1./2. pád mn. č. (střední)', 'která, jež'],
+  ['yaiḥ', 'yad', 'tad-n', '3. pád mn. č. (muž./stř.)', 'kterými, jimiž'],
+  ['yeṣām', 'yad', 'tad-n', '6. pád mn. č. (muž./stř.)', 'kterých, jejichž'],
+  ['yeṣu', 'yad', 'tad-n', '7. pád mn. č. (muž./stř.)', 've kterých, v nichž'],
+
+  // kim (kdo / co / jaký)
+  ['kaḥ', 'kim', 'tad-n', '1. pád j. č. (mužský)', 'kdo? jaký? (v sandhi ko)'],
+  ['kim', 'kim', 'tad-n', '1./2. pád j. č. (střední)', 'co? jaký? zda? (tázací částice)'],
+  ['kā', 'kim', 'tad-n', '1. pád j. č. (ženský)', 'která? jaká?'],
+  ['kam', 'kim', 'tad-n', '2. pád j. č. (mužský)', 'koho?'],
+  ['kena', 'kim', 'tad-n', '3. pád j. č. (muž./stř.)', 'kým? čím? (Kena-upanišad!)'],
+  ['kasmai', 'kim', 'tad-n', '4. pád j. č. (muž./stř.)', 'komu?'],
+  ['kasmāt', 'kim', 'tad-n', '5. pád j. č. (muž./stř.)', 'z čeho? proč?'],
+  ['kasya', 'kim', 'tad-n', '6. pád j. č. (muž./stř.)', 'čí? koho?'],
+  ['kasmin', 'kim', 'tad-n', '7. pád j. č. (muž./stř.)', 'v kom? v čem?'],
+  ['ke', 'kim', 'tad-n', '1. pád mn. č. (mužský)', 'kdo (mn. č.)? kteří?'],
+  ['keṣām', 'kim', 'tad-n', '6. pád mn. č. (muž./stř.)', 'kterých? čích?'],
+
+  // sarva (všechen / vše)
+  ['sarvaḥ', 'sarva', 'tad-n', '1. pád j. č. (mužský)', 'všechen, celý, každý'],
+  ['sarvam', 'sarva', 'tad-n', '1./2. pád j. č. (stř./muž.)', 'vše, všechno, celé (sarvaṃ khalv idaṃ brahma)'],
+  ['sarvā', 'sarva', 'tad-n', '1. pád j. č. (ženský)', 'všechna, celá'],
+  ['sarve', 'sarva', 'tad-n', '1. pád mn. č. (mužský)', 'všichni'],
+  ['sarvāṇi', 'sarva', 'tad-n', '1./2. pád mn. č. (střední)', 'všechna, všechny věci'],
+  ['sarvasya', 'sarva', 'tad-n', '6. pád j. č. (muž./stř.)', 'všeho, každého'],
+  ['sarvasmin', 'sarva', 'tad-n', '7. pád j. č. (muž./stř.)', 've všem'],
+  ['sarveṣām', 'sarva', 'tad-n', '6. pád mn. č. (muž./stř.)', 'všech'],
+  ['sarveṣu', 'sarva', 'tad-n', '7. pád mn. č. (muž./stř.)', 've všech'],
+  ['sarvaiḥ', 'sarva', 'tad-n', '3. pád mn. č. (muž./stř.)', 'všemi'],
+];
+
+// ----------------------------------------------------------------------------
+// 4. Neohebné výrazy (Avyaya — příslovce, spojky, částice)
+// ----------------------------------------------------------------------------
+const CURATED_INDECLINABLES = [
+  ['eva', 'zdůrazňovací částice (avyaya)', 'právě, jedině, vskutku, výhradně (klíčová částice vymezení v advaitě)'],
+  ['iti', 'citační částice (avyaya)', 'tak, takto (uzavírá přímou řeč, citaci šruti či myšlenku)'],
+  ['api', 'příslovečná částice (avyaya)', 'také, i, ba i, ačkoliv'],
+  ['ca', 'spojka (avyaya)', 'a, i (stojí za spojovaným slovem)'],
+  ['tu', 'odporovací částice (avyaya)', 'avšak, však, naproti tomu'],
+  ['hi', 'důvodová částice (avyaya)', 'neboť, zajisté, vždyť'],
+  ['vā', 'vylučovací spojka (avyaya)', 'nebo, či, buď'],
+  ['na', 'zápor (avyaya)', 'ne, nikoli (neti neti = na iti, na iti)'],
+  ['mā', 'zákazová částice (avyaya)', 'kéž ne, nechť ne (zákaz s rozkazovacím/aoristem)'],
+  ['atha', 'úvodní částice (avyaya)', 'nyní, potom, tedy (slavnostní začátek — athāto brahmajijñāsā)'],
+  ['ataḥ', 'příslovce (avyaya)', 'proto, z toho důvodu, odtud'],
+  ['tataḥ', 'příslovce (avyaya)', 'potom, odtud, z toho'],
+  ['tatra', 'příslovce místa (avyaya)', 'tam, v tom, v tomto případě'],
+  ['yatra', 'vztažné příslovce (avyaya)', 'kde, v čem, tam kde'],
+  ['atra', 'příslovce místa (avyaya)', 'zde, v tomto případě, na tomto místě'],
+  ['kutra', 'tázací příslovce (avyaya)', 'kde? kam?'],
+  ['tathā', 'příslovce způsobu (avyaya)', 'tak, stejně tak, rovněž'],
+  ['yathā', 'vztažné příslovce (avyaya)', 'jako, jak, podobně jako (často ve dvojici yathā … tathā)'],
+  ['tathāpi', 'spojka (avyaya)', 'a přece, nicméně, i přesto (tathā + api)'],
+  ['yadi', 'podmínková spojka (avyaya)', 'jestliže, pokud, kdyby'],
+  ['cet', 'podmínková částice (avyaya)', 'jestliže, pakliže (stojí za slovem v bhāṣyi — na cet)'],
+  ['tarhi', 'důsledková spojka (avyaya)', 'pak tedy, v tom případě'],
+  ['katham', 'tázací příslovce (avyaya)', 'jak? jakým způsobem?'],
+  ['kutaḥ', 'tázací příslovce (avyaya)', 'odkud? proč? jak by vůbec?'],
+  ['sadā', 'příslovce času (avyaya)', 'vždy, neustále, po všechny časy'],
+  ['sarvadā', 'příslovce času (avyaya)', 'vždy, za všech okolností'],
+  ['sarvatra', 'příslovce místa (avyaya)', 'všude, ve všech věcech'],
+  ['yadā', 'vztažné příslovce času (avyaya)', 'když, kdykoliv'],
+  ['tadā', 'příslovce času (avyaya)', 'tehdy, v ten čas'],
+  ['kadā', 'tázací příslovce času (avyaya)', 'kdy?'],
+  ['punar', 'příslovce (avyaya)', 'znovu, opět, naproti tomu (punaḥ v sandhi)'],
+  ['punaḥ', 'příslovce (avyaya)', 'znovu, opět, naproti tomu'],
+  ['iva', 'srovnávací částice (avyaya)', 'jako, jakoby (zdánlivá podobnost)'],
+  ['khalu', 'zdůrazňovací částice (avyaya)', 'zajisté, vskutku, věru (sarvaṃ khalv idaṃ brahma)'],
+  ['nanu', 'diskusní částice (avyaya)', 'cožpak ne? avšak… (typicky uvozuje námitku pūrvapakṣy v Šankarově bhāṣyi)'],
+  ['vinā', 'předložka/příslovce (avyaya)', 'bez (pojí se s 2., 3. nebo 5. pádem)'],
+  ['saha', 'předložka/příslovce (avyaya)', 'spolu s (pojí se s 3. pádem)'],
+  ['bahiḥ', 'příslovce (avyaya)', 'vně, venku'],
+  ['antaḥ', 'příslovce (avyaya)', 'uvnitř, v nitru'],
+  ['ūrdhvam', 'příslovce (avyaya)', 'vzhůru, nad, po'],
+  ['adhaḥ', 'příslovce (avyaya)', 'dole, pod'],
+  ['pūrvam', 'příslovce (avyaya)', 'dříve, předtím'],
+  ['paścāt', 'příslovce (avyaya)', 'poté, později, vzadu'],
+  ['mithyā', 'příslovce (avyaya)', 'klamně, zdánlivě, neskutečně (jagan mithyā)'],
+  ['mṛṣā', 'příslovce (avyaya)', 'marně, klamně, neskutečně'],
+  ['svayam', 'příslovce (avyaya)', 'sám od sebe, vlastním světlem (svayamprakāśa)'],
+  ['sākṣāt', 'příslovce (avyaya)', 'přímo, bezprostředně, tváří v tvář'],
+  ['kevalam', 'příslovce (avyaya)', 'pouze, jedině, výhradně'],
+  ['evam', 'příslovce (avyaya)', 'takto, tímto způsobem'],
+  ['namaḥ', 'zvolání (avyaya)', 'klaním se, pocta, pozdrav (pojí se se 4. pádem)'],
+  ['oṃ', 'posvátná slabika (praṇava)', 'Óm — nejvyšší zvukový symbol (pratīka) Brahman'],
+  ['om', 'posvátná slabika (praṇava)', 'Óm — nejvyšší zvukový symbol (pratīka) Brahman'],
+  ['nityam', 'příslovce (avyaya)', 'věčně, neustále, vždy'],
+  ['satatam', 'příslovce (avyaya)', 'ustavičně, bez přestání'],
+];
+
+// ----------------------------------------------------------------------------
+// 5. Obecný algoritmický analyzátor pro jakékoli skloňované sanskrtské jméno
+// ----------------------------------------------------------------------------
+const ALGO_NOUN_RULES = [
+  // Specifické jednoznačné koncovky (seřazeno od nejdelších!)
+  { suf: 'abhyam', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '3./4./5. pád duálu (-ābhyām)', strong: true },
+  { suf: 'ebhyah', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '4./5. pád mn. č. (-ebhyaḥ · dativ / ablativ)', strong: true },
+  { suf: 'anam', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '6. pád mn. č. (-ānām / -āṇām · genitiv)', strong: true },
+  { suf: 'asya', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '6. pád j. č. (-asya · genitiv)', strong: true },
+  { suf: 'ayah', stemAdd: 'ā', pattern: 'aa-f', gender: 'ženský (-ā)', caseText: '5./6. pád j. č. (-āyāḥ · ablativ / genitiv)', strong: true },
+  { suf: 'ayam', stemAdd: 'ā', pattern: 'aa-f', gender: 'ženský (-ā)', caseText: '7. pád j. č. (-āyām · lokativ)', strong: true },
+  { suf: 'ayoh', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '6./7. pád duálu (-ayoḥ · genitiv / lokativ)', strong: true },
+  { suf: 'abhi', stemAdd: 'ā', pattern: 'aa-f', gender: 'ženský (-ā)', caseText: '3. pád mn. č. (-ābhiḥ)', strong: false },
+  { suf: 'abhih', stemAdd: 'ā', pattern: 'aa-f', gender: 'ženský (-ā)', caseText: '3. pád mn. č. (-ābhiḥ · instrumentál)', strong: true },
+  { suf: 'ibhyah', stemAdd: 'i', pattern: 'i-m', gender: 'muž./žen. (-i)', caseText: '4./5. pád mn. č. (-ibhyaḥ · dativ / ablativ)', strong: true },
+  { suf: 'ubhyah', stemAdd: 'u', pattern: 'u-m', gender: 'mužský (-u)', caseText: '4./5. pád mn. č. (-ubhyaḥ · dativ / ablativ)', strong: true },
+  { suf: 'inam', stemAdd: 'i', pattern: 'i-m', gender: 'muž./žen. (-i)', caseText: '6. pád mn. č. (-īnām · genitiv)', strong: true },
+  { suf: 'unam', stemAdd: 'u', pattern: 'u-m', gender: 'mužský (-u)', caseText: '6. pád mn. č. (-ūnām · genitiv)', strong: true },
+  { suf: 'esu', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '7. pád mn. č. (-eṣu · lokativ)', strong: true },
+  { suf: 'isu', stemAdd: 'i', pattern: 'i-m', gender: 'muž./žen. (-i)', caseText: '7. pád mn. č. (-iṣu · lokativ)', strong: true },
+  { suf: 'usu', stemAdd: 'u', pattern: 'u-m', gender: 'mužský (-u)', caseText: '7. pád mn. č. (-uṣu · lokativ)', strong: true },
+  { suf: 'asu', stemAdd: 'ā', pattern: 'aa-f', gender: 'ženský (-ā)', caseText: '7. pád mn. č. (-āsu · lokativ)', strong: true },
+  { suf: 'ani', stemAdd: 'a', pattern: 'a-n', gender: 'střední (-a)', caseText: '1./2. pád mn. č. (-āni / -āṇi · nom. / ak.)', strong: true },
+  { suf: 'ena', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '3. pád j. č. (-ena / -eṇa · instrumentál)', strong: true },
+  { suf: 'ina', stemAdd: 'i', pattern: 'i-m', gender: 'mužský (-i)', caseText: '3. pád j. č. (-inā / -iṇā · instrumentál)', strong: true },
+  { suf: 'una', stemAdd: 'u', pattern: 'u-m', gender: 'mužský (-u)', caseText: '3. pád j. č. (-unā / -uṇā · instrumentál)', strong: true },
+  { suf: 'aya', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a) nebo žen. (-ā)', caseText: '4. pád j. č. (-āya · dativ) / 3. pád žen. (-ayā)', strong: true },
+  { suf: 'aih', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '3. pád mn. č. (-aiḥ · instrumentál)', strong: true },
+  { suf: 'at', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '5. pád j. č. (-āt · ablativ)', strong: false },
+  { suf: 'ah', stemAdd: 'a', pattern: 'a-m', gender: 'mužský (-a)', caseText: '1. pád j./mn. č. (-aḥ / -āḥ · nominativ)', strong: false },
+  { suf: 'am', stemAdd: 'a', pattern: 'a-n', gender: 'střední/mužský (-a)', caseText: '1./2. pád j. č. (-am · nom. stř. / ak. muž.)', strong: false },
+  { suf: 'an', stemAdd: 'a', pattern: 'a-m', gender: 'mužský (-a)', caseText: '2. pád mn. č. (-ān · akuzativ)', strong: false },
+  { suf: 'ih', stemAdd: 'i', pattern: 'i-f', gender: 'ženský/mužský (-i)', caseText: '1. pád j. č. (-iḥ · nominativ)', strong: false },
+  { suf: 'uh', stemAdd: 'u', pattern: 'u-m', gender: 'mužský (-u)', caseText: '1. pád j. č. (-uḥ · nominativ)', strong: false },
+  { suf: 'eh', stemAdd: 'i', pattern: 'i-f', gender: 'ženský/mužský (-i)', caseText: '5./6. pád j. č. (-eḥ · ablativ / genitiv)', strong: false },
+  { suf: 'oh', stemAdd: 'u', pattern: 'u-m', gender: 'mužský (-u)', caseText: '5./6. pád j. č. (-oḥ · ablativ / genitiv)', strong: false },
+  { suf: 'e', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '7. pád j. č. (-e · lokativ)', strong: false },
+];
+
+// ----------------------------------------------------------------------------
+// 6. Třída UniversalSanskritAnalyzer
+// ----------------------------------------------------------------------------
+export class UniversalSanskritAnalyzer {
+  constructor(allRoots) {
+    this.verbAnalyzer = new SanskritFormAnalyzer(allRoots);
+    this.nominalMap = new Map(); // asciiForm -> Array<NominalHit>
+    this.pronounMap = new Map(); // asciiForm -> PronounHit
+    this.indeclMap = new Map(); // asciiForm -> IndeclHit
+    this._buildNominalIndex();
+  }
+
+  _addNom(key, hit) {
+    if (!key || key.length < 2) return;
+    let arr = this.nominalMap.get(key);
+    if (!arr) {
+      arr = [];
+      this.nominalMap.set(key, arr);
+    }
+    // Sluč stejný kmen do jednoho záznamu (shromáždi všechny pády, např. ātmanaḥ = 2. mn., 5. j., 6. j.)
+    const existing = arr.find((x) => x.stem === hit.stem && x.patternId === hit.patternId);
+    if (existing) {
+      if (!existing.cases.includes(hit.caseLabel)) existing.cases.push(hit.caseLabel);
+      return;
+    }
+    if (arr.length < 6) {
+      arr.push({
+        stem: hit.stem,
+        patternId: hit.patternId,
+        customizable: hit.customizable,
+        gender: hit.gender,
+        meaning: hit.meaning,
+        formIast: hit.formIast,
+        natva: hit.natva,
+        cases: [hit.caseLabel],
+        prio: hit.prio,
+      });
+    }
+  }
+
+  _indexPatternWord(stem, pat, gender, meaning, prioBase) {
+    const base = pat.customizable ? extractStemBase(stem, pat.stemEnd) : '';
+    const useNatva =
+      pat.customizable &&
+      ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'ii-f', 'u-m'].includes(pat.id) &&
+      needsNatva(base);
+    const nChar = useNatva ? 'ṇ' : 'n';
+    const grid = pat.forms(base, nChar);
+    if (!grid) return;
+
+    // Indexuj i samotný slovníkový kmen (prātipadika)
+    const stemKey = toAsciiKey(stem);
+    this._addNom(stemKey, {
+      stem,
+      patternId: pat.id,
+      customizable: pat.customizable,
+      gender,
+      meaning,
+      formIast: stem,
+      natva: false,
+      caseLabel: 'základní kmen (prātipadika)',
+      prio: prioBase + 2,
+    });
+
+    for (let c = 0; c < grid.length; c++) {
+      const row = grid[c];
+      const caseNum = c + 1;
+      const caseShort = CASE_META[c]?.cz.replace(/^\d+\.\s*pád\s*·\s*/, '') || `${caseNum}. pád`;
+      for (let n = 0; n < row.length; n++) {
+        const [st, end] = row[n];
+        if (!st || st === '—') continue;
+        // Některé buňky zájmen mají varianty v závorce (např. "mām (mā)") -> indexuj obě
+        const variants = `${st}${end}`
+          .replace(/\(([^)]+)\)/g, ', $1')
+          .split(',')
+          .map((x) => x.trim())
+          .filter(Boolean);
+        for (const vf of variants) {
+          const fk = toAsciiKey(vf);
+          if (fk.length < 2) continue;
+          const isNatvaForm = useNatva && vf.includes('ṇ') && !stem.includes('ṇ');
+          const numAdj = n === 1 ? -3 : 0; // j. č. a mn. č. před duálem
+          this._addNom(fk, {
+            stem,
+            patternId: pat.id,
+            customizable: pat.customizable,
+            gender,
+            meaning,
+            formIast: vf,
+            natva: isNatvaForm,
+            caseLabel: `${caseNum}. pád ${NUM_SHORT[n]} (${caseShort})`,
+            prio: prioBase + numAdj,
+          });
+        }
+      }
+    }
+  }
+
+  _buildNominalIndex() {
+    const patById = new Map(DECLENSION_PATTERNS.map((p) => [p.id, p]));
+
+    // 1. Všech 180+ pilířových podstatných a přídavných jmen védánty (plně vyskloňovaných × 24 tvarů!)
+    for (const [stem, patId, gender, meaning] of CURATED_NOUNS) {
+      const pat = patById.get(patId);
+      if (!pat) continue;
+      // Zvláštní případ pro -an střední kmeny jako karman/nāman/janman používající vzor brahman
+      if (patId === 'brahman' && stem !== 'brahman') {
+        const baseAn = stem.slice(0, -2); // karm-, nām-, janm-, dharm-, vyom-
+        const useN = needsNatva(baseAn);
+        const n = useN ? 'ṇ' : 'n';
+        // Po souhláskové skupině před -man (karm-, janm-, dharm-) se zachovává -a- (karmaṇā, janmanā); po jediné souhlásce vypadává (nāmnā)
+        const keepsA = /[^aāiīuūṛṝeo]{2}$/.test(baseAn);
+        const wk = keepsA ? baseAn + 'a' + n : baseAn + n;
+        const customAnGrid = [
+          [[baseAn, 'a'], [wk, 'ī'], [baseAn + 'ā', n + 'i']],
+          [[baseAn, 'a'], [wk, 'ī'], [baseAn + 'ā', n + 'i']],
+          [[wk, 'ā'], [baseAn, 'abhyām'], [baseAn, 'abhiḥ']],
+          [[wk, 'e'], [baseAn, 'abhyām'], [baseAn, 'abhyaḥ']],
+          [[wk, 'aḥ'], [baseAn, 'abhyām'], [baseAn, 'abhyaḥ']],
+          [[wk, 'aḥ'], [wk, 'oḥ'], [wk, 'ām']],
+          [[wk, 'i'], [wk, 'oḥ'], [baseAn, 'asu']],
+          [[baseAn, 'a'], [wk, 'ī'], [baseAn + 'ā', n + 'i']],
+        ];
+        const fakePat = { id: 'brahman', customizable: false, stemEnd: 'an', forms: () => customAnGrid };
+        this._indexPatternWord(stem, fakePat, gender, meaning, 108);
+      } else if (patId === 'atman' && stem !== 'ātman') {
+        const pre = stem.slice(0, -5); // param-, jīv-, pratyag-
+        const baseGrid = pat.forms('', 'n');
+        const prefGrid = baseGrid.map((row) => row.map(([s, e]) => [pre + s, e]));
+        const fakePat = { id: 'atman', customizable: false, stemEnd: 'an', forms: () => prefGrid };
+        this._indexPatternWord(stem, fakePat, gender, meaning, 108);
+      } else {
+        this._indexPatternWord(stem, pat, gender, meaning, 106);
+      }
+    }
+
+    // 2. Zájmena z DECLENSION_PATTERNS (aham, tvam, tad-n)
+    for (const [patId, lemma, meaning] of [
+      ['aham', 'aham (asmad)', 'osobní zájmeno 1. osoby: „já / můj / my“'],
+      ['tvam', 'tvam (yuṣmad)', 'osobní zájmeno 2. osoby: „ty / tvůj / vy“ (Tat tvam asi)'],
+      ['tad-n', 'tad', 'ukazovací zájmeno: „ten / to / Ono Brahman“ (Tat tvam asi)'],
+    ]) {
+      const pat = patById.get(patId);
+      if (!pat) continue;
+      const grid = pat.forms('', 'n');
+      for (let c = 0; c < grid.length; c++) {
+        const row = grid[c];
+        const caseNum = c + 1;
+        const caseShort = CASE_META[c]?.cz.replace(/^\d+\.\s*pád\s*·\s*/, '') || `${caseNum}. pád`;
+        for (let n = 0; n < row.length; n++) {
+          const [st, end] = row[n];
+          if (!st || st === '—') continue;
+          const variants = `${st}${end}`
+            .replace(/\(([^)]+)\)/g, ', $1')
+            .split(',')
+            .map((x) => x.trim())
+            .filter(Boolean);
+          for (const vf of variants) {
+            const fk = toAsciiKey(vf);
+            if (fk.length < 2) continue;
+            const prev = this.pronounMap.get(fk);
+            const label = `${caseNum}. pád ${NUM_SHORT[n]} (${caseShort})`;
+            if (prev && prev.lemma === lemma) {
+              if (!prev.cases.includes(label)) prev.cases.push(label);
+            } else if (!prev) {
+              this.pronounMap.set(fk, {
+                lemma,
+                patternId: patId,
+                formIast: vf,
+                cases: [label],
+                meaning,
+              });
+            }
+          }
+        }
+      }
+    }
+
+    // 3. Doplňková zájmena (idam, etad, yad, kim, sarva, ženský rod tad)
+    for (const [formIast, lemma, patId, gramInfo, meaning] of CURATED_PRONOUNS) {
+      const fk = toAsciiKey(formIast);
+      if (!this.pronounMap.has(fk)) {
+        this.pronounMap.set(fk, {
+          lemma,
+          patternId: patId,
+          formIast,
+          cases: [gramInfo],
+          meaning,
+        });
+      }
+    }
+
+    // 4. Neohebné částice a příslovce (Avyaya)
+    for (const [formIast, kind, meaning] of CURATED_INDECLINABLES) {
+      const fk = toAsciiKey(formIast);
+      if (!this.indeclMap.has(fk)) {
+        this.indeclMap.set(fk, { formIast, kind, meaning });
+      }
+    }
+  }
+
+  // Vnější koncové sandhi kandidáti pro jména i zájmena
+  _nominalSandhiCandidates(ascii) {
+    const out = [{ word: ascii, sandhi: null, penalty: 0 }];
+    const seen = new Set([ascii]);
+    const push = (w, s, p) => {
+      if (!w || w.length < 2 || seen.has(w)) return;
+      seen.add(w);
+      out.push({ word: w, sandhi: s, penalty: p });
+    };
+    // -o -> -ah (dehino -> dehinaḥ, dhīro -> dhīraḥ, ātmāno, bhūto, yo -> yaḥ, so -> saḥ)
+    if (ascii.endsWith('o') && ascii.length >= 2) {
+      push(ascii.slice(0, -1) + 'ah', 'visarga-sandhi (-aḥ → -o před znělou hláskou)', 1);
+    }
+    // -ur / -ir / -ar -> -uh / -ih / -ah (gurur -> guruḥ, munir -> muniḥ, śrutir -> śrutiḥ)
+    if (/(u|i|a)r$/.test(ascii) && ascii.length >= 3) {
+      const v = ascii[ascii.length - 2];
+      push(ascii.slice(0, -1) + 'h', `visarga-sandhi (-${v}ḥ → -${v}r)`, 1);
+    }
+    // -s / -ś / -ṣ -> -h (dhīras -> dhīraḥ, ātmānas -> ātmānaḥ, manaś -> manaḥ)
+    if (ascii.endsWith('s') && ascii.length >= 3) {
+      push(ascii.slice(0, -1) + 'h', 'visarga-sandhi (-ḥ → -s/-ś/-ṣ)', 2);
+    }
+    // -d -> -t (tad -> tat, yad -> yat, śāstrād -> śāstrāt)
+    if (ascii.endsWith('d') && ascii.length >= 3) {
+      push(ascii.slice(0, -1) + 't', 'znělé sandhi (-t → -d)', 1);
+    }
+    // -y -> -i (ity -> iti, śruty -> śruti, buddhy -> buddhi)
+    if (ascii.endsWith('y') && ascii.length >= 3) {
+      push(ascii.slice(0, -1) + 'i', 'yaṇ-sandhi (-i → -y před samohláskou)', 1);
+    }
+    return out;
+  }
+
+  _analyzeNominal(ascii, cleanedIast, dictLookup) {
+    const cands = this._nominalSandhiCandidates(ascii);
+
+    // 1. Zájmeno (Sarvanāma) — přesná shoda
+    for (const c of cands) {
+      const pr = this.pronounMap.get(c.word);
+      if (pr) {
+        return {
+          kind: 'pronoun',
+          score: 118 - c.penalty * 3,
+          formIast: pr.formIast,
+          formDeva: iastToDeva(pr.formIast),
+          lemma: pr.lemma,
+          lemmaDeva: iastToDeva(pr.lemma.split(' ')[0]),
+          cases: pr.cases,
+          meaning: pr.meaning,
+          sandhi: c.sandhi,
+          sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(pr.patternId)}&hl=${encodeURIComponent(toAsciiKey(pr.formIast))}#sklonovac`,
+        };
+      }
+    }
+
+    // 2. Kurátorované podstatné / přídavné jméno (všech 180+ pilířových kmenů × 24 tvarů)
+    for (const c of cands) {
+      const hits = this.nominalMap.get(c.word);
+      if (hits && hits.length) {
+        const best = hits.slice().sort((a, b) => b.prio - a.prio)[0];
+        const url = best.customizable
+          ? `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&word=${encodeURIComponent(best.stem)}&hl=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`
+          : `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&hl=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`;
+        return {
+          kind: 'noun',
+          score: best.prio + 10 - c.penalty * 3,
+          formIast: best.formIast,
+          formDeva: iastToDeva(best.formIast),
+          stem: best.stem,
+          stemDeva: iastToDeva(best.stem),
+          gender: best.gender,
+          patternId: best.patternId,
+          cases: best.cases.slice(0, 4),
+          meaning: best.meaning,
+          natva: best.natva,
+          sandhi: c.sandhi,
+          sklonovacUrl: url,
+        };
+      }
+    }
+
+    // 3. Neohebná částice / příslovce (Avyaya)
+    for (const c of cands) {
+      const ind = this.indeclMap.get(c.word);
+      if (ind) {
+        return {
+          kind: 'indeclinable',
+          score: 114 - c.penalty * 3,
+          formIast: ind.formIast,
+          formDeva: iastToDeva(ind.formIast),
+          partOfSpeech: ind.kind,
+          meaning: ind.meaning,
+          sandhi: c.sandhi,
+          gramatikaUrl: '/sanskrt/#gramatika',
+        };
+      }
+    }
+
+    // 4. Obecný algoritmický analyzátor pro libovolné další skloňované jméno (např. dehāntaraprāptiḥ, karmaphalāt, upadeśena)
+    if (ascii.length >= 4) {
+      for (const c of cands) {
+        for (const rule of ALGO_NOUN_RULES) {
+          if (c.word.endsWith(rule.suf) && c.word.length >= rule.suf.length + 3) {
+            const rawBase = c.word.slice(0, -rule.suf.length);
+            // Pokus o zachování diakritiky z původního dotazu
+            const iastCand =
+              c.penalty === 0 && cleanedIast.length >= rule.suf.length + 3
+                ? cleanedIast.slice(0, -rule.suf.length) + rule.stemAdd
+                : rawBase + rule.stemAdd;
+            const stemAscii = rawBase + toAsciiKey(rule.stemAdd);
+
+            // Ověř buď jednoznačnou sanskrtskou koncovku, nebo přítomnost kmene/tvaru v etymologickém slovníku knihovny
+            const dictEntry = typeof dictLookup === 'function' ? dictLookup(stemAscii, c.word, ascii) : null;
+            if (!rule.strong && !dictEntry && !/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(cleanedIast)) {
+              continue;
+            }
+            const prettyStem = dictEntry?.word || iastCand;
+            const natvaNote =
+              (rule.suf === 'ena' || rule.suf === 'anam' || rule.suf === 'ani' || rule.suf === 'ina' || rule.suf === 'una') &&
+              needsNatva(rawBase);
+
+            return {
+              kind: 'noun',
+              score: (dictEntry ? 96 : 74) - c.penalty * 4,
+              formIast: c.penalty === 0 ? cleanedIast : c.word,
+              formDeva: iastToDeva(c.penalty === 0 ? cleanedIast : c.word),
+              stem: prettyStem,
+              stemDeva: iastToDeva(prettyStem),
+              gender: rule.gender,
+              patternId: rule.pattern,
+              cases: [rule.caseText],
+              meaning: dictEntry?.meaning || '',
+              natva: natvaNote,
+              sandhi: c.sandhi,
+              sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(rule.pattern)}&word=${encodeURIComponent(prettyStem)}&hl=${encodeURIComponent(c.word)}#sklonovac`,
+            };
+          }
+        }
+      }
+    }
+
+    return null;
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. Hlavní metoda analyze(rawQuery, dictLookup?)
+  //    Vrací buď { primary, secondary } nebo null (pro běžné české dotazy)
+  // --------------------------------------------------------------------------
+  analyze(rawQuery, dictLookup = null) {
+    const raw = String(rawQuery || '').trim();
+    if (!raw || raw.length < 2) return null;
+
+    // 1. Vyluč české výrazy s českou diakritikou
+    if (/[ěščřžýáíéóúůďťň]/i.test(raw)) return null;
+
+    // 2. Víceslovné dotazy bez sanskrtské diakritiky/dévanágarí vynech (typicky český fulltext)
+    const hasSktScript = /[\u0900-\u097Fāīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(raw);
+    if (/\s+/.test(raw) && !hasSktScript) return null;
+
+    const firstToken = raw.split(/\s+/)[0] || raw;
+    const cleanedIast = devaToIast(firstToken)
+      .replace(/^[√\s.,;:!?()\[\]„“"«»—–-]+/, '')
+      .replace(/[\s.,;:!?()\[\]„“"«»—–।॥0-9-]+$/g, '')
+      .toLowerCase();
+    const ascii = toAsciiKey(cleanedIast);
+    if (ascii.length < 2) return null;
+
+    // 3. Česká stop-slova bez diakritiky (když není zadaný sanskrt)
+    if (!hasSktScript && CZECH_STOPWORDS.has(ascii)) return null;
+
+    // 4. Spusť souběžně slovesný i jmenný/zájmenný/částicový rozbor
+    const verbMatches = this.verbAnalyzer.analyze(firstToken);
+    const topVerb = verbMatches[0] || null;
+    const nomMatch = this._analyzeNominal(ascii, cleanedIast, dictLookup);
+
+    if (!topVerb && !nomMatch) return null;
+
+    const verbRes = topVerb ? this._wrapVerb(topVerb, firstToken) : null;
+
+    if (verbRes && !nomMatch) return { primary: verbRes, secondary: null };
+    if (nomMatch && !verbRes) return { primary: nomMatch, secondary: null };
+
+    // Obě možnosti existují — rozhodni inteligentně, co je hlavní gramatický výklad:
+    // - Zájmena (asmin, tasya, aham, tvam, yat, kim) a částice (eva, iti, yathā, tathā, nanu) mají přednost před náhodnou slovesnou shodou
+    // - Pilířové podstatné jméno (ātmanaḥ, brahmaṇaḥ, kaumāram, śāstreṇa, dehinaḥ, dhīras, jñānena, karmaṇā) má přednost, pokud sloveso není přímý kurátorovaný tvar
+    let primary = verbRes;
+    let secondary = nomMatch;
+
+    if (nomMatch.kind === 'pronoun' || nomMatch.kind === 'indeclinable') {
+      if (nomMatch.score >= verbRes.score - 12) {
+        primary = nomMatch;
+        secondary = verbRes;
+      }
+    } else if (nomMatch.score > verbRes.score) {
+      primary = nomMatch;
+      secondary = verbRes;
+    }
+
+    // Sekundární výklad uveď jen tehdy, pokud je skutečně smysluplný (ne náhodný)
+    if (secondary && primary.score - secondary.score > 28) {
+      secondary = null;
+    }
+
+    return { primary, secondary };
+  }
+
+  _wrapVerb(a, rawToken) {
+    const ct = a.conjugatorTarget;
+    const conjParams = new URLSearchParams();
+    conjParams.set('root', ct.rootId);
+    if (ct.tense) conjParams.set('tense', ct.tense);
+    if (ct.voice) conjParams.set('voice', ct.voice);
+    if (ct.highlightForm) conjParams.set('hl', ct.highlightForm);
+
+    return {
+      kind: 'verb',
+      score: a.score,
+      rawInput: a.rawInput,
+      root: a.root,
+      rootId: a.rootId,
+      prefixes: a.prefixes,
+      baseIast: a.baseIast,
+      baseDeva: a.baseDeva,
+      tense: a.tense,
+      tenseLabel: a.tenseLabel,
+      voice: a.voice,
+      voiceLabel: a.voiceLabel,
+      personLabel: a.personLabel,
+      caseNote: a.caseNote,
+      sandhiNotes: a.sandhiNotes,
+      extraNote: a.extraNote,
+      derivedHint: a.derivedHint,
+      korenyUrl: `/sanskrt/?q=${encodeURIComponent(rawToken)}#koreny`,
+      casovacUrl: `/sanskrt/?${conjParams.toString()}#casovac`,
+    };
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 7. Sdílený líný singleton (0 KB při načtení stránky, 1× fetch pro celý web!)
+// ----------------------------------------------------------------------------
+let sharedPromise = null;
+
+export function getSharedUniversalAnalyzer() {
+  if (typeof window !== 'undefined' && window.__sankaraUniversalAnalyzer) {
+    return Promise.resolve(window.__sankaraUniversalAnalyzer);
+  }
+  if (!sharedPromise) {
+    sharedPromise = fetch('/data/sanskrt-dhatu-all.json')
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((allRoots) => {
+        const inst = new UniversalSanskritAnalyzer(allRoots);
+        if (typeof window !== 'undefined') {
+          window.__sankaraUniversalAnalyzer = inst;
+        }
+        return inst;
+      })
+      .catch(() => null);
+  }
+  return sharedPromise;
+}
+
+// ----------------------------------------------------------------------------
+// 8. Jednotné HTML vykreslení prioritního gramatického rámečku
+//    (sdílené pro Fulltext i Kapesní etymologii!)
+// ----------------------------------------------------------------------------
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function renderUniversalGrammarCard(result, rawQuery) {
+  if (!result || !result.primary) return '';
+  const p = result.primary;
+  const sec = result.secondary;
+
+  let bodyHtml = '';
+  let badgeTitle = '✦ GRAMATICKÝ ROZBOR SANSKRTU (VYĀKARAṆA)';
+
+  if (p.kind === 'verb') {
+    badgeTitle = '✦ SLOVESNÝ TVAR · POSTUPNÝ ROZKLAD KE KOŘENI √DHĀTU';
+    const preChain = p.prefixes.length
+      ? p.prefixes
+          .map(
+            (pr) =>
+              `<span class="ug-chip-pre" title="${esc(pr.sense || '')}">${esc(pr.pre)}</span><span class="ug-op">+</span>`
+          )
+          .join('')
+      : '';
+    const preMeaning = p.prefixes.length
+      ? `<div class="ug-line"><strong>Předpona:</strong> ${p.prefixes
+          .map((pr) => `<code>${esc(pr.pre)}</code> (${esc(pr.sense || '')})`)
+          .join(' · ')}</div>`
+      : '';
+    const sandhiLine = p.sandhiNotes.length
+      ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhiNotes.join(' · '))}</div>`
+      : '';
+    const hintLine = p.derivedHint
+      ? `<div class="ug-line ug-hint"><strong>Kontext v textech:</strong> ${esc(p.derivedHint)}</div>`
+      : '';
+    const noteLine = p.extraNote
+      ? `<div class="ug-line ug-note"><strong>Poznámka:</strong> ${esc(p.extraNote)}</div>`
+      : '';
+
+    bodyHtml = `
+      <div class="ug-eq">
+        <span class="ug-word">${esc(p.rawInput)}</span>
+        <span class="ug-op">→</span>
+        ${preChain}
+        <span class="ug-base"><strong>${esc(p.baseIast)}</strong> <span class="ug-deva" lang="sa" translate="no">${esc(p.baseDeva)}</span></span>
+        <span class="ug-op">→</span>
+        <span class="ug-root"><strong>${esc(p.root.root)}</strong> <span class="ug-deva" lang="sa" translate="no">${esc(p.root.deva)}</span></span>
+        <span class="ug-gana">${esc(p.root.ganaLabel)}</span>
+      </div>
+      <div class="ug-tags">
+        <span class="ug-tag ug-tag-main">${esc(p.tenseLabel)}</span>
+        ${p.personLabel ? `<span class="ug-tag ug-tag-sec">${esc(p.personLabel)}</span>` : ''}
+        ${p.caseNote ? `<span class="ug-tag ug-tag-sec">${esc(p.caseNote)}</span>` : ''}
+        ${p.voiceLabel ? `<span class="ug-tag ug-tag-muted">${esc(p.voiceLabel)}</span>` : ''}
+      </div>
+      <p class="ug-mean"><strong>Význam kořene ${esc(p.root.root)}:</strong> ${esc(p.root.meaning)}</p>
+      ${preMeaning}
+      ${hintLine}
+      ${sandhiLine}
+      ${noteLine}
+      <div class="ug-links">
+        <a class="ug-link ug-link-primary" href="${esc(p.korenyUrl)}">Kořen ${esc(p.root.root)} v databázi →</a>
+        <a class="ug-link ug-link-sec" href="${esc(p.casovacUrl)}">Otevřít v časovači (10 tříd) →</a>
+      </div>`;
+  } else if (p.kind === 'noun') {
+    badgeTitle = '✦ PODSTATNÉ / PŘÍDAVNÉ JMÉNO · GRAMATICKÝ ROZBOR (SUBANTA)';
+    const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    const natvaLine = p.natva
+      ? `<div class="ug-line"><strong>Hláskové pravidlo ṇatva:</strong> po <em>r / ṛ / ṣ</em> se <em>n</em> mění na cerebrální <em>ṇ</em> (Pāṇini 8.4.1).</div>`
+      : '';
+    bodyHtml = `
+      <div class="ug-eq">
+        <span class="ug-word">${esc(rawQuery.trim())}</span>
+        <span class="ug-op">→</span>
+        <span class="ug-root">kmen <strong>${esc(p.stem)}</strong> <span class="ug-deva" lang="sa" translate="no">${esc(p.stemDeva)}</span></span>
+        <span class="ug-gana">${esc(p.gender)}</span>
+      </div>
+      <div class="ug-tags">
+        ${p.cases.map((c) => `<span class="ug-tag ug-tag-main">${esc(c)}</span>`).join('')}
+      </div>
+      ${p.meaning ? `<p class="ug-mean"><strong>Význam:</strong> ${esc(p.meaning)}</p>` : ''}
+      ${sandhiLine}
+      ${natvaLine}
+      <div class="ug-links">
+        <a class="ug-link ug-link-primary" href="${esc(p.sklonovacUrl)}">Otevřít „${esc(p.stem)}“ ve skloňovači (8 pádů) →</a>
+      </div>`;
+  } else if (p.kind === 'pronoun') {
+    badgeTitle = '✦ ZÁJMENO · GRAMATICKÝ ROZBOR (SARVANĀMA)';
+    const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    bodyHtml = `
+      <div class="ug-eq">
+        <span class="ug-word">${esc(rawQuery.trim())}</span>
+        <span class="ug-op">→</span>
+        <span class="ug-root">zájmeno <strong>${esc(p.lemma)}</strong> <span class="ug-deva" lang="sa" translate="no">${esc(p.lemmaDeva)}</span></span>
+      </div>
+      <div class="ug-tags">
+        ${p.cases.slice(0, 4).map((c) => `<span class="ug-tag ug-tag-main">${esc(c)}</span>`).join('')}
+      </div>
+      <p class="ug-mean"><strong>Význam:</strong> ${esc(p.meaning)}</p>
+      ${sandhiLine}
+      <div class="ug-links">
+        <a class="ug-link ug-link-primary" href="${esc(p.sklonovacUrl)}">Otevřít tabulku skloňování zájmen →</a>
+      </div>`;
+  } else if (p.kind === 'indeclinable') {
+    badgeTitle = '✦ NEOHEBNÝ VÝRAZ · GRAMATICKÝ ROZBOR (AVYAYA)';
+    const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    bodyHtml = `
+      <div class="ug-eq">
+        <span class="ug-word">${esc(p.formIast)}</span>
+        <span class="ug-deva" lang="sa" translate="no">${esc(p.formDeva)}</span>
+        <span class="ug-gana">${esc(p.partOfSpeech)}</span>
+      </div>
+      <p class="ug-mean"><strong>Význam:</strong> ${esc(p.meaning)}</p>
+      ${sandhiLine}
+      <div class="ug-links">
+        <a class="ug-link ug-link-primary" href="${esc(p.gramatikaUrl)}">Základy sanskrtské mluvnice &amp; sandhi →</a>
+      </div>`;
+  }
+
+  let secHtml = '';
+  if (sec) {
+    if (sec.kind === 'verb') {
+      secHtml = `<div class="ug-alt">Souvisí také se slovesným kořenem <a href="${esc(sec.korenyUrl)}"><strong>${esc(sec.root.root)}</strong></a> (${esc(sec.tenseLabel)} · ${esc(sec.root.meaning)}).</div>`;
+    } else if (sec.kind === 'noun') {
+      secHtml = `<div class="ug-alt">Možný i jmenný tvar kmene <a href="${esc(sec.sklonovacUrl)}"><strong>${esc(sec.stem)}</strong></a> (${esc(sec.cases[0] || '')}).</div>`;
+    } else if (sec.kind === 'pronoun') {
+      secHtml = `<div class="ug-alt">Případně zájmeno <a href="${esc(sec.sklonovacUrl)}"><strong>${esc(sec.lemma)}</strong></a> (${esc(sec.cases[0] || '')}).</div>`;
+    }
+  }
+
+  return `<div class="ug-priority-card" data-ug-kind="${esc(p.kind)}">
+    <div class="ug-head">
+      <span class="ug-badge">${badgeTitle}</span>
+    </div>
+    ${bodyHtml}
+    ${secHtml}
+  </div>`;
+}

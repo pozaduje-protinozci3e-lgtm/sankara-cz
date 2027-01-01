@@ -121,6 +121,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Vymazat výsledky">Vymazat ×</button>
         </div>
         <div id="search-scroll-wrap" class="search-scroll-wrap" hidden>
+          <div id="search-gram-slot" class="sls-gram-slot" hidden></div>
           <ul id="search-results" class="search-results"></ul>
           <div id="search-sentinel" class="search-sentinel" hidden></div>
         </div>
@@ -509,6 +510,7 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
         const metaBar = document.getElementById('search-meta-bar');
         const clearBtn = document.getElementById('search-clear-btn');
         const scrollWrap = document.getElementById('search-scroll-wrap');
+        const gramSlot = document.getElementById('search-gram-slot');
         const resultsEl = document.getElementById('search-results');
         const sentinelEl = document.getElementById('search-sentinel');
         const statusEl = document.getElementById('search-status');
@@ -695,6 +697,10 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           loadedCount = 0;
           isLoadingMore = false;
           statusEl.textContent = '';
+          if (gramSlot) {
+            gramSlot.innerHTML = '';
+            gramSlot.hidden = true;
+          }
           resultsEl.innerHTML = '';
           metaBar.hidden = true;
           scrollWrap.hidden = true;
@@ -714,6 +720,10 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           currentResults = [];
           loadedCount = 0;
           isLoadingMore = false;
+          if (gramSlot) {
+            gramSlot.innerHTML = '';
+            gramSlot.hidden = true;
+          }
           resultsEl.innerHTML = '';
           sentinelEl.hidden = true;
           scrollWrap.hidden = true;
@@ -721,19 +731,41 @@ import DailyVerseWidget from '../components/DailyVerseWidget.astro';
           metaBar.hidden = false;
           statusEl.textContent = 'Vyhledávám…';
 
+          // Prioritní gramatický rozbor sanskrtského tvaru na 1. místě před fulltextem
+          let hasGram = false;
+          const gramPromise =
+            typeof window.__sankaraAnalyzeGrammar === 'function'
+              ? window.__sankaraAnalyzeGrammar(query)
+                  .then((g) => {
+                    if (token !== searchToken || !g || !g.html || !gramSlot) return false;
+                    gramSlot.innerHTML = g.html;
+                    gramSlot.hidden = false;
+                    scrollWrap.hidden = false;
+                    hasGram = true;
+                    return true;
+                  })
+                  .catch(() => false)
+              : Promise.resolve(false);
+
           const pf = await ensurePagefind();
           if (token !== searchToken) return;
 
           if (!pf) {
-            statusEl.textContent = 'Vyhledávací index je dostupný v publikované verzi webu (sankara.cz).';
+            await gramPromise;
+            if (token !== searchToken) return;
+            statusEl.textContent = hasGram
+              ? `✦ Gramatický rozbor sanskrtského tvaru „${query}“`
+              : 'Vyhledávací index je dostupný v publikované verzi webu (sankara.cz).';
             return;
           }
 
-          const search = await pf.search(query);
+          const [search] = await Promise.all([pf.search(query), gramPromise]);
           if (token !== searchToken) return;
 
           if (!search || !search.results || !search.results.length) {
-            statusEl.textContent = `Pro dotaz „${query}“ nebyl nalezen žádný výsledek.`;
+            statusEl.textContent = hasGram
+              ? `✦ Gramatický rozbor tvaru „${query}“ · ve fulltextu 0 přímých výskytů`
+              : `Pro dotaz „${query}“ nebyl nalezen žádný výsledek.`;
             return;
           }
 

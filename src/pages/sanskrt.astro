@@ -2004,6 +2004,7 @@ const jsonLd = {
 
       let activePatternId = 'a-m';
       let customWord = 'deva';
+      let highlightDeclForm = '';
 
       // Pāṇini 8.4.1–2 (ṇatva): po r / ṛ / ṝ / ṣ bez zásahu palatál, cerebrál či dentál se n mění na ṇ
       function needsNatva(base: string): boolean {
@@ -2080,7 +2081,14 @@ const jsonLd = {
                 const full = `${stem}${end}`;
                 const devaTarget = full.replace(/\s*\([^)]*\)/g, '').trim();
                 const deva = iastToDeva(devaTarget);
-                return `<td>
+                const cellVariants = full
+                  .replace(/\(([^)]+)\)/g, ', $1')
+                  .split(',')
+                  .map((x) => toAsciiKey(x.trim()))
+                  .filter(Boolean);
+                const isHit = Boolean(highlightDeclForm && cellVariants.includes(highlightDeclForm));
+                return `<td class="${isHit ? 'is-matched-cell' : ''}">
+                  ${isHit ? '<div class="cell-hit-tag">✦ hledaný tvar</div>' : ''}
                   <div class="cell-deva" lang="sa" translate="no">${escapeHtml(deva)}</div>
                   <div class="cell-iast"><span class="stem-part">${escapeHtml(stem)}</span><span class="end-part">${escapeHtml(end)}</span></div>
                 </td>`;
@@ -2101,6 +2109,7 @@ const jsonLd = {
       declPatternBtns.forEach((b) => {
         b.addEventListener('click', () => {
           activePatternId = b.dataset.patternId || 'a-m';
+          highlightDeclForm = '';
           const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId);
           customWord = pat ? pat.defaultWord : 'deva';
           renderDecliner();
@@ -2109,12 +2118,14 @@ const jsonLd = {
 
       declCustomInput?.addEventListener('input', () => {
         customWord = declCustomInput.value;
+        highlightDeclForm = '';
         renderDecliner();
       });
 
       declResetBtn?.addEventListener('click', () => {
         const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId);
         customWord = pat ? pat.defaultWord : 'deva';
+        highlightDeclForm = '';
         if (declCustomInput) declCustomInput.value = customWord;
         renderDecliner();
       });
@@ -2278,10 +2289,11 @@ const jsonLd = {
         }
       });
 
-      // Hluboké odkazy z URL parametrů (?q=, ?root=, ?tense=, ?voice=, ?pattern=, ?word=, ?sandhi=)
-      (() => {
+      // Hluboké odkazy z URL parametrů (?q=, ?root=, ?tense=, ?voice=, ?pattern=, ?word=, ?sandhi=, ?hl=)
+      (async () => {
         try {
           const params = new URLSearchParams(window.location.search);
+          const hlParam = toAsciiKey(params.get('hl') || '');
           const qParam = params.get('q');
           if (qParam && searchInput) {
             searchInput.value = qParam;
@@ -2292,17 +2304,23 @@ const jsonLd = {
           const rootParam = params.get('root');
           const tenseParam = params.get('tense');
           const voiceParam = params.get('voice');
-          if (rootParam && ROOT_MAP.has(rootParam)) {
-            conjRootId = rootParam;
-            const r = ROOT_MAP.get(rootParam);
-            conjVoice = r?.pada === 'A' ? 'A' : 'P';
-            if (tenseParam && ['lat', 'lan', 'lot', 'vidhilin', 'lrt'].includes(tenseParam)) {
-              conjTense = tenseParam;
+          if (rootParam) {
+            if (!ROOT_MAP.has(rootParam)) {
+              await ensureAllDhatu();
             }
-            if (voiceParam && ['P', 'A', 'PASS'].includes(voiceParam)) {
-              conjVoice = voiceParam;
+            if (ROOT_MAP.has(rootParam)) {
+              conjRootId = rootParam;
+              const r = ROOT_MAP.get(rootParam);
+              conjVoice = r?.pada === 'A' ? 'A' : 'P';
+              if (tenseParam && ['lat', 'lan', 'lot', 'vidhilin', 'lrt'].includes(tenseParam)) {
+                conjTense = tenseParam;
+              }
+              if (voiceParam && ['P', 'A', 'PASS'].includes(voiceParam)) {
+                conjVoice = voiceParam;
+              }
+              if (hlParam) highlightConjForm = hlParam;
+              renderConjugator();
             }
-            renderConjugator();
           }
 
           const patParam = params.get('pattern');
@@ -2311,6 +2329,7 @@ const jsonLd = {
             activePatternId = patParam;
             const pat = DECLENSION_PATTERNS.find((p) => p.id === patParam);
             customWord = wordParam || (pat ? pat.defaultWord : 'deva');
+            if (hlParam) highlightDeclForm = hlParam;
             renderDecliner();
           }
 

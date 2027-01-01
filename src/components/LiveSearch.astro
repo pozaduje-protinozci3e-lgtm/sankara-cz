@@ -208,6 +208,7 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
               ${SUGGESTIONS.map((s) => `<button type="button" class="sls-chip" data-query="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}
             </div>
           </div>
+          <div class="sls-gram-slot" hidden></div>
           <ul class="sls-list"></ul>
           <div class="sls-sentinel" hidden></div>
         </div>
@@ -220,6 +221,7 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
       const closeBtn = panel.querySelector('.sls-close');
       const scrollArea = panel.querySelector('.sls-scroll-area');
       const emptyPrompt = panel.querySelector('.sls-empty-prompt');
+      const gramSlot = panel.querySelector('.sls-gram-slot');
       const listEl = panel.querySelector('.sls-list');
       const sentinel = panel.querySelector('.sls-sentinel');
 
@@ -273,6 +275,10 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
       function showEmptyPrompt() {
         currentResults = [];
         loadedCount = 0;
+        if (gramSlot) {
+          gramSlot.innerHTML = '';
+          gramSlot.hidden = true;
+        }
         listEl.innerHTML = '';
         sentinel.hidden = true;
         emptyPrompt.hidden = false;
@@ -367,25 +373,52 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
         currentResults = [];
         loadedCount = 0;
         isLoadingMore = false;
+        if (gramSlot) {
+          gramSlot.innerHTML = '';
+          gramSlot.hidden = true;
+        }
         listEl.innerHTML = '';
         sentinel.hidden = true;
         scrollArea.scrollTop = 0;
         statusEl.textContent = 'Vyhledávám…';
 
+        // Prioritní gramatický rozbor sanskrtského tvaru (sloveso -> √dhātu, jméno/zájmeno -> pád & skloňovač)
+        let hasGram = false;
+        const gramPromise =
+          typeof window.__sankaraAnalyzeGrammar === 'function'
+            ? window.__sankaraAnalyzeGrammar(query)
+                .then((g) => {
+                  if (token !== searchToken || !g || !g.html || !gramSlot) return false;
+                  gramSlot.innerHTML = g.html;
+                  gramSlot.hidden = false;
+                  hasGram = true;
+                  return true;
+                })
+                .catch(() => false)
+            : Promise.resolve(false);
+
         const pf = await ensurePagefind();
         if (token !== searchToken) return;
 
         if (!pf) {
-          statusEl.textContent =
-            'Vyhledávací index je dostupný v sestavené verzi webu (sankara.cz).';
+          await gramPromise;
+          if (token !== searchToken) return;
+          if (!hasGram) {
+            statusEl.textContent =
+              'Vyhledávací index je dostupný v sestavené verzi webu (sankara.cz).';
+          } else {
+            statusEl.textContent = '✦ Gramatický rozbor sanskrtského tvaru „' + query + '“';
+          }
           return;
         }
 
-        const search = await pf.search(query);
+        const [search] = await Promise.all([pf.search(query), gramPromise]);
         if (token !== searchToken) return;
 
         if (!search || !search.results || !search.results.length) {
-          statusEl.textContent = 'Pro dotaz „' + query + '“ nebyl nalezen žádný výsledek.';
+          statusEl.textContent = hasGram
+            ? '✦ Gramatický rozbor tvaru „' + query + '“ · ve fulltextu 0 přímých výskytů'
+            : 'Pro dotaz „' + query + '“ nebyl nalezen žádný výsledek.';
           return;
         }
 
@@ -394,7 +427,8 @@ const inputId = variant === 'topbar' ? 'sls-topbar-input' : 'sls-starlight-input
       }
 
       function getNavLinks() {
-        return Array.from(listEl.querySelectorAll('a'));
+        const gramLinks = gramSlot && !gramSlot.hidden ? Array.from(gramSlot.querySelectorAll('a')) : [];
+        return [...gramLinks, ...Array.from(listEl.querySelectorAll('a'))];
       }
 
       function setActiveLink(nextIdx) {

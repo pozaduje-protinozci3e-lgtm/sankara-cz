@@ -20,6 +20,33 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
   <span class="ety-label">{label}</span>
 </button>
 
+<script>
+  // Sdílený líný most pro inteligentní gramatický analyzátor sanskrtu (0 KB při načtení stránky)
+  if (!(window as any).__sankaraAnalyzeGrammar) {
+    let modPromise: Promise<any> | null = null;
+    (window as any).__sankaraAnalyzeGrammar = async (rawQuery: string, dictLookup?: any) => {
+      if (!rawQuery || rawQuery.trim().length < 2) return null;
+      if (/[ěščřžýáíéóúůďťň]/i.test(rawQuery)) return null;
+      if (!modPromise) {
+        modPromise = import('../data/sanskrt/universal-analyzer.mjs');
+      }
+      try {
+        const mod = await modPromise;
+        const analyzer = await mod.getSharedUniversalAnalyzer();
+        if (!analyzer) return null;
+        const res = analyzer.analyze(rawQuery, dictLookup || null);
+        if (!res) return null;
+        return {
+          result: res,
+          html: mod.renderUniversalGrammarCard(res, rawQuery),
+        };
+      } catch {
+        return null;
+      }
+    };
+  }
+</script>
+
 <script is:inline>
   (() => {
     if (window.__sankaraEtymologyInit) return;
@@ -324,6 +351,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               ${CHIPS.map((c) => `<button type="button" class="ety-chip" data-ety-query="${escapeHtml(c.q)}">${escapeHtml(c.label)}</button>`).join('')}
             </div>
           </div>
+          <div class="ety-gram-slot" hidden></div>
           <ul class="ety-list"></ul>
           <div class="ety-sentinel" hidden></div>
         </div>
@@ -339,11 +367,13 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       const dhatuLinkEl = panel.querySelector('#ety-dhatu-link');
       const scrollArea = panel.querySelector('.ety-scroll-area');
       const emptyEl = panel.querySelector('.ety-empty');
+      const gramSlot = panel.querySelector('.ety-gram-slot');
       const listEl = panel.querySelector('.ety-list');
       const sentinel = panel.querySelector('.ety-sentinel');
 
       let isOpen = false;
       let debounceTimer = null;
+      let lookupToken = 0;
       let currentMatches = [];
       let renderedCount = 0;
       let currentContextItems = [];
@@ -499,8 +529,13 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
       }
 
       function showEmpty() {
+        lookupToken += 1;
         currentMatches = [];
         renderedCount = 0;
+        if (gramSlot) {
+          gramSlot.innerHTML = '';
+          gramSlot.hidden = true;
+        }
         listEl.innerHTML = '';
         sentinel.hidden = true;
         emptyEl.hidden = false;
@@ -660,6 +695,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
       async function runLookup(raw, contextItems, fromVerse) {
         const query = raw.trim();
+        lookupToken += 1;
+        const myToken = lookupToken;
         currentStemHint = '';
         if (Array.isArray(contextItems)) {
           currentContextItems = contextItems;
@@ -677,6 +714,10 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         }
 
         emptyEl.hidden = true;
+        if (gramSlot) {
+          gramSlot.innerHTML = '';
+          gramSlot.hidden = true;
+        }
         listEl.innerHTML = '';
         sentinel.hidden = true;
         scrollArea.scrollTop = 0;
@@ -701,11 +742,51 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           statusEl.textContent = 'Načítám etymologický index knihovny…';
         }
         const data = await ensureIndex();
+        if (myToken !== lookupToken) return;
+
+        // Spusť prioritní gramatický rozbor sanskrtského tvaru (sloveso -> √dhātu, jméno/zájmeno -> pád & skloňovač)
+        const dictLookup = data
+          ? (stemAscii, wordAscii) => {
+              for (let i = 0; i < data.glossary.length; i++) {
+                const g = data.glossary[i];
+                if (g._h === stemAscii || g._i === stemAscii || g._h === wordAscii) {
+                  return { word: g.iast || g.headword, meaning: g.short || '' };
+                }
+              }
+              for (let i = 0; i < data.words.length; i++) {
+                const w = data.words[i];
+                const full = w._clean.replace(/-/g, '');
+                if (full === stemAscii || full === wordAscii) {
+                  return { word: w.w, meaning: w.t || '' };
+                }
+              }
+              return null;
+            }
+          : null;
+
+        let hasGram = false;
+        const gramPromise =
+          !isRootQuery && typeof window.__sankaraAnalyzeGrammar === 'function'
+            ? window.__sankaraAnalyzeGrammar(qRaw, dictLookup)
+                .then((g) => {
+                  if (myToken !== lookupToken || !g || !g.html || !gramSlot) return false;
+                  gramSlot.innerHTML = g.html;
+                  gramSlot.hidden = false;
+                  hasGram = true;
+                  return true;
+                })
+                .catch(() => false)
+            : Promise.resolve(false);
+
         if (!data) {
+          await gramPromise;
+          if (myToken !== lookupToken) return;
           if (currentContextItems.length) {
             currentMatches = currentContextItems.map((c) => ({ kind: 'verse', score: 2500, item: c }));
             renderedCount = 0;
             appendNextBatch(query);
+          } else if (hasGram) {
+            statusEl.textContent = '✦ Gramatický rozbor tvaru „' + query + '“';
           } else {
             statusEl.textContent = 'Etymologický index je dostupný v sestavené verzi webu (sankara.cz).';
           }
@@ -732,19 +813,32 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
         scored.sort((a, b) => b.score - a.score);
 
-        // Kontextové rozbory přímo z aktuálního verše umístíme na první místa
+        // Kontextové rozbory přímo z aktuálního verše umístíme na první místa pod gramatický rozbor
         const verseMatches = currentContextItems.map((c) => ({ kind: 'verse', score: 3000, item: c }));
         currentMatches = [...verseMatches, ...scored];
         renderedCount = 0;
 
+        await gramPromise;
+        if (myToken !== lookupToken) return;
+
         if (!currentMatches.length) {
-          updateStatus(query);
-          listEl.innerHTML = `<li class="ety-card ety-card-miss">
-            <p class="ety-detail-row">Slovo <strong>${escapeHtml(query)}</strong> nemá v etymologickém indexu samostatné heslo — jeho význam v kontextu překladu a Šankarova komentáře však ihned dohledáte fulltextem napříč celou knihovnou.</p>
-            <div class="ety-card-foot">
-              <button type="button" class="ety-source-link ety-source-primary" data-ety-fulltext="${escapeHtml(query)}">Vyhledat „${escapeHtml(query)}“ fulltextem v celé knihovně →</button>
-            </div>
-          </li>`;
+          if (hasGram) {
+            statusEl.textContent = '✦ Gramatický rozbor tvaru „' + query + '“ · další výskyty dohledáte fulltextem';
+            listEl.innerHTML = `<li class="ety-card ety-card-miss">
+              <p class="ety-detail-row">Chcete vidět všechna místa, kde se <strong>${escapeHtml(query)}</strong> objevuje v překladech a Šankarových komentářích?</p>
+              <div class="ety-card-foot">
+                <button type="button" class="ety-source-link ety-source-primary" data-ety-fulltext="${escapeHtml(query)}">Vyhledat „${escapeHtml(query)}“ fulltextem v celé knihovně →</button>
+              </div>
+            </li>`;
+          } else {
+            updateStatus(query);
+            listEl.innerHTML = `<li class="ety-card ety-card-miss">
+              <p class="ety-detail-row">Slovo <strong>${escapeHtml(query)}</strong> nemá v etymologickém indexu samostatné heslo — jeho význam v kontextu překladu a Šankarova komentáře však ihned dohledáte fulltextem napříč celou knihovnou.</p>
+              <div class="ety-card-foot">
+                <button type="button" class="ety-source-link ety-source-primary" data-ety-fulltext="${escapeHtml(query)}">Vyhledat „${escapeHtml(query)}“ fulltextem v celé knihovně →</button>
+              </div>
+            </li>`;
+          }
           return;
         }
         appendNextBatch(query);
@@ -1843,6 +1937,338 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
     background: rgba(217, 167, 86, 0.18);
     color: #f3cc86;
     border-color: #b5863a;
+  }
+
+  /* Prioritní gramatický rozbor sanskrtu na 1. místě (Fulltext i Kapesní etymologie) */
+  .sls-gram-slot,
+  .ety-gram-slot {
+    margin-bottom: 12px;
+  }
+
+  .ug-priority-card {
+    background: #ece2cf;
+    border: 1px solid #c9b592;
+    border-left: 5px solid #1b5e43;
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: #231d17;
+    font-family: 'Noto Serif', Georgia, serif;
+    box-shadow: 0 5px 16px rgba(74, 37, 17, 0.08);
+  }
+
+  .ug-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(74, 37, 17, 0.14);
+  }
+
+  .ug-badge {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #1b5e43;
+  }
+
+  .ug-eq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 8px;
+    font-size: 0.99rem;
+    line-height: 1.4;
+  }
+
+  .ug-word {
+    font-weight: 700;
+    color: #4a2511;
+    background: #fbf4e6;
+    border: 1px solid #d5c19e;
+    border-radius: 6px;
+    padding: 2px 9px;
+  }
+
+  .ug-op {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #7c6650;
+  }
+
+  .ug-chip-pre {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #7c3f1d;
+    background: #f9efe0;
+    border: 1px solid #d5c19e;
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+
+  .ug-base {
+    color: #231d17;
+  }
+
+  .ug-root {
+    color: #164f38;
+    background: #e1f0e8;
+    border: 1px solid rgba(27, 94, 67, 0.36);
+    border-radius: 6px;
+    padding: 2px 9px;
+  }
+
+  .ug-deva {
+    font-family: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-left: 2px;
+  }
+
+  .ug-gana {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #5c4b3b;
+    background: #f7f0e2;
+    border: 1px solid #d9c8ac;
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+
+  .ug-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .ug-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .ug-tag-main {
+    background: #1b5e43;
+    color: #fff;
+  }
+
+  .ug-tag-sec {
+    background: #f9efe0;
+    color: #4a2511;
+    border: 1px solid #d3be9a;
+  }
+
+  .ug-tag-muted {
+    background: #f5ecdc;
+    color: #5c4b3b;
+    border: 1px solid #d9c8ac;
+  }
+
+  .ug-mean {
+    margin: 0 0 5px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #231d17;
+  }
+
+  .ug-line {
+    font-size: 0.83rem;
+    line-height: 1.45;
+    color: #4f4032;
+    margin: 3px 0;
+  }
+
+  .ug-line code {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #7c3f1d;
+    background: #f9efe0;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .ug-hint {
+    color: #164f38;
+  }
+
+  .ug-note {
+    color: #5c3214;
+  }
+
+  .ug-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(74, 37, 17, 0.2);
+  }
+
+  .ug-link {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 7px;
+    padding: 5px 11px;
+    transition: all 0.15s ease;
+  }
+
+  .ug-link-primary {
+    background: #1b5e43;
+    color: #fff !important;
+    border: 1px solid #1b5e43;
+  }
+
+  .ug-link-primary:hover {
+    background: #134631;
+    border-color: #134631;
+  }
+
+  .ug-link-sec {
+    background: #fbf4e6;
+    color: #5c2e12 !important;
+    border: 1px solid #c9b08a;
+  }
+
+  .ug-link-sec:hover {
+    background: #7c3f1d;
+    color: #fff !important;
+    border-color: #7c3f1d;
+  }
+
+  .ug-alt {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(74, 37, 17, 0.1);
+    font-size: 0.8rem;
+    color: #5c4b3b;
+  }
+
+  .ug-alt a {
+    color: #1b5e43;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Tmavý režim pro prioritní gramatický rámeček */
+  :root[data-theme='dark'] .ug-priority-card {
+    background: #272019;
+    border-color: #4a3c2e;
+    border-left-color: #72c49c;
+    color: #ebe1d3;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  :root[data-theme='dark'] .ug-head {
+    border-bottom-color: rgba(235, 225, 211, 0.12);
+  }
+
+  :root[data-theme='dark'] .ug-badge {
+    color: #72c49c;
+  }
+
+  :root[data-theme='dark'] .ug-word {
+    color: #f4dfbe;
+    background: #1b1611;
+    border-color: #4a3c2e;
+  }
+
+  :root[data-theme='dark'] .ug-chip-pre {
+    color: #e09f56;
+    background: #30251b;
+    border-color: #4a3c2e;
+  }
+
+  :root[data-theme='dark'] .ug-base,
+  :root[data-theme='dark'] .ug-mean {
+    color: #ebe1d3;
+  }
+
+  :root[data-theme='dark'] .ug-root {
+    color: #8fd4b2;
+    background: rgba(114, 196, 156, 0.14);
+    border-color: rgba(114, 196, 156, 0.38);
+  }
+
+  :root[data-theme='dark'] .ug-gana,
+  :root[data-theme='dark'] .ug-tag-muted {
+    background: #1d1813;
+    color: #c2b29e;
+    border-color: #3d3228;
+  }
+
+  :root[data-theme='dark'] .ug-tag-main {
+    background: #257a57;
+    color: #fff;
+  }
+
+  :root[data-theme='dark'] .ug-tag-sec {
+    background: #32271d;
+    color: #f2d7aa;
+    border-color: #52402f;
+  }
+
+  :root[data-theme='dark'] .ug-line {
+    color: #c2b29e;
+  }
+
+  :root[data-theme='dark'] .ug-line code {
+    background: #30251b;
+    color: #e09f56;
+  }
+
+  :root[data-theme='dark'] .ug-hint {
+    color: #8fd4b2;
+  }
+
+  :root[data-theme='dark'] .ug-note {
+    color: #f2d7aa;
+  }
+
+  :root[data-theme='dark'] .ug-links {
+    border-top-color: rgba(235, 225, 211, 0.14);
+  }
+
+  :root[data-theme='dark'] .ug-link-primary {
+    background: #257a57;
+    border-color: #257a57;
+  }
+
+  :root[data-theme='dark'] .ug-link-primary:hover {
+    background: #2f956c;
+    border-color: #2f956c;
+  }
+
+  :root[data-theme='dark'] .ug-link-sec {
+    background: #1d1813;
+    color: #e6b87c !important;
+    border-color: #544230;
+  }
+
+  :root[data-theme='dark'] .ug-link-sec:hover {
+    background: #8b4513;
+    color: #fff !important;
+    border-color: #8b4513;
+  }
+
+  :root[data-theme='dark'] .ug-alt {
+    border-top-color: rgba(235, 225, 211, 0.1);
+    color: #b8a793;
+  }
+
+  :root[data-theme='dark'] .ug-alt a {
+    color: #8fd4b2;
   }
 
   /* Responsive */
