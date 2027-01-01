@@ -24,7 +24,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
   // Sdílený líný most pro inteligentní gramatický analyzátor sanskrtu (0 KB při načtení stránky)
   if (!(window as any).__sankaraAnalyzeGrammar) {
     let modPromise: Promise<any> | null = null;
-    (window as any).__sankaraAnalyzeGrammar = async (rawQuery: string, dictLookup?: any) => {
+    (window as any).__sankaraAnalyzeGrammar = async (rawQuery: string, dictLookup?: any, opts?: any) => {
       if (!rawQuery || rawQuery.trim().length < 2) return null;
       if (/[ěščřžýáíéóúůďťň]/i.test(rawQuery)) return null;
       if (!modPromise) {
@@ -34,7 +34,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         const mod = await modPromise;
         const analyzer = await mod.getSharedUniversalAnalyzer();
         if (!analyzer) return null;
-        const res = analyzer.analyze(rawQuery, dictLookup || null);
+        const res = analyzer.analyze(rawQuery, dictLookup || null, opts || null);
         if (!res) return null;
         return {
           result: res,
@@ -443,8 +443,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         return getVerseCandidates(rawWord).slice(1).map((c) => c.s);
       }
 
-      // Pomocník: vytáhni nejbližší předcházející českou frázi před závorkou (*...*) v odstavci komentáře
-      function extractClauseBeforeEm(emEl) {
+      // Pomocník: vytáhni nejbližší předcházející českou frázi nebo celou větu před závorkou (*...*)
+      function extractClauseBeforeEm(emEl, fullSentence) {
         if (!emEl) return '';
         const block = emEl.closest('p, li, blockquote, td');
         if (!block) return '';
@@ -453,7 +453,6 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           range.setStart(block, 0);
           range.setEndBefore(emEl);
           let before = range.toString().replace(/\s+/g, ' ').trim();
-          // Odstraň otevírací závorku těsně před <em>
           before = before.replace(/\(\s*$/, '').trim();
           if (!before) return '';
           const cut = Math.max(
@@ -469,13 +468,17 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             before = before.slice(cut + 1).replace(/^[\s.,;:!?—–„“"‚‘()]+/, '').trim();
           }
           before = before.replace(/^[\s.,;:!?—–„“"‚‘()]+|[\s„“"‚‘()]+$/g, '').trim();
-          // Zkrať zleva, pokud je věta příliš dlouhá (> 110 znaků)
-          if (before.length > 110) {
-            const commaIdx = before.lastIndexOf(', ', before.length - 12);
-            if (commaIdx !== -1 && before.length - commaIdx <= 95) {
-              before = before.slice(commaIdx + 2).trim();
+          const maxLen = fullSentence ? 220 : 110;
+          if (before.length > maxLen) {
+            if (!fullSentence) {
+              const commaIdx = before.lastIndexOf(', ', before.length - 12);
+              if (commaIdx !== -1 && before.length - commaIdx <= 95) {
+                before = before.slice(commaIdx + 2).trim();
+              } else {
+                before = '… ' + before.slice(-95).replace(/^\S*\s+/, '');
+              }
             } else {
-              before = '… ' + before.slice(-95).replace(/^\S*\s+/, '');
+              before = '… ' + before.slice(-200).replace(/^\S*\s+/, '');
             }
           }
           return before.length >= 4 ? before : '';
@@ -492,16 +495,22 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         // 1. Kliknutí přímo uvnitř závorky (*...*) v českém překladu komentáře (mimo .mula-box)
         if (!mulaBox && wordEl) {
           const emEl = wordEl.closest('em, i');
-          const czBefore = extractClauseBeforeEm(emEl);
-          if (czBefore && emEl) {
+          if (emEl) {
             const fullParen = emEl.textContent.replace(/\s+/g, ' ').trim();
-            return [{
-              w: fullParen || qRaw,
-              d: '',
-              t: czBefore,
-              e: 'Doslovný kontextový překlad z právě čteného Šankarova komentáře na této stránce (v přesném pádu věty).',
-              r: [],
-            }];
+            const isMultiWord = fullParen.split(/\s+/).length >= 3;
+            const czBefore = extractClauseBeforeEm(emEl, isMultiWord);
+            if (czBefore) {
+              return [{
+                w: fullParen || qRaw,
+                d: '',
+                t: czBefore,
+                e: isMultiWord
+                  ? 'Kontextová věta z právě čteného Šankarova komentáře (překlad samotného kliknutého slova je nahoře v zeleném rozboru).'
+                  : 'Doslovný kontextový překlad z právě čteného Šankarova komentáře na této stránce (v přesném pádu věty).',
+                r: [],
+                isSentence: isMultiWord,
+              }];
+            }
           }
           return [];
         }
@@ -617,6 +626,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           .slice(0, 4)
           .map((r) => `<button type="button" class="ety-root-pill" data-ety-root="${escapeHtml(r)}" title="Vyhledat všechna slova z kořene ${escapeHtml(r)}">${escapeHtml(r)}</button>`)
           .join('');
+        const lbl = c.isSentence ? 'Kontext věty:' : 'Překlad:';
+        const badge = c.isSentence ? '★ Věta z tohoto komentáře' : (badgeText || '★ Z tohoto verše');
         return `<li class="ety-card ety-card-verse">
           <div class="ety-card-top">
             <div class="ety-word-line">
@@ -625,11 +636,11 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             </div>
             <div class="ety-top-right">
               ${rootsHtml}
-              <span class="ety-badge ety-badge-verse">${escapeHtml(badgeText || '★ Z tohoto verše')}</span>
+              <span class="ety-badge ety-badge-verse">${escapeHtml(badge)}</span>
             </div>
           </div>
-          ${c.t ? `<p class="ety-detail-row"><strong>Překlad:</strong> ${escapeHtml(c.t)}</p>` : ''}
-          ${c.e ? `<p class="ety-detail-row"><strong>Etymologie:</strong> ${escapeHtml(c.e)}</p>` : ''}
+          ${c.t ? `<p class="ety-detail-row"><strong>${lbl}</strong> ${escapeHtml(c.t)}</p>` : ''}
+          ${c.e ? `<p class="ety-detail-row"><strong>Poznámka:</strong> ${escapeHtml(c.e)}</p>` : ''}
         </li>`;
       }
 
@@ -867,7 +878,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               for (let i = 0; i < data.glossary.length; i++) {
                 const g = data.glossary[i];
                 if (g._h === stemAscii || g._i === stemAscii || g._h === wordAscii) {
-                  return { word: g.iast || g.headword, meaning: g.short || '', etym: g.etymology || '' };
+                  return { word: g.i || g.h, meaning: g.t || '', etym: g.e || '' };
                 }
               }
               for (let i = 0; i < data.words.length; i++) {
@@ -881,10 +892,13 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             }
           : null;
 
+        const forceSkt = Boolean(
+          fromVerse || ['tam', 'sa', 'na', 'tu', 'va', 'hi', 'ca', 'he', 'nu', 'ha', 'ta', 'pi', 'py', 'hy', 'tv', 'ham', 'sti'].includes(qNorm)
+        );
         let hasGram = false;
         const gramPromise =
           !isRootQuery && typeof window.__sankaraAnalyzeGrammar === 'function'
-            ? window.__sankaraAnalyzeGrammar(qRaw, dictLookup)
+            ? window.__sankaraAnalyzeGrammar(qRaw, dictLookup, { forceSanskrit: forceSkt })
                 .then((g) => {
                   if (myToken !== lookupToken || !g || !g.html || !gramSlot) return false;
                   gramSlot.innerHTML = g.html;

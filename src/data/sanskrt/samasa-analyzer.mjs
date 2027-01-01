@@ -1006,6 +1006,13 @@ export class SamasaAnalyzer {
     }
 
     const lastPart = parts[parts.length - 1];
+    if (finalSuf === 'aya') {
+      if (cleanedIast.endsWith('ayā') || lastPart.lex.pat === 'aa-f') {
+        wholeCase = '3. pád j. č. žen. (-ayā · instrumentál)';
+      } else if (cleanedIast.endsWith('āya')) {
+        wholeCase = '4. pád j. č. (-āya · dativ)';
+      }
+    }
     if (!finalSuf && lastPart.lex.kind === 'suffix' && (lastPart.lex.key === 'mat' || lastPart.lex.key === 'vat')) {
       wholeCase = 'základní kmen / 1.–2. pád stř. (-mat / -vat; 1. pád muž. -mān / -vān)';
     }
@@ -1076,11 +1083,28 @@ export class SamasaAnalyzer {
     }
 
     const rawKey = toAsciiKey(cleanedIast);
-    const corpusHit = this.corpusMap
+    let corpusHit = this.corpusMap
       ? this.corpusMap[rawKey] ||
         this.corpusMap[rawKey.replace(/[hmns]$/, '')] ||
         null
       : null;
+
+    // Zabraň metaforickým parafrázím z jiné knihy (např. „Obraz stromu saṃsāry“ u saṃsāravṛkṣaḥ, kde není rūpa/citra)
+    if (
+      corpusHit &&
+      /^(?:obraz|metafora|přirovnání|symbol)\s/i.test(corpusHit[0]) &&
+      !/(?:rupa|citra|upama|pratika|kalpana)/.test(rawKey)
+    ) {
+      corpusHit = null;
+    }
+    // Také nenech cizí parafrázi z jiného pádu přepsat přesný 3./5. pád instrumentálu/ablativu dlouhé složeniny
+    if (
+      dictEntry?.meaning &&
+      /^(?:obraz|metafora|přirovnání|symbol)\s/i.test(dictEntry.meaning) &&
+      !/(?:rupa|citra|upama|pratika|kalpana)/.test(rawKey)
+    ) {
+      dictEntry = null;
+    }
 
     const vigraha = buildVigrahaAndCzech(parts, samasaInfo.type, wholeCase, enclitic);
     const wholeMeaning =
