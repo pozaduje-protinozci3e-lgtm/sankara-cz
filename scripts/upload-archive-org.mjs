@@ -167,14 +167,15 @@ function buildItemManifest(book, chapterMap) {
   const webUrl = `https://sankara.cz${webPath}`;
 
   const files = [];
-  // Pokud pro vícesvazkové dílo existuje souborné 1-svazkové PDF, zařaď jej jako hlavní PDF (online čtečka na Archive.org)
+  // Pokud pro vícesvazkové dílo existuje souborné 1-svazkové PDF, zařaď jej jako hlavní <id>.pdf
+  // (shodný název s <id>.epub brání Archive.org v generování náhradního PDF z EPUBu s bílými okraji)
   if (book.chapterIds.length > 1) {
     const completeName = `${book.id}-kompletni.pdf`;
     const completePath = path.join(COMPLETE_PDF_DIR, completeName);
     if (fs.existsSync(completePath)) {
       files.push({
         localPath: completePath,
-        remoteName: completeName,
+        remoteName: `${book.id}.pdf`,
         contentType: 'application/pdf',
         size: fs.statSync(completePath).size,
       });
