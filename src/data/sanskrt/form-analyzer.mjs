@@ -1324,10 +1324,45 @@ export class SanskritFormAnalyzer {
       score -= 18;
     }
 
-    // Velký bonus za přesnou shodu IAST diakritiky, pokud ji uživatel zadal
-    if (hasDiacritics && peeled.prefixes.length === 0) {
-      if (cleanedIast === entry.f.toLowerCase()) score += 28;
-      else if (cleanedIast.replace(/r$/, 'ḥ') === entry.f.toLowerCase()) score += 22;
+    // Přísná kontrola IAST diakritiky (ṭ≠t, ḍ≠d, ṇ≠n, ś/ṣ≠s, ā≠a) i u předponových tvarů (anusantatāni -> √tan, NIKOLI √taṭ / √tā!)
+    if (hasDiacritics) {
+      const toChars = (s) => {
+        const arr = [];
+        for (const ch of String(s || '').toLowerCase()) {
+          const a = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          for (const c of a) if (c >= 'a' && c <= 'z') arr.push(ch);
+        }
+        return arr;
+      };
+      const inChars = toChars(cleanedIast);
+      const fChars = toChars(entry.f);
+      // Zarovnej konec kmenové části (u kṛdanty -ta/-na se skloňovanou koncovkou srovnej před-koncovou část)
+      const isKrdanta = entry.t === 'pp' || entry.t === 'gerundive' || entry.t === 'presPart';
+      const stemAsciiLen = peeled.stem.length;
+      const startIn = inChars.length - stemAsciiLen;
+      if (startIn >= 0) {
+        const cmpLen = isKrdanta ? Math.max(0, fChars.length - 1) : Math.max(0, fChars.length - (ext.penalty > 0 ? 1 : 0));
+        let badCons = 0;
+        let badVowel = 0;
+        for (let k = 0; k < cmpLen && startIn + k < inChars.length; k++) {
+          const fc = fChars[k];
+          const ic = inChars[startIn + k];
+          if (fc === ic) continue;
+          // Retroflex / palatální souhláska v kořeni vs. zubná ve vstupu (např. taṭāni vs. tatāni!)
+          if (/[ṭḍṇśṣ]/.test(fc) && /[tdns]/.test(ic)) badCons++;
+          else if (/[ṭḍśṣ]/.test(ic) && /[tds]/.test(fc)) badCons++;
+          // Dlouhá samohláska uvnitř kmene vs. krátká ve vstupu (např. tāta vs. tata!)
+          else if (/[āīū]/.test(fc) && /[aiu]/.test(ic) && k < fChars.length - 1) badVowel++;
+        }
+        score -= badCons * 34 + badVowel * 18;
+        if (badCons === 0 && badVowel === 0) {
+          score += peeled.prefixes.length === 0 ? 24 : 14;
+        }
+      }
+      if (peeled.prefixes.length === 0) {
+        if (cleanedIast === entry.f.toLowerCase()) score += 8;
+        else if (cleanedIast.replace(/r$/, 'ḥ') === entry.f.toLowerCase()) score += 6;
+      }
     }
 
     // Bonus pro kurátorované kořeny s výskyty v knihovně

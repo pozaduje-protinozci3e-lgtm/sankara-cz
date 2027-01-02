@@ -647,11 +647,11 @@ export class SamasaAnalyzer {
 
   // Sandhi-vědomý stavový Viterbi DP rozkladač (zvládá libovolné řetězce 2..10 za sebou jdoucích sandhi!)
   // Stavy: (pos, req), kde req ∈ {'', 'a', 'i', 'u', 'r', 'e', 'ai'} je přenesená počáteční hláska dalšího členu
-  _splitDP(stemWord, longMask = null) {
+  _splitDP(stemWord, longMask = null, iastChars = null, inflSuf = '') {
     const n = stemWord.length;
     const REQS = ['', 'a', 'i', 'u', 'r', 'e', 'ai'];
     const dp = new Map();
-    dp.set('0|', { score: 0, parts: [], pendingSandhi: null });
+    dp.set('0|', { score: 0, parts: [], pendingSandhi: null, diacErrs: 0 });
 
     const update = (pos, req, cand) => {
       const key = `${pos}|${req}`;
@@ -688,6 +688,44 @@ export class SamasaAnalyzer {
               (lex.key === 'sa' && i > 0 ? false : true);
             if (!okPos) return;
 
+            // Ženská abstraktní přípona -tā NIKDY nemůže mít střední/mužskou pádovou koncovku (-āni, -ena, -asya, -āt)!
+            if (isLast && lex.key === 'ta' && lex.kind === 'suffix' && /^(ani|ena|asya|at|ebhyah|esu|aih)$/.test(inflSuf)) {
+              return;
+            }
+
+            // Přísná kontrola IAST diakritiky členu vůči vstupnímu slovu (zabrání nesmyslům aṇu+śānta vs. anusan-, śāstra vs. śastra!)
+            let diacPenalty = 0;
+            let localDiacErr = 0;
+            if (iastChars && lex.comp) {
+              const cArr = [];
+              for (const ch of lex.comp.toLowerCase()) {
+                const a = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                for (const c of a) if (c >= 'a' && c <= 'z') cArr.push(ch);
+              }
+              const offset = req ? req.length : 0;
+              const cmpEnd = Math.min(cArr.length - (sandhiOut || isLast ? 1 : 0), offset + (j - i));
+              for (let k = offset; k < cmpEnd; k++) {
+                const inIdx = i + (k - offset);
+                if (inIdx >= iastChars.length) break;
+                const cc = cArr[k];
+                const ic = iastChars[inIdx];
+                if (cc === ic) continue;
+                // Retroflexní/palatální souhláska v lexikonu (ṇ, ś, ṣ, ṭ, ḍ) nesmí pasovat na zubnou (n, s, t, d)
+                if ((cc === 'ṇ' && ic === 'n') || (/[śṣ]/.test(cc) && ic === 's') || (/[ṭḍ]/.test(cc) && /[td]/.test(ic))) {
+                  diacPenalty += 48;
+                  localDiacErr++;
+                } else if ((/[śṣ]/.test(ic) && cc === 's' && k < cArr.length - 1) || (/[ṭḍ]/.test(ic) && /[td]/.test(cc) && k < cArr.length - 1)) {
+                  diacPenalty += 40;
+                  localDiacErr++;
+                } else if (/[āīū]/.test(cc) && /[aiu]/.test(ic) && k < cArr.length - 1) {
+                  // Vnitřní dlouhá samohláska (śānta, śāstra, kāma) nesmí pasovat na krátkou (santa, śastra, kama)!
+                  diacPenalty += 36;
+                  localDiacErr++;
+                }
+              }
+            }
+            if (localDiacErr >= 2) return;
+
             // Zabraň nesmyslnému zdvojení téhož kmene (dharma + dharma místo dharma + adharma)
             const dupPenalty = prevPart && prevPart.lex.key === lex.key ? -40 : 0;
             // Odměň klasickou antonymní dvojici X + aX (dharma + adharma, bhāva + abhāva, satya + asatya)
@@ -717,9 +755,10 @@ export class SamasaAnalyzer {
             const nextPending = sandhiOut ? { kind: sandhiOut.kind, rule: sandhiOut.rule } : null;
 
             update(nextPos, nextReq, {
-              score: base.score + lenBonus - 8 + dupPenalty + antonymBonus + longSeamAdj - extraPenalty,
+              score: base.score + lenBonus - 8 + dupPenalty + antonymBonus + longSeamAdj - extraPenalty - diacPenalty,
               parts: [...base.parts, { lex, surface: lex.key, sandhiNote: noteForThis }],
               pendingSandhi: nextPending,
+              diacErrs: (base.diacErrs || 0) + localDiacErr,
             });
           };
 
@@ -1154,16 +1193,25 @@ export class SamasaAnalyzer {
       if (hyph) return hyph;
     }
 
-    // 3. Souvislé složeniny (Viterbi DP se sandhi reverzí + povědomím o dlouhých samohláskách ā/ī/ū)
+    // 3. Souvislé složeniny (Viterbi DP se sandhi reverzí + přísným ověřením IAST diakritiky a délek ā/ī/ū)
     const longMask = /[āīū]/.test(cleanedIast) ? buildLongVowelMask(cleanedIast) : null;
+    let iastChars = null;
+    if (/[āīūṛṝḷṅñṭḍṇśṣṃṁḥ]/.test(cleanedIast)) {
+      iastChars = [];
+      for (const ch of String(cleanedIast || '').toLowerCase()) {
+        const a = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        for (const c of a) if (c >= 'a' && c <= 'z') iastChars.push(ch);
+      }
+    }
     const extCands = this._externalSandhiVariants(ascii);
     let bestSolution = null;
 
     for (const ext of extCands) {
       const inflCands = this._inflectionVariants(ext.word);
       for (const infl of inflCands) {
-        const dpRes = this._splitDP(infl.stem, longMask);
+        const dpRes = this._splitDP(infl.stem, longMask, iastChars, infl.suf);
         if (!dpRes) continue;
+        if (dpRes.diacErrs >= 2 || dpRes.score < 20) continue;
         const totalScore = dpRes.score + infl.suf.length * 4 - ext.penalty * 8 - (infl.suf ? 0 : 2);
         if (!bestSolution || totalScore > bestSolution.score) {
           bestSolution = { score: totalScore, dp: dpRes, ext, infl };

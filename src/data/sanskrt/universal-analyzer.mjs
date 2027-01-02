@@ -430,6 +430,8 @@ const CURATED_NOUNS = [
   ['dayā', 'aa-f', 'ženský (-ā)', 'soucit'],
   ['kṣamā', 'aa-f', 'ženský (-ā)', 'trpělivost, odpuštění'],
   ['śākhā', 'aa-f', 'ženský (-ā)', 'větev, odnož'],
+  ['pratiṣṭhā', 'aa-f', 'ženský (-ā)', 'pevná opora, základ, spočinutí'],
+  ['sampratiṣṭhā', 'aa-f', 'ženský (-ā)', 'pevná opora, stálost, spočinutí (BG 15.3)'],
   ['gītā', 'aa-f', 'ženský (-ā)', 'píseň (Bhagavadgítá)'],
 
   // Mužské kmeny na -i (muni)
@@ -1941,6 +1943,13 @@ export class UniversalSanskritAnalyzer {
       if (res) return res;
     }
 
+    // 3b. Koncové -eha (-a + iha „zde“, např. asyeha = asya + iha, tasyeha = tasya + iha, yasyeha = yasya + iha)
+    if (ascii.endsWith('eha') && ascii.length >= 6) {
+      const base = ascii.slice(0, -3);
+      const res = tryPair(base + 'a', 'iha', 'zde, v tomto světě', 'guṇa a+i→e');
+      if (res) return res;
+    }
+
     // 4. Všechna Pāṇiniho samohlásková sandhi na LEVÉ hranici spojky/částice
     //    (savarṇa-dīrgha a+a=ā · guṇa a+i=e, a+u=o · vṛddhi a+e=ai · yaṇ i/u=y/v)
     //    Např. cordhvaṃ = ca + ūrdhvam · atrocyate = atra + ucyate · tathopalabhyate = tathā + upalabhyate · ityuktam = iti + uktam
@@ -2073,7 +2082,9 @@ export class UniversalSanskritAnalyzer {
     const cviMatch = ascii.length >= 6 ? this.samasaAnalyzer.analyzeCvi(ascii, cleanedIast, this.verbAnalyzer) : null;
     // Běžný samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné prosté sloveso/příčestí, zájmeno/částici ani kurátorované jednoduché jméno (tamaso, manasā, tapasā, tattva, samādhi…)
     const isStrongSimpleVerb = Boolean(
-      topVerb && !cleanedIast.includes('-') && (topVerb.score >= 115 || (topVerb.score >= 100 && ascii.length <= 7))
+      topVerb &&
+      !cleanedIast.includes('-') &&
+      (topVerb.score >= 112 || (topVerb.root?.core && topVerb.score >= 106) || (topVerb.score >= 100 && ascii.length <= 7))
     );
     const isPronounOrIndecl = Boolean(nomMatch && (nomMatch.kind === 'pronoun' || nomMatch.kind === 'indeclinable'));
     const isCuratedSimpleNoun = Boolean(
