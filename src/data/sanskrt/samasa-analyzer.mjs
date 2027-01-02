@@ -1080,6 +1080,12 @@ export class SamasaAnalyzer {
         wholeCase = '1. pád j. č. (-aḥ · nominativ)';
       }
     }
+    if (!finalSuf && cleanedIast.endsWith('ā') && lastPart.lex.pat === 'a-m') {
+      // Pāṇini 8.3.17 (visarga-lopa): u mužského kmene na -a ztrácí mn. č. -āḥ visargu před samohláskou či znělou souhláskou
+      // (např. viṣayapravālā iva = viṣayapravālāḥ iva, guṇapravṛddhā iva = guṇapravṛddhāḥ iva!)
+      wholeCase = '1. pád mn. č. (-āḥ → -ā · nominativ)';
+      allSandhi.push('visarga-lopa (-āḥ → -ā před samohláskou či znělou hláskou · Pāṇini 8.3.17)');
+    }
     if (!finalSuf && lastPart.lex.kind === 'suffix' && (lastPart.lex.key === 'mat' || lastPart.lex.key === 'vat')) {
       wholeCase = 'základní kmen / 1.–2. pád stř. (-mat / -vat; 1. pád muž. -mān / -vān)';
     }

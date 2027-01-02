@@ -26,7 +26,7 @@ import {
   toAsciiKey,
 } from './form-analyzer.mjs';
 import { SamasaAnalyzer } from './samasa-analyzer.mjs';
-import { inflectCzechSubanta, lowercaseCzGloss } from './czech-vigraha.mjs';
+import { inflectCzechSubanta, lowercaseCzGloss, sktCaseBracketToCz } from './czech-vigraha.mjs';
 
 const NUM_LABELS = ['jednotné číslo (j. č.)', 'dvojné číslo (duál)', 'množné číslo (mn. č.)'];
 const NUM_SHORT = ['j. č.', 'duál', 'mn. č.'];
@@ -1693,6 +1693,11 @@ export class UniversalSanskritAnalyzer {
     if (/(?:smā|t|y|g|s)n$|an$/.test(exactKey) && exactKey.length >= 3) {
       push(exactKey.slice(0, -1) + 't', 'nosovkové sandhi (-t → -n před n/m)', 1);
     }
+    // Pāṇini 8.3.17 (visarga-lopa): koncové -āḥ u mužských kmenů na -a ztrácí visargu před samohláskou či znělou souhláskou
+    // (např. aṅkurā iva = aṅkurāḥ iva, pravālā iva, guṇā iva, viṣayā eva, devā iva, lokā bhavanti!)
+    if (exactKey.endsWith('ā') && exactKey.length >= 3) {
+      push(exactKey + 'ḥ', 'visarga-lopa (-āḥ → -ā před samohláskou či znělou souhláskou · Pāṇini 8.3.17)', 1);
+    }
     if (exactKey.endsWith('y') && exactKey.length >= 3) {
       push(exactKey.slice(0, -1) + 'i', 'yaṇ-sandhi (-i → -y před samohláskou)', 1);
     }
@@ -1726,21 +1731,24 @@ export class UniversalSanskritAnalyzer {
       };
     }
 
-    for (const c of cands) {
-      const pr = this.pronounMap.get(c.word);
-      if (pr) {
-        return {
-          kind: 'pronoun',
-          score: 118 - c.penalty * 3,
-          formIast: pr.formIast,
-          formDeva: iastToDeva(pr.formIast),
-          lemma: pr.lemma,
-          lemmaDeva: iastToDeva(pr.lemma.split(' ')[0]),
-          cases: pr.cases,
-          meaning: pr.meaning,
-          sandhi: c.sandhi,
-          sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(pr.patternId)}&form=${encodeURIComponent(toAsciiKey(pr.formIast))}#sklonovac`,
-        };
+    // Zájmeno v ASCII fallbacku NEPŘEBÍJÍ přesnou IAST shodu v nominalExactMap (např. māyā ≠ mayā!)
+    if (!(hasExactDiacritics && this.nominalExactMap.has(exactIast))) {
+      for (const c of cands) {
+        const pr = this.pronounMap.get(c.word);
+        if (pr) {
+          return {
+            kind: 'pronoun',
+            score: 118 - c.penalty * 3,
+            formIast: pr.formIast,
+            formDeva: iastToDeva(pr.formIast),
+            lemma: pr.lemma,
+            lemmaDeva: iastToDeva(pr.lemma.split(' ')[0]),
+            cases: pr.cases,
+            meaning: pr.meaning,
+            sandhi: c.sandhi,
+            sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(pr.patternId)}&form=${encodeURIComponent(toAsciiKey(pr.formIast))}#sklonovac`,
+          };
+        }
       }
     }
 
@@ -1844,10 +1852,20 @@ export class UniversalSanskritAnalyzer {
       }
     }
 
-    // 4. Přímá shoda jednoho kmene v rozšířeném 5 500členném slovníku védánty (např. kaivalya, saṃnyāsa)
+    // 4. Přímá shoda jednoho kmene v rozšířeném 5 500členném slovníku védánty (např. kaivalya, aṅkurā, pravālā)
     for (const c of cands) {
       const lexExact = this.samasaAnalyzer.lexMap.get(c.word);
       if (lexExact && lexExact.pat && c.word.length >= 4 && !['pre', 'neg', 'suffix'].includes(lexExact.kind)) {
+        // Pāṇini 8.3.17 (visarga-lopa): mužský kmen na -a (a-m) zakončený dlouhým -ā (aṅkurā iva, pravālā iva!)
+        // je VŽDY 1. pád mn. č. (-āḥ → -ā před znělou hláskou či samohláskou), NIKOLI holý kmen!
+        let detectedCases = ['základní kmen (prātipadika)'];
+        let detectedSandhi = c.sandhi;
+        if (c.penalty === 0 && cleanedIast.endsWith('ā') && lexExact.pat === 'a-m') {
+          detectedCases = ['1. pád mn. č. (-āḥ → -ā · nominativ)'];
+          detectedSandhi = 'visarga-lopa (-āḥ → -ā před samohláskou či znělou souhláskou · Pāṇini 8.3.17)';
+        } else if (c.penalty === 0 && cleanedIast.endsWith('ā') && lexExact.pat === 'aa-f') {
+          detectedCases = ['1. pád j. č. (-ā · nominativ)'];
+        }
         return {
           kind: 'noun',
           score: 94 - c.penalty * 3,
@@ -1857,10 +1875,10 @@ export class UniversalSanskritAnalyzer {
           stemDeva: iastToDeva(lexExact.lemma),
           gender: lexExact.pos || 'jméno',
           patternId: lexExact.pat,
-          cases: ['základní kmen (prātipadika)'],
+          cases: detectedCases,
           meaning: lexExact.meaning || '',
           natva: false,
-          sandhi: c.sandhi,
+          sandhi: detectedSandhi,
           sklonovacUrl: `/sanskrt/?pattern=${encodeURIComponent(lexExact.pat)}&word=${encodeURIComponent(lexExact.lemma)}&form=${encodeURIComponent(c.word)}#sklonovac`,
         };
       }
@@ -2359,6 +2377,11 @@ export class UniversalSanskritAnalyzer {
         samasaMatch.wholeMeaning = opts.pageContext.directGloss;
         samasaMatch.corpusSource = 'překlad z tohoto verše';
       }
+      // BRONZOVÉ PRAVIDLO: i když překlad samásy pochází z korpusu nebo z verše, doplň k němu český pád a číslo!
+      if (samasaMatch.wholeMeaning && samasaMatch.wholeCase && !/\[česky\s/i.test(samasaMatch.wholeMeaning)) {
+        const br = sktCaseBracketToCz(samasaMatch.wholeCase);
+        if (br) samasaMatch.wholeMeaning = `${samasaMatch.wholeMeaning}${br}`;
+      }
       const sec = verbRes && verbRes.score >= 100 ? verbRes : null;
       return { primary: samasaMatch, secondary: sec };
     }
@@ -2554,13 +2577,36 @@ export class UniversalSanskritAnalyzer {
       }
     }
 
+    // F2) Pāṇini 8.3.19 (lopaḥ śākalyasya): mužský kmen na -a zakončený krátkým -a před samohláskou (např. deva iva, vṛkṣa iva)
+    //     je ve větě 1. pád j. č. (-aḥ → -a), nikoli holý kmen!
+    if (
+      primary &&
+      primary.kind === 'noun' &&
+      primary.patternId === 'a-m' &&
+      primary.cases?.[0] === 'základní kmen (prātipadika)' &&
+      next.length > 0 &&
+      /^[aeiou]/.test(next[0])
+    ) {
+      primary.cases = ['1. pád j. č. (-aḥ → -a · nominativ)'];
+      primary.sandhi = 'visarga-lopa (-aḥ → -a před samohláskou · Pāṇini 8.3.19)';
+      const inf = inflectCzechSubanta(toAsciiKey(primary.stem || ''), primary.meaning, primary.cases);
+      if (inf) primary.czechForm = inf;
+    }
+
     // G) ZLATÉ PRAVIDLO PŘÍMÉHO PŘEKLADU Z TÉŽE STRÁNKY:
     //    Pokud máme z 3. oddílu (Český překlad) či .samasa-boxu na téže stránce přímý překlad právě tohoto 1 slova,
     //    použij jej v zeleném pásku (s výjimkou výše vyřešených pevných slov jako bhūr/mā/veda/te, kde už máme přesný rozbor).
     if (pageContext.directGloss && primary && !primary.verifiedSource) {
       const dg = String(pageContext.directGloss).trim();
       if (dg.length >= 2 && dg.length <= 95) {
-        primary.czechForm = dg;
+        // BRONZOVÉ PRAVIDLO: i k přímému překladu z verše zachovej gramatický tvar (pád + číslo / osobu)!
+        const gramTag =
+          primary.kind === 'noun' || primary.kind === 'pronoun'
+            ? sktCaseBracketToCz(primary.cases?.[0] || '').replace(/^ \[|\]$/g, '')
+            : primary.kind === 'verb'
+            ? [primary.personLabel, primary.tenseLabel?.split(' (')[0]].filter(Boolean).join(' · ')
+            : '';
+        primary.czechForm = gramTag && !/\(česky\s|p\.\s*(j\.|mn\.)/i.test(dg) ? `${dg} (${gramTag})` : dg;
         primary.verifiedSource = 'překlad z tohoto verše';
         return { primary, secondary, swapped: false };
       }
@@ -2620,11 +2666,22 @@ export class UniversalSanskritAnalyzer {
         item.czechForm = exactCurated;
         item.verifiedSource = wholeDict.source || 'přesný rozbor v knihovně';
       }
+      // BRONZOVÉ PRAVIDLO: u slovesného tvaru vždy připoj stručný gramatický údaj (osoba + čas/způsob)
+      if (item.czechForm && !/\((?:1\.|2\.|3\.|příčestí|gerundium|infinitiv|rozkaz|minul|přítom|budouc|optativ)/i.test(item.czechForm)) {
+        const shortTense = String(item.tenseLabel || '').split(' (')[0].trim().toLowerCase();
+        const vTag = [item.personLabel, item.caseNote, shortTense].filter(Boolean).join(' · ');
+        if (vTag) item.czechForm = `${item.czechForm} (${vTag})`;
+      }
     } else if (item.kind === 'pronoun' || item.kind === 'indeclinable') {
       if (exactCurated && wholeDict.fromParticle) {
         item.czechForm = exactCurated;
       } else if (item.meaning) {
         item.czechForm = item.meaning;
+      }
+      // BRONZOVÉ PRAVIDLO: u zájmena vždy uveď i český pád a číslo, pokud už v popisku není!
+      if (item.kind === 'pronoun' && item.czechForm && !/česky\s+\d|p\.\s*(j\.|mn\.)/i.test(item.czechForm)) {
+        const br = sktCaseBracketToCz(item.cases?.[0] || '').replace(/^ \[|\]$/g, '');
+        if (br) item.czechForm = `${item.czechForm} (${br})`;
       }
     }
   }
