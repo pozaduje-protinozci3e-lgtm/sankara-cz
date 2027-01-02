@@ -1,0 +1,987 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import StudySubnav from '../components/StudySubnav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const MIRROR_VERSES = [
+  {
+    src: 'Vivekacūḍāmaṇi 59',
+    href: '/vivekacudamani/cast-01/04-verse-055-071/',
+    deva: 'शब्दजालं महारण्यं चित्तभ्रमणकारणम् ।\nअतः प्रयत्नाज्ज्ञातव्यं तत्त्वज्ञैस्तत्त्वमात्मनः ॥',
+    iast: 'śabdajālaṃ mahāraṇyaṃ cittabhramaṇakāraṇam |\nataḥ prayatnāj jñātavyaṃ tattvajñais tattvam ātmanaḥ ||',
+    cz: 'Síť slov je hluboký prales, v němž mysl jen bloudí. Proto nechť hledající s opravdovým úsilím pozná samotnou podstatu vlastního Já.',
+    note: 'Všechny knihy, slovníky i gramatické tabulky jsou prstem ukazujícím na Měsíc. Jakmile ukážou směr, odlož prst a podívej se na Měsíc.',
+  },
+  {
+    src: 'Dṛg-dṛśya-viveka 1',
+    href: '/drg-drsya-viveka/01-verse-01-12/',
+    deva: 'रूपं दृश्यं लोचनं दृक् तद् दृश्यं दृक् तु मानसम् ।\nदृश्या धीवृत्तयः साक्षी दृगेव न तु दृश्यते ॥',
+    iast: 'rūpaṃ dṛśyaṃ locanaṃ dṛk tad dṛśyaṃ dṛk tu mānasam |\ndṛśyā dhīvṛttayaḥ sākṣī dṛg eva na tu dṛśyate ||',
+    cz: 'Tvar je viděný a oko je vidoucí; oko je viděno a mysl je vidoucí; myšlenky mysli jsou viděny, avšak Svědek je čistým Vidoucím — a sám nikdy není předmětem vidění.',
+    note: 'Nepátrej po dalším zážitku ani nové myšlence. Uvědom si to tiché vědomí, které si je právě teď vědomo i té nejjemnější myšlenky.',
+  },
+  {
+    src: 'Nirvāṇaṣaṭkam 1',
+    href: '/stotry/nirvanasatkam/',
+    deva: 'मनोबुद्ध्यहङ्कारचित्तानि नाहं न च श्रोत्रजिह्वे न च घ्राणनेत्रे ।\nन च व्योम भूमिर्न तेजो न वायुश्चिदानन्दरूपः शिवोऽहं शिवोऽहम् ॥',
+    iast: 'manobuddhyahaṅkāracittāni nāhaṃ na ca śrotrajihve na ca ghrāṇanetre |\nna ca vyoma bhūmir na tejo na vāyuś cidānandarūpaḥ śivo ’haṃ śivo ’ham ||',
+    cz: 'Nejsem mysl, intelekt, ego ani paměť, nejsem sluch, chuť, čich ani zrak; nejsem prostor, země, oheň ani vítr — jsem čisté Vědomí a Blaženost, jsem Šiva, jsem Šiva.',
+    note: 'Vše, co můžeš pojmenovat a pozorovat, se objevuje v Tobě. Ty sám nejsi žádným z těch jevů — jsi jejich tichým světlem.',
+  },
+  {
+    src: 'Ātmabodha 16',
+    href: '/atmabodha/02-verse-11-20/',
+    deva: 'व्यापृतेष्विन्द्रियेष्वात्मा व्यापारीवाविवेकिनाम् ।\nदृश्यतेऽभ्रेषु धावत्सु धावन्निव यथा शशी ॥',
+    iast: 'vyāpṛteṣv indriyeṣv ātmā vyāpārīvāvivekinām |\ndṛśyate ’bhreṣu dhāvatsu dhāvann iva yathā śaśī ||',
+    cz: 'Když jsou smysly a mysl v pohybu, zdá se nerozlišujícím, jako by jednal samotný Átman — stejně jako se zdá, že utíká měsíc, když po obloze běží oblaka.',
+    note: 'Nech oblaka myšlenek volně plynout. Měsíc vědomí se nikdy nepohnul z místa.',
+  },
+  {
+    src: 'Upadeśasāhasrī 10.1',
+    href: '/upadesasahasri/padya-10/',
+    deva: 'दृशिस्वरूपं गगनोपमं परं सकृद्विभातं त्वजमेकमक्षरम् ।\nअलेपकं सर्वगतं यदद्वयं तदेव चाहं सततं विमुक्त ओम् ॥',
+    iast: 'dṛśisvarūpaṃ gaganopamaṃ paraṃ sakṛdvibhātaṃ tv ajam ekam akṣaram |\nalepakaṃ sarvagataṃ yad advayaṃ tad eva cāhaṃ satataṃ vimukta om ||',
+    cz: 'To Nejvyšší, jehož vlastní podstatou je čisté Vidění, podobné bezbřehému prostoru, zářící navždy jediným světlem, nezrozené, jediné, nepomíjivé, neposkvrněné, všudypřítomné a nedvojné — přesně tím jsem Já, navždy svobodný. Óm.',
+    note: 'Osvobození není odměnou v budoucnosti. Je to prosté rozpoznání toho, co je zde už teď, bez úsilí.',
+  },
+  {
+    src: 'Aparokṣānubhūti 24',
+    href: '/aparoksanubhuti/02-verse-019-036/',
+    deva: 'अहमात्मा निराकारः सर्वव्यापी स्वभावतः ।\nइति बुद्धिर्भवेद्यस्य स मुक्तो नात्र संशयः ॥',
+    iast: 'aham ātmā nirākāraḥ sarvavyāpī svabhāvataḥ |\niti buddhir bhaved yasya sa mukto nātra saṃśayaḥ ||',
+    cz: '„Jsem Já, beztvaré a svou vlastní přirozeností všudypřítomné“ — u koho se usadí toto přímé poznání, ten je svobodný, o tom není pochyb.',
+    note: 'Zůstaň na chvíli v tomto tichém jasu, dříve než mysl zase začne spřádat další příběh.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '109. korálek · Meru — Tiché spočinutí v Já (Nididhyāsana) | sankara.cz',
+  url: 'https://sankara.cz/meru/',
+  inLanguage: 'cs',
+  description:
+    '109. korálek Meru na sankara.cz: tichý most od studia 108 pojmů, 108 kořenů a 108 Pāṇiniho vzorů k přímému vhledu, sebepoznání (ātma-vicāra) a tichému spočinutí v nedvojném Já (nididhyāsana).',
+};
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>109. korálek · Meru — Tiché spočinutí v Já (Nididhyāsana) | sankara.cz</title>
+    <link rel="canonical" href="https://sankara.cz/meru/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta
+      name="description"
+      content="109. korálek Meru (मेरुः) studijní knihovny sankara.cz: bod zastavení nad všemi 108 pojmy, 108 kořeny a 108 vzory, kde slova utichají a pozornost se obrací dovnitř k přímému poznání Já (nididhyāsana, ātma-vicāra)."
+    />
+    <meta name="theme-color" content="#7c3f1d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
+    <meta property="og:title" content="109. korálek · Meru — Tiché spočinutí v Já | sankara.cz" />
+    <meta
+      property="og:description"
+      content="Tichý most od slov k přímému vhledu: 6 zrcadel Šankarových šlók, přímé tázání (ātma-vicāra) a celoobrazovkový režim ticha (mauna)."
+    />
+    <meta property="og:url" content="https://sankara.cz/meru/" />
+    <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const s = localStorage.getItem('starlight-theme');
+          const t =
+            s === 'dark' || s === 'light'
+              ? s
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="page">
+    <SiteHeader active="meru" />
+
+    <main class="container">
+      <StudySubnav active="meru" />
+
+      <!-- Úvodní hlavička 108 + 1 -->
+      <section class="meru-hero" aria-labelledby="meru-heading">
+        <div class="meru-om" lang="sa" translate="no" aria-hidden="true">ॐ</div>
+        <p class="eyebrow">109. korálek · Meru (मेरुः) · Nididhyāsana &amp; Ātma-vicāra</p>
+        <h1 id="meru-heading">Kde končí slova a začíná tiché poznání Já</h1>
+        <p class="meru-lead">
+          Na modlitební šňůře (<em>japa-mālā</em>) je <strong>108 korálků</strong> — stejně jako na <strong>sankara.cz</strong> najdete <strong>108</strong> zlatých pojmů advaita-védánty, <strong>108</strong> pilířových slovesných kořenů i <strong>108</strong> Pāṇiniho vzorů skloňování. Nad nimi však stojí jediný <strong>109. korálek — <em>Meru</em></strong>, který se nepřekračuje. U něj se hledající zastaví, odloží všechny knihy i slova a obrátí pohled dovnitř (<em>pratyagātman</em>).
+        </p>
+
+        <div class="meru-triad" aria-label="Cesta védánty">
+          <div class="triad-step">
+            <span class="ts-num">1 · Śravaṇa</span>
+            <span class="ts-txt">Naslouchání 48 knihám &amp; slovům písem</span>
+          </div>
+          <span class="triad-arrow" aria-hidden="true">→</span>
+          <div class="triad-step">
+            <span class="ts-num">2 · Manana</span>
+            <span class="ts-txt">Jasné promýšlení v slovníku a dílně sanskrtu</span>
+          </div>
+          <span class="triad-arrow" aria-hidden="true">→</span>
+          <div class="triad-step is-meru">
+            <span class="ts-num">3 · Nididhyāsana (Meru)</span>
+            <span class="ts-txt">Tiché spočinutí v nedvojném Já</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KROK 1: Zrcadlo Šankarových šlók -->
+      <section class="meru-card" aria-labelledby="mirror-heading">
+        <div class="mc-head">
+          <div>
+            <p class="eyebrow">Krok 1 · Upārama (Zastavení u zrcadla verše)</p>
+            <h2 id="mirror-heading">Jediná šlóka k přímému vhledu</h2>
+          </div>
+          <span class="mirror-counter" id="mirror-counter">1 / {MIRROR_VERSES.length}</span>
+        </div>
+
+        <div class="mirror-box" id="mirror-box" aria-live="polite">
+          <div class="mirror-deva" id="mirror-deva" lang="sa" translate="no">
+            {MIRROR_VERSES[0].deva}
+          </div>
+          <div class="mirror-iast" id="mirror-iast" translate="no">
+            {MIRROR_VERSES[0].iast}
+          </div>
+          <blockquote class="mirror-cz" id="mirror-cz">
+            „{MIRROR_VERSES[0].cz}“
+          </blockquote>
+          <p class="mirror-note" id="mirror-note">{MIRROR_VERSES[0].note}</p>
+          <div class="mirror-foot">
+            <a class="mirror-src" id="mirror-src" href={MIRROR_VERSES[0].href}>
+              Přejít na celý výklad: {MIRROR_VERSES[0].src} →
+            </a>
+            <div class="mirror-nav">
+              <button type="button" class="btn-subtle" id="mirror-prev">← Předchozí</button>
+              <button type="button" class="btn-primary" id="mirror-next">Další zrcadlo vhledu →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KROK 2: Přímé tázání (Ātma-vicāra) -->
+      <section class="meru-card" aria-labelledby="vicara-heading">
+        <p class="eyebrow">Krok 2 · Ātma-vicāra (Tři tiché otázky dovnitř)</p>
+        <h2 id="vicara-heading">Kdo právě teď čte tato slova?</h2>
+        <p class="meru-sub">
+          Neodpovídejte slovem ani naučenou definicí. Každou otázku otevřete teprve ve chvíli, kdy se na několik dechů skutečně podíváte dovnitř.
+        </p>
+
+        <div class="vicara-stack">
+          <details class="vicara-step" open>
+            <summary>
+              <span class="vs-num">I.</span>
+              <span class="vs-q">Vnímám teď tvary písmen, zvuky kolem sebe i pocit svého těla — ale co si je jich vědomo?</span>
+            </summary>
+            <div class="vs-body">
+              <p>
+                Písmena na obrazovce přicházejí a odcházejí, dech plyne, tělo se mění od dětství až po dnešek. Vědomí, které je zná, samo není ani obrazovkou, ani tělem — je to tichý prostor, v němž se vše jeví (<em>dṛk</em> × <em>dṛśya</em>).
+              </p>
+            </div>
+          </details>
+
+          <details class="vicara-step">
+            <summary>
+              <span class="vs-num">II.</span>
+              <span class="vs-q">Když se objeví myšlenka, pochybnost nebo vzpomínka — kdo ji pozoruje?</span>
+            </summary>
+            <div class="vs-body">
+              <p>
+                Stejně jako oko vidí mraky na obloze, aniž by se samo stalo mrakem, tichý Svědek (<em>sākṣī</em>) jasně ví o každé myšlence i o jejím utichnutí. Nepotřebuje myšlenky zastavovat násilím — stačí rozpoznat, že jimi nejsem.
+              </p>
+            </div>
+          </details>
+
+          <details class="vicara-step">
+            <summary>
+              <span class="vs-num">III.</span>
+              <span class="vs-q">Když na jediný okamžik odložím i představu „hledajícího“, co tu tiše zůstává?</span>
+            </summary>
+            <div class="vs-body">
+              <p>
+                Nepřerušené, prosté, samo sebou zářící <strong>„Jsem“</strong> — beze jména, bez věku, bez nedostatku. Přesně na tuto bezprostřední skutečnost ukazuje všech 48 knih Šankary jediným slovem: <em><strong>Tat tvam asi</strong> — „To jsi Ty.“</em>
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- KROK 3: Režim tichého zrcadla (Mauna) -->
+      <section class="meru-card meru-mauna-card" aria-labelledby="mauna-heading">
+        <p class="eyebrow">Krok 3 · Mauna (Tiché spočinutí bez slov)</p>
+        <h2 id="mauna-heading">Vstoupit na chvíli do ticha</h2>
+        <p class="meru-sub">
+          Zvolte jedinou mahāvākyu nebo posvátnou slabiku <strong>ॐ</strong> a dobu ticha. Obrazovka ztiší všechny rušivé prvky a ponechá jen jemné dýchající světlo.
+        </p>
+
+        <div class="mauna-controls">
+          <div class="mauna-group">
+            <span class="mg-label">Kontemplační opora:</span>
+            <div class="mauna-pills" id="mauna-mantra-pills">
+              <button type="button" class="m-pill is-active" data-deva="ॐ" data-iast="oṃ" data-cz="Tichý prapůvod všeho bytí">ॐ (Óm)</button>
+              <button type="button" class="m-pill" data-deva="अहं ब्रह्मास्मि" data-iast="ahaṃ brahmāsmi" data-cz="Já jsem Brahman">Ahaṃ brahmāsmi</button>
+              <button type="button" class="m-pill" data-deva="तत्त्वमसि" data-iast="tat tvam asi" data-cz="To jsi Ty">Tat tvam asi</button>
+              <button type="button" class="m-pill" data-deva="प्रज्ञानं ब्रह्म" data-iast="prajñānaṃ brahma" data-cz="Čisté Vědomí je Brahman">Prajñānaṃ brahma</button>
+              <button type="button" class="m-pill" data-deva="अयमात्मा ब्रह्म" data-iast="ayam ātmā brahma" data-cz="Toto Já je Brahman">Ayam ātmā brahma</button>
+            </div>
+          </div>
+
+          <div class="mauna-group">
+            <span class="mg-label">Doba ticha:</span>
+            <div class="mauna-pills" id="mauna-time-pills">
+              <button type="button" class="m-pill" data-mins="1">1 minuta</button>
+              <button type="button" class="m-pill is-active" data-mins="3">3 minuty</button>
+              <button type="button" class="m-pill" data-mins="5">5 minut</button>
+              <button type="button" class="m-pill" data-mins="0">Bez časovače</button>
+            </div>
+          </div>
+
+          <div class="mauna-launch">
+            <button type="button" class="btn-mauna-start" id="mauna-start-btn">
+              Vstoupit do ticha (Mauna) →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Závěrečné požehnání -->
+      <section class="meru-closing" aria-label="Závěrečné požehnání">
+        <div class="mc-deva" lang="sa" translate="no">
+          ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते ।<br />
+          पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते ॥<br />
+          ॐ शान्तिः शान्तिः शान्तिः ॥
+        </div>
+        <p class="mc-cz">
+          „Ono je Plnost, toto je Plnost; z Plnosti vyvstává Plnost. Odejme-li se Plnost od Plnosti, zůstává jen sama Plnost. Óm, mír, mír, mír.“
+        </p>
+        <div class="mc-return">
+          <a class="btn-subtle" href="/">← Zpět na úvodní stranu</a>
+          <a class="btn-subtle" href="/platno-vedomi/">Plátno vědomí →</a>
+          <a class="btn-subtle" href="/sdilejte/">Sdílet studánku dál →</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Celoobrazovkový tichý prostor (Mauna overlay) -->
+    <div class="mauna-overlay" id="mauna-overlay" hidden role="dialog" aria-modal="true" aria-label="Režim tichého spočinutí">
+      <div class="mauna-aura" aria-hidden="true"></div>
+      <div class="mauna-inner">
+        <div class="mauna-symbol" id="mo-deva" lang="sa" translate="no">ॐ</div>
+        <div class="mauna-iast" id="mo-iast" translate="no">oṃ</div>
+        <div class="mauna-cz" id="mo-cz">Tichý prapůvod všeho bytí</div>
+        <div class="mauna-timer" id="mo-timer">03:00</div>
+        <div class="mauna-shanti" id="mo-shanti" hidden>
+          <span lang="sa" translate="no">ॐ शान्तिः शान्तिः शान्तिः</span>
+          <small>Óm, mír, mír, mír</small>
+        </div>
+      </div>
+      <button type="button" class="mauna-close" id="mauna-close-btn">Ukončit ticho (Esc)</button>
+    </div>
+
+    <SiteFooter />
+
+    <script define:vars={{ MIRROR_VERSES }}>
+      (() => {
+        // 1. Zrcadlo šlók
+        let idx = 0;
+        const elDeva = document.getElementById('mirror-deva');
+        const elIast = document.getElementById('mirror-iast');
+        const elCz = document.getElementById('mirror-cz');
+        const elNote = document.getElementById('mirror-note');
+        const elSrc = document.getElementById('mirror-src');
+        const elCnt = document.getElementById('mirror-counter');
+
+        function renderMirror() {
+          const v = MIRROR_VERSES[idx];
+          if (!v) return;
+          if (elDeva) elDeva.textContent = v.deva;
+          if (elIast) elIast.textContent = v.iast;
+          if (elCz) elCz.textContent = `„${v.cz}“`;
+          if (elNote) elNote.textContent = v.note;
+          if (elSrc) {
+            elSrc.textContent = `Přejít na celý výklad: ${v.src} →`;
+            elSrc.setAttribute('href', v.href);
+          }
+          if (elCnt) elCnt.textContent = `${idx + 1} / ${MIRROR_VERSES.length}`;
+        }
+
+        document.getElementById('mirror-prev')?.addEventListener('click', () => {
+          idx = (idx - 1 + MIRROR_VERSES.length) % MIRROR_VERSES.length;
+          renderMirror();
+        });
+        document.getElementById('mirror-next')?.addEventListener('click', () => {
+          idx = (idx + 1) % MIRROR_VERSES.length;
+          renderMirror();
+        });
+
+        // 2. Režim ticha (Mauna)
+        let selDeva = 'ॐ';
+        let selIast = 'oṃ';
+        let selCz = 'Tichý prapůvod všeho bytí';
+        let selMins = 3;
+        let timerHandle = null;
+
+        const mantraBtns = Array.from(document.querySelectorAll('#mauna-mantra-pills .m-pill'));
+        const timeBtns = Array.from(document.querySelectorAll('#mauna-time-pills .m-pill'));
+        const overlay = document.getElementById('mauna-overlay');
+        const moDeva = document.getElementById('mo-deva');
+        const moIast = document.getElementById('mo-iast');
+        const moCz = document.getElementById('mo-cz');
+        const moTimer = document.getElementById('mo-timer');
+        const moShanti = document.getElementById('mo-shanti');
+
+        mantraBtns.forEach((b) => {
+          b.addEventListener('click', () => {
+            mantraBtns.forEach((x) => x.classList.remove('is-active'));
+            b.classList.add('is-active');
+            selDeva = b.dataset.deva || 'ॐ';
+            selIast = b.dataset.iast || 'oṃ';
+            selCz = b.dataset.cz || '';
+          });
+        });
+
+        timeBtns.forEach((b) => {
+          b.addEventListener('click', () => {
+            timeBtns.forEach((x) => x.classList.remove('is-active'));
+            b.classList.add('is-active');
+            selMins = Number(b.dataset.mins || 0);
+          });
+        });
+
+        function fmtTime(sec) {
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function closeMauna() {
+          if (timerHandle) {
+            clearInterval(timerHandle);
+            timerHandle = null;
+          }
+          if (overlay) overlay.hidden = true;
+          document.body.style.overflow = '';
+        }
+
+        document.getElementById('mauna-start-btn')?.addEventListener('click', () => {
+          if (!overlay) return;
+          if (moDeva) moDeva.textContent = selDeva;
+          if (moIast) moIast.textContent = selIast;
+          if (moCz) moCz.textContent = selCz;
+          if (moShanti) moShanti.hidden = true;
+          overlay.hidden = false;
+          document.body.style.overflow = 'hidden';
+
+          if (timerHandle) clearInterval(timerHandle);
+          if (selMins > 0) {
+            let rem = selMins * 60;
+            if (moTimer) {
+              moTimer.hidden = false;
+              moTimer.textContent = fmtTime(rem);
+            }
+            timerHandle = setInterval(() => {
+              rem -= 1;
+              if (rem <= 0) {
+                clearInterval(timerHandle);
+                timerHandle = null;
+                if (moTimer) moTimer.hidden = true;
+                if (moShanti) moShanti.hidden = false;
+              } else if (moTimer) {
+                moTimer.textContent = fmtTime(rem);
+              }
+            }, 1000);
+          } else {
+            if (moTimer) moTimer.hidden = true;
+          }
+        });
+
+        document.getElementById('mauna-close-btn')?.addEventListener('click', closeMauna);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay && !overlay.hidden) closeMauna();
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #f6efe2;
+    --paper: #fffdf9;
+    --paper-warm: #fbf7ef;
+    --mula-bg: #fbf4ea;
+    --phil-bg: #f1f7f3;
+    --ink: #231d17;
+    --muted: #5c4b3b;
+    --title: #4a2511;
+    --heading: #7c3f1d;
+    --accent: #8b4513;
+    --green: #1b5e43;
+    --border: #dfd0b8;
+    --border-soft: #eae0ce;
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-deva: 'Noto Serif Devanagari', 'Noto Serif', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  :global(:root[data-theme='dark']) {
+    --bg: #15120e;
+    --paper: #1e1915;
+    --paper-warm: #251f19;
+    --mula-bg: #2a2219;
+    --phil-bg: #19241e;
+    --ink: #ebe1d3;
+    --muted: #b8a793;
+    --title: #f4dfbe;
+    --heading: #dfa360;
+    --accent: #e09f56;
+    --green: #72c49c;
+    --border: #3d3228;
+    --border-soft: #302820;
+  }
+
+  * { box-sizing: border-box; }
+
+  body.page {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.72;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px 22px 64px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 8px;
+  }
+
+  .meru-hero {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--heading);
+    border-radius: 14px;
+    padding: 34px 32px 28px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 28px rgba(74, 37, 17, 0.06);
+  }
+
+  .meru-om {
+    font-family: var(--font-deva);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--heading);
+    margin-bottom: 10px;
+    opacity: 0.92;
+  }
+
+  .meru-hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    color: var(--title);
+    line-height: 1.2;
+  }
+
+  .meru-lead {
+    margin: 0 auto 22px;
+    max-width: 72ch;
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+
+  .meru-triad {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .triad-step {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+    min-width: 210px;
+  }
+
+  .triad-step.is-meru {
+    background: var(--phil-bg);
+    border: 1.5px solid var(--green);
+  }
+
+  .ts-num {
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .ts-txt {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--title);
+    font-weight: 600;
+  }
+
+  .triad-arrow {
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+
+  .meru-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(74, 37, 17, 0.04);
+  }
+
+  .meru-card h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    color: var(--title);
+    line-height: 1.25;
+  }
+
+  .meru-sub {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: 74ch;
+  }
+
+  .mc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mirror-counter {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    color: var(--heading);
+    white-space: nowrap;
+  }
+
+  .mirror-box {
+    background: var(--mula-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--heading);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+
+  .mirror-deva {
+    font-family: var(--font-deva);
+    font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+    line-height: 1.75;
+    color: var(--title);
+    white-space: pre-line;
+    margin-bottom: 10px;
+  }
+
+  .mirror-iast {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--heading);
+    white-space: pre-line;
+    margin-bottom: 16px;
+  }
+
+  .mirror-cz {
+    margin: 0 0 14px;
+    padding: 12px 16px;
+    background: var(--paper);
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--title);
+  }
+
+  .mirror-note {
+    margin: 0 0 18px;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .mirror-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .mirror-src {
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  .mirror-src:hover {
+    text-decoration: underline;
+  }
+
+  .mirror-nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-subtle {
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.14s ease;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    border: 1px solid var(--green);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #134a34;
+    border-color: #134a34;
+  }
+
+  .btn-subtle {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--heading);
+  }
+
+  .btn-subtle:hover {
+    border-color: var(--heading);
+    background: var(--paper-warm);
+  }
+
+  /* Vicara */
+  .vicara-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .vicara-step {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 14px 18px;
+  }
+
+  .vicara-step summary {
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    list-style: none;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--title);
+  }
+
+  .vicara-step summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .vs-num {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--phil-bg);
+    border: 1px solid rgba(27, 94, 67, 0.25);
+    border-radius: 999px;
+    padding: 2px 9px;
+    flex-shrink: 0;
+  }
+
+  .vs-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--ink);
+    font-size: 0.96rem;
+  }
+
+  .vs-body p { margin: 0; }
+
+  /* Mauna controls */
+  .meru-mauna-card {
+    background: linear-gradient(180deg, var(--paper) 0%, var(--phil-bg) 100%);
+    border-color: rgba(27, 94, 67, 0.35);
+  }
+
+  .mauna-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mauna-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mg-label {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .mauna-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .m-pill {
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--title);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .m-pill:hover {
+    border-color: var(--green);
+  }
+
+  .m-pill.is-active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .mauna-launch {
+    margin-top: 4px;
+  }
+
+  .btn-mauna-start {
+    font-family: var(--font-ui);
+    font-size: 0.96rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 9px;
+    background: var(--heading);
+    border: 1px solid var(--heading);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(124, 63, 29, 0.22);
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+
+  .btn-mauna-start:hover {
+    transform: translateY(-1px);
+    background: var(--title);
+    border-color: var(--title);
+  }
+
+  /* Closing */
+  .meru-closing {
+    text-align: center;
+    padding: 26px 24px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .mc-deva {
+    font-family: var(--font-deva);
+    font-size: 1.24rem;
+    line-height: 1.85;
+    color: var(--title);
+    margin-bottom: 10px;
+  }
+
+  .mc-cz {
+    margin: 0 auto 18px;
+    max-width: 68ch;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .mc-return {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Fullscreen Mauna overlay */
+  .mauna-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(circle at center, #221a13 0%, #0d0a07 78%);
+    color: #f4dfbe;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .mauna-overlay[hidden] {
+    display: none;
+  }
+
+  .mauna-aura {
+    position: absolute;
+    width: min(68vw, 440px);
+    height: min(68vw, 440px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(223, 163, 96, 0.22) 0%, rgba(223, 163, 96, 0) 70%);
+    animation: breathe 9s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.88); opacity: 0.55; }
+    50% { transform: scale(1.16); opacity: 0.95; }
+  }
+
+  .mauna-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+  }
+
+  .mauna-symbol {
+    font-family: var(--font-deva);
+    font-size: clamp(3rem, 8vw, 5.2rem);
+    line-height: 1.3;
+    color: #f6e2c2;
+    text-shadow: 0 0 36px rgba(223, 163, 96, 0.35);
+    margin-bottom: 14px;
+  }
+
+  .mauna-iast {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #d7b285;
+    margin-bottom: 8px;
+  }
+
+  .mauna-cz {
+    font-size: 1rem;
+    color: rgba(244, 223, 190, 0.78);
+    margin-bottom: 28px;
+  }
+
+  .mauna-timer {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: rgba(244, 223, 190, 0.55);
+  }
+
+  .mauna-shanti {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-deva);
+    font-size: 1.5rem;
+    color: #8ee0bc;
+  }
+
+  .mauna-shanti small {
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    font-style: italic;
+    color: rgba(244, 223, 190, 0.8);
+  }
+
+  .mauna-close {
+    position: absolute;
+    bottom: 28px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(244, 223, 190, 0.28);
+    color: #f4dfbe;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .mauna-close:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  @media (max-width: 720px) {
+    .meru-hero, .meru-card { padding: 20px 18px; }
+    .triad-arrow { display: none; }
+    .triad-step { width: 100%; }
+  }
+</style>

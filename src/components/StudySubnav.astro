@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active: 'studijni-cesty' | 'nastroje' | 'klenoty' | 'mapa' | 'platno' | 'temata' | 'vers-dne' | 'otazky' | 'slovnik' | 'sanskrt' | 'oblibene';
+  active: 'studijni-cesty' | 'nastroje' | 'klenoty' | 'mapa' | 'platno' | 'temata' | 'vers-dne' | 'otazky' | 'slovnik' | 'sanskrt' | 'meru' | 'oblibene';
 }
 
 const { active } = Astro.props;
@@ -16,6 +16,7 @@ const items = [
   { id: 'otazky', label: 'Otázky', sub: '16 FAQ', href: '/otazky/' },
   { id: 'slovnik', label: 'Slovník', sub: '12 500+ hesel', href: '/slovnik/' },
   { id: 'sanskrt', label: 'Dílna sanskrtu', sub: '4 nástroje', href: '/sanskrt/' },
+  { id: 'meru', label: '109. Meru', sub: 'Ticho · Vhled', href: '/meru/' },
   { id: 'oblibene', label: '★ Oblíbené', sub: 'Můj sešit', href: '/oblibene/' },
 ] as const;
 ---

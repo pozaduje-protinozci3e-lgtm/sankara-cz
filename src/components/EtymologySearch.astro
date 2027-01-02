@@ -892,7 +892,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
         // Najdi okolní sanskrtská slova v témže verši / závorce
         const scope =
-          targetEl.closest('.mula-iast, .colophon-iast, .mangala-iast, .sample-iast, .dw-iast, .vd-iast, .mv-iast, .dr-iast, .topic-iast, .ss-iast, em, i') ||
+          targetEl.closest('.mula-iast, .colophon-iast, .mangala-iast, .bv-iast, .mirror-iast, .sample-iast, .dw-iast, .vd-iast, .mv-iast, .dr-iast, .topic-iast, .ss-iast, em, i') ||
           targetEl.parentElement;
         const prevWords = [];
         const nextWords = [];
@@ -1207,6 +1207,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         '.mula-iast',
         '.colophon-iast',
         '.mangala-iast',
+        '.bv-iast',
+        '.mirror-iast',
         '.sample-iast',
         '.dw-iast',
         '.vd-iast',

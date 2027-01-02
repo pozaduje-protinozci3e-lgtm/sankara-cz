@@ -4,13 +4,14 @@ import LiveSearch from './LiveSearch.astro';
 import EtymologySearch from './EtymologySearch.astro';
 
 interface Props {
-  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'nastroje' | 'slovnik' | 'sanskrt' | 'klenoty' | 'vers-dne' | 'otazky' | 'mapa' | 'platno' | 'temata' | 'oblibene';
+  active?: 'home' | 'knihovna' | 'studijni-cesty' | 'nastroje' | 'slovnik' | 'sanskrt' | 'meru' | 'klenoty' | 'vers-dne' | 'otazky' | 'mapa' | 'platno' | 'temata' | 'oblibene';
 }
 
 const { active = 'home' } = Astro.props;
 const isGuide =
   active === 'studijni-cesty' ||
   active === 'nastroje' ||
+  active === 'meru' ||
   active === 'klenoty' ||
   active === 'vers-dne' ||
   active === 'otazky' ||
