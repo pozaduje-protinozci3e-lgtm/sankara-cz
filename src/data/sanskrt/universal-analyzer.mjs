@@ -2569,8 +2569,30 @@ export class UniversalSanskritAnalyzer {
     return null;
   }
 
+  // Příslovečné instrumentály (česky 7. p.) nesmírně časté v Šankarových bhāṣyích:
+  // zachovávají plný rozbor podstatného jména (kmen, ṇatva, skloňovač), ale v překladu uvádějí i přirozený příslovečný význam!
   _enrichCzechForm(item, ascii, wholeDict) {
     if (!item || item.kind === 'samasa') return;
+
+    const ADVERBIAL_INSTR_CZ = {
+      prakarsena: 'velmi, intenzivně, důrazně, do široka, v nejvyšší míře (příslovečný 7. p. · dosl. „převahou“)',
+      visesena: 'zvláště, obzvláště, zejména, přednostně (příslovečný 7. p. · dosl. „rozlišením“)',
+      samanyena: 'obecně, povšechně, v obecné rovině (příslovečný 7. p.)',
+      kramena: 'postupně, krok za krokem, v řádném sledu (příslovečný 7. p.)',
+      sukhena: 'snadno, bez námahy, s lehkostí, radostně (příslovečný 7. p.)',
+      duhkena: 'stěží, s obtížemi, bolestně (příslovečný 7. p.)',
+      duhkhena: 'stěží, s obtížemi, bolestně (příslovečný 7. p.)',
+      yatnena: 'usilovně, pečlivě, s vynaložením úsilí (příslovečný 7. p.)',
+      prayatnena: 'usilovně, vědomým úsilím, s námahou (příslovečný 7. p.)',
+      upacarena: 'obrazně, přeneseně, druhotně (příslovečný 7. p.)',
+      asesena: 'bezezbytku, zcela, úplně (příslovečný 7. p.)',
+      kartsnyena: 'v úplnosti, cele, bezezbytku (příslovečný 7. p.)',
+      niscayena: 's jistotou, nepochybně, rozhodně (příslovečný 7. p.)',
+      svarupena: 'svou vlastní podstatou, samo o sobě, ze své přirozenosti (česky 7. p.)',
+      paramarthena: 'v nejvyšší skutečnosti, z hlediska absolutní pravdy (česky 7. p.)',
+      vyavaharena: 'z hlediska běžné zkušenosti, v relativní rovině (česky 7. p.)',
+      yuktya: 'rozumovým zdůvodněním, logicky, úsudkem (česky 7. p.)',
+    };
 
     // Zlaté pravidlo: přesný kurátorovaný překlad TOHOTO konkrétního tvaru (PARTICLES nebo přesný tvar pro ne-kurátorovaná jména)
     const exactCurated =
@@ -2579,7 +2601,9 @@ export class UniversalSanskritAnalyzer {
         : '';
 
     if (item.kind === 'noun') {
-      if (exactCurated && (wholeDict.fromParticle || !item.isCurated)) {
+      if (ADVERBIAL_INSTR_CZ[ascii]) {
+        item.czechForm = ADVERBIAL_INSTR_CZ[ascii];
+      } else if (exactCurated && (wholeDict.fromParticle || !item.isCurated)) {
         item.czechForm = exactCurated;
         item.verifiedSource = wholeDict.source || 'přesný rozbor v knihovně';
       } else {

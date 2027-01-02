@@ -778,7 +778,7 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
         } else {
           cz = `${renderPhrase(prev.phrase, 'nom')} a další`;
         }
-        ph = { fixed: { nom: cz, gen: cz, ins: cz } };
+        ph = { fixed: { nom: cz, gen: cz, ins: cz }, adiBase: prev.phrase };
       } else {
         const insPrev = renderPhrase(prev.phrase, 'ins');
         cz = `počínaje ${insPrev}`;
@@ -1050,7 +1050,34 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
   const isPlWhole = /mn\.\s*č\./i.test(wcMain);
   const phrForCase = isPlWhole && !cur.phrase.fixed ? { ...cur.phrase, plural: true } : cur.phrase;
   let finalCz = renderPhrase(phrForCase, 'nom');
-  if (!phrForCase.fixed) {
+  if (cur.phrase.adiBase) {
+    // Bahuvrīhi na -ādi (dehādayaḥ, śabdādayaḥ, dehādīnām, dehādibhiḥ, dehādiṣu) skloňuj v přesném pádě i čísle!
+    const basePl = isPlWhole && !cur.phrase.adiBase.fixed && !cur.phrase.adiBase.dvandvaItems
+      ? { ...cur.phrase.adiBase, plural: true }
+      : cur.phrase.adiBase;
+    const baseInsSg = renderPhrase(cur.phrase.adiBase, 'ins');
+    if (/^3\.\s*pád/.test(wcMain)) {
+      finalCz = `${renderPhrase(basePl, 'ins')} a dalšími`;
+    } else if (/^5\.\s*pád/.test(wcMain)) {
+      const g = renderPhrase(basePl, 'gen');
+      finalCz = `${czPrepZ(g)} ${g} a dalších`;
+    } else if (/^6\.\s*pád/.test(wcMain)) {
+      finalCz = `${renderPhrase(basePl, 'gen')} a dalších`;
+    } else if (/^4\.\s*pád/.test(wcMain)) {
+      finalCz = `pro ${renderPhrase(basePl, 'nom')} a další`;
+    } else if (/^4\.\/5\.\s*pád/.test(wcMain)) {
+      const g = renderPhrase(basePl, 'gen');
+      finalCz = `${czPrepZ(g)} ${g} a dalších`;
+    } else if (/^7\.\s*pád/.test(wcMain)) {
+      const l = renderPhraseLoc(basePl);
+      finalCz = `${czPrepV(l)} ${l} a dalších`;
+    } else if (isPlWhole) {
+      const nPl = renderPhrase(basePl, 'nom');
+      finalCz = `počínaje ${baseInsSg} (${nPl} a další)`;
+    } else {
+      finalCz = `počínaje ${baseInsSg} (${renderPhrase(cur.phrase.adiBase, 'nom')} a další)`;
+    }
+  } else if (!phrForCase.fixed) {
     if (/^3\.\s*pád/.test(wcMain)) {
       finalCz = renderPhrase(phrForCase, 'ins');
     } else if (/^5\.\s*pád/.test(wcMain)) {
