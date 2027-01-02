@@ -2183,10 +2183,65 @@ const jsonLd = {
         dehin: 'vtělená bytost, nositel těla',
         pranin: 'živý tvor, dýchající bytost',
         antaryamin: 'vnitřní vládce, skrytý řídící princip',
+        bhagavat: 'vznešený, blahoslavený, Pán',
+        atmavat: 'ovládající sebe, moudrý, duchovní',
+        srimat: 'slavný, požehnaný, zářící',
+        buddhimat: 'moudrý, rozumný, prozíravý',
+        dhimat: 'moudrý, učený, hlubokomyslný',
+        aham: 'já (osobní zájmeno 1. os.)',
+        asmad: 'já (kmen zájmena 1. os.)',
+        tvam: 'ty (osobní zájmeno 2. os.)',
+        yusmad: 'ty (kmen zájmena 2. os.)',
+        tat: 'to, ten, ta (ukazovací zájmeno)',
+        tad: 'to, ten, ta (ukazovací zájmeno)',
       };
+
+      const PRONOUN_AUTO_PATTERN: Record<string, { pat: string; word: string }> = {
+        aham: { pat: 'aham', word: 'aham' },
+        asmad: { pat: 'aham', word: 'aham' },
+        mahyam: { pat: 'aham', word: 'aham' },
+        mama: { pat: 'aham', word: 'aham' },
+        mayi: { pat: 'aham', word: 'aham' },
+        vayam: { pat: 'aham', word: 'aham' },
+        tvam: { pat: 'tvam', word: 'tvam' },
+        yusmad: { pat: 'tvam', word: 'tvam' },
+        tvaya: { pat: 'tvam', word: 'tvam' },
+        tubhyam: { pat: 'tvam', word: 'tvam' },
+        tava: { pat: 'tvam', word: 'tvam' },
+        tvayi: { pat: 'tvam', word: 'tvam' },
+        yuyam: { pat: 'tvam', word: 'tvam' },
+        tat: { pat: 'tad-n', word: 'tat' },
+        tad: { pat: 'tad-n', word: 'tat' },
+        sah: { pat: 'tad-n', word: 'tat' },
+        tena: { pat: 'tad-n', word: 'tat' },
+        tasmai: { pat: 'tad-n', word: 'tat' },
+        tasmat: { pat: 'tad-n', word: 'tat' },
+        tasya: { pat: 'tad-n', word: 'tat' },
+        tasmin: { pat: 'tad-n', word: 'tat' },
+      };
+
+      const PRONOUN_EXACT_IAST: Record<string, { pat: string; word: string }> = {
+        'mām': { pat: 'aham', word: 'aham' },
+        'mayā': { pat: 'aham', word: 'aham' },
+        'tvām': { pat: 'tvam', word: 'tvam' },
+        'sā': { pat: 'tad-n', word: 'tat' },
+      };
+
+      // Rychlá mapa vzorů pro všechny výchozí a příkladové kmeny
+      const DECL_CORE_PATTERNS = new Map<string, string>();
+      for (const p of DECLENSION_PATTERNS) {
+        if (!p.customizable) continue;
+        DECL_CORE_PATTERNS.set(toAsciiKey(p.defaultWord), p.id);
+        for (const rawEx of p.examples.split(',')) {
+          const w = rawEx.replace(/\s*\([^)]*\)/g, '').trim();
+          if (w && !w.includes(' ')) DECL_CORE_PATTERNS.set(toAsciiKey(w), p.id);
+        }
+      }
 
       let declKosaExact: Map<string, string> | null = null;
       let declKosaAscii: Map<string, string> | null = null;
+      let declKosaPatExact: Map<string, string> | null = null;
+      let declKosaPatAscii: Map<string, string> | null = null;
       let declKosaLoading = false;
 
       function formatDeclMeaning(rawCz: string): string {
@@ -2221,18 +2276,83 @@ const jsonLd = {
             const entries = Array.isArray(payload) ? payload : payload?.entries || [];
             const exMap = new Map<string, string>();
             const asMap = new Map<string, string>();
+            const pExMap = new Map<string, string>();
+            const pAsMap = new Map<string, string>();
+            const validPats = new Set(DECLENSION_PATTERNS.map((p) => p.id));
             for (const e of entries) {
               if (!e || !e.w || !e.cz || e.p === '√dhātu') continue;
               const wLow = String(e.w).trim().toLowerCase();
               const ak = toAsciiKey(wLow);
               if (!exMap.has(wLow)) exMap.set(wLow, e.cz);
               if (ak && !asMap.has(ak)) asMap.set(ak, e.cz);
+              if (e.pat && validPats.has(e.pat)) {
+                if (!pExMap.has(wLow)) pExMap.set(wLow, e.pat);
+                if (ak && !pAsMap.has(ak)) pAsMap.set(ak, e.pat);
+              }
             }
             declKosaExact = exMap;
             declKosaAscii = asMap;
-            updateDeclWordMeaning();
+            declKosaPatExact = pExMap;
+            declKosaPatAscii = pAsMap;
+            if (autoDetectDeclPattern(customWord)) {
+              renderDecliner();
+            } else {
+              updateDeclWordMeaning();
+            }
           })
           .catch(() => {});
+      }
+
+      function autoDetectDeclPattern(word: string): boolean {
+        const wLow = word.trim().toLowerCase();
+        if (wLow.length < 2) return false;
+        const ak = toAsciiKey(wLow);
+        if (!ak) return false;
+
+        // 1. Zájmena (aham, tvam, tat/tad a jejich tvary) — vždy přepnout na přesný zájmenný vzor
+        const pronHit = PRONOUN_EXACT_IAST[wLow] || PRONOUN_AUTO_PATTERN[ak];
+        if (pronHit) {
+          if (activePatternId !== pronHit.pat) {
+            activePatternId = pronHit.pat;
+            return true;
+          }
+          return false;
+        }
+
+        // 2. Nepravidelné kmeny na -ātman / -brahman / -karman / -janman / -nāman / -vat
+        let detected = '';
+        if (ak.endsWith('atman')) detected = 'atman';
+        else if (ak.endsWith('brahman') || ak === 'karman' || ak === 'janman' || ak === 'naman') detected = 'brahman';
+        else if (ak.length >= 5 && ak.endsWith('vat')) detected = 'vat-m';
+        // 3. Všechny známé vzorové kmeny a příklady
+        else if (DECL_CORE_PATTERNS.has(ak)) detected = DECL_CORE_PATTERNS.get(ak) || '';
+        // 4. Přesný vzor z naší databáze Śaṅkara-kośa (12 484 hesel)
+        else if (declKosaPatExact && declKosaPatAscii) {
+          detected =
+            declKosaPatExact.get(wLow) ||
+            declKosaPatExact.get(wLow.replace(/[ḥṃṁ]$/, '')) ||
+            declKosaPatAscii.get(ak) ||
+            '';
+        }
+
+        // 5. Záložní odhad podle zakončení, pokud jsme na ne-přizpůsobitelném vzoru (zájmeno) nebo zakončení neodpovídá
+        const curPat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId);
+        if (!detected && curPat && (!curPat.customizable || (curPat.stemEnd && !wLow.endsWith(curPat.stemEnd)))) {
+          if (wLow.endsWith('ā')) detected = 'aa-f';
+          else if (wLow.endsWith('ī')) detected = 'ii-f';
+          else if (wLow.endsWith('ṛ')) detected = 'r-m';
+          else if (wLow.endsWith('in') && wLow.length >= 4) detected = 'in-m';
+          else if (wLow.endsWith('as') && wLow.length >= 4) detected = 'as-n';
+          else if (wLow.endsWith('i')) detected = 'i-m';
+          else if (wLow.endsWith('u')) detected = 'u-m';
+          else if (wLow.endsWith('a') && wLow.length >= 3) detected = 'a-m';
+        }
+
+        if (detected && detected !== activePatternId && DECLENSION_PATTERNS.some((p) => p.id === detected)) {
+          activePatternId = detected;
+          return true;
+        }
+        return false;
       }
 
       function lookupDeclMeaning(word: string): string {
@@ -2256,11 +2376,11 @@ const jsonLd = {
       function updateDeclWordMeaning() {
         if (!declWordMeaning) return;
         const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId) || DECLENSION_PATTERNS[0];
-        if (!pat || !pat.customizable) {
+        if (!pat) {
           declWordMeaning.textContent = '';
           return;
         }
-        const effectiveWord = customWord.trim() || pat.defaultWord;
+        const effectiveWord = pat.customizable ? (customWord.trim() || pat.defaultWord) : pat.defaultWord;
         declWordMeaning.textContent = lookupDeclMeaning(effectiveWord);
       }
 
@@ -2286,30 +2406,54 @@ const jsonLd = {
 
         declPatternBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.patternId === pat.id));
 
-        if (declCustomBar) declCustomBar.hidden = !pat.customizable;
-        if (declCustomInput && pat.customizable) {
+        // Vstupní lišta zůstává vždy viditelná (i u zájmen), aby šlo kdykoli napsat další slovo
+        if (declCustomBar) declCustomBar.hidden = false;
+        if (declCustomInput && document.activeElement !== declCustomInput) {
           if (declCustomInput.value !== customWord) declCustomInput.value = customWord;
         }
 
-        // Example chips for customizable patterns
-        if (declExChips && pat.customizable) {
-          const exList = pat.examples
-            .split(',')
-            .map((s) => s.replace(/\s*\([^)]*\)/g, '').trim())
-            .filter(Boolean);
-          declExChips.innerHTML = exList
-            .map(
-              (w) =>
-                `<button type="button" class="mini-ex-chip ${w === customWord ? 'is-active' : ''}" data-ex-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`
-            )
-            .join('');
-          declExChips.querySelectorAll<HTMLButtonElement>('[data-ex-word]').forEach((chip) => {
-            chip.addEventListener('click', () => {
-              customWord = chip.dataset.exWord || pat.defaultWord;
-              if (declCustomInput) declCustomInput.value = customWord;
-              renderDecliner();
+        // Example chips (pro zájmena rychlé přepnutí mezi aham / tvam / tat)
+        if (declExChips) {
+          if (pat.customizable) {
+            const exList = pat.examples
+              .split(',')
+              .map((s) => s.replace(/\s*\([^)]*\)/g, '').trim())
+              .filter(Boolean);
+            declExChips.innerHTML = exList
+              .map(
+                (w) =>
+                  `<button type="button" class="mini-ex-chip ${w === customWord ? 'is-active' : ''}" data-ex-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`
+              )
+              .join('');
+            declExChips.querySelectorAll<HTMLButtonElement>('[data-ex-word]').forEach((chip) => {
+              chip.addEventListener('click', () => {
+                customWord = chip.dataset.exWord || pat.defaultWord;
+                if (declCustomInput) declCustomInput.value = customWord;
+                renderDecliner();
+              });
             });
-          });
+          } else {
+            const pronChips = [
+              { id: 'aham', label: 'aham (já)' },
+              { id: 'tvam', label: 'tvam (ty)' },
+              { id: 'tad-n', label: 'tat / tad (to)' },
+            ];
+            declExChips.innerHTML = pronChips
+              .map(
+                (pc) =>
+                  `<button type="button" class="mini-ex-chip ${pc.id === pat.id ? 'is-active' : ''}" data-pron-pat="${pc.id}">${pc.label}</button>`
+              )
+              .join('');
+            declExChips.querySelectorAll<HTMLButtonElement>('[data-pron-pat]').forEach((chip) => {
+              chip.addEventListener('click', () => {
+                activePatternId = chip.dataset.pronPat || 'aham';
+                const p2 = DECLENSION_PATTERNS.find((x) => x.id === activePatternId);
+                customWord = p2 ? p2.defaultWord : 'aham';
+                if (declCustomInput) declCustomInput.value = customWord;
+                renderDecliner();
+              });
+            });
+          }
         }
 
         const effectiveWord = pat.customizable ? (customWord.trim() || pat.defaultWord) : pat.defaultWord;
@@ -2380,6 +2524,7 @@ const jsonLd = {
       declCustomInput?.addEventListener('input', () => {
         customWord = declCustomInput.value;
         highlightDeclForm = '';
+        autoDetectDeclPattern(customWord);
         renderDecliner();
       });
 
