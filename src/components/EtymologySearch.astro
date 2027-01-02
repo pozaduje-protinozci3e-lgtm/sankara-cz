@@ -455,15 +455,23 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           let before = range.toString().replace(/\s+/g, ' ').trim();
           before = before.replace(/\(\s*$/, '').trim();
           if (!before) return '';
-          const cut = Math.max(
-            before.lastIndexOf('. '),
-            before.lastIndexOf('; '),
-            before.lastIndexOf(': '),
-            before.lastIndexOf('— '),
-            before.lastIndexOf('– '),
-            before.lastIndexOf(') '),
-            before.lastIndexOf('„')
-          );
+          const cut = fullSentence
+            ? Math.max(
+                before.lastIndexOf('. '),
+                before.lastIndexOf('; '),
+                before.lastIndexOf('? '),
+                before.lastIndexOf('! '),
+                before.lastIndexOf(') ')
+              )
+            : Math.max(
+                before.lastIndexOf('. '),
+                before.lastIndexOf('; '),
+                before.lastIndexOf(': '),
+                before.lastIndexOf('— '),
+                before.lastIndexOf('– '),
+                before.lastIndexOf(') '),
+                before.lastIndexOf('„')
+              );
           if (cut !== -1) {
             before = before.slice(cut + 1).replace(/^[\s.,;:!?—–„“"‚‘()]+/, '').trim();
           }

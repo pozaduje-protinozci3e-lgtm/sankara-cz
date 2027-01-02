@@ -1977,7 +1977,10 @@ export class UniversalSanskritAnalyzer {
       }
     } else if (
       nomMatch.score > verbRes.score ||
-      (nomMatch.meaning && !verbRes.root.core && verbRes.tense === 'lan')
+      (nomMatch.meaning && !verbRes.root.core && verbRes.tense === 'lan') ||
+      (nomMatch.isCurated &&
+        ['jīva', 'ācārya', 'amṛta', 'mūla', 'rāma', 'sañjaya', 'pakṣa', 'kāya', 'yakṣa', 'bodha', 'sāmya', 'nīla'].includes(nomMatch.stem) &&
+        ['lot', 'caus-lot', 'ger', 'lun'].includes(verbRes.tense))
     ) {
       primary = nomMatch;
       secondary = verbRes;
@@ -2054,11 +2057,15 @@ export class UniversalSanskritAnalyzer {
       }
     }
 
-    // C) „veda“: sloveso √vid („ví, zná“ — ya evaṃ veda) vs. podst. jm. „Véda“
+    // C) „veda“: v živé sanskrtské větě (např. yas taṃ veda sa vedavit, ya evaṃ veda, samūlaṃ veda, na veda)
+    //    je holý tvar „veda“ bez pádové koncovky (-ḥ/-o/-m) VŽDY určité sloveso √vid („ví, zná, pozná“),
+    //    nikoli nesklonný kmen podst. jm. Véda (to má ve větě tvary vedaḥ / vedo / vedam / vedāḥ)!
     if (ascii === 'veda' && verbRes && nomMatch) {
-      const isVerbCtx = prev.slice(-3).some((w) => ['evam', 'ya', 'yah', 'yo', 'na', 'sa'].includes(w)) || (/\b(ví|zná|pozná|vědět)\b/i.test(cz) && !/\bvéd/i.test(cz));
-      if (isVerbCtx) {
-        verbRes.verifiedSource = 'kontext z této stránky';
+      const inSanskritSentence = prev.length > 0 || next.length > 0;
+      const czHasKnow = /\b(ví|zná|pozná|poznává|vědět|znal|věděl)\b/i.test(cz);
+      if (inSanskritSentence || czHasKnow) {
+        verbRes.czechForm = 'zná, ví (pozná · 3. i 1. os. j. č.)';
+        verbRes.verifiedSource = 'kontext z této stránky (sloveso ve větě)';
         return { primary: verbRes, secondary: nomMatch, swapped: primary !== verbRes };
       }
       if (/\bvéd/i.test(cz)) {
