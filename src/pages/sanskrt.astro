@@ -653,24 +653,29 @@ const jsonLd = {
             </div>
           </div>
 
-          <!-- Vlastní kmen + příklady -->
+          <!-- Vlastní kmen + český význam + příklady -->
           <div class="decl-custom-bar" id="decl-custom-bar">
-            <div class="decl-input-group">
-              <label for="decl-custom-word" class="wb-label">Vlastní slovo podle vybraného vzoru (IAST):</label>
-              <div class="decl-input-row">
-                <input
-                  type="text"
-                  id="decl-custom-word"
-                  class="wb-text-input"
-                  value="deva"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="např. jīva, viveka, īśvara, śāstra…"
-                />
-                <button type="button" id="decl-reset-word" class="btn-subtle">Výchozí vzor</button>
-                <span id="decl-natva-badge" class="natva-badge" hidden title="Pāṇini 8.4.1–2: po r / ṛ / ṣ se koncové -n- mění na cerebrální -ṇ-">
-                  Pravidlo ṇatva aktivní (n → ṇ)
-                </span>
+            <div class="decl-custom-top">
+              <div class="decl-input-group">
+                <label for="decl-custom-word" class="wb-label">Vlastní slovo podle vybraného vzoru (IAST):</label>
+                <div class="decl-input-row">
+                  <input
+                    type="text"
+                    id="decl-custom-word"
+                    class="wb-text-input decl-word-input"
+                    value="deva"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="např. jīva, viveka, īśvara, śāstra…"
+                  />
+                  <button type="button" id="decl-reset-word" class="btn-subtle">Výchozí vzor</button>
+                  <span id="decl-natva-badge" class="natva-badge" hidden title="Pāṇini 8.4.1–2: po r / ṛ / ṣ se koncové -n- mění na cerebrální -ṇ-">
+                    Pravidlo ṇatva aktivní (n → ṇ)
+                  </span>
+                </div>
+              </div>
+              <div class="decl-meaning-box" id="decl-word-meaning" aria-live="polite">
+                bůh, božstvo, zářící
               </div>
             </div>
             <div class="decl-examples" id="decl-examples-wrap">
@@ -2079,6 +2084,7 @@ const jsonLd = {
       const declResetBtn = document.getElementById('decl-reset-word') as HTMLButtonElement | null;
       const declNatvaBadge = document.getElementById('decl-natva-badge');
       const declExChips = document.getElementById('decl-ex-chips');
+      const declWordMeaning = document.getElementById('decl-word-meaning');
       const declInfoTitle = document.getElementById('decl-info-title');
       const declInfoDeva = document.getElementById('decl-info-deva');
       const declInfoNote = document.getElementById('decl-info-note');
@@ -2087,6 +2093,176 @@ const jsonLd = {
       let activePatternId = 'a-m';
       let customWord = 'deva';
       let highlightDeclForm = '';
+
+      // Okamžité významy pro všechny výchozí vzory a příklady skloňovače (2–3 alternativy)
+      const DECL_CORE_MEANINGS: Record<string, string> = {
+        deva: 'bůh, božstvo, zářící',
+        jiva: 'individuální duše, živá bytost, život',
+        atmajna: 'znalec Átmanu, ten, kdo poznal Já',
+        loka: 'svět, prostor, sféra zkušenosti',
+        yoga: 'spojení, duchovní kázeň, jóga',
+        viveka: 'rozlišování, soudnost, rozlišení skutečného',
+        moksa: 'osvobození, vysvobození, uvolnění',
+        dharma: 'řád, mravní zákon, povinnost',
+        isvara: 'Pán, vládce, nejvyšší Bůh',
+        jnana: 'poznání, vědění, moudrost',
+        brahmajnana: 'poznání Brahman, nejvyšší vědění',
+        tattva: 'skutečnost, pravá podstata, princip',
+        phala: 'plod, výsledek, následek činu',
+        sastra: 'písmo, nauka, posvátný traktát',
+        rupa: 'tvar, podoba, povaha',
+        citta: 'mysl, vědomí, nitro',
+        adhisthana: 'základ, podklad, opora',
+        maya: 'klamná moc, kosmická iluze, přelud',
+        vidya: 'vědění, poznání, učenost',
+        avidya: 'nevědomost, neznalost, klam',
+        prajna: 'moudrost, poznání, pronikavý vhled',
+        sraddha: 'víra, důvěra, oddanost',
+        vasana: 'skrytý sklon, stopa dojmu, náklonnost',
+        bhasa: 'řeč, jazyk, mluva',
+        gita: 'zpěv, píseň, Bhagavadgítá',
+        muni: 'mudrc, tichý zřec, asketa',
+        rsi: 'védský zřec, mudrc, věštec',
+        agni: 'oheň, žár, bůh ohně',
+        hari: 'Višnu, odnímatel utrpení, zářivý',
+        samadhi: 'hluboké soustředění, pohroužení, sjednocení',
+        upadhi: 'omezující přívlastek, podmínka, zdánlivá mez',
+        yati: 'asketa, odříkavec, ten, kdo ovládá mysl',
+        vyadhi: 'nemoc, neduh, utrpení',
+        buddhi: 'rozum, intelekt, rozlišovací schopnost',
+        sruti: 'slyšení, védské zjevení, písmo',
+        smrti: 'paměť, tradice, pamatované písmo',
+        bhakti: 'oddanost, láska k Bohu, úcta',
+        mukti: 'vysvobození, osvobození, spása',
+        santi: 'mír, vnitřní klid, utišení',
+        sakti: 'síla, moc, tvořivá schopnost',
+        vrtti: 'hnutí mysli, myšlenková vlna, projev',
+        drsti: 'zrak, pohled, nazírání',
+        devi: 'bohyně, božská záře, královna',
+        nadi: 'řeka, proud, tok',
+        vani: 'řeč, hlas, slovo',
+        gauri: 'zářivá, bílá, bohyně Párvatí',
+        lahari: 'vlna, proud, vlnobití',
+        pancadasi: 'patnáctidílná, traktát Paňčadaší',
+        upadesasahasri: 'Tisíc poučení (Šankarovo dílo)',
+        guru: 'učitel, duchovní mistr, vážený',
+        visnu: 'Višnu, všudypřítomný, udržovatel',
+        prabhu: 'Pán, vládce, mocný',
+        sadhu: 'ušlechtilý, ctnostný, světec',
+        mumuksu: 'toužící po osvobození, hledající spásu',
+        hetu: 'příčina, důvod, pohnutka',
+        bindu: 'kapka, bod, semenný bod',
+        bhanu: 'slunce, paprsek, záře',
+        kartr: 'konatel, činitel, tvůrce',
+        bhoktr: 'proživatel, zakoušející, požívač',
+        drastr: 'vidoucí, pozorovatel, svědek',
+        pramatr: 'poznávající subjekt, znalec',
+        atman: 'vlastní Já, duše, podstata',
+        paramatman: 'Nejvyšší Já, svrchovaný Átman',
+        pratyagatman: 'vnitřní Já, nejvnitřnější podstata',
+        antaratman: 'vnitřní Já, nitro, duše',
+        jivatman: 'individuální duše, vtělené Já',
+        brahman: 'Absolutno, nejvyšší skutečnost, posvátné slovo',
+        parabrahman: 'Nejvyšší Brahman, svrchované Absolutno',
+        karman: 'čin, skutek, působení',
+        janman: 'zrození, vznik, původ',
+        naman: 'jméno, označení, pojmenování',
+        manas: 'mysl, vnitřní orgán, myšlenka',
+        tapas: 'žár, askeze, duchovní úsilí',
+        tejas: 'jas, záře, oheň',
+        tamas: 'temnota, netečnost, zatemnění',
+        rajas: 'vášeň, neklid, činnost',
+        cetas: 'mysl, vědomí, srdce',
+        vacas: 'řeč, slovo, výrok',
+        namas: 'poklona, úcta, pozdrav',
+        sreyas: 'nejvyšší dobro, blaho, prospěch',
+        yogin: 'jogín, mudrc pohroužený v józe',
+        saksin: 'svědek, pozorovatel, tichý zřec',
+        jnanin: 'znalec, mudrc, osvícený',
+        sannyasin: 'odříkavec, poutník, asketa',
+        dehin: 'vtělená bytost, nositel těla',
+        pranin: 'živý tvor, dýchající bytost',
+        antaryamin: 'vnitřní vládce, skrytý řídící princip',
+      };
+
+      let declKosaExact: Map<string, string> | null = null;
+      let declKosaAscii: Map<string, string> | null = null;
+      let declKosaLoading = false;
+
+      function formatDeclMeaning(rawCz: string): string {
+        if (!rawCz) return '';
+        const cleaned = rawCz
+          .replace(/\s*·\s*na konci složeniny:.*$/i, '')
+          .replace(/\s*\([^)]{16,}\)/g, '')
+          .trim();
+        const parts = cleaned
+          .split(/\s*(?:·|,|;)\s*/)
+          .map((s) => s.replace(/^[„"']+|[“"']+$/g, '').trim())
+          .filter((s) => s.length >= 2 && s.length <= 36);
+        const picked: string[] = [];
+        const seen = new Set<string>();
+        for (const p of parts) {
+          const k = p.toLowerCase();
+          if (seen.has(k)) continue;
+          seen.add(k);
+          picked.push(p);
+          const joinedLen = picked.join(', ').length;
+          if (picked.length >= 3 || (picked.length >= 2 && joinedLen >= 34)) break;
+        }
+        return picked.join(', ');
+      }
+
+      function ensureDeclKosaLoaded() {
+        if (declKosaExact || declKosaLoading) return;
+        declKosaLoading = true;
+        fetch('/data/sankara-kosa.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((payload) => {
+            const entries = Array.isArray(payload) ? payload : payload?.entries || [];
+            const exMap = new Map<string, string>();
+            const asMap = new Map<string, string>();
+            for (const e of entries) {
+              if (!e || !e.w || !e.cz || e.p === '√dhātu') continue;
+              const wLow = String(e.w).trim().toLowerCase();
+              const ak = toAsciiKey(wLow);
+              if (!exMap.has(wLow)) exMap.set(wLow, e.cz);
+              if (ak && !asMap.has(ak)) asMap.set(ak, e.cz);
+            }
+            declKosaExact = exMap;
+            declKosaAscii = asMap;
+            updateDeclWordMeaning();
+          })
+          .catch(() => {});
+      }
+
+      function lookupDeclMeaning(word: string): string {
+        const wLow = word.trim().toLowerCase();
+        if (!wLow) return '';
+        const ak = toAsciiKey(wLow);
+        if (DECL_CORE_MEANINGS[ak]) return DECL_CORE_MEANINGS[ak];
+        if (declKosaExact && declKosaAscii) {
+          const raw =
+            declKosaExact.get(wLow) ||
+            declKosaExact.get(wLow.replace(/[ḥṃṁ]$/, '')) ||
+            declKosaAscii.get(ak) ||
+            declKosaAscii.get(ak.replace(/[hm]$/, ''));
+          if (raw) return formatDeclMeaning(raw);
+        } else {
+          ensureDeclKosaLoaded();
+        }
+        return '';
+      }
+
+      function updateDeclWordMeaning() {
+        if (!declWordMeaning) return;
+        const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId) || DECLENSION_PATTERNS[0];
+        if (!pat || !pat.customizable) {
+          declWordMeaning.textContent = '';
+          return;
+        }
+        const effectiveWord = customWord.trim() || pat.defaultWord;
+        declWordMeaning.textContent = lookupDeclMeaning(effectiveWord);
+      }
 
       // Pāṇini 8.4.1–2 (ṇatva): po r / ṛ / ṝ / ṣ bez zásahu palatál, cerebrál či dentál se n mění na ṇ
       function needsNatva(base: string): boolean {
@@ -2142,6 +2318,7 @@ const jsonLd = {
         const nChar = useNatva ? 'ṇ' : 'n';
 
         if (declNatvaBadge) declNatvaBadge.hidden = !useNatva;
+        updateDeclWordMeaning();
 
         if (declInfoTitle) {
           declInfoTitle.textContent = pat.customizable
@@ -2197,6 +2374,8 @@ const jsonLd = {
           renderDecliner();
         });
       });
+
+      declCustomInput?.addEventListener('focus', ensureDeclKosaLoaded, { once: true });
 
       declCustomInput?.addEventListener('input', () => {
         customWord = declCustomInput.value;
@@ -3872,6 +4051,14 @@ const jsonLd = {
     display: none;
   }
 
+  .decl-custom-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+  }
+
   .decl-input-row {
     display: flex;
     flex-wrap: wrap;
@@ -3882,6 +4069,56 @@ const jsonLd = {
 
   .decl-input-row .wb-text-input {
     max-width: 280px;
+  }
+
+  .decl-input-row .decl-word-input {
+    background: var(--green-soft);
+    border: 2px solid var(--green);
+    color: var(--title);
+    font-weight: 600;
+    box-shadow: inset 0 1px 2px rgba(27, 94, 67, 0.08);
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .decl-input-row .decl-word-input:focus {
+    background: #f3fbf7;
+    border-color: #134a34;
+    box-shadow: 0 0 0 3px rgba(27, 94, 67, 0.18);
+  }
+
+  :global(:root[data-theme='dark']) .decl-input-row .decl-word-input {
+    background: #1b3126;
+    border-color: var(--green);
+    color: var(--title);
+  }
+
+  :global(:root[data-theme='dark']) .decl-input-row .decl-word-input:focus {
+    background: #223d30;
+    border-color: #8ee0bc;
+    box-shadow: 0 0 0 3px rgba(114, 196, 156, 0.22);
+  }
+
+  .decl-meaning-box {
+    margin-left: auto;
+    text-align: right;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.35;
+    max-width: 48%;
+  }
+
+  .decl-meaning-box:empty {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .decl-meaning-box {
+      margin-left: 0;
+      text-align: left;
+      max-width: 100%;
+    }
   }
 
   .natva-badge {
