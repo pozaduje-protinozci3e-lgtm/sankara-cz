@@ -2240,6 +2240,8 @@ export class UniversalSanskritAnalyzer {
       if (seenPairs.has(pk)) continue;
       seenPairs.add(pk);
       if (w1.length < 2 || w2.length < 2) continue;
+      // Bahuvrīhi zakončené na -ādi (jalādinā, dehādayaḥ…) patří do Samāsa analyzátoru, nikoli jako dvousloví „X + počátkem“!
+      if (/^(?:ādi|ādinā|ādayaḥ|ādayo|ādīnām|ādibhiḥ|ādiṣu|ādeḥ|ādiḥ)$/.test(w2)) continue;
 
       const r1 = this.analyze(w1, dictLookup, subOpts);
       if (!r1 || !isSolidWord(r1.primary)) continue;

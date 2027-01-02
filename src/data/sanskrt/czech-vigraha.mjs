@@ -1059,7 +1059,10 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
       : cur.phrase.adiBase;
     const baseInsSg = renderPhrase(cur.phrase.adiBase, 'ins');
     if (/^3\.\s*pád/.test(wcMain)) {
-      finalCz = `${renderPhrase(basePl, 'ins')} a dalšími`;
+      const insForm = renderPhrase(basePl, 'ins');
+      finalCz = isPlWhole
+        ? `${insForm} a dalšími`
+        : `${insForm} a podobně (${czPrepS(insForm)} ${insForm} a dalšími)`;
     } else if (/^5\.\s*pád/.test(wcMain)) {
       const g = renderPhrase(basePl, 'gen');
       finalCz = `${czPrepZ(g)} ${g} a dalších`;
@@ -1178,6 +1181,11 @@ export function sktCaseBracketToCz(wc) {
 function czPrepZ(word) {
   const w = String(word || '').trim().toLowerCase();
   return /^(s|z|š|ž|vš|mn)/.test(w) ? 'ze' : 'z';
+}
+
+function czPrepS(word) {
+  const w = String(word || '').trim().toLowerCase();
+  return /^(s|z|š|ž|vš|mn)/.test(w) ? 'se' : 's';
 }
 
 function czPrepV(word) {
