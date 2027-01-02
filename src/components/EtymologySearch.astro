@@ -512,6 +512,22 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               }];
             }
           }
+          // Kliknutí v mantře / verši dne / kartě (např. .mangala-box na úvodní straně) -> vytáhni český překlad téže mantry/verše
+          const cardHost = wordEl.closest('.mangala-box, .dw-card, .vd-card, .mv-card, .topic-card, .sample-card, .dr-card');
+          if (cardHost) {
+            const czEl = cardHost.querySelector('.mangala-meaning, .dw-cz, .vd-cz, .mv-cz, .topic-cz, .sample-cz, .dr-cz, blockquote');
+            const czTxt = czEl ? czEl.textContent.replace(/\s+/g, ' ').trim() : '';
+            if (czTxt && czTxt.length >= 6) {
+              return [{
+                w: qRaw,
+                d: '',
+                t: czTxt,
+                e: 'Kontextový překlad právě čtené mantry / verše na této stránce.',
+                r: [],
+                isSentence: true,
+              }];
+            }
+          }
           return [];
         }
 
@@ -618,6 +634,23 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           }
           if (fallbackHit) return [fallbackHit];
         }
+
+        // 4. Záloha: pokud bezprostředně za .mula-box následuje překlad verše/mantry (např. blockquote.phil-quote na úvodní straně), ukaž kontext celého verše
+        const nextSib = mulaBox.nextElementSibling;
+        if (nextSib && nextSib.matches('blockquote, .phil-quote, .mangala-meaning')) {
+          const czTxt = nextSib.textContent.replace(/\s+/g, ' ').trim();
+          if (czTxt && czTxt.length >= 6) {
+            return [{
+              w: qRaw,
+              d: '',
+              t: czTxt,
+              e: 'Kontextový překlad právě čteného verše / mantry na této stránce.',
+              r: [],
+              isSentence: true,
+              customBadge: '★ Překlad tohoto verše',
+            }];
+          }
+        }
         return [];
       }
 
@@ -626,8 +659,8 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           .slice(0, 4)
           .map((r) => `<button type="button" class="ety-root-pill" data-ety-root="${escapeHtml(r)}" title="Vyhledat všechna slova z kořene ${escapeHtml(r)}">${escapeHtml(r)}</button>`)
           .join('');
-        const lbl = c.isSentence ? 'Kontext věty:' : 'Překlad:';
-        const badge = c.isSentence ? '★ Věta z tohoto komentáře' : (badgeText || '★ Z tohoto verše');
+        const lbl = c.isSentence ? 'Kontext verše / věty:' : 'Překlad:';
+        const badge = c.customBadge || (c.isSentence ? '★ Věta z tohoto komentáře' : (badgeText || '★ Z tohoto verše'));
         return `<li class="ety-card ety-card-verse">
           <div class="ety-card-top">
             <div class="ety-word-line">
@@ -873,24 +906,53 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (myToken !== lookupToken) return;
 
         // Spusť prioritní gramatický rozbor sanskrtského tvaru (sloveso -> √dhātu, jméno/zájmeno -> pád & skloňovač)
-        const dictLookup = data
-          ? (stemAscii, wordAscii) => {
-              for (let i = 0; i < data.glossary.length; i++) {
-                const g = data.glossary[i];
-                if (g._h === stemAscii || g._i === stemAscii || g._h === wordAscii) {
-                  return { word: g.i || g.h, meaning: g.t || '', etym: g.e || '' };
-                }
+        const dictLookup = (stemAscii, wordAscii, rawAscii) => {
+          const surface = rawAscii || wordAscii;
+          // 1. Přesný kurátorovaný tvar z PARTICLES (např. gamaya, mṛtyor, māmṛtam, śāntiḥ)
+          if (surface && PARTICLES[surface]) {
+            const pt = PARTICLES[surface];
+            return {
+              word: pt.w,
+              meaning: pt.t || '',
+              etym: pt.e || '',
+              exactForm: true,
+              fromParticle: true,
+              source: 'kurátorovaný rozbor',
+            };
+          }
+          if (!data) return null;
+          // 2. Přesná shoda právě hledaného skloňovaného / časovaného tvaru v indexu 11 495 slov z knihovny (Zlaté pravidlo!)
+          if (surface) {
+            for (let i = 0; i < data.words.length; i++) {
+              const w = data.words[i];
+              const full = w._clean.replace(/-/g, '');
+              if (full === surface && w.t && w.t.length <= 120) {
+                return {
+                  word: w.w,
+                  meaning: w.t,
+                  etym: w.e || '',
+                  exactForm: true,
+                  source: w.s || 'knihovna',
+                };
               }
-              for (let i = 0; i < data.words.length; i++) {
-                const w = data.words[i];
-                const full = w._clean.replace(/-/g, '');
-                if (full === stemAscii || full === wordAscii) {
-                  return { word: w.w, meaning: w.t || '', etym: w.e || '' };
-                }
-              }
-              return null;
             }
-          : null;
+          }
+          // 3. Shoda základního kmene ve Velkém Šankarově lexikonu nebo v indexu slov
+          for (let i = 0; i < data.glossary.length; i++) {
+            const g = data.glossary[i];
+            if (g._h === stemAscii || g._i === stemAscii || g._h === wordAscii) {
+              return { word: g.i || g.h, meaning: g.t || '', etym: g.e || '', exactForm: false };
+            }
+          }
+          for (let i = 0; i < data.words.length; i++) {
+            const w = data.words[i];
+            const full = w._clean.replace(/-/g, '');
+            if (full === stemAscii || full === wordAscii) {
+              return { word: w.w, meaning: w.t || '', etym: w.e || '', exactForm: false };
+            }
+          }
+          return null;
+        };
 
         const forceSkt = Boolean(
           fromVerse || ['tam', 'sa', 'na', 'tu', 'va', 'hi', 'ca', 'he', 'nu', 'ha', 'ta', 'pi', 'py', 'hy', 'tv', 'ham', 'sti'].includes(qNorm)

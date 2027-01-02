@@ -108,6 +108,10 @@ export const TENSE_LABELS = {
   presPart: 'Příčestí přítomné (Śatṛ / Śānac)',
   gerundive: 'Gerundivum · „hodný / má být“ (Kṛtya)',
   caus: 'Kauzativ · přiměvací tvar (Ṇic · -aya-)',
+  'caus-lat': 'Kauzativ · přítomný čas (Ṇic · Laṭ)',
+  'caus-lan': 'Kauzativ · minulý čas (Ṇic · Laṅ)',
+  'caus-lot': 'Kauzativ · rozkazovací způsob (Ṇic · Loṭ)',
+  'caus-vidhilin': 'Kauzativ · optativ (Ṇic · Vidhiliṅ)',
   desid: 'Desiderativ · přací tvar (San · „touží…“)',
 };
 
@@ -192,13 +196,12 @@ const CURATED_FORMS = [
   ['vac', 'vācya', 'gerundive', 'PASS', -1, -1],
 
   // √vid — defektivní perfektum veda / viduḥ / vidma
-  ['vid', 'veda', 'lit', 'P', 0, 0, 'Perfektum s přítomným významem: „ví / zná“ (známé jako Veda — vědění).'],
+  ['vid', 'veda', 'lit', 'P', 0, 0, 'Perfektum s přítomným významem (3. i 1. os. j. č.): „ví / zná“ (známé jako Veda — vědění).'],
   ['vid', 'vettha', 'lit', 'P', 1, 0],
   ['vid', 'vidatuḥ', 'lit', 'P', 0, 1],
   ['vid', 'viduḥ', 'lit', 'P', 0, 2, 'Perfektum s přítomným významem: „vědí / znají (moudří)“ — často v sandhi jako vidur.'],
   ['vid', 'vidma', 'lit', 'P', 2, 2],
   ['vid', 'vidmaḥ', 'lit', 'P', 2, 2],
-  ['vid', 'veda', 'lit', 'P', 2, 0],
   ['vid', 'viddhi', 'lot', 'P', 1, 0],
   ['vid', 'vidyāt', 'vidhilin', 'P', 0, 0],
   ['vid', 'vidyuḥ', 'vidhilin', 'P', 0, 2],
@@ -853,9 +856,9 @@ export class SanskritFormAnalyzer {
           const causConj = { type: 'thematic', stem: causStem, pada: 'U', futStem: causStem + 'iṣya', passStem: causStem.slice(0, -3) + 'ya' };
           for (const t of ['lat', 'lan', 'lot', 'vidhilin']) {
             const gP = conjugateRoot(causConj, t, 'P');
-            this._indexGrid(r, gP, 'caus', 'P', 68 + coreBonus);
+            this._indexGrid(r, gP, `caus-${t}`, 'P', 68 + coreBonus);
             const gA = conjugateRoot(causConj, t, 'A');
-            this._indexGrid(r, gA, 'caus', 'A', 64 + coreBonus);
+            this._indexGrid(r, gA, `caus-${t}`, 'A', 64 + coreBonus);
           }
         }
       }
@@ -883,7 +886,7 @@ export class SanskritFormAnalyzer {
         p,
         n,
         f: form,
-        prio: 112,
+        prio: tense === 'presPart' && rootId === 'as' ? 100 : 112,
         note: note || '',
       };
       if (tense === 'pp' || tense === 'gerundive' || (tense === 'presPart' && form.endsWith('a'))) {
@@ -1215,24 +1218,48 @@ export class SanskritFormAnalyzer {
         const fHits = this.finiteMap.get(p.stem);
         if (fHits) {
           for (const entry of fHits) {
-            // Pro příponu 'aa' (ā-): pokud by vznikla shoda na augmentované imperfektum (abhavat = a + bhavat),
-            // potlač falešné odloupnutí 'a-' u imperfekta/aoristu
-            if (p.prefixes.length === 1 && p.prefixes[0] === 'aa' && (entry.t === 'lan' || entry.t === 'lun')) {
+            const pCopy = { ...p, prefixes: [...p.prefixes] };
+            const isParticiple = entry.t === 'presPart' || entry.t === 'pp' || entry.t === 'gerundive';
+            // Záporná předpona an- patří jen k příčestím / gerundivům, ne k určitým slovesným tvarům
+            if (pCopy.prefixes[0] === 'neg-an' && !isParticiple) continue;
+            // Pro 'aa' (ā-): potlač falešné odloupnutí u imperfekta/aoristu
+            if (pCopy.prefixes[0] === 'aa' && (entry.t === 'lan' || entry.t === 'lun' || entry.t === 'caus-lan')) {
               continue;
             }
-            const score = this._scoreMatch(entry, p, ext, cleanedIast, hasDiacritics);
-            rawMatches.push({ entry, peeled: p, caseNote: null, score });
+            // Krátké počáteční a- (bez délky ā-):
+            // - u příčestí (např. asataḥ / asato) jde o ZÁPORNOU předponu a- (nañ), NIKOLI o předponu ā-!
+            // - u určitých sloves je předpona ā- vždy DLOUHÁ; bez diakritiky povol jen prověřené kořeny s ā- (āgacchati, ādāya, āśritya…)
+            if (pCopy.prefixes[0] === 'aa' && !cleanedIast.startsWith('ā')) {
+              if (isParticiple) {
+                pCopy.prefixes[0] = 'neg-a';
+              } else if (hasDiacritics) {
+                continue;
+              } else {
+                const AA_CORE_ROOTS = new Set(['gam', 'da', 'sri', 'rabh', 'as', 'khya', 'car', 'dis', 'hr', 'ni', 'ap', 'ruh', 'vr', 'kr', 'yat', 'dha', 'pad', 'vrt', 'krs', 'ksip', 'jna', 'sas', 'svas', 'hva']);
+                const rBase = String(entry.r || '').replace(/^ext-/, '');
+                if (!AA_CORE_ROOTS.has(rBase) || entry.t === 'ger') continue;
+              }
+            }
+            // Ženský 3. pád na dlouhé -ayā (sevayā, apekṣayā, kalpanayā, vidyayā) NIKDY není 2. os. rozkazovací způsob (-aya s krátkým -a)!
+            if (cleanedIast.endsWith('ā') && (entry.t === 'lot' || entry.t === 'caus-lot') && entry.p === 1 && entry.n === 0 && !entry.f.endsWith('ā')) {
+              continue;
+            }
+            const score = this._scoreMatch(entry, pCopy, ext, cleanedIast, hasDiacritics);
+            rawMatches.push({ entry, peeled: pCopy, caseNote: null, score });
           }
         }
 
         // 2. Shoda v příčestích (Kta -ta/-na), gerundivech (-tavya) a příčestích přítomných (-māna)
         const kHits = this._lookupKrdanta(p.stem);
         for (const kh of kHits) {
-          // Privative a- / an- dává smysl právě u příčestí & gerundiv (adṛṣṭa, anukta, ajñāta)
-          const pCopy = { ...p };
-          if (p.prefixes.length === 1 && p.prefixes[0] === 'aa' && !cleanedIast.startsWith('ā') && (kh.entry.t === 'pp' || kh.entry.t === 'gerundive')) {
-            // Pokud uživatel napsal "adrsta" bez dlouhého ā, jde nejspíš o záporné a- (a-dṛṣṭa), nikoli ā-
-            pCopy.prefixes = ['neg-a'];
+          // Privative a- / an- dává smysl právě u příčestí & gerundiv (adṛṣṭa, anukta, ajñāta, asataḥ)
+          const pCopy = { ...p, prefixes: [...p.prefixes] };
+          if (
+            pCopy.prefixes[0] === 'aa' &&
+            !cleanedIast.startsWith('ā') &&
+            (kh.entry.t === 'pp' || kh.entry.t === 'gerundive' || kh.entry.t === 'presPart')
+          ) {
+            pCopy.prefixes[0] = 'neg-a';
           }
           const score = this._scoreMatch(kh.entry, pCopy, ext, cleanedIast, hasDiacritics) - kh.penalty;
           rawMatches.push({ entry: kh.entry, peeled: pCopy, caseNote: kh.caseNote, score });
@@ -1311,9 +1338,10 @@ export class SanskritFormAnalyzer {
 
     // Urči, do jakého času/rodu můžeme rovnou přepnout časovač
     const conjSupportedTenses = new Set(['lat', 'lan', 'lot', 'vidhilin', 'lrt']);
-    const conjTense = conjSupportedTenses.has(entry.t) ? entry.t : 'lat';
+    const baseTense = String(entry.t || '').replace(/^caus-/, '');
+    const conjTense = conjSupportedTenses.has(baseTense) ? baseTense : 'lat';
     const conjVoice =
-      entry.v === 'PASS' && conjSupportedTenses.has(entry.t)
+      entry.v === 'PASS' && conjSupportedTenses.has(baseTense)
         ? 'PASS'
         : entry.v === 'A'
           ? 'A'

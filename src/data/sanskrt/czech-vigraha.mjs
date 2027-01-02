@@ -176,6 +176,83 @@ const CZ_NOUNS = {
   abhipraya: { nom: 'záměr', gen: 'záměru', ins: 'záměrem', g: 'm' },
   bheda: { nom: 'mnohost (rozdíl)', gen: 'mnohosti', ins: 'mnohostí', g: 'f' },
   ghata: { nom: 'hliněná nádoba', gen: 'hliněné nádoby', ins: 'hliněnou nádobou', g: 'f' },
+
+  // Další klíčová jména advaita-védánty pro přímý pádový překlad (Subanta)
+  asat: { nom: 'neskutečné, nebytí', gen: 'neskutečného, nebytí', dat: 'neskutečnému, nebytí', loc: 'neskutečném, nebytí', ins: 'neskutečným, nebytím', g: 'n' },
+  asad: { nom: 'neskutečné, nebytí', gen: 'neskutečného, nebytí', dat: 'neskutečnému, nebytí', loc: 'neskutečném, nebytí', ins: 'neskutečným, nebytím', g: 'n' },
+  jyotis: { nom: 'světlo, jas', gen: 'světla', dat: 'světlu', acc: 'světlo', loc: 'světle', ins: 'světlem', g: 'n', plNom: 'světla', plGen: 'světel', plIns: 'světly' },
+  amrtam: { nom: 'nesmrtelnost', gen: 'nesmrtelnosti', dat: 'nesmrtelnosti', acc: 'nesmrtelnost', loc: 'nesmrtelnosti', ins: 'nesmrtelností', g: 'f' },
+  amrta: { nom: 'nesmrtelnost', gen: 'nesmrtelnosti', dat: 'nesmrtelnosti', acc: 'nesmrtelnost', loc: 'nesmrtelnosti', ins: 'nesmrtelností', g: 'f' },
+  jagat: { nom: 'svět, vesmír', gen: 'světa', dat: 'světu', acc: 'svět', loc: 'světě', ins: 'světem', g: 'm', plNom: 'světy', plGen: 'světů', plIns: 'světy', plLoc: 'světech' },
+  jagad: { nom: 'svět, vesmír', gen: 'světa', dat: 'světu', acc: 'svět', loc: 'světě', ins: 'světem', g: 'm' },
+  prakasa: { nom: 'světlo, jas', gen: 'světla', dat: 'světlu', loc: 'světle', ins: 'světlem', g: 'n' },
+  santi: { nom: 'mír, vnitřní klid', gen: 'míru', dat: 'míru', loc: 'míru', ins: 'mírem', g: 'm' },
+  bhakti: { nom: 'oddanost', gen: 'oddanosti', dat: 'oddanosti', loc: 'oddanosti', ins: 'oddaností', g: 'f' },
+  upadhi: { nom: 'podmiňující přívažek (upādhi)', gen: 'podmiňujícího přívažku', loc: 'přívažku', ins: 'přívažkem', g: 'm' },
+  adhyasa: { nom: 'projekce (adhyāsa)', gen: 'projekce', loc: 'projekci', ins: 'projekcí', g: 'f' },
+  vrtti: { nom: 'myšlenkový pohyb', gen: 'myšlenkového pohybu', loc: 'myšlenkovém pohybu', ins: 'myšlenkovým pohybem', g: 'm' },
+  hrd: { nom: 'srdce', gen: 'srdce', dat: 'srdci', loc: 'srdci', ins: 'srdcem', g: 'n' },
+  vac: { nom: 'řeč, slovo', gen: 'řeči', dat: 'řeči', loc: 'řeči', ins: 'řečí', g: 'f' },
+  upanisad: { nom: 'upanišada', gen: 'upanišady', dat: 'upanišadě', acc: 'upanišadu', loc: 'upanišadě', ins: 'upanišadou', g: 'f', plNom: 'upanišady', plGen: 'upanišad', plLoc: 'upanišadách' },
+  sampad: { nom: 'poklad, bohatství', gen: 'pokladu', loc: 'pokladu', ins: 'pokladem', g: 'm' },
+  dis: { nom: 'směr, světová strana', gen: 'směru', loc: 'směru', ins: 'směrem', g: 'm', plNom: 'směry', plGen: 'směrů', plLoc: 'směrech' },
+  ayus: { nom: 'život', gen: 'života', dat: 'životu', loc: 'životě', ins: 'životem', g: 'm' },
+  guru: { nom: 'učitel (guru)', gen: 'učitele', dat: 'učiteli', acc: 'učitele', loc: 'učiteli', ins: 'učitelem', g: 'm' },
+  sisya: { nom: 'žák', gen: 'žáka', dat: 'žáku', acc: 'žáka', loc: 'žákovi', ins: 'žákem', g: 'm' },
+  muni: { nom: 'mudrc', gen: 'mudrce', dat: 'mudrci', acc: 'mudrce', loc: 'mudrci', ins: 'mudrcem', g: 'm', plNom: 'mudrci', plGen: 'mudrců', plIns: 'mudrci' },
+  rsi: { nom: 'zřec', gen: 'zřece', dat: 'zřeci', acc: 'zřece', loc: 'zřeci', ins: 'zřecem', g: 'm', plNom: 'zřeci', plGen: 'zřeců' },
+  akasa: { nom: 'prostor (éter)', gen: 'prostoru', dat: 'prostoru', loc: 'prostoru', ins: 'prostorem', g: 'm' },
+  agni: { nom: 'oheň', gen: 'ohně', dat: 'ohni', acc: 'oheň', loc: 'ohni', ins: 'ohněm', g: 'm' },
+  vayu: { nom: 'vítr, vzduch', gen: 'větru', dat: 'větru', loc: 'větru', ins: 'větrem', g: 'm' },
+  jala: { nom: 'voda', gen: 'vody', dat: 'vodě', acc: 'vodu', loc: 'vodě', ins: 'vodou', g: 'f' },
+  prthivi: { nom: 'země', gen: 'země', dat: 'zemi', acc: 'zemi', loc: 'zemi', ins: 'zemí', g: 'f' },
+  surya: { nom: 'slunce', gen: 'slunce', dat: 'slunci', loc: 'slunci', ins: 'sluncem', g: 'n' },
+  candra: { nom: 'měsíc', gen: 'měsíce', dat: 'měsíci', loc: 'měsíci', ins: 'měsícem', g: 'm' },
+  svapna: { nom: 'sen', gen: 'snu', dat: 'snu', loc: 'snu', ins: 'snem', g: 'm' },
+  susupti: { nom: 'hluboký spánek', gen: 'hlubokého spánku', loc: 'hlubokém spánku', ins: 'hlubokým spánkem', g: 'm' },
+  turiya: { nom: 'Čtvrtý (čisté Vědomí)', gen: 'Čtvrtého', loc: 'Čtvrtém', ins: 'Čtvrtým', g: 'm' },
+  vakya: { nom: 'věta, výrok', gen: 'věty', dat: 'větě', acc: 'větu', loc: 'větě', ins: 'větou', g: 'f' },
+  pramana: { nom: 'zdroj poznání', gen: 'zdroje poznání', loc: 'zdroji poznání', ins: 'zdrojem poznání', g: 'm' },
+  sutra: { nom: 'sútra', gen: 'sútry', dat: 'sútře', acc: 'sútru', loc: 'sútře', ins: 'sútrou', g: 'f' },
+  samadhi: { nom: 'hluboké pohroužení (samádhi)', gen: 'pohroužení', loc: 'pohroužení', ins: 'pohroužením', g: 'n' },
+  dhyana: { nom: 'meditace', gen: 'meditace', dat: 'meditaci', acc: 'meditaci', loc: 'meditaci', ins: 'meditací', g: 'f' },
+  sraddha: { nom: 'důvěra, víra', gen: 'důvěry', dat: 'důvěře', acc: 'důvěru', loc: 'důvěře', ins: 'důvěrou', g: 'f' },
+  bhaya: { nom: 'strach', gen: 'strachu', dat: 'strachu', loc: 'strachu', ins: 'strachem', g: 'm' },
+  parna: { nom: 'list', gen: 'listu', loc: 'listu', ins: 'listem', g: 'm', plNom: 'listy', plGen: 'listů', plIns: 'listy', plLoc: 'listech' },
+  chandas: { nom: 'védský hymnus', gen: 'védského hymnu', loc: 'védském hymnu', ins: 'védským hymnem', g: 'm', plNom: 'védské hymny', plGen: 'védských hymnů', plIns: 'védskými hymny' },
+  nara: { nom: 'člověk', gen: 'člověka', dat: 'člověku', acc: 'člověka', loc: 'člověku', ins: 'člověkem', g: 'm', plNom: 'lidé', plGen: 'lidí', plIns: 'lidmi' },
+  putra: { nom: 'syn', gen: 'syna', dat: 'synu', acc: 'syna', loc: 'synovi', ins: 'synem', g: 'm' },
+  mitra: { nom: 'přítel', gen: 'přítele', dat: 'příteli', acc: 'přítele', loc: 'příteli', ins: 'přítelem', g: 'm' },
+  grha: { nom: 'dům', gen: 'domu', dat: 'domu', loc: 'domě', ins: 'domem', g: 'm' },
+  ksetra: { nom: 'pole', gen: 'pole', dat: 'poli', loc: 'poli', ins: 'polem', g: 'n' },
+  kaumara: { nom: 'dětství', gen: 'dětství', loc: 'dětství', ins: 'dětstvím', g: 'n' },
+  yauvana: { nom: 'mládí', gen: 'mládí', loc: 'mládí', ins: 'mládím', g: 'n' },
+  jara: { nom: 'stáří', gen: 'stáří', loc: 'stáří', ins: 'stářím', g: 'n' },
+  dhira: { nom: 'mudrc', gen: 'mudrce', dat: 'mudrci', acc: 'mudrce', loc: 'mudrci', ins: 'mudrcem', g: 'm', plNom: 'mudrci', plGen: 'mudrců' },
+  pandita: { nom: 'mudrc, učenec', gen: 'mudrce', dat: 'mudrci', acc: 'mudrce', loc: 'mudrci', ins: 'mudrcem', g: 'm', plNom: 'mudrci', plGen: 'mudrců' },
+  yogin: { nom: 'jogín', gen: 'jogína', dat: 'jogínovi', acc: 'jogína', loc: 'jogínovi', ins: 'jogínem', g: 'm', plNom: 'jogíni', plGen: 'jogínů' },
+  saksin: { nom: 'svědek', gen: 'svědka', dat: 'svědkovi', acc: 'svědka', loc: 'svědkovi', ins: 'svědkem', g: 'm' },
+  dehin: { nom: 'vtělený (nositel těla)', gen: 'vtěleného', dat: 'vtělenému', acc: 'vtěleného', loc: 'vtěleném', ins: 'vtěleným', g: 'm' },
+  jnanin: { nom: 'mudrc (znalec Brahman)', gen: 'mudrce', dat: 'mudrci', acc: 'mudrce', loc: 'mudrci', ins: 'mudrcem', g: 'm' },
+  kartr: { nom: 'konatel', gen: 'konatele', dat: 'konateli', acc: 'konatele', loc: 'konateli', ins: 'konatelem', g: 'm' },
+  bhoktr: { nom: 'zakusitel', gen: 'zakusitele', dat: 'zakusiteli', acc: 'zakusitele', loc: 'zakusiteli', ins: 'zakusitelem', g: 'm' },
+  drastr: { nom: 'vidoucí (pozorovatel)', gen: 'vidoucího', dat: 'vidoucímu', acc: 'vidoucího', loc: 'vidoucím', ins: 'vidoucím', g: 'm' },
+  bhagavat: { nom: 'Vznešený (Pán)', gen: 'Vznešeného', dat: 'Vznešenému', acc: 'Vznešeného', loc: 'Vznešeném', ins: 'Vznešeným', g: 'm' },
+  tejas: { nom: 'zář, jas', gen: 'záře', loc: 'záři', ins: 'září', g: 'f' },
+  tapas: { nom: 'askeze, duchovní žár', gen: 'askeze', loc: 'askezi', ins: 'askezí', g: 'f' },
+  bandha: { nom: 'pouto', gen: 'pouta', loc: 'poutu', ins: 'poutem', g: 'n', plNom: 'pouta', plGen: 'pout', plIns: 'pouty' },
+  deha: { nom: 'tělo', gen: 'těla', dat: 'tělu', acc: 'tělo', loc: 'těle', ins: 'tělem', g: 'n', plNom: 'těla', plGen: 'těl', plIns: 'těly', plLoc: 'tělech' },
+  sarira: { nom: 'tělo', gen: 'těla', dat: 'tělu', acc: 'tělo', loc: 'těle', ins: 'tělem', g: 'n', plNom: 'těla', plGen: 'těl', plIns: 'těly', plLoc: 'tělech' },
+  nirvana: { nom: 'nirvána (vyhasnutí iluze, nejvyšší mír)', gen: 'nirvány', dat: 'nirváně', acc: 'nirvánu', loc: 'nirváně', ins: 'nirvánou', g: 'f' },
+  abhaya: { nom: 'nebojácnost, bezbázňovost', gen: 'nebojácnosti', dat: 'nebojácnosti', acc: 'nebojácnost', loc: 'nebojácnosti', ins: 'nebojácností', g: 'f' },
+  seva: { nom: 'služba, oddaná péče', gen: 'služby', dat: 'službě', acc: 'službu', loc: 'službě', ins: 'službou', g: 'f' },
+  apeksa: { nom: 'ohled, závislost, předpoklad', gen: 'ohledu', dat: 'ohledu', acc: 'ohled', loc: 'ohledu', ins: 'ohledem', g: 'm' },
+  anatman: { nom: 'ne-Já (pomíjivé, předmětné)', gen: 'ne-Já', dat: 'ne-Já', acc: 'ne-Já', loc: 'ne-Já', ins: 'ne-Já', g: 'n' },
+  devata: { nom: 'božstvo', gen: 'božstva', dat: 'božstvu', acc: 'božstvo', loc: 'božstvu', ins: 'božstvem', g: 'n', plNom: 'božstva', plGen: 'božstev', plIns: 'božstvy', plLoc: 'božstvech' },
+  dasaka: { nom: 'desítka (soubor deseti veršů)', gen: 'desítky', dat: 'desítce', acc: 'desítku', loc: 'desítce', ins: 'desítkou', g: 'f' },
+  pramada: { nom: 'nedbalost, nepozornost', gen: 'nedbalosti', dat: 'nedbalosti', acc: 'nedbalost', loc: 'nedbalosti', ins: 'nedbalostí', g: 'f' },
+  vega: { nom: 'nápor, prudký proud, síla', gen: 'náporu', dat: 'náporu', acc: 'nápor', loc: 'náporu', ins: 'náporem', g: 'm' },
+  loman: { nom: 'vlas, chloupek na těle', gen: 'vlasu', loc: 'vlasu', ins: 'vlasem', g: 'm', plNom: 'vlasy, chloupky', plGen: 'vlasů', plIns: 'vlasy' },
 };
 
 // Kurátorovaná přídavná jména a zájmena (základ muž. j. č. na -ý / -í nebo nepravidelná)
@@ -913,14 +990,12 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
       finalCz = renderPhrase(cur.phrase, 'ins');
     } else if (/^5\.\s*pád/.test(wc)) {
       const genPh = renderPhrase(cur.phrase, 'gen');
-      const prep = /^[szžš]/i.test(genPh) ? 'ze' : 'z';
-      finalCz = `${prep} ${genPh}`;
+      finalCz = `${czPrepZ(genPh)} ${genPh}`;
     } else if (/^4\.\s*pád/.test(wc)) {
       finalCz = `pro ${renderPhrase(cur.phrase, 'nom')}`;
     } else if (/^7\.\s*pád/.test(wc)) {
-      const genPh = renderPhrase(cur.phrase, 'gen');
-      const prep = /^[vf]/i.test(genPh) ? 've' : 'v';
-      finalCz = `${prep} ${genPh}`;
+      const locPh = renderPhraseLoc(cur.phrase);
+      finalCz = `${czPrepV(locPh)} ${locPh}`;
     }
   }
 
@@ -932,4 +1007,278 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
     czech: `${finalCz}${caseShort}${encNote}`,
     steps,
   };
+}
+
+// ----------------------------------------------------------------------------
+// 4. Český pádový překlad pro jednotlivá podstatná a přídavná jména (Subanta)
+//    Např. mṛtyor (5./6. p.) -> „ze smrti, od smrti (5. p.) · smrti (6. p.)“
+//          tamaso (5./6. p.) -> „z temnoty, od temnoty (5. p.) · temnoty (6. p.)“
+//          dehe (7. p.)      -> „v těle (7. p.)“
+//          śāstreṇa (3. p.)  -> „písmem (3. p.)“
+// ----------------------------------------------------------------------------
+function czPrepZ(word) {
+  const w = String(word || '').trim().toLowerCase();
+  return /^(s|z|š|ž|vš)/.test(w) ? 'ze' : 'z';
+}
+
+function czPrepV(word) {
+  const w = String(word || '').trim().toLowerCase();
+  if (/^(v|f)/.test(w)) return 've';
+  if (/^(s|z|š|ž)[bcčdďfghjklmnňpqrřsštťvwxzž]/.test(w)) return 've';
+  return 'v';
+}
+
+function czPrepK(word) {
+  const w = String(word || '').trim().toLowerCase();
+  if (/^(k|g)/.test(w)) return 'ke';
+  if (/^(s|z|š|ž|v|f|c|č)[bcčdďfghjklmnňpqrřsštťvwxzž]/.test(w)) return 'ke';
+  if (/^(mn|dn|tm|tv|dv|pt|tk|ct|čt|st|sk|sv|sp|sl|sr)/.test(w)) return 'ke';
+  return 'k';
+}
+
+function computeFullDecl(spec, rawWord) {
+  const base = spec ? { ...spec } : autoDeclineCzNoun(rawWord);
+  const nom = base.nom || rawWord || '';
+  const gen = base.gen || nom;
+  const ins = base.ins || nom;
+  const g = base.g || 'm';
+  const lower = nom.toLowerCase();
+
+  let acc = base.acc || nom;
+  if (!base.acc && !nom.includes(' ')) {
+    if (g === 'f' && lower.endsWith('a') && nom.length >= 3) acc = nom.slice(0, -1) + 'u';
+    else if (g === 'f' && lower.endsWith('e') && nom.length >= 4) acc = nom.slice(0, -1) + 'i';
+  }
+
+  let dat = base.dat || '';
+  let loc = base.loc || '';
+  if (!dat || !loc) {
+    if (nom.includes(' ')) {
+      dat = dat || gen;
+      loc = loc || gen;
+    } else if (/(ání|ění|utí|ení|ství|í)$/.test(lower)) {
+      dat = dat || nom;
+      loc = loc || nom;
+    } else if (lower.endsWith('ost') || g === 'f' && gen.endsWith('i')) {
+      dat = dat || gen;
+      loc = loc || gen;
+    } else if (g === 'f' && lower.endsWith('a') && nom.length >= 3) {
+      const st = nom.slice(0, -1);
+      const last = st.slice(-1).toLowerCase();
+      let dForm = st + 'ě';
+      if (last === 'k') dForm = st.slice(0, -1) + 'ce';
+      else if (last === 'h') dForm = st.slice(0, -1) + 'ze';
+      else if (last === 'r') dForm = st.slice(0, -1) + 'ře';
+      else if (/[cčžšřjlsz]/.test(last)) dForm = st + 'e';
+      dat = dat || dForm;
+      loc = loc || dForm;
+    } else if (g === 'n' && lower.endsWith('o') && nom.length >= 3) {
+      const st = nom.slice(0, -1);
+      dat = dat || st + 'u';
+      loc = loc || (/[kgh]$/i.test(st) ? st + 'u' : st + 'ě');
+    } else if (g === 'n' && lower.endsWith('e')) {
+      dat = dat || nom.slice(0, -1) + 'i';
+      loc = loc || nom.slice(0, -1) + 'i';
+    } else if (g === 'm') {
+      dat = dat || (gen.endsWith('a') ? gen.slice(0, -1) + 'u' : gen);
+      loc = loc || (gen.endsWith('u') ? gen : gen.endsWith('e') ? gen.slice(0, -1) + 'i' : gen);
+    } else {
+      dat = dat || gen;
+      loc = loc || gen;
+    }
+  }
+
+  let plNom = base.plNom || '';
+  let plGen = base.plGen || '';
+  let plIns = base.plIns || '';
+  let plLoc = base.plLoc || '';
+  if (!nom.includes(' ')) {
+    if (!plNom) {
+      if (/(ání|ění|utí|ení|ství|í)$/.test(lower)) plNom = nom;
+      else if (lower.endsWith('ost')) plNom = nom + 'i';
+      else if (g === 'f' && lower.endsWith('a')) plNom = gen;
+      else if (g === 'n' && lower.endsWith('o')) plNom = nom.slice(0, -1) + 'a';
+      else if (g === 'm' && /[bcdfghjklmnpqrstvwxz]$/.test(lower)) plNom = nom + 'y';
+      else plNom = nom;
+    }
+    if (!plGen) {
+      if (/(ání|ění|utí|ení|ství|í)$/.test(lower)) plGen = nom;
+      else if (lower.endsWith('ost')) plGen = nom + 'í';
+      else if (g === 'm' && /[bcdfghjklmnpqrstvwxz]$/.test(lower)) plGen = nom + 'ů';
+      else plGen = gen;
+    }
+    if (!plIns) {
+      if (/(ání|ění|utí|ení|ství|í)$/.test(lower)) plIns = nom + 'mi';
+      else if (lower.endsWith('ost')) plIns = nom + 'mi';
+      else if (g === 'f' && lower.endsWith('a')) plIns = nom.slice(0, -1) + 'ami';
+      else if (g === 'm' && /[bcdfghjklmnpqrstvwxz]$/.test(lower)) plIns = nom + 'y';
+      else plIns = ins;
+    }
+    if (!plLoc) {
+      if (/(ání|ění|utí|ení|ství|í)$/.test(lower)) plLoc = nom + 'ch';
+      else if (lower.endsWith('ost')) plLoc = nom + 'ech';
+      else if (g === 'f' && lower.endsWith('a')) plLoc = nom.slice(0, -1) + 'ách';
+      else if (g === 'm' && /[bcdfghjklmnpqrstvwxz]$/.test(lower)) plLoc = nom + 'ech';
+      else plLoc = loc;
+    }
+  } else {
+    plNom = plNom || nom;
+    plGen = plGen || gen;
+    plIns = plIns || ins;
+    plLoc = plLoc || loc;
+  }
+
+  return { nom, gen, dat, acc, loc, ins, plNom, plGen, plIns, plLoc, g };
+}
+
+function renderPhraseLoc(ph) {
+  if (!ph || ph.fixed || ph.dvandvaItems || ph.isAdjOnly || !ph.head) {
+    return renderPhrase(ph, 'gen');
+  }
+  const full = computeFullDecl(ph.head, ph.head.nom);
+  const locHead = ph.plural ? full.plLoc : full.loc;
+  const g = full.g || 'm';
+  const adjStr = (ph.adjs || [])
+    .map((a) => declineCzAdj(a, g, 'gen', Boolean(ph.plural)))
+    .filter(Boolean)
+    .join(' ');
+  const body = `${adjStr ? adjStr + ' ' : ''}${locHead}`.trim();
+  return ph.postTail ? `${body} ${ph.postTail}` : body;
+}
+
+// Vygeneruj přirozený český pádový překlad jednoho podstatného / přídavného jména
+export function inflectCzechSubanta(sktStemAscii, meaning, cases) {
+  if (!Array.isArray(cases) || !cases.length) return '';
+  const k = String(sktStemAscii || '').toLowerCase();
+  const baseMeaning = shortGloss(meaning);
+  const spec = CZ_NOUNS[k] || null;
+  if (!spec && !baseMeaning) return '';
+
+  // Pokud jde o čisté přídavné jméno (končí na -ý / -í, jednoslovné) a není v CZ_NOUNS, neskloňuj násilně jako podst. jm.
+  if (!spec && /^[a-záčďéěíňóřšťúůýž]+(ý|í)$/i.test(baseMeaning) && !/(ání|ění|utí|ení|ství)$/.test(baseMeaning)) {
+    const firstCase = cases[0] || '';
+    if (/základní kmen/i.test(firstCase)) return baseMeaning;
+    const caseNums = [];
+    for (const c of cases) {
+      const m = String(c).match(/^([1-8])(?:\.\/([1-8]))?\.\s*pád/);
+      if (m) {
+        caseNums.push(Number(m[1]));
+        if (m[2]) caseNums.push(Number(m[2]));
+      }
+    }
+    if (caseNums.includes(3)) return `${declineCzAdj({ adj: baseMeaning }, 'm', 'ins')} (3. p.)`;
+    if (caseNums.includes(5)) {
+      const g = declineCzAdj({ adj: baseMeaning }, 'n', 'gen');
+      return `${czPrepZ(g)} ${g}, od ${g} (5. p.)`;
+    }
+    return baseMeaning;
+  }
+
+  const d = computeFullDecl(spec, baseMeaning);
+  // U složených tvarů s čárkou (např. „neskutečné, nebytí“) rozlož na první 2 synonyma jen pro čisté předložky
+  const firstNom = d.nom.split(',')[0].trim();
+  const firstGen = d.gen.split(',')[0].trim();
+  const secondGen = d.gen.includes(',') ? d.gen.split(',')[1].trim() : '';
+  const firstLoc = d.loc.split(',')[0].trim();
+  const firstDat = d.dat.split(',')[0].trim();
+  const firstIns = d.ins.split(',')[0].trim();
+
+  // Pokud je tvar základním kmenem (prātipadika) bez jiného pádového významu než 8. p. oslovení, vrať čisté podstatné jméno bez „ó X!“
+  if (cases.some((c) => /základní kmen/i.test(String(c))) && cases.every((c) => /základní kmen|8\.\s*pád/i.test(String(c)))) {
+    return d.nom;
+  }
+
+  // Parsuj pády ze seznamu `cases` (např. ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)'])
+  const parsed = [];
+  for (const c of cases) {
+    const str = String(c || '');
+    if (/základní kmen/i.test(str)) {
+      parsed.push({ num: 1, pl: false, raw: str, isStem: true });
+      continue;
+    }
+    const isPl = /mn\.\s*č\.|duál/i.test(str) && !/j\.\s*č\./i.test(str);
+    const m = str.match(/^([1-8])(?:\.\/([1-8]))?\.\s*pád/);
+    if (m) {
+      parsed.push({ num: Number(m[1]), pl: isPl, raw: str });
+      if (m[2]) parsed.push({ num: Number(m[2]), pl: isPl, raw: str });
+    }
+  }
+  if (!parsed.length) return d.nom;
+
+  // Pokud má tvar jak 2. mn. č., tak 5./6. j. č. (jako ātmanaḥ), upřednostni 5./6. j. č.
+  const hasAblGenSg = parsed.some((x) => (x.num === 5 || x.num === 6) && !x.pl);
+  const ordered = hasAblGenSg
+    ? parsed.filter((x) => !(x.num === 2 && x.pl)).sort((a, b) => (a.pl ? 1 : 0) - (b.pl ? 1 : 0) || a.num - b.num)
+    : parsed;
+
+  const pieces = [];
+  const seenKey = new Set();
+  const seenFormText = new Set();
+
+  for (const item of ordered) {
+    const key = `${item.num}-${item.pl ? 'pl' : 'sg'}`;
+    if (seenKey.has(key)) continue;
+    seenKey.add(key);
+
+    let outStr = '';
+    let coreTxt = '';
+
+    if (item.num === 1) {
+      const form = item.pl ? d.plNom : d.nom;
+      coreTxt = form;
+      const hasAccToo = ordered.some((x) => x.num === 2 && x.pl === item.pl);
+      if (hasAccToo) {
+        seenKey.add(`2-${item.pl ? 'pl' : 'sg'}`);
+        if (!item.pl && (k === 'sat' || k === 'sad')) {
+          outStr = 'skutečné, čisté bytí / Jsoucno (1./2. p. · též „ke skutečnému“)';
+        } else if (!item.pl && ['jyotis', 'amrta', 'amrtam', 'brahma', 'brahman', 'moksa', 'mukti'].includes(k)) {
+          outStr = `${form} (1./2. p. · též „${czPrepK(firstDat)} ${firstDat}“)`;
+        } else {
+          outStr = `${form} (1./2. p.${item.pl ? ' mn. č.' : ''})`;
+        }
+      } else {
+        outStr = `${form}${item.pl ? ' (1. p. mn. č.)' : ''}`;
+      }
+    } else if (item.num === 2) {
+      const form = item.pl ? d.plNom : d.acc;
+      coreTxt = form;
+      outStr = `${form} (2. p.${item.pl ? ' mn. č.' : ''})`;
+    } else if (item.num === 3) {
+      const form = item.pl ? d.plIns : firstIns;
+      coreTxt = form;
+      outStr = `${form}, skrze ${item.pl ? d.plNom : d.acc} (3. p.${item.pl ? ' mn. č.' : ''})`;
+    } else if (item.num === 4) {
+      const form = item.pl ? d.plNom : firstDat;
+      coreTxt = form;
+      outStr = item.pl ? `pro ${form} (4. p. mn. č.)` : `pro ${d.acc}, ${czPrepK(form)} ${form} (4. p.)`;
+    } else if (item.num === 5) {
+      const g1 = item.pl ? d.plGen : firstGen;
+      const abl = secondGen && !item.pl
+        ? `${czPrepZ(g1)} ${g1}, od ${secondGen}`
+        : `${czPrepZ(g1)} ${g1}, od ${g1}`;
+      coreTxt = abl;
+      outStr = `${abl} (5. p.${item.pl ? ' mn. č.' : ''})`;
+    } else if (item.num === 6) {
+      const g1 = item.pl ? d.plGen : d.gen;
+      coreTxt = g1;
+      outStr = `${g1} (6. p.${item.pl ? ' mn. č.' : ''})`;
+    } else if (item.num === 7) {
+      const l1 = item.pl ? d.plLoc : firstLoc;
+      coreTxt = `${czPrepV(l1)} ${l1}`;
+      outStr = `${czPrepV(l1)} ${l1} (7. p.${item.pl ? ' mn. č.' : ''})`;
+    } else if (item.num === 8) {
+      if (pieces.length > 0) continue; // Neopakuj 8. p. oslovení, pokud už máme 1. p.
+      coreTxt = `ó ${firstNom}!`;
+      outStr = `ó ${firstNom}! (8. p. oslovení)`;
+    }
+
+    if (outStr && !seenFormText.has(coreTxt.toLowerCase())) {
+      seenFormText.add(coreTxt.toLowerCase());
+      pieces.push(outStr);
+    }
+
+    if (pieces.length >= 2) break;
+  }
+
+  return pieces.join(' · ');
 }

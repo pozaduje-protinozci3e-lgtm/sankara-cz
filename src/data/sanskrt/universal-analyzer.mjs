@@ -26,6 +26,7 @@ import {
   toAsciiKey,
 } from './form-analyzer.mjs';
 import { SamasaAnalyzer } from './samasa-analyzer.mjs';
+import { inflectCzechSubanta } from './czech-vigraha.mjs';
 
 const NUM_LABELS = ['jednotné číslo (j. č.)', 'dvojné číslo (duál)', 'množné číslo (mn. č.)'];
 const NUM_SHORT = ['j. č.', 'duál', 'mn. č.'];
@@ -105,7 +106,6 @@ const CURATED_NOUNS = [
   ['payas', 'as-n', 'střední (-as)', 'voda, mléko'],
   ['saras', 'as-n', 'střední (-as)', 'jezero, tůň'],
   ['chandas', 'as-n', 'střední (-as)', 'védský hymnus, posvátné metrum (mn. č. chandāṃsi)'],
-  ['cakṣus', 'as-n', 'střední (-as)', 'oko, smysl zraku'],
   ['retas', 'as-n', 'střední (-as)', 'semeno, tvůrčí životní esence'],
   ['śreyas', 'as-n', 'střední (-as)', 'nejvyšší dobro, duchovní blaho, spása'],
   ['pāpman', 'brahman', 'muž./stř. (-an)', 'hřích, poskvrna, zlo, nepravost'],
@@ -220,6 +220,7 @@ const CURATED_NOUNS = [
   ['doṣa', 'a-m', 'mužský (-a)', 'chyba, nedostatek, poskvrna'],
   ['kṛṣṇa', 'a-m', 'mužský (-a)', 'Kršna, Pán Bhagavadgíty'],
   ['arjuna', 'a-m', 'mužský (-a)', 'Ardžuna, žák v Bhagavadgítě'],
+  ['sañjaya', 'a-m', 'mužský (-a)', 'Sañdžaja, vypravěč Bhagavadgíty (nadaný jasnozřivým zrakem)'],
   ['śiva', 'a-m', 'mužský (-a)', 'Šiva, blahodárný, čisté Vědomí'],
   ['rāma', 'a-m', 'mužský (-a)', 'Ráma, potěšení v Já'],
   ['sūrya', 'a-m', 'mužský (-a)', 'slunce'],
@@ -274,6 +275,27 @@ const CURATED_NOUNS = [
   ['sukha', 'a-n', 'střední (-a)', 'štěstí, radost, blaho'],
   ['satya', 'a-n', 'střední (-a)', 'pravda, skutečnost, neproměnné Bytí'],
   ['asatya', 'a-n', 'střední (-a)', 'nepravda, klamné zdání'],
+  ['amṛta', 'a-n', 'střední (-a)', 'nesmrtelnost, nektar nesmrtelnosti (a- + mṛta · prostý smrti)'],
+  ['mṛta', 'a-m', 'příd. / podst. jm. (-a)', 'mrtvý, smrtelný, pomíjivý (příčestí √mṛ)'],
+  ['nirvāṇa', 'a-n', 'střední (-a)', 'nirvána, vyhasnutí iluze, nejvyšší mír a osvobození'],
+  ['abhaya', 'a-n', 'střední / příd. jm. (-a)', 'nebojácnost, bezbázňovost, stav prostý strachu (Brahman)'],
+  ['anitya', 'a-m', 'příd. jm. (-a)', 'pomíjivý, nestálý, ne-věčný (opak nitya)'],
+  ['acala', 'a-m', 'příd. jm. (-a)', 'nehybný, neotřesitelný, stálý'],
+  ['acintya', 'a-m', 'příd. jm. (-a)', 'nemyslitelný, neuchopitelný pojmovou myslí'],
+  ['aprameya', 'a-m', 'příd. jm. (-a)', 'nezměřitelný, nepostižitelný běžnými prostředky poznání'],
+  ['akhila', 'a-m', 'příd. jm. (-a)', 'celý, veškerý, úplný bez výjimky'],
+  ['ananta', 'a-m', 'příd. / podst. jm. (-a)', 'nekonečný, bezmezný, bez konce (satyaṃ jñānam anantaṃ brahma)'],
+  ['asaṅga', 'a-m', 'příd. jm. (-a)', 'nepřipoutaný, nedotčený, bez vazby (asaṅgo hy ayaṃ puruṣaḥ)'],
+  ['svarūpa', 'a-n', 'střední (-a)', 'vlastní podstata, pravá přirozenost'],
+  ['daśaka', 'a-n', 'střední (-a)', 'desítka, soubor deseti veršů (např. Daśaślokī / Prātaḥsmaraṇa)'],
+  ['pramāda', 'a-m', 'mužský (-a)', 'nedbalost, nepozornost, zapomnění na Já'],
+  ['sañcita', 'a-n', 'příčestí / podst. jm. (-a)', 'nahromaděný (sañcita-karma — nahromaděné plody činů z minulých životů)'],
+  ['vega', 'a-m', 'mužský (-a)', 'nápor, prudký proud, síla (např. nápor vášní)'],
+  ['anātman', 'atman', 'mužský (-an)', 'ne-Já, vše předmětné a pomíjivé odlišné od Átman'],
+  ['loman', 'brahman', 'střední (-an)', 'vlas, chloupek na těle (mn. č. lomāni)'],
+  ['sevā', 'aa-f', 'ženský (-ā)', 'služba, oddaná péče (sevayā = službou)'],
+  ['apekṣā', 'aa-f', 'ženský (-ā)', 'ohled, závislost, předpoklad (apekṣayā = s ohledem na)'],
+  ['devatā', 'aa-f', 'ženský (-ā)', 'božstvo, zářící kosmická síla'],
   ['śāstra', 'a-n', 'střední (-a)', 'písmo, posvátná nauka, traktát'],
   ['sūtra', 'a-n', 'střední (-a)', 'sútra, hutný aforismus (např. Brahmasútra)'],
   ['bhāṣya', 'a-n', 'střední (-a)', 'bhášja, výkladový komentář (např. Šankarův)'],
@@ -429,6 +451,261 @@ const CURATED_NOUNS = [
   ['śatru', 'u-m', 'mužský (-u)', 'nepřítel'],
   ['bindu', 'u-m', 'mužský (-u)', 'kapka, bod'],
   ['prabhu', 'u-m', 'mužský (-u)', 'Pán, všemocný vládce'],
+];
+
+// ----------------------------------------------------------------------------
+// 2b. Souhláskové kmeny advaita-védánty (-t, -d, -is, -us, -c, -ś, -vas)
+//     Každý kmen obsahuje přesné pádové tvary, aby sat/asat/jyotis/jagat/vāc/hṛd
+//     byly rozpoznány jako plnohodnotná substantiva s pádovým českým překladem!
+// ----------------------------------------------------------------------------
+const CURATED_CONSONANT_NOUNS = [
+  {
+    stem: 'sat',
+    patternId: 'vat-m',
+    gender: 'střední (-at · substantivizované)',
+    meaning: 'skutečné, čisté bytí, Jsoucno (ve védántě neproměnná Skutečnost / Brahman)',
+    prio: 114,
+    forms: [
+      ['sat', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['satā', ['3. pád j. č. (Instrumentál)']],
+      ['sate', ['4. pád j. č. (Dativ)']],
+      ['sataḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['sati', ['7. pád j. č. (Lokativ)']],
+      ['santi', ['1. pád mn. č. (Nominativ)', '2. pád mn. č. (Akuzativ)']],
+      ['santaḥ', ['1. pád mn. č. (Nominativ · muž.)']],
+      ['satām', ['6. pád mn. č. (Genitiv)']],
+      ['satsu', ['7. pád mn. č. (Lokativ)']],
+      ['sadbhiḥ', ['3. pád mn. č. (Instrumentál)']],
+      ['sadbhyaḥ', ['4. pád mn. č. (Dativ)', '5. pád mn. č. (Ablativ)']],
+    ],
+  },
+  {
+    stem: 'asat',
+    patternId: 'vat-m',
+    gender: 'střední (-at · zápor a- + sat)',
+    meaning: 'neskutečné, nebytí, pomíjivé zdání (záporná předpona a- + sat)',
+    prio: 116,
+    forms: [
+      ['asat', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['asatā', ['3. pád j. č. (Instrumentál)']],
+      ['asate', ['4. pád j. č. (Dativ)']],
+      ['asataḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['asati', ['7. pád j. č. (Lokativ)']],
+      ['asanti', ['1. pád mn. č. (Nominativ)', '2. pád mn. č. (Akuzativ)']],
+      ['asantaḥ', ['1. pád mn. č. (Nominativ · muž.)']],
+      ['asatām', ['6. pád mn. č. (Genitiv)']],
+      ['asatsu', ['7. pád mn. č. (Lokativ)']],
+      ['asadbhiḥ', ['3. pád mn. č. (Instrumentál)']],
+      ['asadbhyaḥ', ['4. pád mn. č. (Dativ)', '5. pád mn. č. (Ablativ)']],
+    ],
+  },
+  {
+    stem: 'jagat',
+    patternId: 'vat-m',
+    gender: 'střední (-at)',
+    meaning: 'svět, vesmír, vše pomíjivé a proměnlivé',
+    prio: 114,
+    forms: [
+      ['jagat', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['jagatā', ['3. pád j. č. (Instrumentál)']],
+      ['jagate', ['4. pád j. č. (Dativ)']],
+      ['jagataḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['jagati', ['7. pád j. č. (Lokativ)']],
+      ['jaganti', ['1. pád mn. č. (Nominativ)', '2. pád mn. č. (Akuzativ)']],
+      ['jagatām', ['6. pád mn. č. (Genitiv)']],
+      ['jagatsu', ['7. pád mn. č. (Lokativ)']],
+      ['jagadbhiḥ', ['3. pád mn. č. (Instrumentál)']],
+    ],
+  },
+  {
+    stem: 'mahat',
+    patternId: 'vat-m',
+    gender: 'muž./stř. (-at)',
+    meaning: 'velký, vznešený; kosmický princip mahat',
+    prio: 112,
+    forms: [
+      ['mahat', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['mahān', ['1. pád j. č. (Nominativ · muž.)']],
+      ['mahantam', ['2. pád j. č. (Akuzativ · muž.)']],
+      ['mahatā', ['3. pád j. č. (Instrumentál)']],
+      ['mahate', ['4. pád j. č. (Dativ)']],
+      ['mahataḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['mahati', ['7. pád j. č. (Lokativ)']],
+      ['mahāntaḥ', ['1. pád mn. č. (Nominativ · muž.)']],
+      ['mahanti', ['1. pád mn. č. (Nominativ · stř.)']],
+      ['mahatām', ['6. pád mn. č. (Genitiv)']],
+      ['mahatsu', ['7. pád mn. č. (Lokativ)']],
+    ],
+  },
+  {
+    stem: 'cit',
+    patternId: 'vat-m',
+    gender: 'ženský (-t)',
+    meaning: 'čisté Vědomí, bezprostřední uvědomování',
+    prio: 114,
+    forms: [
+      ['cit', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['citā', ['3. pád j. č. (Instrumentál)']],
+      ['cite', ['4. pád j. č. (Dativ)']],
+      ['citaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['citi', ['7. pád j. č. (Lokativ)']],
+    ],
+  },
+  {
+    stem: 'vidvat',
+    patternId: 'vat-m',
+    gender: 'mužský (-vas)',
+    meaning: 'mudrc, moudrý, ten, kdo zná Brahman',
+    prio: 112,
+    forms: [
+      ['vidvān', ['1. pád j. č. (Nominativ)']],
+      ['vidvāṃsam', ['2. pád j. č. (Akuzativ)']],
+      ['viduṣā', ['3. pád j. č. (Instrumentál)']],
+      ['viduṣe', ['4. pád j. č. (Dativ)']],
+      ['viduṣaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['viduṣi', ['7. pád j. č. (Lokativ)']],
+      ['vidvāṃsaḥ', ['1. pád mn. č. (Nominativ)']],
+      ['viduṣām', ['6. pád mn. č. (Genitiv)']],
+      ['vidvatsu', ['7. pád mn. č. (Lokativ)']],
+    ],
+  },
+  {
+    stem: 'jyotis',
+    patternId: 'as-n',
+    gender: 'střední (-is)',
+    meaning: 'světlo, jas, sebeosvětlující záře Vědomí',
+    prio: 114,
+    forms: [
+      ['jyotiḥ', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['jyotis', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['jyotiṣā', ['3. pád j. č. (Instrumentál)']],
+      ['jyotiṣe', ['4. pád j. č. (Dativ)']],
+      ['jyotiṣaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['jyotiṣi', ['7. pád j. č. (Lokativ)']],
+      ['jyotīṃṣi', ['1. pád mn. č. (Nominativ)', '2. pád mn. č. (Akuzativ)']],
+      ['jyotiṣām', ['6. pád mn. č. (Genitiv)']],
+      ['jyotirbhiḥ', ['3. pád mn. č. (Instrumentál)']],
+    ],
+  },
+  {
+    stem: 'cakṣus',
+    patternId: 'as-n',
+    gender: 'střední (-us)',
+    meaning: 'oko, smysl zraku',
+    prio: 112,
+    forms: [
+      ['cakṣuḥ', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['cakṣus', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['cakṣuṣā', ['3. pád j. č. (Instrumentál)']],
+      ['cakṣuṣe', ['4. pád j. č. (Dativ)']],
+      ['cakṣuṣaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['cakṣuṣi', ['7. pád j. č. (Lokativ)']],
+      ['cakṣūṃṣi', ['1. pád mn. č. (Nominativ)', '2. pád mn. č. (Akuzativ)']],
+      ['cakṣuṣām', ['6. pád mn. č. (Genitiv)']],
+    ],
+  },
+  {
+    stem: 'āyus',
+    patternId: 'as-n',
+    gender: 'střední (-us)',
+    meaning: 'život, délka života, vitalita',
+    prio: 110,
+    forms: [
+      ['āyuḥ', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['āyus', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['āyuṣā', ['3. pád j. č. (Instrumentál)']],
+      ['āyuṣe', ['4. pád j. č. (Dativ)']],
+      ['āyuṣaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['āyuṣi', ['7. pád j. č. (Lokativ)']],
+      ['āyūṃṣi', ['1. pád mn. č. (Nominativ)', '2. pád mn. č. (Akuzativ)']],
+    ],
+  },
+  {
+    stem: 'vāc',
+    patternId: 'as-n',
+    gender: 'ženský (-c)',
+    meaning: 'řeč, slovo, hlas',
+    prio: 114,
+    forms: [
+      ['vāk', ['1. pád j. č. (Nominativ)']],
+      ['vāg', ['1. pád j. č. (Nominativ · sandhi)']],
+      ['vācam', ['2. pád j. č. (Akuzativ)']],
+      ['vācā', ['3. pád j. č. (Instrumentál)']],
+      ['vāce', ['4. pád j. č. (Dativ)']],
+      ['vācaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['vāci', ['7. pád j. č. (Lokativ)']],
+      ['vācām', ['6. pád mn. č. (Genitiv)']],
+      ['vāgbhiḥ', ['3. pád mn. č. (Instrumentál)']],
+      ['vākṣu', ['7. pád mn. č. (Lokativ)']],
+    ],
+  },
+  {
+    stem: 'upaniṣad',
+    patternId: 'as-n',
+    gender: 'ženský (-d)',
+    meaning: 'upanišada, posvátná nauka o jednotě Átman a Brahman',
+    prio: 114,
+    forms: [
+      ['upaniṣat', ['1. pád j. č. (Nominativ)']],
+      ['upaniṣad', ['1. pád j. č. (Nominativ · sandhi)']],
+      ['upaniṣadam', ['2. pád j. č. (Akuzativ)']],
+      ['upaniṣadā', ['3. pád j. č. (Instrumentál)']],
+      ['upaniṣade', ['4. pád j. č. (Dativ)']],
+      ['upaniṣadaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['upaniṣadi', ['7. pád j. č. (Lokativ)']],
+      ['upaniṣadām', ['6. pád mn. č. (Genitiv)']],
+      ['upaniṣatsu', ['7. pád mn. č. (Lokativ)']],
+    ],
+  },
+  {
+    stem: 'sampad',
+    patternId: 'as-n',
+    gender: 'ženský (-d)',
+    meaning: 'poklad, bohatství, duchovní dokonalost',
+    prio: 110,
+    forms: [
+      ['sampat', ['1. pád j. č. (Nominativ)']],
+      ['sampad', ['1. pád j. č. (Nominativ · sandhi)']],
+      ['sampadam', ['2. pád j. č. (Akuzativ)']],
+      ['sampadā', ['3. pád j. č. (Instrumentál)']],
+      ['sampadaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['sampadi', ['7. pád j. č. (Lokativ)']],
+    ],
+  },
+  {
+    stem: 'diś',
+    patternId: 'as-n',
+    gender: 'ženský (-ś)',
+    meaning: 'směr, světová strana',
+    prio: 110,
+    forms: [
+      ['dik', ['1. pád j. č. (Nominativ)']],
+      ['dig', ['1. pád j. č. (Nominativ · sandhi)']],
+      ['diśam', ['2. pád j. č. (Akuzativ)']],
+      ['diśā', ['3. pád j. č. (Instrumentál)']],
+      ['diśaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['diśi', ['7. pád j. č. (Lokativ)']],
+      ['diśām', ['6. pád mn. č. (Genitiv)']],
+      ['digbhiḥ', ['3. pád mn. č. (Instrumentál)']],
+    ],
+  },
+  {
+    stem: 'hṛd',
+    patternId: 'as-n',
+    gender: 'střední (-d)',
+    meaning: 'srdce, nejhlubší duchovní nitro',
+    prio: 114,
+    forms: [
+      ['hṛt', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['hṛd', ['1. pád j. č. (Nominativ)', '2. pád j. č. (Akuzativ)']],
+      ['hṛdā', ['3. pád j. č. (Instrumentál)']],
+      ['hṛde', ['4. pád j. č. (Dativ)']],
+      ['hṛdaḥ', ['5. pád j. č. (Ablativ)', '6. pád j. č. (Genitiv)']],
+      ['hṛdi', ['7. pád j. č. (Lokativ)']],
+      ['hṛdām', ['6. pád mn. č. (Genitiv)']],
+      ['hṛtsu', ['7. pád mn. č. (Lokativ)']],
+    ],
+  },
 ];
 
 // ----------------------------------------------------------------------------
@@ -842,6 +1119,16 @@ const CURATED_INDECLINABLES = [
   ['aprāṇo', 'bahuvrīhi (a- + prāṇaḥ)', 'bez dechu, bez životní energie (Muṇḍaka 2.1.2: aprāṇo hy amanāḥ śubhraḥ)'],
   ['pañcavidham', 'bahuvrīhi (pañca + vidha)', 'paterý, pětinásobný, pěti druhů'],
   ['gautama', 'oslovení (8. pád muž.)', 'ó Gautamo! (oslovení v upanišadách, např. Kaṭha 2.2.6)'],
+  ['adya', 'příslovce (avyaya)', 'dnes, nyní'],
+  ['svataḥ', 'příslovce (sva + -tas)', 'sám od sebe, samou svou přirozeností, nezávisle na vnější příčině'],
+  ['tadvat', 'příslovce (tad + -vat)', 'stejně tak, obdobně, podobně tomu (v sandhi tadvad)'],
+  ['māmṛtam', 'sandhi spojení (mā + amṛtam)', 'mě k nesmrtelnosti (mā = mě + amṛtam = nesmrtelnost)'],
+  ['brahmaiva', 'sandhi spojení (brahma + eva)', 'jedině Brahman, výlučně nejvyšší Absolutno (jīvo brahmaiva nāparaḥ)'],
+  ['nāparaḥ', 'sandhi spojení (na + aparaḥ)', 'nikoli jiný, ne jiný než (jīvo brahmaiva nāparaḥ)'],
+  ['ātmaiva', 'sandhi spojení (ātmā + eva)', 'jedině Já, samotný Átman (ātmā + eva)'],
+  ['ātmeti', 'sandhi spojení (ātmā + iti)', '„Já“ — takto (ātmā + citační částice iti)'],
+  ['evāham', 'sandhi spojení (eva + aham)', 'právě já, jedině já (eva + aham)'],
+  ['evaiṣa', 'sandhi spojení (eva + eṣa)', 'právě tento, jedině tento (eva + eṣa)'],
 ];
 
 // ----------------------------------------------------------------------------
@@ -883,6 +1170,68 @@ const ALGO_NOUN_RULES = [
   { suf: 'e', stemAdd: 'a', pattern: 'a-m', gender: 'muž./stř. (-a)', caseText: '7. pád j. č. (-e · lokativ)', strong: false },
 ];
 
+function toExactIastKey(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[ṃṁ]/g, 'm')
+    .replace(/[ṅñ]/g, 'n')
+    .replace(/[śṣ]/g, 's')
+    .replace(/ṭ/g, 't')
+    .replace(/ḍ/g, 'd')
+    .replace(/ṇ/g, 'n')
+    .replace(/[ṛṝ]/g, 'r')
+    .replace(/ḷ/g, 'l')
+    .replace(/[^a-zāīūḥ]/g, '');
+}
+
+// Přesné české významy jednotlivých pádů nejčastějších zájmen (aham, tvam, tad)
+const PRONOUN_CASE_CZ = {
+  aham: 'já (1. p. j. č.)',
+  mām: 'mě, mne (2. p. j. č.)',
+  mā: 'mě, mne (2. p. j. č. · též zákazová částice „ne-“)',
+  mayā: 'mnou (3. p. j. č.)',
+  mahyam: 'mně, mi (4. p. j. č.)',
+  me: 'mně, mi (4. p.) · můj, mého (6. p.)',
+  mat: 'ode mne, ze mne (5. p. j. č.)',
+  mama: 'můj, mého (6. p. j. č.)',
+  mayi: 've mně (7. p. j. č.)',
+  vayam: 'my (1. p. mn. č.)',
+  asmān: 'nás (2. p. mn. č.)',
+  naḥ: 'nás / nám / náš (enklitické mn. č.)',
+  asmābhiḥ: 'námi (3. p. mn. č.)',
+  asmabhyam: 'nám (4. p. mn. č.)',
+  asmat: 'od nás (5. p. mn. č.)',
+  asmākam: 'náš, našich (6. p. mn. č.)',
+  asmāsu: 'v nás (7. p. mn. č.)',
+  tvam: 'ty (1. p. j. č. · Tat tvam asi)',
+  tvām: 'tě, tebe (2. p. j. č.)',
+  tvā: 'tě, tebe (2. p. j. č.)',
+  tvayā: 'tebou (3. p. j. č.)',
+  tubhyam: 'tobě, ti (4. p. j. č.)',
+  te: 'tobě / tvůj (4./6. p. od tvam) · oni, ti (1. p. mn. č. od tad)',
+  tvat: 'od tebe (5. p. j. č.)',
+  tava: 'tvůj, tvého (6. p. j. č.)',
+  tvayi: 'v tobě (7. p. j. č.)',
+  yūyam: 'vy (1. p. mn. č.)',
+  yuṣmān: 'vás (2. p. mn. č.)',
+  vaḥ: 'vás / vám / váš (enklitické mn. č.)',
+  yuṣmābhiḥ: 'vámi (3. p. mn. č.)',
+  yuṣmabhyam: 'vám (4. p. mn. č.)',
+  yuṣmākam: 'váš, vašich (6. p. mn. č.)',
+  tat: 'to, ono (1./2. p. stř. · ve védántě Brahman — Tat tvam asi)',
+  tad: 'to, ono (sandhi od tat · ve védántě Brahman)',
+  tena: 'tím, jím, proto (3. p. j. č.)',
+  tasmai: 'tomu, jemu (4. p. j. č.)',
+  tasmāt: 'z toho, od toho, proto (5. p. j. č.)',
+  tasya: 'toho, jeho (6. p. j. č.)',
+  tasmin: 'v tom, v něm (7. p. j. č.)',
+  tāni: 'ta, tato (1./2. p. mn. č. stř.)',
+  taiḥ: 'těmi, jimi (3. p. mn. č.)',
+  tebhyaḥ: 'těm / od těch (4./5. p. mn. č.)',
+  teṣām: 'těch, jejich (6. p. mn. č.)',
+  teṣu: 'v těch, v nich (7. p. mn. č.)',
+};
+
 // ----------------------------------------------------------------------------
 // 6. Třída UniversalSanskritAnalyzer
 // ----------------------------------------------------------------------------
@@ -891,20 +1240,20 @@ export class UniversalSanskritAnalyzer {
     this.verbAnalyzer = new SanskritFormAnalyzer(allRoots);
     this.samasaAnalyzer = new SamasaAnalyzer(samasaVocabRows, samasaCorpus);
     this.nominalMap = new Map(); // asciiForm -> Array<NominalHit>
+    this.nominalExactMap = new Map(); // exactIast (zachovává ā/ī/ū/ḥ) -> Array<NominalHit>
     this.pronounMap = new Map(); // asciiForm -> PronounHit
     this.pronounExactMap = new Map(); // iastForm (bez ṃ/ṁ -> m, ale se zachováním délky ā/ī/ū) -> PronounHit
     this.indeclMap = new Map(); // asciiForm -> IndeclHit
     this._buildNominalIndex();
   }
 
-  _addNom(key, hit) {
+  _addNomToMap(targetMap, key, hit) {
     if (!key || key.length < 2) return;
-    let arr = this.nominalMap.get(key);
+    let arr = targetMap.get(key);
     if (!arr) {
       arr = [];
-      this.nominalMap.set(key, arr);
+      targetMap.set(key, arr);
     }
-    // Sluč stejný kmen do jednoho záznamu (shromáždi všechny pády, např. ātmanaḥ = 2. mn., 5. j., 6. j.)
     const existing = arr.find((x) => x.stem === hit.stem && x.patternId === hit.patternId);
     if (existing) {
       if (!existing.cases.includes(hit.caseLabel)) existing.cases.push(hit.caseLabel);
@@ -923,6 +1272,12 @@ export class UniversalSanskritAnalyzer {
         prio: hit.prio,
       });
     }
+  }
+
+  _addNom(key, hit) {
+    this._addNomToMap(this.nominalMap, key, hit);
+    const exKey = toExactIastKey(hit.formIast);
+    if (exKey) this._addNomToMap(this.nominalExactMap, exKey, hit);
   }
 
   _indexPatternWord(stem, pat, gender, meaning, prioBase) {
@@ -990,7 +1345,28 @@ export class UniversalSanskritAnalyzer {
     for (const [stem, patId, gender, meaning] of CURATED_NOUNS) {
       const pat = patById.get(patId);
       if (!pat) continue;
-      this._indexPatternWord(stem, pat, gender, meaning, patId === 'brahman' || patId === 'atman' ? 108 : 106);
+      const basePrio = patId === 'brahman' || patId === 'atman' || stem === 'sañjaya' ? 114 : 106;
+      this._indexPatternWord(stem, pat, gender, meaning, basePrio);
+    }
+
+    // 1b. Souhláskové kmeny advaita-védánty (sat, asat, jagat, mahat, cit, jyotis, cakṣus, vāc, upaniṣad, hṛd…)
+    for (const cn of CURATED_CONSONANT_NOUNS) {
+      for (const [formIast, casesArr] of cn.forms) {
+        const fk = toAsciiKey(formIast);
+        for (const cLabel of casesArr) {
+          this._addNom(fk, {
+            stem: cn.stem,
+            patternId: cn.patternId,
+            customizable: false,
+            gender: cn.gender,
+            meaning: cn.meaning,
+            formIast,
+            natva: false,
+            caseLabel: cLabel,
+            prio: cn.prio,
+          });
+        }
+      }
     }
 
     // 2. Zájmena z DECLENSION_PATTERNS (aham, tvam, tad-n)
@@ -1017,8 +1393,22 @@ export class UniversalSanskritAnalyzer {
           for (const vf of variants) {
             const fk = toAsciiKey(vf);
             if (fk.length < 2) continue;
+            const formExactKey = vf.toLowerCase().replace(/[ṃṁ]/g, 'm');
+            const specificMean = PRONOUN_CASE_CZ[formExactKey] || meaning;
             const prev = this.pronounMap.get(fk);
             const label = `${caseNum}. pád ${NUM_SHORT[n]} (${caseShort})`;
+            const exPrev = this.pronounExactMap.get(formExactKey);
+            if (exPrev && exPrev.lemma === lemma) {
+              if (!exPrev.cases.includes(label)) exPrev.cases.push(label);
+            } else if (!exPrev) {
+              this.pronounExactMap.set(formExactKey, {
+                lemma,
+                patternId: patId,
+                formIast: vf,
+                cases: [label],
+                meaning: specificMean,
+              });
+            }
             if (prev && prev.lemma === lemma) {
               if (!prev.cases.includes(label)) prev.cases.push(label);
             } else if (!prev) {
@@ -1027,7 +1417,7 @@ export class UniversalSanskritAnalyzer {
                 patternId: patId,
                 formIast: vf,
                 cases: [label],
-                meaning,
+                meaning: specificMean,
               });
             }
           }
@@ -1093,8 +1483,8 @@ export class UniversalSanskritAnalyzer {
     if (/[dcj]$/.test(ascii) && ascii.length >= 3) {
       push(ascii.slice(0, -1) + 't', `souhláskové sandhi (-t → -${ascii[ascii.length - 1]})`, 1);
     }
-    // -n -> -t před nosovkou (yasmān -> yasmāt, tasmān -> tasmāt, svasmān -> svasmāt)
-    if (/(?:sm|t|y)an$/.test(ascii) && ascii.length >= 5) {
+    // -n -> -t před nosovkou (jagan -> jagat, yasmān -> yasmāt, tasmān -> tasmāt, svasmān -> svasmāt, tan -> tat, yan -> yat, etan -> etat)
+    if (/(?:sm|t|y|g|s)an$/.test(ascii) && ascii.length >= 3) {
       push(ascii.slice(0, -1) + 't', 'nosovkové sandhi (-t → -n před n/m)', 1);
     }
     // -y -> -i (ity -> iti, śruty -> śruti, buddhy -> buddhi)
@@ -1108,8 +1498,49 @@ export class UniversalSanskritAnalyzer {
     return out;
   }
 
+  // Sandhi kandidáti se zachováním délky samohlásek (ā/ī/ū) — rozliší jīvaḥ/jīvo (j. č.) od jīvāḥ (mn. č.) a śāntiḥ (j. č.) od śāntīḥ (mn. č.)!
+  _nominalExactSandhiCandidates(exactKey) {
+    const out = [{ word: exactKey, sandhi: null, penalty: 0 }];
+    const seen = new Set([exactKey]);
+    const push = (w, s, p) => {
+      if (!w || w.length < 2 || seen.has(w)) return;
+      seen.add(w);
+      out.push({ word: w, sandhi: s, penalty: p });
+    };
+    if (exactKey.endsWith('nn') && exactKey.length >= 4) {
+      push(exactKey.slice(0, -1), 'sandhi zdvojení (-n → -nn před samohláskou)', 1);
+    }
+    // -o VŽDY pochází z krátkého -aḥ (NIKOLI z dlouhého -āḥ!)
+    if (exactKey.endsWith('o') && exactKey.length >= 2) {
+      push(exactKey.slice(0, -1) + 'aḥ', 'visarga-sandhi (-aḥ → -o před znělou hláskou)', 1);
+    }
+    if (/(u|i|a|e|o|ā|ī|ū)r$/.test(exactKey) && exactKey.length >= 3) {
+      const v = exactKey[exactKey.length - 2];
+      push(exactKey.slice(0, -1) + 'ḥ', `visarga-sandhi (-${v}ḥ → -${v}r)`, 1);
+    }
+    if (exactKey.endsWith('s') && exactKey.length >= 3) {
+      push(exactKey.slice(0, -1) + 'ḥ', 'visarga-sandhi (-ḥ → -s/-ś/-ṣ)', 2);
+    }
+    if (/[dcj]$/.test(exactKey) && exactKey.length >= 3) {
+      push(exactKey.slice(0, -1) + 't', `souhláskové sandhi (-t → -${exactKey[exactKey.length - 1]})`, 1);
+    }
+    if (/(?:smā|t|y|g|s)n$|an$/.test(exactKey) && exactKey.length >= 3) {
+      push(exactKey.slice(0, -1) + 't', 'nosovkové sandhi (-t → -n před n/m)', 1);
+    }
+    if (exactKey.endsWith('y') && exactKey.length >= 3) {
+      push(exactKey.slice(0, -1) + 'i', 'yaṇ-sandhi (-i → -y před samohláskou)', 1);
+    }
+    if (exactKey.endsWith('v') && exactKey.length >= 3) {
+      push(exactKey.slice(0, -1) + 'u', 'yaṇ-sandhi (-u → -v před samohláskou)', 1);
+    }
+    return out;
+  }
+
   _analyzeNominal(ascii, cleanedIast, dictLookup) {
     const cands = this._nominalSandhiCandidates(ascii);
+    const exactIast = toExactIastKey(cleanedIast);
+    const hasExactDiacritics = /[āīūḥo]$|[āīū]/.test(exactIast);
+    const exactCands = this._nominalExactSandhiCandidates(exactIast);
 
     // 1. Zájmeno (Sarvanāma) — nejprve přesná shoda délky samohlásek (taṃ/tam = muž. „jej“ vs. tām = žen. „ji“!)
     const exactPronKey = cleanedIast.toLowerCase().replace(/[ṃṁ]/g, 'm');
@@ -1147,17 +1578,19 @@ export class UniversalSanskritAnalyzer {
       }
     }
 
-    // 2. Kurátorované podstatné / přídavné jméno (všech 180+ pilířových kmenů × 24 tvarů)
-    for (const c of cands) {
-      const hits = this.nominalMap.get(c.word);
-      if (hits && hits.length) {
-        const best = hits.slice().sort((a, b) => b.prio - a.prio)[0];
+    // 2. Kurátorované podstatné / přídavné jméno (všech 200+ pilířových kmenů × 24 tvarů + souhláskové kmeny!)
+    //    Nejprve přesná shoda se zachováním délky samohlásek (jīvo -> jen j. č., śāntiḥ -> jen 1. j. č., nikdy mn. č. śāntīḥ!)
+    for (const ec of exactCands) {
+      const exHits = this.nominalExactMap.get(ec.word);
+      if (exHits && exHits.length) {
+        const best = exHits.slice().sort((a, b) => b.prio - a.prio)[0];
         const url = best.customizable
           ? `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&word=${encodeURIComponent(best.stem)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`
           : `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`;
         return {
           kind: 'noun',
-          score: best.prio + 10 - c.penalty * 3,
+          isCurated: true,
+          score: best.prio + 12 - ec.penalty * 3,
           formIast: best.formIast,
           formDeva: iastToDeva(best.formIast),
           stem: best.stem,
@@ -1167,9 +1600,64 @@ export class UniversalSanskritAnalyzer {
           cases: best.cases.slice(0, 4),
           meaning: best.meaning,
           natva: best.natva,
-          sandhi: c.sandhi,
+          sandhi: ec.sandhi,
           sklonovacUrl: url,
         };
+      }
+    }
+
+    if (!hasExactDiacritics) {
+      for (const c of cands) {
+        const hits = this.nominalMap.get(c.word);
+        if (hits && hits.length) {
+          const best = hits.slice().sort((a, b) => b.prio - a.prio)[0];
+          const url = best.customizable
+            ? `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&word=${encodeURIComponent(best.stem)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`
+            : `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`;
+          return {
+            kind: 'noun',
+            isCurated: true,
+            score: best.prio + 10 - c.penalty * 3,
+            formIast: best.formIast,
+            formDeva: iastToDeva(best.formIast),
+            stem: best.stem,
+            stemDeva: iastToDeva(best.stem),
+            gender: best.gender,
+            patternId: best.patternId,
+            cases: best.cases.slice(0, 4),
+            meaning: best.meaning,
+            natva: best.natva,
+            sandhi: c.sandhi,
+            sklonovacUrl: url,
+          };
+        }
+      }
+    } else {
+      // I s diakritikou zkus ASCII fallback pro případ drobného rozdílu v nosovce/retroflexu, ale jen po selhání exactMap
+      for (const c of cands) {
+        const hits = this.nominalMap.get(c.word);
+        if (hits && hits.length) {
+          const best = hits.slice().sort((a, b) => b.prio - a.prio)[0];
+          const url = best.customizable
+            ? `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&word=${encodeURIComponent(best.stem)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`
+            : `/sanskrt/?pattern=${encodeURIComponent(best.patternId)}&form=${encodeURIComponent(toAsciiKey(best.formIast))}#sklonovac`;
+          return {
+            kind: 'noun',
+            isCurated: true,
+            score: best.prio + 8 - c.penalty * 3,
+            formIast: best.formIast,
+            formDeva: iastToDeva(best.formIast),
+            stem: best.stem,
+            stemDeva: iastToDeva(best.stem),
+            gender: best.gender,
+            patternId: best.patternId,
+            cases: best.cases.slice(0, 4),
+            meaning: best.meaning,
+            natva: best.natva,
+            sandhi: c.sandhi,
+            sklonovacUrl: url,
+          };
+        }
       }
     }
 
@@ -1375,16 +1863,16 @@ export class UniversalSanskritAnalyzer {
     }
 
     // 5. Avagraha elize počátečního a- po -e / -o (např. ’nyat -> anyat, ’sau -> asau, ’tha -> atha, ’bhūt -> abhūt, ’rthaḥ -> arthaḥ)
+    //    NIKDY negeneruj falešnou samásu pouhým přilepením a- (jagan ≠ a-jagan!)
     if (ascii.length >= 3 && !/^[aeiou]/.test(ascii)) {
       const avRes = this.analyze('a' + cleanedIast, dictLookup, subOpts);
-      if (avRes && avRes.primary) {
+      if (avRes && avRes.primary && avRes.primary.kind !== 'samasa') {
         const p = avRes.primary;
         const hasReal = Boolean(p.wholeMeaning || p.meaning || p.czechForm || p.root?.meaning);
-        if (hasReal && p.score >= 95) {
+        if (hasReal && p.score >= 98) {
           const cloned = { ...p };
           const avNote = `avagraha-sandhi (’${cleanedIast} = a${cleanedIast} po koncovém -e / -o)`;
           if (cloned.kind === 'verb') cloned.sandhiNotes = [...(cloned.sandhiNotes || []), avNote];
-          else if (cloned.kind === 'samasa') cloned.sandhiNotes = [...(cloned.sandhiNotes || []), avNote];
           else cloned.sandhi = cloned.sandhi ? `${cloned.sandhi} · ${avNote}` : avNote;
           return { primary: cloned, secondary: null };
         }
@@ -1436,14 +1924,17 @@ export class UniversalSanskritAnalyzer {
     const wholeDict = typeof dictLookup === 'function' ? dictLookup(ascii, ascii, ascii) : null;
     // Cvi-složeniny (sādhāraṇīkaroti, ekībhavati, viṣayīkaroti…) rozpoznej vždy jako první!
     const cviMatch = ascii.length >= 6 ? this.samasaAnalyzer.analyzeCvi(ascii, cleanedIast, this.verbAnalyzer) : null;
-    // Běžný samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné prosté sloveso/příčestí ani zájmeno/částici
+    // Běžný samāsa rozbor spouštěj u delších slov (nebo slov se spojovníkem), když nejde o jednoznačné prosté sloveso/příčestí, zájmeno/částici ani kurátorované jednoduché jméno (tamaso, manasā, tapasā, tattva, samādhi…)
     const isStrongSimpleVerb = Boolean(
       topVerb && !cleanedIast.includes('-') && (topVerb.score >= 115 || (topVerb.score >= 100 && ascii.length <= 7))
     );
     const isPronounOrIndecl = Boolean(nomMatch && (nomMatch.kind === 'pronoun' || nomMatch.kind === 'indeclinable'));
+    const isCuratedSimpleNoun = Boolean(
+      nomMatch && nomMatch.isCurated && !cleanedIast.includes('-') && nomMatch.score >= 106
+    );
     const samasaMatch =
       cviMatch ||
-      (!isStrongSimpleVerb && !isPronounOrIndecl && ascii.length >= 6
+      (!isStrongSimpleVerb && !isPronounOrIndecl && !isCuratedSimpleNoun && ascii.length >= 6
         ? this.samasaAnalyzer.analyze(ascii, cleanedIast, wholeDict, this.verbAnalyzer)
         : null);
 
@@ -1462,8 +1953,14 @@ export class UniversalSanskritAnalyzer {
     }
 
     if (!verbRes && !nomMatch) return null;
-    if (verbRes && !nomMatch) return { primary: verbRes, secondary: null };
-    if (nomMatch && !verbRes) return { primary: nomMatch, secondary: null };
+    if (verbRes && !nomMatch) {
+      this._enrichCzechForm(verbRes, ascii, wholeDict);
+      return { primary: verbRes, secondary: null };
+    }
+    if (nomMatch && !verbRes) {
+      this._enrichCzechForm(nomMatch, ascii, wholeDict);
+      return { primary: nomMatch, secondary: null };
+    }
 
     // Obě možnosti existují — rozhodni inteligentně, co je hlavní gramatický výklad:
     // - Zájmena (asmin, tasya, aham, tvam, yat, kim) a částice (eva, iti, yathā, tathā, nanu) mají přednost před náhodnou slovesnou shodou
@@ -1489,7 +1986,44 @@ export class UniversalSanskritAnalyzer {
       secondary = null;
     }
 
+    this._enrichCzechForm(primary, ascii, wholeDict);
     return { primary, secondary };
+  }
+
+  _enrichCzechForm(item, ascii, wholeDict) {
+    if (!item || item.kind === 'samasa') return;
+
+    // Zlaté pravidlo: přesný kurátorovaný překlad TOHOTO konkrétního tvaru (PARTICLES nebo přesný tvar pro ne-kurátorovaná jména)
+    const exactCurated =
+      wholeDict && wholeDict.exactForm && wholeDict.meaning && wholeDict.meaning.length <= 120
+        ? wholeDict.meaning
+        : '';
+
+    if (item.kind === 'noun') {
+      if (exactCurated && (wholeDict.fromParticle || !item.isCurated)) {
+        item.czechForm = exactCurated;
+        item.verifiedSource = wholeDict.source || 'přesný rozbor v knihovně';
+      } else {
+        const stemAscii = toAsciiKey(item.stem || '');
+        const inflected = inflectCzechSubanta(stemAscii, item.meaning, item.cases);
+        if (inflected) item.czechForm = inflected;
+        else if (exactCurated) {
+          item.czechForm = exactCurated;
+          item.verifiedSource = wholeDict.source || 'přesný rozbor v knihovně';
+        }
+      }
+    } else if (item.kind === 'verb') {
+      if (exactCurated && (wholeDict.fromParticle || !item.czechForm)) {
+        item.czechForm = exactCurated;
+        item.verifiedSource = wholeDict.source || 'přesný rozbor v knihovně';
+      }
+    } else if (item.kind === 'pronoun' || item.kind === 'indeclinable') {
+      if (exactCurated && wholeDict.fromParticle) {
+        item.czechForm = exactCurated;
+      } else if (item.meaning) {
+        item.czechForm = item.meaning;
+      }
+    }
   }
 
   _wrapVerb(a, rawToken) {
@@ -1515,7 +2049,7 @@ export class UniversalSanskritAnalyzer {
       voiceLabel: a.voiceLabel,
       personLabel: a.personLabel,
       caseNote: a.caseNote,
-      czechForm: conjugateCzechVerbForm(a.root, a.tense, a.voice, a.personLabel, a.tenseLabel),
+      czechForm: conjugateCzechVerbForm(a.root, a.tense, a.voice, a.personLabel, a.tenseLabel, a.prefixes),
       sandhiNotes: a.sandhiNotes,
       extraNote: a.extraNote,
       derivedHint: a.derivedHint,
@@ -1527,35 +2061,120 @@ export class UniversalSanskritAnalyzer {
 
 // ----------------------------------------------------------------------------
 // 7b. Automatický český překlad vyčasovaného slovesného tvaru (pro všech 1 017 √dhātu!)
-//     Např. varṇayati -> „popisuje, líčí“ · prāhur -> „řekli / říkají“ · dṛśyante -> „jsou viděni“
+//     Např. varṇayati -> „popisuje, líčí“ · gamaya -> „veď!, doveď!, přiveď!“ · dṛśyante -> „jsou viděni“
 // ----------------------------------------------------------------------------
+// Kurátorované významy KAUZATIV (Ṇic · -aya-) klíčových kořenů advaita-védánty
+const CAUSATIVE_CZ_MAP = {
+  gam: ['vést', 'dovést', 'přivést'],
+  drs: ['ukazovat', 'zjevovat'],
+  budh: ['probouzet', 'poučovat'],
+  jna: ['oznamovat', 'dávat poznat'],
+  bhu: ['rozjímat', 'vytvářet', 'vyvolávat'],
+  kr: ['dávat učinit', 'působit'],
+  stha: ['ustavovat', 'klást', 'upevňovat'],
+  smr: ['připomínat'],
+  vrt: ['uvádět v pohyb', 'udržovat'],
+  sru: ['přednášet', 'sdělovat'],
+  jan: ['plodit', 'vyvolávat', 'rodit'],
+  nas: ['ničit', 'odstraňovat'],
+  muc: ['osvobozovat', 'propouštět'],
+  yuj: ['spojovat', 'sjednocovat'],
+  dhr: ['nést', 'udržovat'],
+  vid: ['oznamovat', 'vyjevovat'],
+  sam: ['tišit', 'uklidňovat'],
+  dam: ['krotit', 'ovládat'],
+  kas: ['osvětlovat', 'zjevovat'],
+  dip: ['rozsvěcet', 'osvětlovat'],
+  vis: ['vkládat', 'uvádět'],
+  pad: ['přivádět', 'dokazovat'],
+  ap: ['přivádět k dosažení'],
+  tyaj: ['přimět opustit'],
+  sudh: ['očišťovat'],
+  pu: ['očišťovat'],
+  tr: ['převádět přes'],
+  pat: ['srážet', 'svrhávat'],
+  nam: ['sklánět'],
+  jiv: ['oživovat'],
+  mr: ['usmrcovat'],
+  man: ['uctívat', 'dávat znát'],
+  car: ['konat', 'uvádět v praxi'],
+  ram: ['těšit', 'uklidňovat'],
+  tap: ['rozpalovat', 'trápit'],
+  vrdh: ['rozmnožovat', 'rozvíjet'],
+  pr: ['naplňovat'],
+  bhid: ['štěpit', 'rozdělovat'],
+  chid: ['dávat protnout'],
+  sr: ['vysílat', 'uvádět do proudu'],
+  srj: ['dávat vznikat'],
+  cal: ['uvádět do pohybu'],
+  kamp: ['rozechvívat'],
+  bha: ['ozařovat'],
+  dyut: ['ozařovat'],
+  sphur: ['rozzářit'],
+  sad: ['usazovat', 'klást'],
+  si: ['ukládat ke spánku'],
+  svap: ['uspávat'],
+  path: ['vyučovat'],
+  bhi: ['děsit'],
+  hrs: ['rozradostňovat'],
+  ruh: ['pěstovat', 'dávat růst'],
+  ni: ['dávat vést'],
+  da: ['dávat podat'],
+  dha: ['klást', 'ustavovat'],
+  vac: ['dávat promluvit'],
+  as: ['rozjímat', 'vytvářet', 'vyvolávat'],
+  klp: ['představovat si', 'promítat', 'utvářet'],
+  bhas: ['osvětlovat', 'ozařovat', 'zjevovat'],
+  sidh: ['uskutečňovat', 'dokazovat', 'dovršovat'],
+  sanj: ['spojovat', 'připoutávat'],
+  pra: ['přivádět k dosažení'],
+  kram: ['převádět'],
+  bhram: ['uvádět v blud'],
+  bhrams: ['svrhávat'],
+  ksubh: ['rozbouřit'],
+  arp: ['odevzdávat', 'klást'],
+  r: ['odevzdávat', 'vkládat'],
+};
+
 const IRREG_CZ_VERBS = {
   být: { p1s: 'jsem', p2s: 'jsi', p3s: 'je', p1p: 'jsme', p2p: 'jste', p3p: 'jsou', pastS: 'byl', pastP: 'byli', futS: 'bude', futP: 'budou', impS: 'buď!', impP: 'buďte!', passS: 'je', passP: 'jsou', pp: 'stavší se / jsoucí', presP: 'jsoucí' },
   jít: { p1s: 'jdu', p2s: 'jdeš', p3s: 'jde', p1p: 'jdeme', p2p: 'jdete', p3p: 'jdou', pastS: 'šel', pastP: 'šli', futS: 'půjde', futP: 'půjdou', impS: 'jdi!', impP: 'jděte!', pp: 'odešlý / došlý', presP: 'jdoucí' },
-  vědět: { p1s: 'vím', p2s: 'víš', p3s: 'ví', p1p: 'víme', p2p: 'víte', p3p: 'vědí', pastS: 'věděl', pastP: 'věděli', passS: 'je znám', passP: 'jsou známi', pp: 'poznaný / známý', presP: 'vědoucí' },
-  znát: { p1s: 'znám', p2s: 'znáš', p3s: 'zná', p1p: 'známe', p2p: 'znáte', p3p: 'znají', pastS: 'znal', pastP: 'znali', passS: 'je poznán', passP: 'jsou poznáni', pp: 'poznaný / známý', presP: 'znající' },
-  vidět: { p1s: 'vidím', p2s: 'vidíš', p3s: 'vidí', p1p: 'vidíme', p2p: 'vidíte', p3p: 'vidí', pastS: 'viděl', pastP: 'viděli', passS: 'je viděn / jeví se', passP: 'jsou viděni / jeví se', pp: 'viděný / spatřený', presP: 'vidící' },
-  slyšet: { p1s: 'slyším', p2s: 'slyšíš', p3s: 'slyší', p1p: 'slyšíme', p2p: 'slyšíte', p3p: 'slyší', pastS: 'slyšel', pastP: 'slyšeli', passS: 'je slyšen', passP: 'jsou slyšeni', pp: 'slyšený / vyslechnutý', presP: 'slyšící' },
-  říci: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', passS: 'je řečen / nazývá se', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
-  říct: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', passS: 'je řečen', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
-  říkat: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'říkal', pastP: 'říkali', passS: 'je řečen', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
-  mluvit: { p1s: 'mluvím', p2s: 'mluvíš', p3s: 'mluví', p1p: 'mluvíme', p2p: 'mluvíte', p3p: 'mluví', pastS: 'mluvil / pravil', pastP: 'mluvili / pravili', passS: 'je vysloven / nazývá se', passP: 'jsou vysloveni', pp: 'řečený / vyslovený', presP: 'mluvící' },
+  vést: { p1s: 'vedu', p2s: 'vedeš', p3s: 'vede', p1p: 'vedeme', p2p: 'vedete', p3p: 'vedou', pastS: 'vedl', pastP: 'vedli', impS: 'veď!', impP: 'veďte!', passS: 'je veden', passP: 'jsou vedeni', pp: 'vedený', presP: 'vedoucí' },
+  dovést: { p1s: 'dovedu', p2s: 'dovedeš', p3s: 'dovede', p1p: 'dovedeme', p2p: 'dovedete', p3p: 'dovedou', pastS: 'dovedl', pastP: 'dovedli', impS: 'doveď!', impP: 'doveďte!', passS: 'je doveden', passP: 'jsou dovedeni', pp: 'dovedený', presP: 'dovádějící' },
+  přivést: { p1s: 'přivedu', p2s: 'přivedeš', p3s: 'přivede', p1p: 'přivedeme', p2p: 'přivedete', p3p: 'přivedou', pastS: 'přivedl', pastP: 'přivedli', impS: 'přiveď!', impP: 'přiveďte!', passS: 'je přiveden', passP: 'jsou přivedeni', pp: 'přivedený', presP: 'přivádějící' },
+  nést: { p1s: 'nesu', p2s: 'neseš', p3s: 'nese', p1p: 'neseme', p2p: 'nesete', p3p: 'nesou', pastS: 'nesl', pastP: 'nesli', impS: 'nes!', impP: 'neste!', passS: 'je nesen', passP: 'jsou neseni', pp: 'nesený', presP: 'nesoucí' },
+  klást: { p1s: 'kladu', p2s: 'kladeš', p3s: 'klade', p1p: 'klademe', p2p: 'kladete', p3p: 'kladou', pastS: 'kladl', pastP: 'kladli', impS: 'klaď!', impP: 'klaďte!', pp: 'kladený', presP: 'kladoucí' },
+  vědět: { p1s: 'vím', p2s: 'víš', p3s: 'ví', p1p: 'víme', p2p: 'víte', p3p: 'vědí', pastS: 'věděl', pastP: 'věděli', impS: 'věz!', impP: 'vězte!', passS: 'je znám', passP: 'jsou známi', pp: 'poznaný / známý', presP: 'vědoucí' },
+  znát: { p1s: 'znám', p2s: 'znáš', p3s: 'zná', p1p: 'známe', p2p: 'znáte', p3p: 'znají', pastS: 'znal', pastP: 'znali', impS: 'znej!', impP: 'znejte!', passS: 'je poznán', passP: 'jsou poznáni', pp: 'poznaný / známý', presP: 'znající' },
+  vidět: { p1s: 'vidím', p2s: 'vidíš', p3s: 'vidí', p1p: 'vidíme', p2p: 'vidíte', p3p: 'vidí', pastS: 'viděl', pastP: 'viděli', impS: 'viď!', impP: 'viďte!', passS: 'je viděn / jeví se', passP: 'jsou viděni / jeví se', pp: 'viděný / spatřený', presP: 'vidící' },
+  slyšet: { p1s: 'slyším', p2s: 'slyšíš', p3s: 'slyší', p1p: 'slyšíme', p2p: 'slyšíte', p3p: 'slyší', pastS: 'slyšel', pastP: 'slyšeli', impS: 'slyš!', impP: 'slyšte!', passS: 'je slyšen', passP: 'jsou slyšeni', pp: 'slyšený / vyslechnutý', presP: 'slyšící' },
+  říci: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', impS: 'řekni!', impP: 'řekněte!', passS: 'je řečen / nazývá se', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
+  říct: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'řekl / pravil', pastP: 'řekli / říkají', impS: 'řekni!', impP: 'řekněte!', passS: 'je řečen', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
+  říkat: { p1s: 'říkám', p2s: 'říkáš', p3s: 'říká', p1p: 'říkáme', p2p: 'říkáte', p3p: 'říkají', pastS: 'říkal', pastP: 'říkali', impS: 'říkej!', impP: 'říkejte!', passS: 'je řečen', passP: 'jsou řečeni', pp: 'řečený / vyslovený', presP: 'říkající' },
+  mluvit: { p1s: 'mluvím', p2s: 'mluvíš', p3s: 'mluví', p1p: 'mluvíme', p2p: 'mluvíte', p3p: 'mluví', pastS: 'mluvil / pravil', pastP: 'mluvili / pravili', impS: 'mluv!', impP: 'mluvte!', passS: 'je vysloven / nazývá se', passP: 'jsou vysloveni', pp: 'řečený / vyslovený', presP: 'mluvící' },
   vyslovovat: { p1s: 'vyslovuji', p2s: 'vyslovuješ', p3s: 'vyslovuje', p1p: 'vyslovujeme', p2p: 'vyslovujete', p3p: 'vyslovují', pastS: 'vyslovoval', pastP: 'vyslovovali', pp: 'vyslovený', presP: 'vyslovující' },
   vykládat: { p1s: 'vykládám', p2s: 'vykládáš', p3s: 'vykládá', p1p: 'vykládáme', p2p: 'vykládáte', p3p: 'vykládají', pastS: 'vykládal', pastP: 'vykládali', pp: 'vyložený', presP: 'vykládající' },
-  činit: { p1s: 'činím', p2s: 'činíš', p3s: 'činí', p1p: 'činíme', p2p: 'činíte', p3p: 'činí', pastS: 'činil / učinil', pastP: 'činili / učinili', passS: 'je činěn / koná se', passP: 'jsou činěni', pp: 'učiněný / vykonaný', presP: 'činící' },
-  konat: { p1s: 'konám', p2s: 'konáš', p3s: 'koná', p1p: 'konáme', p2p: 'konáte', p3p: 'konají', pastS: 'konal', pastP: 'konali', passS: 'je konán', passP: 'jsou konáni', pp: 'vykonaný / konaný', presP: 'konající' },
+  činit: { p1s: 'činím', p2s: 'činíš', p3s: 'činí', p1p: 'činíme', p2p: 'činíte', p3p: 'činí', pastS: 'činil / učinil', pastP: 'činili / učinili', impS: 'čiň!', impP: 'čiňte!', passS: 'je činěn / koná se', passP: 'jsou činěni', pp: 'učiněný / vykonaný', presP: 'činící' },
+  konat: { p1s: 'konám', p2s: 'konáš', p3s: 'koná', p1p: 'konáme', p2p: 'konáte', p3p: 'konají', pastS: 'konal', pastP: 'konali', impS: 'konej!', impP: 'konejte!', passS: 'je konán', passP: 'jsou konáni', pp: 'vykonaný / konaný', presP: 'konající' },
   stát: { p1s: 'stojím', p2s: 'stojíš', p3s: 'stojí', p1p: 'stojíme', p2p: 'stojíte', p3p: 'stojí', pastS: 'stál', pastP: 'stáli', impS: 'stůj!', impP: 'stůjte!', pp: 'stojící / zakotvený', presP: 'stojící' },
-  dát: { p1s: 'dávám', p2s: 'dáváš', p3s: 'dává', p1p: 'dáváme', p2p: 'dáváte', p3p: 'dávají', pastS: 'dal', pastP: 'dali', passS: 'je dán', passP: 'jsou dáni', pp: 'daný', presP: 'dávající' },
+  dát: { p1s: 'dávám', p2s: 'dáváš', p3s: 'dává', p1p: 'dáváme', p2p: 'dáváte', p3p: 'dávají', pastS: 'dal', pastP: 'dali', impS: 'dej!', impP: 'dejte!', passS: 'je dán', passP: 'jsou dáni', pp: 'daný', presP: 'dávající' },
   moci: { p1s: 'mohu', p2s: 'můžeš', p3s: 'může', p1p: 'můžeme', p2p: 'můžete', p3p: 'mohou', pastS: 'mohl', pastP: 'mohli', pp: 'schopný', presP: 'mohoucí' },
   chtít: { p1s: 'chci', p2s: 'chceš', p3s: 'chce', p1p: 'chceme', p2p: 'chcete', p3p: 'chtějí', pastS: 'chtěl', pastP: 'chtěli', pp: 'chtěný / žádaný', presP: 'chtějící' },
-  žít: { p1s: 'žiji', p2s: 'žiješ', p3s: 'žije', p1p: 'žijeme', p2p: 'žijete', p3p: 'žijí', pastS: 'žil', pastP: 'žili', pp: 'prožitý', presP: 'žijící' },
-  chránit: { p1s: 'chráním', p2s: 'chráníš', p3s: 'chrání', p1p: 'chráníme', p2p: 'chráníte', p3p: 'chrání', pastS: 'chránil', pastP: 'chránili', passS: 'je chráněn', passP: 'jsou chráněni', pp: 'chráněný', presP: 'chránící' },
+  žít: { p1s: 'žiji', p2s: 'žiješ', p3s: 'žije', p1p: 'žijeme', p2p: 'žijete', p3p: 'žijí', pastS: 'žil', pastP: 'žili', impS: 'žij!', impP: 'žijte!', pp: 'prožitý', presP: 'žijící' },
+  chránit: { p1s: 'chráním', p2s: 'chráníš', p3s: 'chrání', p1p: 'chráníme', p2p: 'chráníte', p3p: 'chrání', pastS: 'chránil', pastP: 'chránili', impS: 'chraň!', impP: 'chraňte!', passS: 'je chráněn', passP: 'jsou chráněni', pp: 'chráněný', presP: 'chránící' },
   přijímat: { p1s: 'přijímám', p2s: 'přijímáš', p3s: 'přijímá', p1p: 'přijímáme', p2p: 'přijímáte', p3p: 'přijímají', pastS: 'přijímal', pastP: 'přijímali', pp: 'přijatý', presP: 'přijímající' },
-  poznat: { p1s: 'poznávám', p2s: 'poznáváš', p3s: 'poznává', p1p: 'poznáváme', p2p: 'poznáváte', p3p: 'poznávají', pastS: 'poznal', pastP: 'poznali', passS: 'je poznán', passP: 'jsou poznáni', pp: 'poznaný', presP: 'poznávající' },
+  poznat: { p1s: 'poznávám', p2s: 'poznáváš', p3s: 'poznává', p1p: 'poznáváme', p2p: 'poznáváte', p3p: 'poznávají', pastS: 'poznal', pastP: 'poznali', impS: 'poznej!', impP: 'poznejte!', passS: 'je poznán', passP: 'jsou poznáni', pp: 'poznaný', presP: 'poznávající' },
   stávat: { p1s: 'stávám', p2s: 'stáváš', p3s: 'stává', p1p: 'stáváme', p2p: 'stáváte', p3p: 'stávají', pastS: 'stával', pastP: 'stávali', pp: 'stavší se', presP: 'stávající se' },
-  osvobodit: { p1s: 'osvobozuji', p2s: 'osvobozuješ', p3s: 'osvobozuje', p1p: 'osvobozujeme', p2p: 'osvobozujete', p3p: 'osvobozují', pastS: 'osvobodil', pastP: 'osvobodili', pp: 'osvobozený', presP: 'osvobozující' },
-  propustit: { p1s: 'propouštím', p2s: 'propouštíš', p3s: 'propouští', p1p: 'propouštíme', p2p: 'propouštíte', p3p: 'propouští', pastS: 'propustil', pastP: 'propustili', pp: 'propuštěný / osvobozený', presP: 'propouštějící' },
-  dosáhnout: { p1s: 'dosahuji', p2s: 'dosahuješ', p3s: 'dosahuje', p1p: 'dosahujeme', p2p: 'dosahujete', p3p: 'dosahují', pastS: 'dosáhl', pastP: 'dosáhli', pp: 'dosažený', presP: 'dosahující' },
+  osvobodit: { p1s: 'osvobozuji', p2s: 'osvobozuješ', p3s: 'osvobozuje', p1p: 'osvobozujeme', p2p: 'osvobozujete', p3p: 'osvobozují', pastS: 'osvobodil', pastP: 'osvobodili', impS: 'osvoboď!', impP: 'osvoboďte!', pp: 'osvobozený', presP: 'osvobozující' },
+  propustit: { p1s: 'propouštím', p2s: 'propouštíš', p3s: 'propouští', p1p: 'propouštíme', p2p: 'propouštíte', p3p: 'propouští', pastS: 'propustil', pastP: 'propustili', impS: 'propusť!', impP: 'propusťte!', pp: 'propuštěný / osvobozený', presP: 'propouštějící' },
+  dosáhnout: { p1s: 'dosahuji', p2s: 'dosahuješ', p3s: 'dosahuje', p1p: 'dosahujeme', p2p: 'dosahujete', p3p: 'dosahují', pastS: 'dosáhl', pastP: 'dosáhli', impS: 'dosáhni!', impP: 'dosáhněte!', pp: 'dosažený', presP: 'dosahující' },
+  působit: { p1s: 'působím', p2s: 'působíš', p3s: 'působí', p1p: 'působíme', p2p: 'působíte', p3p: 'působí', pastS: 'působil', pastP: 'působili', impS: 'působ!', impP: 'působte!', pp: 'způsobený', presP: 'působící' },
+  ničit: { p1s: 'ničím', p2s: 'ničíš', p3s: 'ničí', p1p: 'ničíme', p2p: 'ničíte', p3p: 'ničí', pastS: 'ničil', pastP: 'ničili', impS: 'znič!', impP: 'zničte!', pp: 'zničený', presP: 'ničící' },
+  tišit: { p1s: 'tiším', p2s: 'tišíš', p3s: 'tiší', p1p: 'tišíme', p2p: 'tišíte', p3p: 'tiší', pastS: 'tišil', pastP: 'tišili', impS: 'tiš!', impP: 'tište!', pp: 'utišený', presP: 'tišící' },
+  krotit: { p1s: 'krotím', p2s: 'krotíš', p3s: 'krotí', p1p: 'krotíme', p2p: 'krotíte', p3p: 'krotí', pastS: 'krotil', pastP: 'krotili', impS: 'kroť!', impP: 'kroťte!', pp: 'zkrocený', presP: 'krotící' },
+  probouzet: { p1s: 'probouzím', p2s: 'probouzíš', p3s: 'probouzí', p1p: 'probouzíme', p2p: 'probouzíte', p3p: 'probouzí', pastS: 'probouzel', pastP: 'probouzeli', impS: 'probuď!', impP: 'probuďte!', pp: 'probuzený', presP: 'probouzející' },
+  ukazovat: { p1s: 'ukazuji', p2s: 'ukazuješ', p3s: 'ukazuje', p1p: 'ukazujeme', p2p: 'ukazujete', p3p: 'ukazují', pastS: 'ukazoval', pastP: 'ukazovali', impS: 'ukaž!', impP: 'ukažte!', pp: 'ukázaný', presP: 'ukazující' },
+  zjevovat: { p1s: 'zjevuji', p2s: 'zjevuješ', p3s: 'zjevuje', p1p: 'zjevujeme', p2p: 'zjevujete', p3p: 'zjevují', pastS: 'zjevoval', pastP: 'zjevovali', impS: 'zjev!', impP: 'zjevte!', pp: 'zjevený', presP: 'zjevující' },
 };
 
 function makeCzParticiple(rawInf, mode) {
@@ -1686,7 +2305,25 @@ function inflectOneCzInf(rawInf, personNum, isPl, tense, isPass) {
   return '';
 }
 
-function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel) {
+function negateCzParticiple(txt) {
+  return String(txt || '')
+    .split(/\s*,\s*/)
+    .map((piece) =>
+      piece
+        .split(/\s*\/\s*/)
+        .map((sub) => {
+          const s = sub.trim();
+          if (!s) return s;
+          if (/^má být\b/i.test(s)) return s.replace(/^má být/i, 'nemá být');
+          if (/^ne/i.test(s)) return s;
+          return 'ne' + s;
+        })
+        .join(' / ')
+    )
+    .join(', ');
+}
+
+function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel, prefixes = []) {
   if (!root || !root.meaning) return '';
   const tl = String(tenseLabel || '').toLowerCase();
   const isGerundive = /gerundiv/.test(tl);
@@ -1694,23 +2331,40 @@ function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel) {
   const isPresPart = /příčestí přít/.test(tl);
   const isGer = /přechodník|gerundium/.test(tl);
   const isInf = /infinitiv/.test(tl);
+  const isNeg = Array.isArray(prefixes) && prefixes.some((pr) => pr.key === 'neg-a' || pr.key === 'neg-an');
 
-  const infs = String(root.meaning)
-    .replace(/\([^)]*\)/g, '')
-    .split(/[,;]/)
-    .map((x) => x.trim())
-    .filter((x) => /^[a-záčďéěíňóřšťúůýž]+(\s+s[ei])?$/i.test(x))
-    .slice(0, 3);
+  const isCaus = String(tense || '').startsWith('caus') || /kauzativ/i.test(tl);
+  const rawTense = String(tense || 'lat').replace(/^caus-?/, '') || 'lat';
+  const rootKey = String(root.id || '').replace(/^ext-/, '').toLowerCase();
+
+  const infs = isCaus && CAUSATIVE_CZ_MAP[rootKey]
+    ? CAUSATIVE_CZ_MAP[rootKey]
+    : String(root.meaning)
+        .replace(/\([^)]*\)/g, '')
+        .split(/[,;]/)
+        .map((x) => x.trim())
+        .filter((x) => /^[a-záčďéěíňóřšťúůýž]+(\s+[a-záčďéěíňóřšťúůýž]+){0,3}$/i.test(x))
+        .slice(0, 3);
+
+  // Defektivní perfekta s přítomným významem: √vid (veda = ví/zná, viduḥ = vědí) a √ah (āha = praví/řekl, āhuḥ = praví/říkají)
+  const isPresMeaningPerf =
+    tense === 'lit' && (rootKey === 'vid' || rootKey === 'ah');
+  const effRawTense = isPresMeaningPerf ? 'lat' : rawTense;
 
   if (isPastPart || isPresPart || isGerundive) {
     const mode = isGerundive ? 'gerundive' : isPastPart ? 'pp' : 'presP';
     const forms = [];
     for (const inf of infs) {
-      const f = makeCzParticiple(inf, mode);
+      const tok = inf.split(/\s+/);
+      const fHead = makeCzParticiple(tok[0], mode);
+      const f = fHead && tok.length >= 2 && tok[1] !== 'se' && tok[1] !== 'si'
+        ? `${fHead} ${tok.slice(1).join(' ')}`
+        : fHead;
       if (f && !forms.some((prev) => prev.includes(f) || f.includes(prev))) forms.push(f);
       if (forms.length >= (isGerundive ? 1 : 2)) break;
     }
-    return forms.join(', ');
+    const joined = forms.join(', ');
+    return isNeg && joined ? negateCzParticiple(joined) : joined;
   }
 
   let personNum = 3;
@@ -1721,11 +2375,26 @@ function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel) {
   if (/mn\.\s*č\.|duál/.test(pl)) isPl = true;
 
   const isPass = voice === 'PASS' || /pasiv/i.test(tl);
-  const effTense = isInf ? 'inf' : isGer ? 'ger' : tense || 'lat';
+  const effTense = isInf ? 'inf' : isGer ? 'ger' : effRawTense;
+
+  // Pokud je kauzativ u kořene mimo CAUSATIVE_CZ_MAP, použij přirozenou kauzativní opisnou vazbu („působí, aby …“)
+  if (isCaus && !CAUSATIVE_CZ_MAP[rootKey] && infs.length) {
+    const causeHead = inflectOneCzInf('působit', personNum, isPl, effTense, false);
+    if (causeHead) return `${causeHead}, aby (${infs[0]})`;
+  }
 
   const forms = [];
-  for (const inf of infs.slice(0, 2)) {
-    const f = inflectOneCzInf(inf, personNum, isPl, effTense, isPass);
+  const limit = isCaus && CAUSATIVE_CZ_MAP[rootKey] ? 3 : 2;
+  for (const inf of infs.slice(0, limit)) {
+    // U dvouslovných/víceslovných výrazů (např. „dávat poznat“, „obětovat do ohně“) vyčasuj první sloveso a připoj zbytek
+    const tok = inf.split(/\s+/);
+    let f = '';
+    if (tok.length >= 2 && tok[1] !== 'se' && tok[1] !== 'si') {
+      const headF = inflectOneCzInf(tok[0], personNum, isPl, effTense, isPass);
+      f = headF ? `${headF.replace(/!$/, '')} ${tok.slice(1).join(' ')}${headF.endsWith('!') ? '!' : ''}` : '';
+    } else {
+      f = inflectOneCzInf(inf, personNum, isPl, effTense, isPass);
+    }
     if (f && !forms.includes(f)) forms.push(f);
   }
   return forms.join(', ');
@@ -1900,8 +2569,11 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       ? `<div class="ug-line ug-note"><strong>Poznámka:</strong> ${esc(p.extraNote)}</div>`
       : '';
 
+    const verbVerified = p.verifiedSource
+      ? `<span class="ug-corpus-tag" title="Ověřený překlad z knihovny">★ ${esc(p.verifiedSource)}</span>`
+      : '';
     const verbCzBox = p.czechForm
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span></div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${verbVerified}</div>`
       : '';
 
     bodyHtml = `
@@ -1936,6 +2608,12 @@ export function renderUniversalGrammarCard(result, rawQuery) {
     const natvaLine = p.natva
       ? `<div class="ug-line"><strong>Hláskové pravidlo ṇatva:</strong> po <em>r / ṛ / ṣ</em> se <em>n</em> mění na cerebrální <em>ṇ</em> (Pāṇini 8.4.1).</div>`
       : '';
+    const nounVerified = p.verifiedSource
+      ? `<span class="ug-corpus-tag" title="Ověřený překlad z knihovny">★ ${esc(p.verifiedSource)}</span>`
+      : '';
+    const nounCzBox = p.czechForm
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${nounVerified}</div>`
+      : '';
     bodyHtml = `
       <div class="ug-eq">
         <span class="ug-word">${esc(rawQuery.trim())}</span>
@@ -1946,7 +2624,8 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       <div class="ug-tags">
         ${p.cases.map((c) => `<span class="ug-tag ug-tag-main">${esc(c)}</span>`).join('')}
       </div>
-      ${p.meaning ? `<p class="ug-mean"><strong>Význam:</strong> ${esc(p.meaning)}</p>` : ''}
+      ${nounCzBox}
+      ${p.meaning ? `<p class="ug-mean"><strong>Základní význam kmene:</strong> ${esc(p.meaning)}</p>` : ''}
       ${sandhiLine}
       ${natvaLine}
       <div class="ug-links">
@@ -1955,6 +2634,9 @@ export function renderUniversalGrammarCard(result, rawQuery) {
   } else if (p.kind === 'pronoun') {
     badgeTitle = '✦ ZÁJMENO · GRAMATICKÝ ROZBOR (SARVANĀMA)';
     const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    const pronCzBox = p.czechForm
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span></div>`
+      : '';
     bodyHtml = `
       <div class="ug-eq">
         <span class="ug-word">${esc(rawQuery.trim())}</span>
@@ -1964,7 +2646,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       <div class="ug-tags">
         ${p.cases.slice(0, 4).map((c) => `<span class="ug-tag ug-tag-main">${esc(c)}</span>`).join('')}
       </div>
-      <p class="ug-mean"><strong>Význam:</strong> ${esc(p.meaning)}</p>
+      ${pronCzBox}
       ${sandhiLine}
       <div class="ug-links">
         <a class="ug-link ug-link-primary" href="${esc(p.sklonovacUrl)}">Otevřít tabulku skloňování zájmen →</a>
@@ -1972,13 +2654,16 @@ export function renderUniversalGrammarCard(result, rawQuery) {
   } else if (p.kind === 'indeclinable') {
     badgeTitle = '✦ NEOHEBNÝ VÝRAZ · GRAMATICKÝ ROZBOR (AVYAYA)';
     const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    const indCzBox = p.czechForm
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span></div>`
+      : '';
     bodyHtml = `
       <div class="ug-eq">
         <span class="ug-word">${esc(p.formIast)}</span>
         <span class="ug-deva" lang="sa" translate="no">${esc(p.formDeva)}</span>
         <span class="ug-gana">${esc(p.partOfSpeech)}</span>
       </div>
-      <p class="ug-mean"><strong>Význam:</strong> ${esc(p.meaning)}</p>
+      ${indCzBox}
       ${sandhiLine}
       <div class="ug-links">
         <a class="ug-link ug-link-primary" href="${esc(p.gramatikaUrl)}">Základy sanskrtské mluvnice &amp; sandhi →</a>
