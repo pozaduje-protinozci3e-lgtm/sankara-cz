@@ -671,7 +671,16 @@ const jsonLd = {
               `<a class="kosa-btn" href="/sanskrt/?q=${encodeURIComponent(e.w.replace(/^√/, ''))}#koreny">Karta kořene →</a>`
             );
           } else if (e.pat) {
-            const isCust = !['aham', 'tvam', 'tad-n', 'vat-m'].includes(e.pat);
+            const NON_CUST = new Set([
+              'aham', 'tvam', 'go',
+              'tad-m', 'tad-f', 'tad-n',
+              'idam-m', 'idam-f', 'idam-n',
+              'etad-m', 'etad-f', 'etad-n',
+              'adas-m', 'adas-f', 'adas-n',
+              'yad-m', 'yad-f', 'yad-n',
+              'kim-m', 'kim-f', 'kim-n',
+            ]);
+            const isCust = !NON_CUST.has(e.pat);
             const url = isCust
               ? `/sanskrt/?pattern=${encodeURIComponent(e.pat)}&word=${encodeURIComponent(e.w)}#sklonovac`
               : `/sanskrt/?pattern=${encodeURIComponent(e.pat)}#sklonovac`;

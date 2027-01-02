@@ -221,7 +221,7 @@ const jsonLd = {
           <a class="module-card" href="#sklonovac">
             <span class="mc-num">03</span>
             <span class="mc-title">Skloňovač jmen (Subanta)</span>
-            <span class="mc-sub">16 vzorů (ātman, brahman…) · 8 pádů · vlastní kmen</span>
+            <span class="mc-sub">54 Pāṇiniho vzorů · Ajanta · Halanta · všechna zájmena</span>
           </a>
           <a class="module-card" href="#gramatika">
             <span class="mc-num">04</span>
@@ -632,24 +632,55 @@ const jsonLd = {
           <p class="eyebrow">Oddíl 3 · Subanta · Všech 8 pádů (Aṣṭa vibhaktayaḥ)</p>
           <h2 id="sklonovac-heading">Interaktivní skloňovač jmen a zájmen</h2>
           <p class="section-lead">
-            Vyberte jeden ze <strong>16 pilířových vzorů advaita-védánty</strong> — včetně nepravidelných kmenů <strong>ātman</strong>, <strong>brahman</strong> a zájmen mahāvākyí (<em>aham</em>, <em>tvam</em>, <em>tad</em>). U pravidelných vzorů můžete zadat <strong>libovolné vlastní sanskrtské slovo</strong> a skloňovač automaticky uplatní i Pāṇiniho pravidlo <strong>ṇatva</strong> (změna <em>n → ṇ</em> po <em>r / ṛ / ṣ</em>, např. <em>śāstreṇa</em>, <em>īśvareṇa</em>).
+            Kompletní systém <strong>54 Pāṇiniho vzorů klasického sanskrtu</strong> rozdělený do tří přehledných skupin: všechny <strong>samohláskové kmeny</strong> (<em>Ajanta</em> vč. <em>camū, dhenu, madhu, vāri, mātṛ, go, nau</em>), všechny <strong>souhláskové kmeny</strong> (<em>Halanta</em> vč. <em>ātman, rājan, brahman, manas, cakṣus, jagat, vāc, upaniṣad, vidvas</em>) i <strong>kompletní soustava zájmen</strong> (<em>Sarvanāma</em> — <em>aham, tvam, tad, idam / ayam, etad, adas, yad, kim, sarva</em> ve všech třech rodech). Do zeleného pole můžete zadat libovolné z <strong>12 484 hesel</strong> našeho slovníku a skloňovač sám rozpozná správný vzor, uplatní pravidlo <strong>ṇatva</strong> a zobrazí český význam.
           </p>
         </div>
 
         <div class="workbench-panel">
-          <!-- Výběr vzoru (16 tlačítek) -->
-          <div class="wb-quick-strip" aria-label="16 vzorů skloňování">
+          <!-- Přepínač 3 gramatických skupin (Ajanta / Halanta / Sarvanāma) -->
+          <div class="decl-group-tabs" id="decl-group-tabs" role="tablist" aria-label="Skupiny skloňovacích vzorů">
+            <button type="button" class="decl-group-tab is-active" data-decl-group="ajanta" role="tab">
+              Samohláskové kmeny <span>Ajanta · {DECLENSION_PATTERNS.filter((p) => p.group === 'ajanta').length}</span>
+            </button>
+            <button type="button" class="decl-group-tab" data-decl-group="halanta" role="tab">
+              Souhláskové kmeny <span>Halanta · {DECLENSION_PATTERNS.filter((p) => p.group === 'halanta').length}</span>
+            </button>
+            <button type="button" class="decl-group-tab" data-decl-group="sarvanama" role="tab">
+              Zájmena <span>Sarvanāma · {DECLENSION_PATTERNS.filter((p) => p.group === 'sarvanama').length}</span>
+            </button>
+            <button type="button" class="decl-group-tab" data-decl-group="all" role="tab">
+              Všechny vzory <span>{DECLENSION_PATTERNS.length}</span>
+            </button>
+          </div>
+
+          <!-- Výběr vzoru (54 Pāṇiniho vzorů filtrovaných dle skupiny) -->
+          <div class="wb-quick-strip" aria-label="54 Pāṇiniho vzorů skloňování">
             <span class="wb-strip-lbl">Vyberte vzor skloňování:</span>
             <div class="wb-chips" id="decl-pattern-chips">
-              {DECLENSION_PATTERNS.map((p) => (
-                <button
-                  type="button"
-                  class={`wb-chip ${p.id === 'a-m' ? 'is-active' : ''}`}
-                  data-pattern-id={p.id}
-                >
-                  <strong>{p.defaultWord}</strong> <span class="chip-sub">({p.stemEnd ? '-' + p.stemEnd + ' ' : ''}{p.gender === 'maskulinum' ? 'm.' : p.gender === 'neutrum' ? 'n.' : p.gender === 'femininum' ? 'f.' : 'záj.'})</span>
-                </button>
-              ))}
+              {DECLENSION_PATTERNS.map((p) => {
+                const gShort =
+                  p.gender === 'maskulinum' ? 'm.'
+                  : p.gender === 'neutrum' ? 'n.'
+                  : p.gender === 'femininum' ? 'f.'
+                  : p.gender === 'm./f.' ? 'm./f.'
+                  : p.gender.includes('(m.)') ? 'm.'
+                  : p.gender.includes('(f.)') ? 'f.'
+                  : p.gender.includes('(n.)') ? 'n.'
+                  : p.gender.includes('1. os.') ? '1. os.'
+                  : p.gender.includes('2. os.') ? '2. os.'
+                  : 'záj.';
+                return (
+                  <button
+                    type="button"
+                    class={`wb-chip ${p.id === 'a-m' ? 'is-active' : ''}`}
+                    data-pattern-id={p.id}
+                    data-pattern-group={p.group || 'ajanta'}
+                    hidden={(p.group || 'ajanta') !== 'ajanta'}
+                  >
+                    <strong>{p.defaultWord}</strong> <span class="chip-sub">({p.stemEnd ? '-' + p.stemEnd + ' ' : ''}{gShort})</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -2079,6 +2110,7 @@ const jsonLd = {
       // 3. INTERAKTIVNÍ SKLOŇOVAČ JMEN A ZÁJMEN (SUBANTA · 8 PÁDŮ)
       // ======================================================================
       const declPatternBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#decl-pattern-chips .wb-chip'));
+      const declGroupBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#decl-group-tabs .decl-group-tab'));
       const declCustomBar = document.getElementById('decl-custom-bar');
       const declCustomInput = document.getElementById('decl-custom-word') as HTMLInputElement | null;
       const declResetBtn = document.getElementById('decl-reset-word') as HTMLButtonElement | null;
@@ -2090,9 +2122,25 @@ const jsonLd = {
       const declInfoNote = document.getElementById('decl-info-note');
       const declTbody = document.getElementById('decl-tbody');
 
+      let activeDeclGroup = 'ajanta';
       let activePatternId = 'a-m';
       let customWord = 'deva';
       let highlightDeclForm = '';
+
+      function setDeclGroup(grp: string) {
+        activeDeclGroup = grp;
+        declGroupBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.declGroup === grp));
+        declPatternBtns.forEach((b) => {
+          b.hidden = grp !== 'all' && b.dataset.patternGroup !== grp;
+        });
+      }
+
+      declGroupBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const grp = b.dataset.declGroup || 'ajanta';
+          setDeclGroup(grp);
+        });
+      });
 
       // Okamžité významy pro všechny výchozí vzory a příklady skloňovače (2–3 alternativy)
       const DECL_CORE_MEANINGS: Record<string, string> = {
@@ -2192,8 +2240,88 @@ const jsonLd = {
         asmad: 'já (kmen zájmena 1. os.)',
         tvam: 'ty (osobní zájmeno 2. os.)',
         yusmad: 'ty (kmen zájmena 2. os.)',
-        tat: 'to, ten, ta (ukazovací zájmeno)',
+        sah: 'ten, on (ukazovací zájmeno m.)',
+        sa: 'ta, ona (ukazovací zájmeno f.)',
+        tat: 'to (ukazovací zájmeno n.)',
         tad: 'to, ten, ta (ukazovací zájmeno)',
+        ayam: 'tento (blízké ukazovací zájmeno m.)',
+        iyam: 'tato (blízké ukazovací zájmeno f.)',
+        idam: 'toto (blízké ukazovací zájmeno n.)',
+        esah: 'tento zde (důrazné zájmeno m.)',
+        esa: 'tato zde (důrazné zájmeno f.)',
+        etat: 'toto zde (důrazné zájmeno n.)',
+        etad: 'toto zde (důrazné zájmeno)',
+        asau: 'onen tam (vzdálené zájmeno)',
+        adah: 'ono tam (vzdálené zájmeno n.)',
+        adas: 'onen, ono tam (vzdálené zájmeno)',
+        yah: 'který, jenž (vztažné zájmeno m.)',
+        ya: 'která, jež (vztažné zájmeno f.)',
+        yat: 'které, co (vztažné zájmeno n.)',
+        yad: 'který, jenž, co (vztažné zájmeno)',
+        kah: 'kdo? jaký? (tázací zájmeno m.)',
+        ka: 'která? jaká? (tázací zájmeno f.)',
+        kim: 'co? proč? (tázací zájmeno n.)',
+        sarva: 'všechen, každý, celý',
+        sarva_f: 'všechna, každá, celá',
+        visva: 'všechen, celý, vesmírný',
+        anya: 'jiný, odlišný, druhý',
+        eka: 'jeden, jediný, nedvojný',
+        para: 'nejvyšší, druhý, vzdálený',
+        purva: 'předchozí, dřívější, východní',
+        uttara: 'následující, vyšší, severní',
+        sva: 'vlastní, svůj, přirozený',
+        itara: 'jiný, ostatní, druhý',
+        camu: 'vojsko, armáda, šik',
+        vadhu: 'nevěsta, mladá žena, manželka',
+        tanu: 'tělo, podoba, tenký',
+        svasru: 'tchyně',
+        dhenu: 'kráva, dojná kráva, země',
+        rajju: 'provaz, lano, šňůra',
+        renu: 'prach, zrníčko prachu, pyl',
+        madhu: 'med, nektar, sladká esence',
+        vastu: 'skutečná věc, podstata, realita',
+        asru: 'slza',
+        janu: 'koleno',
+        daru: 'dřevo, kmen',
+        vari: 'voda, tekutina',
+        dadhi: 'kyselé mléko, tvaroh',
+        aksi: 'oko, zrak',
+        asthi: 'kost',
+        sri: 'krása, vznešenost, štěstí, Lakšmí',
+        dhi: 'intelekt, vhled, myšlenka, rozjímání',
+        hri: 'stud, skromnost, ostych',
+        bhi: 'strach, bázeň',
+        pitr: 'otec, předek',
+        bhratr: 'bratr',
+        matr: 'matka, původkyně',
+        duhitr: 'dcera',
+        go: 'kráva, země, paprsek, smysl, řeč',
+        nau: 'loď, člun, plavidlo',
+        rajan: 'král, panovník, vládce',
+        murdhan: 'hlava, temeno, vrchol',
+        havis: 'obětina, obětní dar',
+        jyotis: 'světlo, záře, jas',
+        caksus: 'oko, zrak, orgán vidění',
+        ayus: 'život, délka života, věk',
+        vapus: 'tělo, krásná podoba, zjev',
+        dhanus: 'luk, oblouk',
+        yajus: 'obětní formule, Jadžurvéda',
+        sat: 'jsoucí, pravé bytí, moudrý',
+        bhavat: 'Vy (uctivé oslovení), jsoucí',
+        gacchat: 'jdoucí, kráčející',
+        pasyat: 'vidoucí, hledící',
+        jagat: 'svět, vesmír, vše pohyblivé',
+        mahat: 'velký, mohutný, kosmický intelekt',
+        brhat: 'rozlehlý, mocný, vznešený',
+        upanisad: 'Upanišada, tajné učení, sezení u mistra',
+        sampad: 'duchovní poklad, hojnost, dokonalost',
+        apad: 'neštěstí, nouze, pohroma',
+        vac: 'řeč, slovo, hlas, bohyně řeči',
+        tvac: 'kůže, pokožka, kůra',
+        rc: 'posvátný verš, hymnus Rgvédy',
+        vidvas: 'mudrc, znalec, vědoucí',
+        brahmavidvas: 'znalec Brahman, osvícený mudrc',
+        hanumat: 'Hanumán',
       };
 
       const PRONOUN_AUTO_PATTERN: Record<string, { pat: string; word: string }> = {
@@ -2210,21 +2338,95 @@ const jsonLd = {
         tava: { pat: 'tvam', word: 'tvam' },
         tvayi: { pat: 'tvam', word: 'tvam' },
         yuyam: { pat: 'tvam', word: 'tvam' },
+        sah: { pat: 'tad-m', word: 'saḥ' },
         tat: { pat: 'tad-n', word: 'tat' },
         tad: { pat: 'tad-n', word: 'tat' },
-        sah: { pat: 'tad-n', word: 'tat' },
         tena: { pat: 'tad-n', word: 'tat' },
         tasmai: { pat: 'tad-n', word: 'tat' },
         tasmat: { pat: 'tad-n', word: 'tat' },
         tasya: { pat: 'tad-n', word: 'tat' },
         tasmin: { pat: 'tad-n', word: 'tat' },
+        tasyai: { pat: 'tad-f', word: 'sā' },
+        tasyah: { pat: 'tad-f', word: 'sā' },
+        tasyam: { pat: 'tad-f', word: 'sā' },
+        ayam: { pat: 'idam-m', word: 'ayam' },
+        imam: { pat: 'idam-m', word: 'ayam' },
+        imau: { pat: 'idam-m', word: 'ayam' },
+        iman: { pat: 'idam-m', word: 'ayam' },
+        anena: { pat: 'idam-m', word: 'ayam' },
+        asmai: { pat: 'idam-m', word: 'ayam' },
+        asmat: { pat: 'idam-m', word: 'ayam' },
+        asya: { pat: 'idam-m', word: 'ayam' },
+        asmin: { pat: 'idam-m', word: 'ayam' },
+        ebhih: { pat: 'idam-m', word: 'ayam' },
+        esam: { pat: 'idam-m', word: 'ayam' },
+        iyam: { pat: 'idam-f', word: 'iyam' },
+        anaya: { pat: 'idam-f', word: 'iyam' },
+        asyai: { pat: 'idam-f', word: 'iyam' },
+        asyah: { pat: 'idam-f', word: 'iyam' },
+        asyam: { pat: 'idam-f', word: 'iyam' },
+        idam: { pat: 'idam-n', word: 'idam' },
+        imani: { pat: 'idam-n', word: 'idam' },
+        esah: { pat: 'etad-m', word: 'eṣaḥ' },
+        etam: { pat: 'etad-m', word: 'eṣaḥ' },
+        etena: { pat: 'etad-m', word: 'eṣaḥ' },
+        etasmai: { pat: 'etad-m', word: 'eṣaḥ' },
+        etasmat: { pat: 'etad-m', word: 'eṣaḥ' },
+        etasya: { pat: 'etad-m', word: 'eṣaḥ' },
+        etasmin: { pat: 'etad-m', word: 'eṣaḥ' },
+        etasyai: { pat: 'etad-f', word: 'eṣā' },
+        etasyah: { pat: 'etad-f', word: 'eṣā' },
+        etasyam: { pat: 'etad-f', word: 'eṣā' },
+        etat: { pat: 'etad-n', word: 'etat' },
+        etad: { pat: 'etad-n', word: 'etat' },
+        asau: { pat: 'adas-m', word: 'asau' },
+        amum: { pat: 'adas-m', word: 'asau' },
+        amuna: { pat: 'adas-m', word: 'asau' },
+        amusmai: { pat: 'adas-m', word: 'asau' },
+        amusmat: { pat: 'adas-m', word: 'asau' },
+        amusya: { pat: 'adas-m', word: 'asau' },
+        amusmin: { pat: 'adas-m', word: 'asau' },
+        amuyah: { pat: 'adas-f', word: 'asau' },
+        amusyai: { pat: 'adas-f', word: 'asau' },
+        adah: { pat: 'adas-n', word: 'adaḥ' },
+        adas: { pat: 'adas-n', word: 'adaḥ' },
+        amuni: { pat: 'adas-n', word: 'adaḥ' },
+        yah: { pat: 'yad-m', word: 'yaḥ' },
+        yena: { pat: 'yad-m', word: 'yaḥ' },
+        yasmai: { pat: 'yad-m', word: 'yaḥ' },
+        yasmat: { pat: 'yad-m', word: 'yaḥ' },
+        yasya: { pat: 'yad-m', word: 'yaḥ' },
+        yasmin: { pat: 'yad-m', word: 'yaḥ' },
+        yasyai: { pat: 'yad-f', word: 'yā' },
+        yasyah: { pat: 'yad-f', word: 'yā' },
+        yasyam: { pat: 'yad-f', word: 'yā' },
+        yat: { pat: 'yad-n', word: 'yat' },
+        yad: { pat: 'yad-n', word: 'yat' },
+        kah: { pat: 'kim-m', word: 'kaḥ' },
+        kena: { pat: 'kim-m', word: 'kaḥ' },
+        kasmai: { pat: 'kim-m', word: 'kaḥ' },
+        kasmat: { pat: 'kim-m', word: 'kaḥ' },
+        kasya: { pat: 'kim-m', word: 'kaḥ' },
+        kasmin: { pat: 'kim-m', word: 'kaḥ' },
+        kasyai: { pat: 'kim-f', word: 'kā' },
+        kasyah: { pat: 'kim-f', word: 'kā' },
+        kasyam: { pat: 'kim-f', word: 'kā' },
+        kim: { pat: 'kim-n', word: 'kim' },
       };
 
       const PRONOUN_EXACT_IAST: Record<string, { pat: string; word: string }> = {
         'mām': { pat: 'aham', word: 'aham' },
         'mayā': { pat: 'aham', word: 'aham' },
         'tvām': { pat: 'tvam', word: 'tvam' },
-        'sā': { pat: 'tad-n', word: 'tat' },
+        'sā': { pat: 'tad-f', word: 'sā' },
+        'tām': { pat: 'tad-f', word: 'sā' },
+        'imām': { pat: 'idam-f', word: 'iyam' },
+        'eṣā': { pat: 'etad-f', word: 'eṣā' },
+        'yā': { pat: 'yad-f', word: 'yā' },
+        'kā': { pat: 'kim-f', word: 'kā' },
+        'go': { pat: 'go', word: 'go' },
+        'gauḥ': { pat: 'go', word: 'go' },
+        'gām': { pat: 'go', word: 'go' },
       };
 
       // Rychlá mapa vzorů pro všechny výchozí a příkladové kmeny
@@ -2319,12 +2521,16 @@ const jsonLd = {
           return false;
         }
 
-        // 2. Nepravidelné kmeny na -ātman / -brahman / -karman / -janman / -nāman / -vat
+        // 2. Nepravidelné kmeny na -ātman / -brahman / -rājan / -vat / -mat / -vidvas
         let detected = '';
         if (ak.endsWith('atman')) detected = 'atman';
         else if (ak.endsWith('brahman') || ak === 'karman' || ak === 'janman' || ak === 'naman') detected = 'brahman';
-        else if (ak.length >= 5 && ak.endsWith('vat')) detected = 'vat-m';
-        // 3. Všechny známé vzorové kmeny a příklady
+        else if (ak.endsWith('rajan')) detected = 'rajan';
+        else if (ak.endsWith('vidvas')) detected = 'vas-m';
+        else if (ak.length >= 5 && (ak.endsWith('vat') || ak.endsWith('mat'))) detected = 'vat-m';
+        // 3. Všechny známé vzorové kmeny a příklady (s respektem k dlouhým/krátkým samohláskám)
+        else if (wLow === 'sarvā' || wLow === 'anyā' || wLow === 'ekā' || wLow === 'parā') detected = 'sarva-f';
+        else if (wLow === 'camū' || wLow === 'vadhū' || wLow === 'tanū' || wLow === 'śvaśrū') detected = 'uu-f';
         else if (DECL_CORE_PATTERNS.has(ak)) detected = DECL_CORE_PATTERNS.get(ak) || '';
         // 4. Přesný vzor z naší databáze Śaṅkara-kośa (12 484 hesel)
         else if (declKosaPatExact && declKosaPatAscii) {
@@ -2340,9 +2546,16 @@ const jsonLd = {
         if (!detected && curPat && (!curPat.customizable || (curPat.stemEnd && !wLow.endsWith(curPat.stemEnd)))) {
           if (wLow.endsWith('ā')) detected = 'aa-f';
           else if (wLow.endsWith('ī')) detected = 'ii-f';
+          else if (wLow.endsWith('ū')) detected = 'uu-f';
           else if (wLow.endsWith('ṛ')) detected = 'r-m';
+          else if (wLow.endsWith('au') && wLow.length <= 6) detected = 'nau';
           else if (wLow.endsWith('in') && wLow.length >= 4) detected = 'in-m';
+          else if (wLow.endsWith('is') && wLow.length >= 4) detected = 'is-n';
+          else if (wLow.endsWith('us') && wLow.length >= 4) detected = 'us-n';
           else if (wLow.endsWith('as') && wLow.length >= 4) detected = 'as-n';
+          else if (wLow.endsWith('d') && wLow.length >= 3) detected = 'd-f';
+          else if (wLow.endsWith('c') && wLow.length >= 3) detected = 'c-f';
+          else if (wLow.endsWith('t') && wLow.length >= 3) detected = 't-n';
           else if (wLow.endsWith('i')) detected = 'i-m';
           else if (wLow.endsWith('u')) detected = 'u-m';
           else if (wLow.endsWith('a') && wLow.length >= 3) detected = 'a-m';
@@ -2397,12 +2610,22 @@ const jsonLd = {
         if (stemEnd && clean.endsWith(stemEnd) && clean.length > stemEnd.length) {
           return clean.slice(0, -stemEnd.length);
         }
+        const endAscii = toAsciiKey(stemEnd);
+        if (endAscii && clean.endsWith(endAscii) && clean.length > endAscii.length) {
+          return clean.slice(0, -endAscii.length);
+        }
         return clean;
       }
 
       function renderDecliner() {
         const pat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId) || DECLENSION_PATTERNS[0];
         if (!pat || !declTbody) return;
+
+        // Automaticky přepni záložku skupiny (Ajanta / Halanta / Sarvanāma), pokud je aktivní vzor v jiné skupině
+        const patGrp = pat.group || 'ajanta';
+        if (activeDeclGroup !== 'all' && activeDeclGroup !== patGrp) {
+          setDeclGroup(patGrp);
+        }
 
         declPatternBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.patternId === pat.id));
 
@@ -2412,7 +2635,7 @@ const jsonLd = {
           if (declCustomInput.value !== customWord) declCustomInput.value = customWord;
         }
 
-        // Example chips (pro zájmena rychlé přepnutí mezi aham / tvam / tat)
+        // Example chips (pro zájmena rychlé přepnutí mezi všemi rody daného zájmena)
         if (declExChips) {
           if (pat.customizable) {
             const exList = pat.examples
@@ -2433,12 +2656,23 @@ const jsonLd = {
               });
             });
           } else {
-            const pronChips = [
-              { id: 'aham', label: 'aham (já)' },
-              { id: 'tvam', label: 'tvam (ty)' },
-              { id: 'tad-n', label: 'tat / tad (to)' },
-            ];
-            declExChips.innerHTML = pronChips
+            const pronFamily: { id: string; label: string }[] =
+              pat.id.startsWith('idam-')
+                ? [{ id: 'idam-m', label: 'ayam (m.)' }, { id: 'idam-f', label: 'iyam (f.)' }, { id: 'idam-n', label: 'idam (n.)' }]
+                : pat.id.startsWith('tad-')
+                ? [{ id: 'tad-m', label: 'saḥ (m.)' }, { id: 'tad-f', label: 'sā (f.)' }, { id: 'tad-n', label: 'tat (n.)' }]
+                : pat.id.startsWith('etad-')
+                ? [{ id: 'etad-m', label: 'eṣaḥ (m.)' }, { id: 'etad-f', label: 'eṣā (f.)' }, { id: 'etad-n', label: 'etat (n.)' }]
+                : pat.id.startsWith('adas-')
+                ? [{ id: 'adas-m', label: 'asau (m.)' }, { id: 'adas-f', label: 'asau (f.)' }, { id: 'adas-n', label: 'adaḥ (n.)' }]
+                : pat.id.startsWith('yad-')
+                ? [{ id: 'yad-m', label: 'yaḥ (m.)' }, { id: 'yad-f', label: 'yā (f.)' }, { id: 'yad-n', label: 'yat (n.)' }]
+                : pat.id.startsWith('kim-')
+                ? [{ id: 'kim-m', label: 'kaḥ (m.)' }, { id: 'kim-f', label: 'kā (f.)' }, { id: 'kim-n', label: 'kim (n.)' }]
+                : pat.id === 'go'
+                ? [{ id: 'go', label: 'go (-o)' }, { id: 'nau', label: 'nau (-au)' }]
+                : [{ id: 'aham', label: 'aham (já)' }, { id: 'tvam', label: 'tvam (ty)' }, { id: 'tad-n', label: 'tat (to)' }, { id: 'idam-m', label: 'ayam (tento)' }];
+            declExChips.innerHTML = pronFamily
               .map(
                 (pc) =>
                   `<button type="button" class="mini-ex-chip ${pc.id === pat.id ? 'is-active' : ''}" data-pron-pat="${pc.id}">${pc.label}</button>`
@@ -2458,7 +2692,7 @@ const jsonLd = {
 
         const effectiveWord = pat.customizable ? (customWord.trim() || pat.defaultWord) : pat.defaultWord;
         const base = pat.customizable ? extractStemBase(effectiveWord, pat.stemEnd) : '';
-        const useNatva = pat.customizable && ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'ii-f', 'u-m', 'brahman'].includes(pat.id) && needsNatva(base);
+        const useNatva = pat.customizable && ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'i-n', 'ii-f', 'ii-mono', 'u-m', 'u-f', 'u-n', 'uu-f', 'in-m', 'in-n', 'brahman', 'sarva-m', 'sarva-n'].includes(pat.id) && needsNatva(base);
         const nChar = useNatva ? 'ṇ' : 'n';
 
         if (declNatvaBadge) declNatvaBadge.hidden = !useNatva;
@@ -4178,6 +4412,53 @@ const jsonLd = {
     color: var(--muted);
     max-width: 290px;
     line-height: 1.4;
+  }
+
+  /* 3-group declension tabs (Ajanta / Halanta / Sarvanāma) */
+  .decl-group-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .decl-group-tab {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--heading);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    transition: all 0.14s ease;
+  }
+
+  .decl-group-tab span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.82;
+  }
+
+  .decl-group-tab:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .decl-group-tab.is-active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .decl-group-tab.is-active span {
+    color: rgba(255, 255, 255, 0.9);
   }
 
   /* Decliner custom input bar */
