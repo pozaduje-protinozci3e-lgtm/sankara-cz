@@ -512,19 +512,20 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
               }];
             }
           }
-          // Kliknutí v mantře / verši dne / kartě (např. .mangala-box na úvodní straně) -> vytáhni český překlad téže mantry/verše
-          const cardHost = wordEl.closest('.mangala-box, .dw-card, .vd-card, .mv-card, .topic-card, .sample-card, .dr-card');
+          // Kliknutí v mantře / verši dne / kartě (např. .daily-widget, .vd-stage, .mangala-box, .mv-card) -> vytáhni český překlad téže mantry/verše
+          const cardHost = wordEl.closest('.daily-widget, .vd-stage, .vd-card, .mangala-box, .mv-card, .topic-card, .sample-card, .dr-card');
           if (cardHost) {
-            const czEl = cardHost.querySelector('.mangala-meaning, .dw-cz, .vd-cz, .mv-cz, .topic-cz, .sample-cz, .dr-cz, blockquote');
+            const czEl = cardHost.querySelector('.dw-translation, .vd-translation, .mangala-meaning, .dw-cz, .vd-cz, .mv-cz, .topic-intro, .dr-teaches, .sample-cz, blockquote');
             const czTxt = czEl ? czEl.textContent.replace(/\s+/g, ' ').trim() : '';
             if (czTxt && czTxt.length >= 6) {
               return [{
                 w: qRaw,
                 d: '',
                 t: czTxt,
-                e: 'Kontextový překlad právě čtené mantry / verše na této stránce.',
+                e: 'Kontextový překlad právě čteného verše / mantry na této stránce.',
                 r: [],
                 isSentence: true,
+                customBadge: '★ Překlad tohoto verše',
               }];
             }
           }
@@ -854,7 +855,97 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         return scored;
       }
 
-      async function runLookup(raw, contextItems, fromVerse) {
+      // ZLATÉ PRAVIDLO ŽIVÉ STRÁNKY:
+      // Vždy nejprve zkontroluj, zda se hledané slovo nachází přímo na stránce, kde student právě otevřel okno etymologie
+      // (ať už na slovo klikl, nebo ho dopsal ručně). Vytáhni jeho okolní sanskrtská slova i český překlad verše/věty!
+      function findLivePageContext(qRaw, clickedEl) {
+        const cleanQ = norm(qRaw).replace(/[^a-z]/g, '');
+        if (cleanQ.length < 2) return null;
+
+        let targetEl = clickedEl || null;
+        if (!targetEl) {
+          const allWords = document.querySelectorAll('.skt-click-word');
+          const vpMid = window.innerHeight * 0.45;
+          let bestDist = Infinity;
+          for (let i = 0; i < allWords.length; i++) {
+            const el = allWords[i];
+            if (el.closest('#ety-lookup-panel')) continue;
+            const wTxt = el.getAttribute('data-skt-word') || el.textContent || '';
+            if (norm(wTxt).replace(/[^a-z]/g, '') !== cleanQ) continue;
+            const rect = el.getBoundingClientRect();
+            const d = rect.height > 0 ? Math.abs((rect.top + rect.bottom) / 2 - vpMid) : 99999;
+            if (d < bestDist) {
+              bestDist = d;
+              targetEl = el;
+            }
+          }
+        }
+        if (!targetEl) return null;
+
+        // Najdi okolní sanskrtská slova v témže verši / závorce
+        const scope =
+          targetEl.closest('.mula-iast, .colophon-iast, .mangala-iast, .sample-iast, .dw-iast, .vd-iast, .mv-iast, .dr-iast, .topic-iast, .ss-iast, em, i') ||
+          targetEl.parentElement;
+        const prevWords = [];
+        const nextWords = [];
+        let verseIast = '';
+        if (scope) {
+          verseIast = (scope.textContent || '').replace(/\s+/g, ' ').trim();
+          const sibs = Array.from(scope.querySelectorAll('.skt-click-word'));
+          const idx = sibs.indexOf(targetEl);
+          if (idx !== -1) {
+            for (let k = Math.max(0, idx - 6); k < idx; k++) {
+              const nw = norm(sibs[k].getAttribute('data-skt-word') || sibs[k].textContent || '').replace(/[^a-z]/g, '');
+              if (nw) prevWords.push(nw);
+            }
+            for (let k = idx + 1; k < Math.min(sibs.length, idx + 7); k++) {
+              const nw = norm(sibs[k].getAttribute('data-skt-word') || sibs[k].textContent || '').replace(/[^a-z]/g, '');
+              if (nw) nextWords.push(nw);
+            }
+          }
+        }
+
+        // Najdi český překlad téhož verše / mantry / věty přímo na této stránce
+        let czechText = '';
+        const cardHost = targetEl.closest('.daily-widget, .vd-stage, .vd-card, .mangala-box, .mv-card, .topic-card, .sample-card, .dr-card');
+        if (cardHost) {
+          const czEl = cardHost.querySelector('.dw-translation, .vd-translation, .mangala-meaning, .dw-cz, .vd-cz, .mv-cz, .topic-intro, .dr-teaches, .sample-cz, blockquote');
+          if (czEl) czechText = czEl.textContent.replace(/\s+/g, ' ').trim();
+        }
+        if (!czechText) {
+          const mulaBox = targetEl.closest('.mula-box');
+          if (mulaBox) {
+            let el = mulaBox.nextElementSibling;
+            let steps = 0;
+            while (el && steps < 25) {
+              if (el.matches('h2, .mula-box') || (el.classList && el.classList.contains('sl-heading-wrapper') && el.querySelector('h2'))) break;
+              if (el.matches('blockquote, .phil-quote, .mangala-meaning')) {
+                czechText = el.textContent.replace(/\s+/g, ' ').trim();
+                break;
+              }
+              if (el.matches('p') && /[ěščřžýáíéóúůďťň]/i.test(el.textContent || '') && !/^\s*(1\.|2\.|BHĀṢYA)/i.test(el.textContent || '')) {
+                czechText = el.textContent.replace(/\s+/g, ' ').trim().slice(0, 320);
+                break;
+              }
+              el = el.nextElementSibling;
+              steps++;
+            }
+          } else {
+            const emEl = targetEl.closest('em, i');
+            if (emEl) czechText = extractClauseBeforeEm(emEl, true);
+          }
+        }
+
+        return {
+          onPage: true,
+          verseIast,
+          prevWords,
+          nextWords,
+          czechText,
+        };
+      }
+
+      async function runLookup(raw, contextItems, fromVerse, clickedEl) {
         const query = raw.trim();
         lookupToken += 1;
         const myToken = lookupToken;
@@ -954,13 +1045,29 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
           return null;
         };
 
+        // ZLATÉ PRAVIDLO ŽIVÉ STRÁNKY: ověř, zda se slovo nachází na právě otevřené stránce, a vytáhni jeho okolní kontext & překlad
+        const pageContext = !isRootQuery ? findLivePageContext(qRaw, clickedEl || null) : null;
+        if (!currentContextItems.length && pageContext && pageContext.czechText) {
+          currentContextItems = [{
+            w: qRaw,
+            d: '',
+            t: pageContext.czechText,
+            e: 'Kontextový překlad z právě otevřené stránky (Zlaté pravidlo: slovo se nachází v tomto textu).',
+            r: [],
+            isSentence: true,
+            customBadge: '★ Překlad verše na této stránce',
+          }];
+        }
+
         const forceSkt = Boolean(
-          fromVerse || ['tam', 'sa', 'na', 'tu', 'va', 'hi', 'ca', 'he', 'nu', 'ha', 'ta', 'pi', 'py', 'hy', 'tv', 'ham', 'sti'].includes(qNorm)
+          fromVerse ||
+          (pageContext && pageContext.onPage) ||
+          ['tam', 'sa', 'na', 'tu', 'va', 'hi', 'ca', 'he', 'nu', 'ha', 'ta', 'pi', 'py', 'hy', 'tv', 'ham', 'sti'].includes(qNorm)
         );
         let hasGram = false;
         const gramPromise =
           !isRootQuery && typeof window.__sankaraAnalyzeGrammar === 'function'
-            ? window.__sankaraAnalyzeGrammar(qRaw, dictLookup, { forceSanskrit: forceSkt })
+            ? window.__sankaraAnalyzeGrammar(qRaw, dictLookup, { forceSanskrit: forceSkt, pageContext })
                 .then((g) => {
                   if (myToken !== lookupToken || !g || !g.html || !gramSlot) return false;
                   gramSlot.innerHTML = g.html;
@@ -1037,7 +1144,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         appendNextBatch(query);
       }
 
-      function openPanel(initialQuery, contextItems, fromVerse) {
+      function openPanel(initialQuery, contextItems, fromVerse, clickedEl) {
         positionPanel();
         isOpen = true;
         backdrop.hidden = false;
@@ -1048,7 +1155,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (typeof initialQuery === 'string' && initialQuery.trim()) {
           input.value = initialQuery.trim();
           syncClear();
-          runLookup(input.value, contextItems, Boolean(fromVerse));
+          runLookup(input.value, contextItems, Boolean(fromVerse), clickedEl || null);
         } else if (!input.value.trim()) {
           showEmpty();
         }
@@ -1252,7 +1359,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (sel.length > 0 && sel !== word) return;
         const mulaBox = wordEl.closest('.mula-box');
         const ctx = extractVerseSamasaContext(mulaBox, word, wordEl);
-        openPanel(word, ctx, true);
+        openPanel(word, ctx, true, wordEl);
       });
 
       document.addEventListener('keydown', (e) => {
@@ -1264,7 +1371,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
         if (!word) return;
         const mulaBox = wordEl.closest('.mula-box');
         const ctx = extractVerseSamasaContext(mulaBox, word, wordEl);
-        openPanel(word, ctx, true);
+        openPanel(word, ctx, true, wordEl);
       });
 
       enhanceClickableSanskritVerses();

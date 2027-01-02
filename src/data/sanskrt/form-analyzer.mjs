@@ -102,6 +102,7 @@ export const TENSE_LABELS = {
   lrt: 'Budoucí čas (Lṛṭ)',
   lit: 'Perfektum · minulý/gnómický čas (Liṭ)',
   lun: 'Aorist · dějový minulý čas (Luṅ)',
+  inj: 'Injunktiv aoristu · zákazový rozkazovací způsob (mā + Luṅ)',
   pp: 'Příčestí minulé trpné (Kta · -ta/-na)',
   ger: 'Přechodník / gerundium (Ktvā / Lyap)',
   inf: 'Infinitiv (Tumun · -tum)',
@@ -207,7 +208,7 @@ const CURATED_FORMS = [
   ['vid', 'vidyuḥ', 'vidhilin', 'P', 0, 2],
   ['vid', 'vedya', 'gerundive', 'PASS', -1, -1],
 
-  // √bhū — babhūva, abhūt, bhūyāt
+  // √bhū — babhūva, abhūt, bhūyāt, injunktiv bhūḥ/bhūt (mā bhūr = nebuď!)
   ['bhu', 'babhūva', 'lit', 'P', 0, 0],
   ['bhu', 'babhūvatuḥ', 'lit', 'P', 0, 1],
   ['bhu', 'babhūvuḥ', 'lit', 'P', 0, 2],
@@ -216,8 +217,19 @@ const CURATED_FORMS = [
   ['bhu', 'abhūt', 'lun', 'P', 0, 0],
   ['bhu', 'abhūvan', 'lun', 'P', 0, 2],
   ['bhu', 'abhūvam', 'lun', 'P', 2, 0],
+  ['bhu', 'bhūḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu bez augmentu (Pāṇini 3.3.175): ve spojení se zákazovou částicí mā znamená „nebuď!“ (BG 2.47: mā karmaphalahetur bhūr).'],
+  ['bhu', 'bhūt', 'inj', 'P', 0, 0, 'Injunktiv aoristu bez augmentu: s částicí mā znamená „nechť není / nechť se nestane!“ (mā bhūt).'],
   ['bhu', 'bhūyāt', 'vidhilin', 'P', 0, 0],
   ['bhu', 'bhavya', 'gerundive', 'PASS', -1, -1],
+
+  // Další klíčové injunktivy aoristu po zákazové částici mā (Pāṇini 3.3.175)
+  ['suc', 'śucaḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „netruchli! nermuť se!“ (BG 18.66: mā śucaḥ).'],
+  ['gam', 'gamaḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „nechoď! neupadej!“ (BG 2.3: klaibyaṃ mā sma gamaḥ).'],
+  ['gam', 'gāḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „nechoď! neupadej!“'],
+  ['kr', 'kṛthāḥ', 'inj', 'A', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „nečiň! nedělej!“'],
+  ['da', 'dāḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „nedávej!“'],
+  ['stha', 'sthāḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „nestůj! neotálej!“'],
+  ['vac', 'vocaḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „neříkej!“'],
 
   // √as — āsa, āsuḥ, edhi
   ['as', 'āsa', 'lit', 'P', 0, 0],

@@ -1041,8 +1041,8 @@ const CURATED_INDECLINABLES = [
   ['divaḥ', 'podst. jm. (5./6. j. č. od div)', 'z nebe, nebe'],
   ['apsu', 'podst. jm. (7. pád mn. č. od ap)', 've vodách'],
   ['adbhyaḥ', 'podst. jm. (4./5. pád mn. č. od ap)', 'z vod, vodám'],
-  ['bhūḥ', 'podst. jm. (1. pád žen. / vyāhṛti)', 'země; první posvátná slabika (bhūr bhuvaḥ svaḥ)'],
-  ['bhūr', 'podst. jm. (sandhi bhūḥ → bhūr)', 'země; první posvátná slabika (bhūr bhuvaḥ svaḥ)'],
+  ['bhūḥ', 'podst. jm. (vyāhṛti) / sloveso (mā bhūḥ)', 'země; první posvátná slabika (bhūr bhuvaḥ svaḥ) · se zákazovým „mā“: nebuď! (√bhū)'],
+  ['bhūr', 'sandhi (bhūḥ → bhūr)', 'země (bhūr bhuvaḥ svaḥ) · se zákazovým „mā“: nebuď! (injunktiv aoristu √bhū)'],
   ['mṛdo', 'podst. jm. (5./6. j. č. od mṛd)', 'z hlíny, hlíny (klasický příklad příčiny a účinku v Chāndogyi 6.1)'],
   ['nṛṇām', 'podst. jm. (6. pád mn. č. od nṛ)', 'lidí, mužů, smrtelníků'],
   ['rājño', 'podst. jm. (5./6. j. č. od rājan)', 'krále, vládce'],
@@ -1955,10 +1955,12 @@ export class UniversalSanskritAnalyzer {
     if (!verbRes && !nomMatch) return null;
     if (verbRes && !nomMatch) {
       this._enrichCzechForm(verbRes, ascii, wholeDict);
+      this._applyPageContextDisambiguation(verbRes, null, verbRes, null, opts?.pageContext, ascii);
       return { primary: verbRes, secondary: null };
     }
     if (nomMatch && !verbRes) {
       this._enrichCzechForm(nomMatch, ascii, wholeDict);
+      this._applyPageContextDisambiguation(nomMatch, null, null, nomMatch, opts?.pageContext, ascii);
       return { primary: nomMatch, secondary: null };
     }
 
@@ -1981,13 +1983,136 @@ export class UniversalSanskritAnalyzer {
       secondary = verbRes;
     }
 
+    // ZLATÉ PRAVIDLO ŽIVÉ STRÁNKY: Pokud se slovo nachází přímo na stránce, odkud student otevřel
+    // okno etymologie, použij okolní sanskrtská slova i český překlad na této stránce k jednoznačnému určení kontextu!
+    this._enrichCzechForm(verbRes, ascii, wholeDict);
+    this._enrichCzechForm(nomMatch, ascii, wholeDict);
+    const disamb = this._applyPageContextDisambiguation(primary, secondary, verbRes, nomMatch, opts?.pageContext, ascii);
+    if (disamb) {
+      primary = disamb.primary;
+      secondary = disamb.secondary;
+    }
+
     // Sekundární výklad uveď jen tehdy, pokud je skutečně smysluplný (ne náhodný)
-    if (secondary && primary.score - secondary.score > 28) {
+    if (secondary && !disamb?.swapped && primary.score - secondary.score > 28) {
       secondary = null;
     }
 
-    this._enrichCzechForm(primary, ascii, wholeDict);
     return { primary, secondary };
+  }
+
+  // ZLATÉ PRAVIDLO ŽIVÉ STRÁNKY: kontextová disambiguace tvaru podle právě čteného verše/překladu na téže stránce
+  _applyPageContextDisambiguation(primary, secondary, verbRes, nomMatch, pageContext, ascii) {
+    if (!pageContext || !pageContext.onPage) return null;
+    const prev = Array.isArray(pageContext.prevWords) ? pageContext.prevWords : [];
+    const next = Array.isArray(pageContext.nextWords) ? pageContext.nextWords : [];
+    const czRaw = String(pageContext.czechText || '');
+    const cz = czRaw.toLowerCase();
+    const nearPrevHasMa = prev.slice(-5).includes('ma');
+    const nearNextHasBhuva = next.slice(0, 3).some((w) => w.startsWith('bhuv') || w.startsWith('sva'));
+
+    // A) Zákazové „mā“ + injunktiv aoristu (Pāṇini 3.3.175: mā karmaphalahetur bhūr = nebuď!, mā śucaḥ = netruchli!, mā sma gamaḥ = neupadej!)
+    if (verbRes && verbRes.tense === 'inj') {
+      const czHasProhib = /\b(nebuď|nebudeš|netruchli|nermuť|nečiň|nedělej|nechoď|neupadej|nestůj|neříkej|nechť není|nikdy neb)/i.test(cz);
+      if (nearPrevHasMa || (czHasProhib && !nearNextHasBhuva)) {
+        verbRes.verifiedSource = 'kontext z této stránky (mā + rozkazovací způsob)';
+        if (ascii === 'bhur' || ascii === 'bhuh') {
+          verbRes.czechForm = 'buď! (ve spojení s „mā“ v tomto verši: nebuď!)';
+        }
+        return { primary: verbRes, secondary: nomMatch || null, swapped: primary !== verbRes };
+      }
+      if ((ascii === 'bhur' || ascii === 'bhuh') && (nearNextHasBhuva || /\bzem[ěei]\b/i.test(cz)) && nomMatch) {
+        nomMatch.czechForm = 'země; první posvátná slabika (bhūr bhuvaḥ svaḥ)';
+        nomMatch.verifiedSource = 'kontext z této stránky';
+        return { primary: nomMatch, secondary: verbRes, swapped: primary !== nomMatch };
+      }
+    }
+
+    // B) Částice/zájmeno „mā“: zákazová částice „ne-“ (mā bhūr, mā te, mā śucaḥ) vs. zájmeno 2. p. „mě, mne“ (asato mā sad gamaya)
+    if (ascii === 'ma' && primary) {
+      const nextIsProhib = next.slice(0, 5).some((w) => ['bhur', 'bhuh', 'sucah', 'gamah', 'sma', 'krthah', 'te', 'sango'].includes(w));
+      const nextIsMantraMe = next.slice(0, 4).some((w) => ['sad', 'sat', 'jyotir', 'gamaya', 'amrtam'].includes(w));
+      if (nextIsProhib || (/\b(nebuď|nelpi|netruchli|neupadej|ani ne)/i.test(cz) && !/\b(mě|mne|nás)\b/i.test(cz))) {
+        const prohibIndecl = {
+          kind: 'indeclinable',
+          score: 125,
+          formIast: 'mā',
+          formDeva: iastToDeva('mā'),
+          partOfSpeech: 'zákazová částice (avyaya · před rozkazovacím způsobem)',
+          meaning: 'ne-, nikoli (zákazová částice před rozkazovacím způsobem / injunktivem v tomto verši)',
+          czechForm: 'ne-, nikoli (zákazová částice před rozkazovacím způsobem v tomto verši)',
+          verifiedSource: 'kontext z této stránky',
+          sandhi: null,
+          gramatikaUrl: '/sanskrt/#gramatika',
+        };
+        return { primary: prohibIndecl, secondary: null, swapped: true };
+      }
+      if (nextIsMantraMe || /\b(mě|mne|nás)\b/i.test(cz)) {
+        primary.czechForm = 'mě, mne (védský 2. pád zájmena aham v tomto verši)';
+        primary.verifiedSource = 'kontext z této stránky';
+        return { primary, secondary, swapped: false };
+      }
+    }
+
+    // C) „veda“: sloveso √vid („ví, zná“ — ya evaṃ veda) vs. podst. jm. „Véda“
+    if (ascii === 'veda' && verbRes && nomMatch) {
+      const isVerbCtx = prev.slice(-3).some((w) => ['evam', 'ya', 'yah', 'yo', 'na', 'sa'].includes(w)) || (/\b(ví|zná|pozná|vědět)\b/i.test(cz) && !/\bvéd/i.test(cz));
+      if (isVerbCtx) {
+        verbRes.verifiedSource = 'kontext z této stránky';
+        return { primary: verbRes, secondary: nomMatch, swapped: primary !== verbRes };
+      }
+      if (/\bvéd/i.test(cz)) {
+        nomMatch.verifiedSource = 'kontext z této stránky';
+        return { primary: nomMatch, secondary: verbRes, swapped: primary !== nomMatch };
+      }
+    }
+
+    // D) „te“: 4./6. pád od tvam („tobě, ti / tvůj“ — např. mā te saṅgo) vs. 1. pád mn. č. od tad („oni, ti“)
+    if (ascii === 'te' && primary) {
+      if (prev.slice(-2).includes('ma') || /\b(tvůj|tvá|tvé|tvém|tvoje|tobě|máš|nelpi|nebuď)\b/i.test(cz)) {
+        primary.czechForm = 'tobě, ti · tvůj (4./6. pád j. č. od tvam v tomto verši)';
+        primary.verifiedSource = 'kontext z této stránky';
+        return { primary, secondary, swapped: false };
+      }
+      if (/\b(oni|kteří|tito|ti,)\b/i.test(cz)) {
+        primary.czechForm = 'oni, ti (1. pád mn. č. od tad v tomto verši)';
+        primary.verifiedSource = 'kontext z této stránky';
+        return { primary, secondary, swapped: false };
+      }
+    }
+
+    // E) Vlastní jméno „sañjaya“ v Bhagavadgítě vs. kauzativ √sañj
+    if (ascii === 'sanjaya' && nomMatch) {
+      if (next.slice(0, 2).includes('uvaca') || /sañdžaj|sandžaj/i.test(cz)) {
+        nomMatch.verifiedSource = 'kontext z této stránky';
+        return { primary: nomMatch, secondary: verbRes || null, swapped: primary !== nomMatch };
+      }
+    }
+
+    // F) Obecné Zlaté pravidlo pro jakékoli dvojznačné slovo (sloveso vs. jméno):
+    //    pokud se kořen českého překladu jedné varianty skutečně vyskytuje v českém překladu téže stránky a druhá ne, zvol tu kontextovou!
+    if (verbRes && nomMatch && cz.length >= 12 && Math.abs(verbRes.score - nomMatch.score) <= 24) {
+      const extractStems = (txt) =>
+        String(txt || '')
+          .toLowerCase()
+          .replace(/\([^)]*\)/g, ' ')
+          .split(/[^a-záčďéěíňóřšťúůýž]+/)
+          .filter((w) => w.length >= 4)
+          .slice(0, 3)
+          .map((w) => w.slice(0, Math.min(5, w.length - 1)));
+      const vHit = extractStems(verbRes.czechForm).some((st) => cz.includes(st));
+      const nHit = extractStems(nomMatch.czechForm).some((st) => cz.includes(st));
+      if (vHit && !nHit && primary !== verbRes) {
+        verbRes.verifiedSource = 'kontext z této stránky';
+        return { primary: verbRes, secondary: nomMatch, swapped: true };
+      }
+      if (nHit && !vHit && primary !== nomMatch) {
+        nomMatch.verifiedSource = 'kontext z této stránky';
+        return { primary: nomMatch, secondary: verbRes, swapped: true };
+      }
+    }
+
+    return null;
   }
 
   _enrichCzechForm(item, ascii, wholeDict) {
@@ -2375,7 +2500,8 @@ function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel, pre
   if (/mn\.\s*č\.|duál/.test(pl)) isPl = true;
 
   const isPass = voice === 'PASS' || /pasiv/i.test(tl);
-  const effTense = isInf ? 'inf' : isGer ? 'ger' : effRawTense;
+  const isInj = tense === 'inj' || /injunktiv/i.test(tl);
+  const effTense = isInf ? 'inf' : isGer ? 'ger' : isInj ? 'lot' : effRawTense;
 
   // Pokud je kauzativ u kořene mimo CAUSATIVE_CZ_MAP, použij přirozenou kauzativní opisnou vazbu („působí, aby …“)
   if (isCaus && !CAUSATIVE_CZ_MAP[rootKey] && infs.length) {
@@ -2397,7 +2523,15 @@ function conjugateCzechVerbForm(root, tense, voice, personLabel, tenseLabel, pre
     }
     if (f && !forms.includes(f)) forms.push(f);
   }
-  return forms.join(', ');
+  const joined = forms.join(', ');
+  if (isInj && joined) {
+    const firstImp = forms[0].replace(/!$/, '');
+    const negImp = firstImp.startsWith('nechť ')
+      ? firstImp.replace(/^nechť\s+/, 'nechť ne')
+      : `ne${firstImp}`;
+    return `${forms[0]} (ve spojení s „mā“: ${negImp}!)`;
+  }
+  return joined;
 }
 
 // ----------------------------------------------------------------------------
@@ -2634,8 +2768,11 @@ export function renderUniversalGrammarCard(result, rawQuery) {
   } else if (p.kind === 'pronoun') {
     badgeTitle = '✦ ZÁJMENO · GRAMATICKÝ ROZBOR (SARVANĀMA)';
     const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    const pronVerified = p.verifiedSource
+      ? `<span class="ug-corpus-tag" title="Určeno podle kontextu textu na této stránce">★ ${esc(p.verifiedSource)}</span>`
+      : '';
     const pronCzBox = p.czechForm
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span></div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${pronVerified}</div>`
       : '';
     bodyHtml = `
       <div class="ug-eq">
@@ -2654,8 +2791,11 @@ export function renderUniversalGrammarCard(result, rawQuery) {
   } else if (p.kind === 'indeclinable') {
     badgeTitle = '✦ NEOHEBNÝ VÝRAZ · GRAMATICKÝ ROZBOR (AVYAYA)';
     const sandhiLine = p.sandhi ? `<div class="ug-line"><strong>Sandhi:</strong> ${esc(p.sandhi)}</div>` : '';
+    const indVerified = p.verifiedSource
+      ? `<span class="ug-corpus-tag" title="Určeno podle kontextu textu na této stránce">★ ${esc(p.verifiedSource)}</span>`
+      : '';
     const indCzBox = p.czechForm
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span></div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${indVerified}</div>`
       : '';
     bodyHtml = `
       <div class="ug-eq">
