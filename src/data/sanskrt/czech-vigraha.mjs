@@ -47,7 +47,7 @@ const CZ_NOUNS = {
   satya: { nom: 'pravda', gen: 'pravdy', ins: 'pravdou', g: 'f' },
   asatya: { nom: 'nepravda', gen: 'nepravdy', ins: 'nepravdou', g: 'f' },
   artha: { nom: 'pravda', gen: 'pravdy', ins: 'pravdou', g: 'f' },
-  rupa: { nom: 'podstata', gen: 'podstaty', ins: 'podstatou', g: 'f' },
+  rupa: { nom: 'tvar, podoba', gen: 'tvaru, podoby', dat: 'tvaru, podobě', acc: 'tvar, podobu', loc: 'tvaru, podobě', ins: 'tvarem, podobou', g: 'm', plNom: 'tvary, podoby', plGen: 'tvarů, podob', plDat: 'tvarům, podobám', plIns: 'tvary, podobami', plLoc: 'tvarech, podobách' },
   svarupa: { nom: 'vlastní podstata', gen: 'vlastní podstaty', ins: 'vlastní podstatou', g: 'f' },
   nama: { nom: 'jméno', gen: 'jména', ins: 'jménem', g: 'n' },
   naman: { nom: 'jméno', gen: 'jména', ins: 'jménem', g: 'n' },
@@ -946,6 +946,15 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
         postTail: b.phrase.postTail ? `bohů ${b.phrase.postTail}` : 'bohů',
       };
       relType = 'Ṣaṣṭhī-tatpuruṣa';
+    } else if (b.rawKey === 'rupa' && nodes.length === 2) {
+      // Bahuvrīhi zakončené na -rūpa (např. rāgadveṣādivāsanārūpāṇi = mající podobu sklonů počínaje touhou a odporem)
+      const aGen = a.isAtom && COLLECTIVE_COMP_GEN[a.rawKey] ? COLLECTIVE_COMP_GEN[a.rawKey] : renderPhrase(a.phrase, 'gen');
+      combined = {
+        adjs: [],
+        head: { nom: 'mající podobu (povahu)', gen: 'majícího podobu (povahu)', dat: 'majícímu podobu (povahu)', acc: 'mající podobu (povahu)', loc: 'majícím podobu (povahu)', ins: 'majícím podobu (povahu)', g: 'f', plNom: 'mající podobu (povahu)', plGen: 'majících podobu (povahu)', plDat: 'majícím podobu (povahu)', plIns: 'majícími podobu (povahu)', plLoc: 'majících podobu (povahu)' },
+        postTail: aGen,
+      };
+      relType = 'Bahuvrīhi (-rūpa)';
     } else {
       // Standardní Ṣaṣṭhī-tatpuruṣa: B (gen(A)) — u druhových/hromadných kmenů (manuṣya, deva, bhūta, indriya, guṇa, karma, veda…)
       // používáme přirozený český 2. pád množného čísla („svět lidí“, „svět bohů“, „plod činů“, „předměty smyslů“)!
