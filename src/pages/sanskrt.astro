@@ -221,7 +221,7 @@ const jsonLd = {
           <a class="module-card" href="#sklonovac">
             <span class="mc-num">03</span>
             <span class="mc-title">Skloňovač jmen (Subanta)</span>
-            <span class="mc-sub">54 Pāṇiniho vzorů · Ajanta · Halanta · všechna zájmena</span>
+            <span class="mc-sub">72 Pāṇiniho vzorů · Ajanta · Halanta · všechna zájmena</span>
           </a>
           <a class="module-card" href="#gramatika">
             <span class="mc-num">04</span>
@@ -632,7 +632,7 @@ const jsonLd = {
           <p class="eyebrow">Oddíl 3 · Subanta · Všech 8 pádů (Aṣṭa vibhaktayaḥ)</p>
           <h2 id="sklonovac-heading">Interaktivní skloňovač jmen a zájmen</h2>
           <p class="section-lead">
-            Kompletní systém <strong>54 Pāṇiniho vzorů klasického sanskrtu</strong> rozdělený do tří přehledných skupin: všechny <strong>samohláskové kmeny</strong> (<em>Ajanta</em> vč. <em>camū, dhenu, madhu, vāri, mātṛ, go, nau</em>), všechny <strong>souhláskové kmeny</strong> (<em>Halanta</em> vč. <em>ātman, rājan, brahman, manas, cakṣus, jagat, vāc, upaniṣad, vidvas</em>) i <strong>kompletní soustava zájmen</strong> (<em>Sarvanāma</em> — <em>aham, tvam, tad, idam / ayam, etad, adas, yad, kim, sarva</em> ve všech třech rodech). Do zeleného pole můžete zadat libovolné z <strong>12 484 hesel</strong> našeho slovníku a skloňovač sám rozpozná správný vzor, uplatní pravidlo <strong>ṇatva</strong> a zobrazí český význam.
+            Kompletní soustava <strong>72 Pāṇiniho vzorů klasického sanskrtu</strong> (ověřených proti Pāṇiniho enginu <em>Aṣṭādhyāyī / Vidyut</em>) rozdělená do tří skupin: všechny <strong>samohláskové kmeny</strong> (<em>Ajanta</em> · 23 vzorů vč. <em>devī/nadī, lakṣmī, śrī, strī, camū, bhū, dhenu, madhu, vāri, sakhi, pati, pitṛ, mātṛ, dātṛ, go, nau</em>), všechny <strong>souhláskové kmeny</strong> (<em>Halanta</em> · 26 vzorů vč. <em>ātman, rājan, brahman, ahan, śvan, yuvan, manas, vedhas, śreyas, havis, cakṣus, pathin, mahat, marut, jagat, upaniṣad, vāc, diś, div, ap, puṃs, vidvas</em>) i <strong>kompletní zájmena</strong> (<em>Sarvanāma</em> · 23 vzorů ve všech třech rodech). Do zeleného pole můžete zadat libovolné slovo (s diakritikou i bez ní) — skloňovač sám rozpozná správný vzor, doplní kanonickou diakritiku a zobrazí český význam.
           </p>
         </div>
 
@@ -653,8 +653,8 @@ const jsonLd = {
             </button>
           </div>
 
-          <!-- Výběr vzoru (54 Pāṇiniho vzorů filtrovaných dle skupiny) -->
-          <div class="wb-quick-strip" aria-label="54 Pāṇiniho vzorů skloňování">
+          <!-- Výběr vzoru (72 Pāṇiniho vzorů filtrovaných dle skupiny) -->
+          <div class="wb-quick-strip" aria-label="72 Pāṇiniho vzorů skloňování">
             <span class="wb-strip-lbl">Vyberte vzor skloňování:</span>
             <div class="wb-chips" id="decl-pattern-chips">
               {DECLENSION_PATTERNS.map((p) => {
@@ -2322,6 +2322,76 @@ const jsonLd = {
         vidvas: 'mudrc, znalec, vědoucí',
         brahmavidvas: 'znalec Brahman, osvícený mudrc',
         hanumat: 'Hanumán',
+        rajni: 'královna, panovnice, manželka krále',
+        bhagini: 'sestra, požehnaná žena',
+        sarvari: 'hvězdnatá noc, noc',
+        nagari: 'město, královské město',
+        dhatri: 'chůva, pěstounka, opatrovnice, živitelka',
+        simhi: 'lvice',
+        janani: 'matka, rodička, původkyně',
+        nari: 'žena, manželka',
+        sakhi: 'přítel, druh, kamarád (m.)',
+        sakhi_f: 'přítelkyně, družka (f.)',
+        pati: 'pán, vládce, manžel',
+        laksmi: 'bohyně Lakšmí, štěstí, krása, hojnost',
+        stri: 'žena, manželka, ženský rod',
+        bhu: 'země, půda, svět, bytí',
+        bhru: 'obočí',
+        datr: 'dárce, udělující, učitel',
+        ahan: 'den, denní doba',
+        svan: 'pes',
+        yuvan: 'mladík, mladý muž',
+        vedhas: 'tvůrce, stvořitel, Brahmá, mudrc',
+        candramas: 'měsíc, bůh Měsíce',
+        sumanas: 'dobromyslný, laskavý, květina',
+        gariyas: 'těžší, závažnější, ctihodnější',
+        pathin: 'cesta, stezka, dráha',
+        marut: 'vítr, bouřný bůh Marut',
+        bhubhrt: 'král, vládce, hora',
+        sarit: 'řeka, proud',
+        vidyut: 'blesk, záblesk',
+        dis: 'světová strana, směr, kraj',
+        drs: 'zrak, vidění, čisté Vědomí',
+        div: 'nebe, obloha, zářící sféra',
+        ap: 'voda, prapůvodní vody (mn. č.)',
+        pums: 'muž, osoba, vědomý duch',
+        sundari: 'krásná žena, kráska',
+        kumari: 'dívka, panna, princezna',
+        taruni: 'mladá žena, dívka',
+        prthivi: 'země, živel země, svět',
+        sarasvati: 'bohyně Sarasvatí, posvátná řeka',
+        parvati: 'bohyně Párvatí, dcera Himálaje',
+        bhagavati: 'vznešená paní, bohyně',
+        srimati: 'vznešená, požehnaná paní',
+        yuvati: 'mladá žena, dívka',
+        gargi: 'Gárgí (mudrkyně v Bṛhadāraṇyace)',
+        maitreyi: 'Maitréjí (v Bṛhadāraṇyace)',
+        kali: 'bohyně Kálí, temná',
+        kasi: 'Káší (Váránasí), posvátné město',
+      };
+
+      // Kanonické IAST pro bezdiakritické psaní nejčastějších ženských -ī a dalších kmenů
+      const DECL_CANONICAL_IAST: Record<string, string> = {
+        rajni: 'rājñī', bhagini: 'bhaginī', sarvari: 'śarvarī', nagari: 'nagarī',
+        dhatri: 'dhātrī', vani: 'vāṇī', simhi: 'siṃhī', janani: 'jananī',
+        nari: 'nārī', devi: 'devī', nadi: 'nadī', gauri: 'gaurī', kali: 'kālī',
+        kasi: 'kāśī', laksmi: 'lakṣmī', stri: 'strī', sri: 'śrī', dhi: 'dhī',
+        sundari: 'sundarī', kumari: 'kumārī', taruni: 'taruṇī', prthivi: 'pṛthivī',
+        sarasvati: 'sarasvatī', parvati: 'pārvatī', bhagavati: 'bhagavatī',
+        srimati: 'śrīmatī', yuvati: 'yuvatī', gargi: 'gārgī', maitreyi: 'maitreyī',
+        brahmani: 'brāhmaṇī', camu: 'camū', vadhu: 'vadhū', tanu_l: 'tanū',
+        bhu: 'bhū', bhru: 'bhrū', vari: 'vāri', pitr: 'pitṛ', matr: 'mātṛ',
+        kartr: 'kartṛ', datr: 'dātṛ', bhoktr: 'bhoktṛ', drastr: 'draṣṭṛ',
+        rajan: 'rājan', atman: 'ātman', caksus: 'cakṣus', ayus: 'āyus',
+        upanisad: 'upaniṣad', vac: 'vāc', dis: 'diś', drs: 'dṛś', pums: 'puṃs',
+        svan: 'śvan', sreyas: 'śreyas', gariyas: 'garīyas', bhubhrt: 'bhūbhṛt',
+        suhrd: 'suhṛd', maya: 'māyā', vidya: 'vidyā', avidya: 'avidyā',
+        prajna: 'prajñā', sraddha: 'śraddhā', vasana: 'vāsanā', bhasa: 'bhāṣā',
+        gita: 'gītā', jnana: 'jñāna', sastra: 'śāstra', rupa: 'rūpa',
+        isvara: 'īśvara', jiva: 'jīva', moksa: 'mokṣa', sruti: 'śruti',
+        smrti: 'smṛti', santi: 'śānti', sakti: 'śakti', vrtti: 'vṛtti',
+        drsti: 'dṛṣṭi', saksin: 'sākṣin', jnanin: 'jñānin', pranin: 'prāṇin',
+        srimat: 'śrīmat', dhimat: 'dhīmat',
       };
 
       const PRONOUN_AUTO_PATTERN: Record<string, { pat: string; word: string }> = {
@@ -2412,6 +2482,27 @@ const jsonLd = {
         kasyah: { pat: 'kim-f', word: 'kā' },
         kasyam: { pat: 'kim-f', word: 'kā' },
         kim: { pat: 'kim-n', word: 'kim' },
+        // Nepravidelná jména se samostatným Pāṇiniho vzorem
+        sakhi: { pat: 'sakhi', word: 'sakhi' },
+        sakha: { pat: 'sakhi', word: 'sakhi' },
+        pati: { pat: 'pati', word: 'pati' },
+        laksmi: { pat: 'laksmi', word: 'lakṣmī' },
+        stri: { pat: 'stri', word: 'strī' },
+        bhu: { pat: 'uu-mono', word: 'bhū' },
+        bhru: { pat: 'uu-mono', word: 'bhrū' },
+        pathin: { pat: 'pathin', word: 'pathin' },
+        panthah: { pat: 'pathin', word: 'pathin' },
+        ahan: { pat: 'ahan', word: 'ahan' },
+        svan: { pat: 'svan', word: 'śvan' },
+        yuvan: { pat: 'yuvan', word: 'yuvan' },
+        mahat: { pat: 'mahat', word: 'mahat' },
+        mahan: { pat: 'mahat', word: 'mahat' },
+        div: { pat: 'div', word: 'div' },
+        dyauh: { pat: 'div', word: 'div' },
+        ap: { pat: 'ap', word: 'ap' },
+        apah: { pat: 'ap', word: 'ap' },
+        pums: { pat: 'pums', word: 'puṃs' },
+        puman: { pat: 'pums', word: 'puṃs' },
       };
 
       const PRONOUN_EXACT_IAST: Record<string, { pat: string; word: string }> = {
@@ -2427,6 +2518,7 @@ const jsonLd = {
         'go': { pat: 'go', word: 'go' },
         'gauḥ': { pat: 'go', word: 'go' },
         'gām': { pat: 'go', word: 'go' },
+        'sakhī': { pat: 'ii-f', word: 'sakhī' },
       };
 
       // Rychlá mapa vzorů pro všechny výchozí a příkladové kmeny
@@ -2444,6 +2536,7 @@ const jsonLd = {
       let declKosaAscii: Map<string, string> | null = null;
       let declKosaPatExact: Map<string, string> | null = null;
       let declKosaPatAscii: Map<string, string> | null = null;
+      let declKosaWordAscii: Map<string, string> | null = null;
       let declKosaLoading = false;
 
       function formatDeclMeaning(rawCz: string): string {
@@ -2480,6 +2573,7 @@ const jsonLd = {
             const asMap = new Map<string, string>();
             const pExMap = new Map<string, string>();
             const pAsMap = new Map<string, string>();
+            const wAsMap = new Map<string, string>();
             const validPats = new Set(DECLENSION_PATTERNS.map((p) => p.id));
             for (const e of entries) {
               if (!e || !e.w || !e.cz || e.p === '√dhātu') continue;
@@ -2487,6 +2581,7 @@ const jsonLd = {
               const ak = toAsciiKey(wLow);
               if (!exMap.has(wLow)) exMap.set(wLow, e.cz);
               if (ak && !asMap.has(ak)) asMap.set(ak, e.cz);
+              if (ak && !wAsMap.has(ak)) wAsMap.set(ak, wLow);
               if (e.pat && validPats.has(e.pat)) {
                 if (!pExMap.has(wLow)) pExMap.set(wLow, e.pat);
                 if (ak && !pAsMap.has(ak)) pAsMap.set(ak, e.pat);
@@ -2496,6 +2591,7 @@ const jsonLd = {
             declKosaAscii = asMap;
             declKosaPatExact = pExMap;
             declKosaPatAscii = pAsMap;
+            declKosaWordAscii = wAsMap;
             if (autoDetectDeclPattern(customWord)) {
               renderDecliner();
             } else {
@@ -2528,11 +2624,13 @@ const jsonLd = {
         else if (ak.endsWith('rajan')) detected = 'rajan';
         else if (ak.endsWith('vidvas')) detected = 'vas-m';
         else if (ak.length >= 5 && (ak.endsWith('vat') || ak.endsWith('mat'))) detected = 'vat-m';
-        // 3. Všechny známé vzorové kmeny a příklady (s respektem k dlouhým/krátkým samohláskám)
+        // 3. Všechny známé vzorové kmeny a příklady (vč. ženských jmen na -ī i bez diakritiky!)
         else if (wLow === 'sarvā' || wLow === 'anyā' || wLow === 'ekā' || wLow === 'parā') detected = 'sarva-f';
         else if (wLow === 'camū' || wLow === 'vadhū' || wLow === 'tanū' || wLow === 'śvaśrū') detected = 'uu-f';
+        else if (wLow.endsWith('ī') && wLow.length >= 4) detected = 'ii-f';
+        else if (wLow.endsWith('ū') && wLow.length >= 4) detected = 'uu-f';
         else if (DECL_CORE_PATTERNS.has(ak)) detected = DECL_CORE_PATTERNS.get(ak) || '';
-        // 4. Přesný vzor z naší databáze Śaṅkara-kośa (12 484 hesel)
+        // 4. Přesný vzor z naší databáze Śaṅkara-kośa (12 511 hesel)
         else if (declKosaPatExact && declKosaPatAscii) {
           detected =
             declKosaPatExact.get(wLow) ||
@@ -2541,9 +2639,12 @@ const jsonLd = {
             '';
         }
 
-        // 5. Záložní odhad podle zakončení, pokud jsme na ne-přizpůsobitelném vzoru (zájmeno) nebo zakončení neodpovídá
+        // 5. Záložní odhad podle zakončení — ALE NIKDY nevyhazuj uživatele ze zvoleného vzoru,
+        //    pokud bezdiakritické zakončení odpovídá (např. psaní "rajni" nebo "nagari" při zvoleném devī -ī f.)!
         const curPat = DECLENSION_PATTERNS.find((p) => p.id === activePatternId);
-        if (!detected && curPat && (!curPat.customizable || (curPat.stemEnd && !wLow.endsWith(curPat.stemEnd)))) {
+        const curEndAscii = curPat?.stemEnd ? toAsciiKey(curPat.stemEnd) : '';
+        const fitsCurrent = Boolean(curPat && curPat.customizable && (!curEndAscii || ak.endsWith(curEndAscii)));
+        if (!detected && curPat && !fitsCurrent) {
           if (wLow.endsWith('ā')) detected = 'aa-f';
           else if (wLow.endsWith('ī')) detected = 'ii-f';
           else if (wLow.endsWith('ū')) detected = 'uu-f';
@@ -2553,6 +2654,7 @@ const jsonLd = {
           else if (wLow.endsWith('is') && wLow.length >= 4) detected = 'is-n';
           else if (wLow.endsWith('us') && wLow.length >= 4) detected = 'us-n';
           else if (wLow.endsWith('as') && wLow.length >= 4) detected = 'as-n';
+          else if (wLow.endsWith('ś') && wLow.length >= 3) detected = 's-f';
           else if (wLow.endsWith('d') && wLow.length >= 3) detected = 'd-f';
           else if (wLow.endsWith('c') && wLow.length >= 3) detected = 'c-f';
           else if (wLow.endsWith('t') && wLow.length >= 3) detected = 't-n';
@@ -2571,6 +2673,7 @@ const jsonLd = {
       function lookupDeclMeaning(word: string): string {
         const wLow = word.trim().toLowerCase();
         if (!wLow) return '';
+        if (wLow === 'sakhī') return DECL_CORE_MEANINGS.sakhi_f;
         const ak = toAsciiKey(wLow);
         if (DECL_CORE_MEANINGS[ak]) return DECL_CORE_MEANINGS[ak];
         if (declKosaExact && declKosaAscii) {
@@ -2584,6 +2687,24 @@ const jsonLd = {
           ensureDeclKosaLoaded();
         }
         return '';
+      }
+
+      // Pokud uživatel napíše slovo bez diakritiky (např. "rajni", "bhagini", "nagari", "camu"),
+      // doplní pro tabulku přesné kanonické IAST (rājñī, bhaginī, nagarī, camū), aby dévanágarí i pádové tvary seděly na 100 %!
+      function resolveCanonicalIast(rawWord: string, pat: any): string {
+        const clean = rawWord.trim().toLowerCase();
+        if (!clean) return pat.defaultWord;
+        if (/[āīūṛṝḷṅñṭḍṇśṣḥṃ]/.test(clean)) return clean;
+        const ak = toAsciiKey(clean);
+        if (DECL_CANONICAL_IAST[ak]) {
+          const cand = DECL_CANONICAL_IAST[ak];
+          if (!pat.stemEnd || toAsciiKey(cand).endsWith(toAsciiKey(pat.stemEnd))) return cand;
+        }
+        if (declKosaWordAscii && declKosaWordAscii.has(ak)) {
+          const cand = declKosaWordAscii.get(ak) || clean;
+          if (!pat.stemEnd || cand.endsWith(pat.stemEnd)) return cand;
+        }
+        return clean;
       }
 
       function updateDeclWordMeaning() {
@@ -2671,18 +2792,26 @@ const jsonLd = {
                 ? [{ id: 'kim-m', label: 'kaḥ (m.)' }, { id: 'kim-f', label: 'kā (f.)' }, { id: 'kim-n', label: 'kim (n.)' }]
                 : pat.id === 'go'
                 ? [{ id: 'go', label: 'go (-o)' }, { id: 'nau', label: 'nau (-au)' }]
+                : pat.id === 'sakhi'
+                ? [{ id: 'sakhi', label: 'sakhi (m. přítel)' }, { id: 'ii-f', label: 'sakhī (f. přítelkyně)', word: 'sakhī' }, { id: 'pati', label: 'pati (m. pán)' }]
+                : pat.id === 'pati'
+                ? [{ id: 'pati', label: 'pati (m. pán)' }, { id: 'sakhi', label: 'sakhi (m. přítel)' }]
+                : pat.id === 'stri'
+                ? [{ id: 'stri', label: 'strī (žena)' }, { id: 'ii-f', label: 'devī / nārī (-ī f.)', word: 'nārī' }, { id: 'laksmi', label: 'lakṣmī (-īḥ)' }]
+                : pat.id === 'ahan' || pat.id === 'svan' || pat.id === 'yuvan' || pat.id === 'pathin' || pat.id === 'mahat' || pat.id === 'div' || pat.id === 'ap' || pat.id === 'pums'
+                ? [{ id: 'ahan', label: 'ahan (den)' }, { id: 'pathin', label: 'pathin (cesta)' }, { id: 'mahat', label: 'mahat (velký)' }, { id: 'div', label: 'div (nebe)' }, { id: 'ap', label: 'ap (vody)' }, { id: 'pums', label: 'puṃs (muž)' }]
                 : [{ id: 'aham', label: 'aham (já)' }, { id: 'tvam', label: 'tvam (ty)' }, { id: 'tad-n', label: 'tat (to)' }, { id: 'idam-m', label: 'ayam (tento)' }];
             declExChips.innerHTML = pronFamily
               .map(
-                (pc) =>
-                  `<button type="button" class="mini-ex-chip ${pc.id === pat.id ? 'is-active' : ''}" data-pron-pat="${pc.id}">${pc.label}</button>`
+                (pc: any) =>
+                  `<button type="button" class="mini-ex-chip ${pc.id === pat.id ? 'is-active' : ''}" data-pron-pat="${pc.id}" data-pron-word="${pc.word || ''}">${pc.label}</button>`
               )
               .join('');
             declExChips.querySelectorAll<HTMLButtonElement>('[data-pron-pat]').forEach((chip) => {
               chip.addEventListener('click', () => {
                 activePatternId = chip.dataset.pronPat || 'aham';
                 const p2 = DECLENSION_PATTERNS.find((x) => x.id === activePatternId);
-                customWord = p2 ? p2.defaultWord : 'aham';
+                customWord = chip.dataset.pronWord || (p2 ? p2.defaultWord : 'aham');
                 if (declCustomInput) declCustomInput.value = customWord;
                 renderDecliner();
               });
@@ -2690,9 +2819,9 @@ const jsonLd = {
           }
         }
 
-        const effectiveWord = pat.customizable ? (customWord.trim() || pat.defaultWord) : pat.defaultWord;
+        const effectiveWord = pat.customizable ? resolveCanonicalIast(customWord, pat) : pat.defaultWord;
         const base = pat.customizable ? extractStemBase(effectiveWord, pat.stemEnd) : '';
-        const useNatva = pat.customizable && ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'i-n', 'ii-f', 'ii-mono', 'u-m', 'u-f', 'u-n', 'uu-f', 'in-m', 'in-n', 'brahman', 'sarva-m', 'sarva-n'].includes(pat.id) && needsNatva(base);
+        const useNatva = pat.customizable && ['a-m', 'a-n', 'aa-f', 'i-m', 'i-f', 'i-n', 'ii-f', 'laksmi', 'ii-mono', 'u-m', 'u-f', 'u-n', 'uu-f', 'uu-mono', 'in-m', 'in-n', 'brahman', 'sarva-m', 'sarva-n'].includes(pat.id) && needsNatva(base);
         const nChar = useNatva ? 'ṇ' : 'n';
 
         if (declNatvaBadge) declNatvaBadge.hidden = !useNatva;
