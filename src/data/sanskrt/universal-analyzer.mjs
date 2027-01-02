@@ -26,7 +26,7 @@ import {
   toAsciiKey,
 } from './form-analyzer.mjs';
 import { SamasaAnalyzer } from './samasa-analyzer.mjs';
-import { inflectCzechSubanta } from './czech-vigraha.mjs';
+import { inflectCzechSubanta, lowercaseCzGloss } from './czech-vigraha.mjs';
 
 const NUM_LABELS = ['jednotné číslo (j. č.)', 'dvojné číslo (duál)', 'množné číslo (mn. č.)'];
 const NUM_SHORT = ['j. č.', 'duál', 'mn. č.'];
@@ -343,6 +343,7 @@ const CURATED_NOUNS = [
   ['bhūta', 'a-n', 'střední (-a)', 'živel (pět prvků), živá bytost'],
   ['tattva', 'a-n', 'střední (-a)', 'skutečnost, pravá podstata, princip'],
   ['kāraṇa', 'a-n', 'střední (-a)', 'příčina'],
+  ['upādāna', 'a-n', 'střední (-a)', 'hmotná (látková) příčina, ze které svět vyvstává'],
   ['kārya', 'a-n', 'střední (-a)', 'účinek, následek; to, co má být vykonáno'],
   ['phala', 'a-n', 'střední (-a)', 'plod, ovoce, výsledek činu'],
   ['bīja', 'a-n', 'střední (-a)', 'semeno, zárodek'],
@@ -857,8 +858,15 @@ const CURATED_PRONOUNS = [
   ['tasyāḥ', 'tad', 'tad-n', '5./6. pád j. č. (ženský)', 'od ní / její, té'],
   ['tasyām', 'tad', 'tad-n', '7. pád j. č. (ženský)', 'v ní, v té'],
   ['tāḥ', 'tad', 'tad-n', '1./2. pád mn. č. (ženský)', 'ony, ty'],
-  ['tāsām', 'tad', 'tad-n', '6. pád mn. č. (ženský)', 'jich, těch (ž.)'],
-  ['tāsu', 'tad', 'tad-n', '7. pád mn. č. (ženský)', 'v nich, v těch (ž.)'],
+  ['tābhiḥ', 'tad', 'tad-n', '3. pád mn. č. (ženský)', 'jimi, těmi (ž. · česky 7. p. mn. č.)'],
+  ['tābhyaḥ', 'tad', 'tad-n', '4./5. pád mn. č. (ženský)', 'jim, těm / od nich (ž. · česky 3./2. p. mn. č.)'],
+  ['tāsām', 'tad', 'tad-n', '6. pád mn. č. (ženský)', 'jich, těch (ž. · česky 2. p. mn. č.)'],
+  ['tāsu', 'tad', 'tad-n', '7. pád mn. č. (ženský)', 'v nich, v těch (ž. · česky 6. p. mn. č.)'],
+  ['yābhiḥ', 'yad', 'tad-n', '3. pád mn. č. (ženský)', 'kterými, jimiž (ž. · česky 7. p. mn. č.)'],
+  ['yāsām', 'yad', 'tad-n', '6. pád mn. č. (ženský)', 'kterých, jejichž (ž. · česky 2. p. mn. č.)'],
+  ['yāsu', 'yad', 'tad-n', '7. pád mn. č. (ženský)', 've kterých, v nichž (ž. · česky 6. p. mn. č.)'],
+  ['ābhiḥ', 'idam', 'tad-n', '3. pád mn. č. (ženský)', 'těmito (ž. · česky 7. p. mn. č.)'],
+  ['etābhiḥ', 'etad', 'tad-n', '3. pád mn. č. (ženský)', 'právě těmito (ž. · česky 7. p. mn. č.)'],
 
   // yad (který / jenž)
   ['yaḥ', 'yad', 'tad-n', '1. pád j. č. (mužský)', 'který, jenž, kdo (v sandhi často yo)'],
@@ -1255,51 +1263,52 @@ function toExactIastKey(str) {
 }
 
 // Přesné české významy jednotlivých pádů nejčastějších zájmen (aham, tvam, tad)
+// (vždy v ČESKÉM číslování pádů 1.–7., aby nedocházelo k záměně se sanskrtskou vibhakti!)
 const PRONOUN_CASE_CZ = {
-  aham: 'já (1. p. j. č.)',
-  mām: 'mě, mne (2. p. j. č.)',
-  mā: 'mě, mne (2. p. j. č. · též zákazová částice „ne-“)',
-  mayā: 'mnou (3. p. j. č.)',
-  mahyam: 'mně, mi (4. p. j. č.)',
-  me: 'mně, mi (4. p.) · můj, mého (6. p.)',
-  mat: 'ode mne, ze mne (5. p. j. č.)',
-  mama: 'můj, mého (6. p. j. č.)',
-  mayi: 've mně (7. p. j. č.)',
-  vayam: 'my (1. p. mn. č.)',
-  asmān: 'nás (2. p. mn. č.)',
+  aham: 'já (česky 1. p.)',
+  mām: 'mě, mne (česky 4. p.)',
+  mā: 'mě, mne (česky 4. p. · též zákazová částice „ne-“)',
+  mayā: 'mnou (česky 7. p.)',
+  mahyam: 'mně, mi (česky 3. p.)',
+  me: 'mně, mi (česky 3. p.) · můj, mého (česky 2. p.)',
+  mat: 'ode mne, ze mne (česky 2. p. · ablativ)',
+  mama: 'můj, mého (česky 2. p.)',
+  mayi: 've mně (česky 6. p.)',
+  vayam: 'my (česky 1. p. mn. č.)',
+  asmān: 'nás (česky 4. p. mn. č.)',
   naḥ: 'nás / nám / náš (enklitické mn. č.)',
-  asmābhiḥ: 'námi (3. p. mn. č.)',
-  asmabhyam: 'nám (4. p. mn. č.)',
-  asmat: 'od nás (5. p. mn. č.)',
-  asmākam: 'náš, našich (6. p. mn. č.)',
-  asmāsu: 'v nás (7. p. mn. č.)',
-  tvam: 'ty (1. p. j. č. · Tat tvam asi)',
-  tvām: 'tě, tebe (2. p. j. č.)',
-  tvā: 'tě, tebe (2. p. j. č.)',
-  tvayā: 'tebou (3. p. j. č.)',
-  tubhyam: 'tobě, ti (4. p. j. č.)',
-  te: 'tobě / tvůj (4./6. p. od tvam) · oni, ti (1. p. mn. č. od tad)',
-  tvat: 'od tebe (5. p. j. č.)',
-  tava: 'tvůj, tvého (6. p. j. č.)',
-  tvayi: 'v tobě (7. p. j. č.)',
-  yūyam: 'vy (1. p. mn. č.)',
-  yuṣmān: 'vás (2. p. mn. č.)',
+  asmābhiḥ: 'námi (česky 7. p. mn. č.)',
+  asmabhyam: 'nám (česky 3. p. mn. č.)',
+  asmat: 'od nás (česky 2. p. mn. č. · ablativ)',
+  asmākam: 'náš, našich (česky 2. p. mn. č.)',
+  asmāsu: 'v nás (česky 6. p. mn. č.)',
+  tvam: 'ty (česky 1. p. · Tat tvam asi)',
+  tvām: 'tě, tebe (česky 4. p.)',
+  tvā: 'tě, tebe (česky 4. p.)',
+  tvayā: 'tebou (česky 7. p.)',
+  tubhyam: 'tobě, ti (česky 3. p.)',
+  te: 'tobě / tvůj (česky 3./2. p. od tvam) · oni, ti (česky 1. p. mn. č. od tad)',
+  tvat: 'od tebe (česky 2. p. · ablativ)',
+  tava: 'tvůj, tvého (česky 2. p.)',
+  tvayi: 'v tobě (česky 6. p.)',
+  yūyam: 'vy (česky 1. p. mn. č.)',
+  yuṣmān: 'vás (česky 4. p. mn. č.)',
   vaḥ: 'vás / vám / váš (enklitické mn. č.)',
-  yuṣmābhiḥ: 'vámi (3. p. mn. č.)',
-  yuṣmabhyam: 'vám (4. p. mn. č.)',
-  yuṣmākam: 'váš, vašich (6. p. mn. č.)',
-  tat: 'to, ono (1./2. p. stř. · ve védántě Brahman — Tat tvam asi)',
+  yuṣmābhiḥ: 'vámi (česky 7. p. mn. č.)',
+  yuṣmabhyam: 'vám (česky 3. p. mn. č.)',
+  yuṣmākam: 'váš, vašich (česky 2. p. mn. č.)',
+  tat: 'to, ono (česky 1./4. p. stř. · ve védántě Brahman — Tat tvam asi)',
   tad: 'to, ono (sandhi od tat · ve védántě Brahman)',
-  tena: 'tím, jím, proto (3. p. j. č.)',
-  tasmai: 'tomu, jemu (4. p. j. č.)',
-  tasmāt: 'z toho, od toho, proto (5. p. j. č.)',
-  tasya: 'toho, jeho (6. p. j. č.)',
-  tasmin: 'v tom, v něm (7. p. j. č.)',
-  tāni: 'ta, tato (1./2. p. mn. č. stř.)',
-  taiḥ: 'těmi, jimi (3. p. mn. č.)',
-  tebhyaḥ: 'těm / od těch (4./5. p. mn. č.)',
-  teṣām: 'těch, jejich (6. p. mn. č.)',
-  teṣu: 'v těch, v nich (7. p. mn. č.)',
+  tena: 'tím, jím, proto (česky 7. p.)',
+  tasmai: 'tomu, jemu (česky 3. p.)',
+  tasmāt: 'z toho, od toho, proto (česky 2. p. · ablativ)',
+  tasya: 'toho, jeho (česky 2. p.)',
+  tasmin: 'v tom, v něm (česky 6. p.)',
+  tāni: 'ta, tato (česky 1./4. p. mn. č. stř.)',
+  taiḥ: 'těmi, jimi (česky 7. p. mn. č.)',
+  tebhyaḥ: 'těm / od těch (česky 3./2. p. mn. č.)',
+  teṣām: 'těch, jejich (česky 2. p. mn. č.)',
+  teṣu: 'v těch, v nich (česky 6. p. mn. č.)',
 };
 
 // ----------------------------------------------------------------------------
@@ -2142,8 +2151,8 @@ export class UniversalSanskritAnalyzer {
       nomMatch.score > verbRes.score ||
       (nomMatch.meaning && !verbRes.root.core && verbRes.tense === 'lan') ||
       (nomMatch.isCurated &&
-        ['jīva', 'ācārya', 'amṛta', 'mūla', 'rāma', 'sañjaya', 'pakṣa', 'kāya', 'yakṣa', 'bodha', 'sāmya', 'nīla'].includes(nomMatch.stem) &&
-        ['lot', 'caus-lot', 'ger', 'lun'].includes(verbRes.tense))
+        ['jīva', 'ācārya', 'amṛta', 'mūla', 'guṇa', 'kārya', 'sat', 'upādāna', 'rāma', 'sañjaya', 'pakṣa', 'kāya', 'yakṣa', 'bodha', 'sāmya', 'nīla'].includes(nomMatch.stem) &&
+        (['lot', 'caus-lot', 'ger', 'lun', 'lat'].includes(verbRes.tense) || /gerundiv|příčestí přít/i.test(verbRes.tenseLabel || '')))
     ) {
       primary = nomMatch;
       secondary = verbRes;
@@ -2762,6 +2771,70 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+// Přehledný štítek pádu pro české studenty: vždy jasně ukáže ČESKÝ pád i sanskrtskou vibhakti,
+// aby nedocházelo k záměně (např. sanskrtský 3. p. instrumentál = český 7. pád!)
+const SKT_CASE_NAME = {
+  1: 'Nominativ',
+  2: 'Akuzativ',
+  3: 'Instrumentál',
+  4: 'Dativ',
+  5: 'Ablativ',
+  6: 'Genitiv',
+  7: 'Lokativ',
+  8: 'Vokativ',
+};
+const SKT_TO_CZ_NUM = { 1: '1.', 2: '4.', 3: '7.', 4: '3.', 5: '2.', 6: '2.', 7: '6.', 8: '5.' };
+
+function formatCaseTagForStudent(rawCaseStr) {
+  const s = String(rawCaseStr || '').trim();
+  if (!s || /^základní/i.test(s)) return s;
+  const m = s.match(/^([1-8])(?:\.\/([1-8]))?\.\s*pád\s*(j\.\s*č\.|mn\.\s*č\.|j\.\/mn\.\s*č\.|duálu|duál)?\s*(.*)$/i);
+  if (!m) return s;
+  const s1 = Number(m[1]);
+  const s2 = m[2] ? Number(m[2]) : null;
+  const numPart = m[3] ? ` ${m[3].trim()}` : '';
+  const tail = (m[4] || '').trim();
+
+  // Vytáhni koncovku (-aiḥ, -ena, -āt...) nebo rod (ženský, muž./stř., sandhi) ze závorky
+  let endingNote = '';
+  let extraNote = '';
+  const parenM = tail.match(/\(([^)]+)\)/);
+  if (parenM) {
+    const parts = parenM[1].split('·').map((x) => x.trim()).filter(Boolean);
+    for (const pt of parts) {
+      if (/^-/.test(pt)) endingNote = pt;
+      else if (!/^(nominativ|akuzativ|instrumentál|dativ|ablativ|genitiv|lokativ|vokativ|oslovení|nom\.|ak\.|dativ\s*\/\s*ablativ|ablativ\s*\/\s*genitiv)/i.test(pt)) {
+        extraNote = extraNote ? `${extraNote}, ${pt}` : pt;
+      }
+    }
+  }
+
+  const namePart = s2 ? `${SKT_CASE_NAME[s1]} / ${SKT_CASE_NAME[s2]}` : SKT_CASE_NAME[s1];
+  const cz1 = SKT_TO_CZ_NUM[s1];
+  const cz2 = s2 ? SKT_TO_CZ_NUM[s2] : null;
+  const czPair = cz2 && cz2 !== cz1 ? `${cz1}/${cz2}` : cz1;
+  const sktPair = s2 ? `${s1}./${s2}.` : `${s1}.`;
+
+  // 1. pád (Nominativ) má v češtině i sanskrtu stejné číslo
+  if (!s2 && s1 === 1) {
+    const bits = ['1. pád'];
+    if (extraNote) bits.push(extraNote);
+    if (endingNote) bits.push(endingNote);
+    return `${namePart}${numPart} (${bits.join(' · ')})`;
+  }
+
+  const czHint =
+    !s2 && s1 === 5 ? 'česky 2. p. z/od'
+    : !s2 && s1 === 7 ? 'česky 6. p. v/na'
+    : !s2 && s1 === 8 ? 'česky 5. p. oslovení'
+    : `česky ${czPair} p.`;
+
+  const bits = [czHint, `sanskrt ${sktPair} p.`];
+  if (extraNote) bits.push(extraNote);
+  if (endingNote) bits.push(endingNote);
+  return `${namePart}${numPart} (${bits.join(' · ')})`;
+}
+
 export function renderUniversalGrammarCard(result, rawQuery) {
   if (!result || !result.primary) return '';
   const p = result.primary;
@@ -2785,7 +2858,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       ? `<span class="ug-corpus-tag" title="Autentický překlad z naší knihovny 48 knih">★ Ověřeno z knihovny (${esc(p.corpusSource)})</span>`
       : '';
     const wholeTransBox = p.wholeMeaning
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad složeniny:</span> <span class="ug-whole-val">${esc(p.wholeMeaning)}</span>${corpusBadge}</div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad složeniny:</span> <span class="ug-whole-val">${esc(lowercaseCzGloss(p.wholeMeaning))}</span>${corpusBadge}</div>`
       : '';
     const vigrahaBox =
       Array.isArray(p.vigrahaSteps) && p.vigrahaSteps.length >= 2
@@ -2820,7 +2893,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
           )
           .join('');
         const caseBadge = m.finalCase
-          ? `<span class="ug-m-case">${esc(m.finalCase)}</span>`
+          ? `<span class="ug-m-case">${esc(formatCaseTagForStudent(m.finalCase))}</span>`
           : '';
         return `<li class="ug-member-row">
           <div class="ug-member-main">
@@ -2846,7 +2919,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       </div>
       <div class="ug-tags">
         <span class="ug-tag ug-tag-main">Samāsa: ${esc(p.samasaType)}</span>
-        <span class="ug-tag ug-tag-sec">${isCvi ? 'Tvar celku' : 'Pád celku'}: ${esc(p.wholeCase)}</span>
+        <span class="ug-tag ug-tag-sec">${isCvi ? 'Tvar celku' : 'Pád celku'}: ${esc(formatCaseTagForStudent(p.wholeCase))}</span>
       </div>
       ${wholeTransBox}
       ${vigrahaBox}
@@ -2928,8 +3001,13 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       ? `<span class="ug-corpus-tag" title="Ověřený překlad z knihovny">★ ${esc(p.verifiedSource)}</span>`
       : '';
     const nounCzBox = p.czechForm
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${nounVerified}</div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(lowercaseCzGloss(p.czechForm))}</span>${nounVerified}</div>`
       : '';
+    const sortedCases = (p.cases || []).slice().sort((a, b) => {
+      const aDu = /duál/i.test(a) && !/j\.\s*č\.|mn\.\s*č\./i.test(a) ? 1 : 0;
+      const bDu = /duál/i.test(b) && !/j\.\s*č\.|mn\.\s*č\./i.test(b) ? 1 : 0;
+      return aDu - bDu;
+    });
     bodyHtml = `
       <div class="ug-eq">
         <span class="ug-word">${esc(rawQuery.trim())}</span>
@@ -2938,7 +3016,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
         <span class="ug-gana">${esc(p.gender)}</span>
       </div>
       <div class="ug-tags">
-        ${p.cases.map((c) => `<span class="ug-tag ug-tag-main">${esc(c)}</span>`).join('')}
+        ${sortedCases.map((c) => `<span class="ug-tag ug-tag-main">${esc(formatCaseTagForStudent(c))}</span>`).join('')}
       </div>
       ${nounCzBox}
       ${p.meaning ? `<p class="ug-mean"><strong>Základní význam kmene:</strong> ${esc(p.meaning)}</p>` : ''}
@@ -2954,7 +3032,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       ? `<span class="ug-corpus-tag" title="Určeno podle kontextu textu na této stránce">★ ${esc(p.verifiedSource)}</span>`
       : '';
     const pronCzBox = p.czechForm
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${pronVerified}</div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad tvaru:</span> <span class="ug-whole-val">${esc(lowercaseCzGloss(p.czechForm))}</span>${pronVerified}</div>`
       : '';
     bodyHtml = `
       <div class="ug-eq">
@@ -2963,7 +3041,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
         <span class="ug-root">zájmeno <strong>${esc(p.lemma)}</strong> <span class="ug-deva" lang="sa" translate="no">${esc(p.lemmaDeva)}</span></span>
       </div>
       <div class="ug-tags">
-        ${p.cases.slice(0, 4).map((c) => `<span class="ug-tag ug-tag-main">${esc(c)}</span>`).join('')}
+        ${p.cases.slice(0, 4).map((c) => `<span class="ug-tag ug-tag-main">${esc(formatCaseTagForStudent(c))}</span>`).join('')}
       </div>
       ${pronCzBox}
       ${sandhiLine}
@@ -2977,7 +3055,7 @@ export function renderUniversalGrammarCard(result, rawQuery) {
       ? `<span class="ug-corpus-tag" title="Určeno podle kontextu textu na této stránce">★ ${esc(p.verifiedSource)}</span>`
       : '';
     const indCzBox = p.czechForm
-      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad:</span> <span class="ug-whole-val">${esc(p.czechForm)}</span>${indVerified}</div>`
+      ? `<div class="ug-whole-trans"><span class="ug-whole-lbl">Český překlad:</span> <span class="ug-whole-val">${esc(lowercaseCzGloss(p.czechForm))}</span>${indVerified}</div>`
       : '';
     bodyHtml = `
       <div class="ug-eq">
