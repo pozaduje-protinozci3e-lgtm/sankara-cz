@@ -1085,6 +1085,10 @@ export class SamasaAnalyzer {
     const rawKey = toAsciiKey(cleanedIast);
     let corpusHit = this.corpusMap
       ? this.corpusMap[rawKey] ||
+        this.corpusMap[rawKey + 'h'] ||
+        this.corpusMap[rawKey + 'm'] ||
+        this.corpusMap[rawKey.replace(/o$/, 'ah')] ||
+        this.corpusMap[rawKey.replace(/[rs]$/, 'h')] ||
         this.corpusMap[rawKey.replace(/[hmns]$/, '')] ||
         null
       : null;

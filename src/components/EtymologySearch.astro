@@ -946,6 +946,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
         return {
           onPage: true,
+          targetEl,
           verseIast,
           prevWords,
           nextWords,
@@ -1055,6 +1056,12 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
 
         // ZLATÉ PRAVIDLO ŽIVÉ STRÁNKY: ověř, zda se slovo nachází na právě otevřené stránce, a vytáhni jeho okolní kontext & překlad
         const pageContext = !isRootQuery ? findLivePageContext(qRaw, clickedEl || null) : null;
+        if (!currentContextItems.length && pageContext && pageContext.targetEl) {
+          const autoCtx = extractVerseSamasaContext(pageContext.targetEl.closest('.mula-box'), qRaw, pageContext.targetEl);
+          if (autoCtx && autoCtx.length) {
+            currentContextItems = autoCtx;
+          }
+        }
         if (!currentContextItems.length && pageContext && pageContext.czechText) {
           currentContextItems = [{
             w: qRaw,
@@ -1065,6 +1072,16 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
             isSentence: true,
             customBadge: '★ Překlad verše na této stránce',
           }];
+        }
+        // Pokud máme přímo z 3. oddílu (Český překlad) či .samasa-boxu na téže stránce přesný překlad právě tohoto 1 slova / samásy,
+        // předej jej jako nejvyšší prioritu (directGloss) přímo do tmavšího gramatického rámečku!
+        if (pageContext && currentContextItems.length) {
+          const c0 = currentContextItems[0];
+          const wTokens = String(c0.w || '').trim().split(/\s+/).filter(Boolean);
+          const cleanT = String(c0.t || '').replace(/^[\s„“"‚‘…]+|[\s„“"‚‘.]+$/g, '').trim();
+          if (!c0.isSentence && wTokens.length <= 2 && cleanT.length >= 2 && cleanT.length <= 95 && !/^…/.test(cleanT)) {
+            pageContext.directGloss = cleanT;
+          }
         }
 
         const forceSkt = Boolean(

@@ -877,12 +877,25 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
       };
       relType = 'Karmadhāraya';
     } else if (b.phrase.isAdjOnly) {
-      // Např. `aśru + pūrṇa` („plný slz“), `dharma + sammūḍha` („zmatený ohledně dharmy“)
-      const aGen = renderPhrase(a.phrase, 'gen');
+      // Tṛtīyā-tatpuruṣa (jméno + příčestí minulé -ta/-na: guṇapravṛddha = vzrostlý/živený vlastnostmi, avidyākalpita = vytvořený nevědomostí)
+      // vs. genitivní vazba u plný/prostý/zbavený (aśrupūrṇa = plný slz, guṇarahita = prostý vlastností)
+      const GEN_ADJS = new Set(['purna', 'hina', 'rahita', 'sunya', 'varjita', 'mukta', 'vyatirikta', 'vihina', 'nirvak']);
       const bAdj = b.phrase.adjs?.[0] ? declineCzAdj(b.phrase.adjs[0], 'm', 'nom') : renderPhrase(b.phrase, 'nom');
-      const czTxt = b.rawKey === 'sammudha' ? `zmatený ohledně ${aGen}` : `${bAdj} ${aGen}`;
+      let czTxt = '';
+      if (b.rawKey === 'sammudha') {
+        czTxt = `zmatený ohledně ${renderPhrase(a.phrase, 'gen')}`;
+        relType = 'Saptamī-tatpuruṣa';
+      } else if (GEN_ADJS.has(b.rawKey)) {
+        czTxt = `${bAdj} ${renderPhrase(a.phrase, 'gen')}`;
+        relType = 'Ṣaṣṭhī-tatpuruṣa';
+      } else if (b.kind === 'part' || /(?:ný|tý|lý)$/.test(bAdj)) {
+        czTxt = `${bAdj} ${renderPhrase(a.phrase, 'ins')}`;
+        relType = 'Tṛtīyā-tatpuruṣa';
+      } else {
+        czTxt = `${bAdj} ${renderPhrase(a.phrase, 'gen')}`;
+        relType = 'Tatpuruṣa';
+      }
       combined = { fixed: { nom: czTxt, gen: czTxt, ins: czTxt } };
-      relType = 'Tatpuruṣa';
     } else {
       // Standardní Ṣaṣṭhī-tatpuruṣa: B (gen(A)) -> např. [neprojevená májá] + síla => síla neprojevené máyi!
       const aGen = renderPhrase(a.phrase, 'gen');

@@ -2088,7 +2088,12 @@ export class UniversalSanskritAnalyzer {
     const verbRes = topVerb ? this._wrapVerb(topVerb, firstToken) : null;
 
     // Pokud byla úspěšně rozložena smysluplná složenina (2+ členy), dej jí prioritu před generickým rozborem celku jako jednoho slova!
+    // ZLATÉ PRAVIDLO ŽIVÉ STRÁNKY: pokud máme přímý autentický překlad této samásy z 3. oddílu téže stránky, použij jej na 1. místě!
     if (samasaMatch) {
+      if (opts?.pageContext?.directGloss) {
+        samasaMatch.wholeMeaning = opts.pageContext.directGloss;
+        samasaMatch.corpusSource = 'překlad z tohoto verše';
+      }
       const sec = verbRes && verbRes.score >= 100 ? verbRes : null;
       return { primary: samasaMatch, secondary: sec };
     }
@@ -2263,6 +2268,18 @@ export class UniversalSanskritAnalyzer {
       if (nHit && !vHit && primary !== nomMatch) {
         nomMatch.verifiedSource = 'kontext z této stránky';
         return { primary: nomMatch, secondary: verbRes, swapped: true };
+      }
+    }
+
+    // G) ZLATÉ PRAVIDLO PŘÍMÉHO PŘEKLADU Z TÉŽE STRÁNKY:
+    //    Pokud máme z 3. oddílu (Český překlad) či .samasa-boxu na téže stránce přímý překlad právě tohoto 1 slova,
+    //    použij jej v zeleném pásku (s výjimkou výše vyřešených pevných slov jako bhūr/mā/veda/te, kde už máme přesný rozbor).
+    if (pageContext.directGloss && primary && !primary.verifiedSource) {
+      const dg = String(pageContext.directGloss).trim();
+      if (dg.length >= 2 && dg.length <= 95) {
+        primary.czechForm = dg;
+        primary.verifiedSource = 'překlad z tohoto verše';
+        return { primary, secondary, swapped: false };
       }
     }
 
