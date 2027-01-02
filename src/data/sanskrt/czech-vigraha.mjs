@@ -1471,8 +1471,26 @@ function declineCzNounPhraseFull(rawPhrase) {
   const clean = String(rawPhrase || '').replace(/\s+/g, ' ').trim();
   if (!clean) return null;
 
-  // Pokud fráze neobsahuje mezery, použij přímo jednoslovný skloňovač
+  // Pokud fráze neobsahuje mezery, použij přímo jednoslovný skloňovač (nebo zájmenný skloňovač pro všechen/ten/jeden…)
   if (!clean.includes(' ')) {
+    if (CZ_DET_WORDS.has(clean.toLowerCase())) {
+      return {
+        nom: declineCzAdj7(clean, 'n', 1, false),
+        gen: declineCzAdj7(clean, 'n', 2, false),
+        dat: declineCzAdj7(clean, 'n', 3, false),
+        acc: declineCzAdj7(clean, 'n', 4, false),
+        voc: declineCzAdj7(clean, 'n', 5, false),
+        loc: declineCzAdj7(clean, 'n', 6, false),
+        ins: declineCzAdj7(clean, 'n', 7, false),
+        plNom: declineCzAdj7(clean, 'n', 1, true),
+        plGen: declineCzAdj7(clean, 'n', 2, true),
+        plDat: declineCzAdj7(clean, 'n', 3, true),
+        plAcc: declineCzAdj7(clean, 'n', 4, true),
+        plLoc: declineCzAdj7(clean, 'n', 6, true),
+        plIns: declineCzAdj7(clean, 'n', 7, true),
+        g: 'n',
+      };
+    }
     const n = declineCzSingleNoun7(clean);
     return {
       nom: n.sg[0], gen: n.sg[1], dat: n.sg[2], acc: n.sg[3], voc: n.sg[4], loc: n.sg[5], ins: n.sg[6],
