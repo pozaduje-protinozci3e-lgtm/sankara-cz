@@ -511,6 +511,38 @@ function renderPhrase(ph, cas = 'nom') {
 // ----------------------------------------------------------------------------
 // 3. Hierarchický bottom-up Samāsa-vigraha parser (garbha-samāsa)
 // ----------------------------------------------------------------------------
+// Hromadné / druhové kmeny v sanskrtských složeninách Tatpuruṣa: v češtině stojí přirozeně v množném čísle
+// (manuṣyaloka = lidský svět / svět lidí, nikoli „svět člověka“; devaloka = svět bohů; karmaphala = plod činů)
+const COLLECTIVE_COMP_GEN = {
+  manusya: 'lidí',
+  nara: 'lidí',
+  deva: 'bohů',
+  devata: 'božstev',
+  bhuta: 'bytostí',
+  pitr: 'předků',
+  indriya: 'smyslů',
+  visaya: 'smyslových předmětů',
+  guna: 'gun (vlastností)',
+  karma: 'činů',
+  karman: 'činů',
+  vasana: 'sklonů',
+  dosa: 'vad',
+  muni: 'mudrců',
+  rsi: 'zřeců',
+  veda: 'Véd',
+  sastra: 'písem',
+};
+
+const COLLECTIVE_COMP_INS = {
+  guna: 'gunami (vlastnostmi)',
+  karma: 'činy',
+  karman: 'činy',
+  visaya: 'smyslovými předměty',
+  indriya: 'smysly',
+  vasana: 'sklony',
+  dosa: 'vadami',
+};
+
 const DVANDVA_PAIRS = new Set([
   'sukha+duhkha', 'sita+usna', 'raga+dvesa', 'kama+krodha', 'nama+rupa',
   'dharma+adharma', 'satya+asatya', 'vidya+avidya', 'jnana+vijnana', 'sama+dama',
@@ -890,16 +922,32 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
         czTxt = `${bAdj} ${renderPhrase(a.phrase, 'gen')}`;
         relType = 'Ṣaṣṭhī-tatpuruṣa';
       } else if (b.kind === 'part' || /(?:ný|tý|lý)$/.test(bAdj)) {
-        czTxt = `${bAdj} ${renderPhrase(a.phrase, 'ins')}`;
+        const compIns = a.isAtom && COLLECTIVE_COMP_INS[a.rawKey] ? COLLECTIVE_COMP_INS[a.rawKey] : renderPhrase(a.phrase, 'ins');
+        czTxt = `${bAdj} ${compIns}`;
         relType = 'Tṛtīyā-tatpuruṣa';
       } else {
-        czTxt = `${bAdj} ${renderPhrase(a.phrase, 'gen')}`;
+        const compGen = a.isAtom && COLLECTIVE_COMP_GEN[a.rawKey] ? COLLECTIVE_COMP_GEN[a.rawKey] : renderPhrase(a.phrase, 'gen');
+        czTxt = `${bAdj} ${compGen}`;
         relType = 'Tatpuruṣa';
       }
       combined = { fixed: { nom: czTxt, gen: czTxt, ins: czTxt } };
+    } else if (a.isAtom && a.rawKey === 'manusya' && b.rawKey === 'loka') {
+      // Idiomatická čeština: manuṣya + loka → „lidský svět“ (svět lidí)
+      combined = {
+        ...b.phrase,
+        adjs: [{ adj: 'lidský' }, ...(b.phrase.adjs || [])],
+      };
+      relType = 'Ṣaṣṭhī-tatpuruṣa';
+    } else if (a.isAtom && a.rawKey === 'deva' && b.rawKey === 'loka') {
+      combined = {
+        ...b.phrase,
+        postTail: b.phrase.postTail ? `bohů ${b.phrase.postTail}` : 'bohů',
+      };
+      relType = 'Ṣaṣṭhī-tatpuruṣa';
     } else {
-      // Standardní Ṣaṣṭhī-tatpuruṣa: B (gen(A)) -> např. [neprojevená májá] + síla => síla neprojevené máyi!
-      const aGen = renderPhrase(a.phrase, 'gen');
+      // Standardní Ṣaṣṭhī-tatpuruṣa: B (gen(A)) — u druhových/hromadných kmenů (manuṣya, deva, bhūta, indriya, guṇa, karma, veda…)
+      // používáme přirozený český 2. pád množného čísla („svět lidí“, „svět bohů“, „plod činů“, „předměty smyslů“)!
+      const aGen = a.isAtom && COLLECTIVE_COMP_GEN[a.rawKey] ? COLLECTIVE_COMP_GEN[a.rawKey] : renderPhrase(a.phrase, 'gen');
       const prevTail = b.phrase.postTail ? `${aGen} ${b.phrase.postTail}` : aGen;
       combined = {
         ...b.phrase,
@@ -996,19 +1044,27 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
     };
   }
 
-  // --- KROK 11: Zohledni koncový pád celku v češtině (3. pád instrumentál, 4. pád dativ, 5. pád ablativ, 7. pád lokativ, api) ---
-  let finalCz = renderPhrase(cur.phrase, 'nom');
+  // --- KROK 11: Zohledni koncový pád i číslo celku v češtině (3. pád instr., 4. pád dat., 5. pád abl., 6. pád gen., 7. pád lok., mn. č., api) ---
   const wc = wholeCase || '';
-  if (!cur.phrase.fixed) {
-    if (/^3\.\s*pád/.test(wc)) {
-      finalCz = renderPhrase(cur.phrase, 'ins');
-    } else if (/^5\.\s*pád/.test(wc)) {
-      const genPh = renderPhrase(cur.phrase, 'gen');
+  const wcMain = wc.split(' / ')[0];
+  const isPlWhole = /mn\.\s*č\./i.test(wcMain);
+  const phrForCase = isPlWhole && !cur.phrase.fixed ? { ...cur.phrase, plural: true } : cur.phrase;
+  let finalCz = renderPhrase(phrForCase, 'nom');
+  if (!phrForCase.fixed) {
+    if (/^3\.\s*pád/.test(wcMain)) {
+      finalCz = renderPhrase(phrForCase, 'ins');
+    } else if (/^5\.\s*pád/.test(wcMain)) {
+      const genPh = renderPhrase(phrForCase, 'gen');
       finalCz = `${czPrepZ(genPh)} ${genPh}`;
-    } else if (/^4\.\s*pád/.test(wc)) {
-      finalCz = `pro ${renderPhrase(cur.phrase, 'nom')}`;
-    } else if (/^7\.\s*pád/.test(wc)) {
-      const locPh = renderPhraseLoc(cur.phrase);
+    } else if (/^6\.\s*pád/.test(wcMain)) {
+      finalCz = renderPhrase(phrForCase, 'gen');
+    } else if (/^4\.\s*pád/.test(wcMain)) {
+      finalCz = `pro ${renderPhrase(phrForCase, 'nom')}`;
+    } else if (/^4\.\/5\.\s*pád/.test(wcMain)) {
+      const genPh = renderPhrase(phrForCase, 'gen');
+      finalCz = `${czPrepZ(genPh)} ${genPh}`;
+    } else if (/^7\.\s*pád/.test(wcMain)) {
+      const locPh = renderPhraseLoc(phrForCase);
       finalCz = `${czPrepV(locPh)} ${locPh}`;
     }
   }
