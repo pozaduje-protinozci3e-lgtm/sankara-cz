@@ -231,6 +231,11 @@ const CURATED_FORMS = [
   ['stha', 'sthāḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „nestůj! neotálej!“'],
   ['vac', 'vocaḥ', 'inj', 'P', 1, 0, 'Injunktiv aoristu: s částicí mā znamená „neříkej!“'],
 
+  // √hu — 3. třída (juhotyādi) nepravidelné 3. mn. č. bez -n- (juhvati!)
+  ['ext-hu', 'juhvati', 'lat', 'P', 0, 2],
+  ['ext-hu', 'juhvatu', 'lot', 'P', 0, 2],
+  ['ext-hu', 'ajuhavuḥ', 'lan', 'P', 0, 2],
+
   // √as — āsa, āsuḥ, edhi
   ['as', 'āsa', 'lit', 'P', 0, 0],
   ['as', 'āsatuḥ', 'lit', 'P', 0, 1],
