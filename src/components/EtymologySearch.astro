@@ -2431,6 +2431,7 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
   .ug-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     margin-top: 10px;
     padding-top: 8px;
@@ -2515,17 +2516,17 @@ const { variant = 'topbar', label = 'Etymologie' } = Astro.props;
   }
 
   .ug-corpus-tag {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 1px 7px;
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 4px 11px;
     border-radius: 999px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 0.69rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: #6b3b12;
     background: #f8ebd3;
     border: 1px solid #d9bc8c;
-    vertical-align: middle;
   }
 
   .ug-vigraha-box {

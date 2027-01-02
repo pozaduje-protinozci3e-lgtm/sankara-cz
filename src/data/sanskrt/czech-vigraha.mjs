@@ -1106,11 +1106,10 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
       finalCz = fTok.join(' ');
     }
   }
-  const caseShort = sktCaseBracketToCz(wc);
   const encNote = enclitic === 'api' ? ' (byť i / také)' : '';
 
   return {
-    czech: `${lowercaseCzGloss(finalCz)}${caseShort}${encNote}`,
+    czech: `${lowercaseCzGloss(finalCz)}${encNote}`,
     steps,
   };
 }
@@ -1733,28 +1732,27 @@ export function inflectCzechSubanta(sktStemAscii, meaning, cases) {
     const gHint = /žensk/i.test(firstCase) ? 'f' : /středn/i.test(firstCase) ? 'n' : 'm';
     const first = parsedAdj[0];
     if (!first) return lowercaseCzGloss(baseMeaning);
-    const plTag = first.pl ? ' mn. č.' : '';
     if (first.num === 3) {
-      return `${declineCzAdj7(baseMeaning, gHint, 7, first.pl)} (česky 7. p.${plTag})`;
+      return declineCzAdj7(baseMeaning, gHint, 7, first.pl);
     }
     if (first.num === 5) {
       const g = declineCzAdj7(baseMeaning, 'n', 2, first.pl);
-      return `${czPrepZ(g)} ${g}, od ${g} (česky 2. p.${plTag} · ablativ)`;
+      return `${czPrepZ(g)} ${g}, od ${g}`;
     }
     if (first.num === 6) {
-      return `${declineCzAdj7(baseMeaning, gHint, 2, first.pl)} (česky 2. p.${plTag})`;
+      return declineCzAdj7(baseMeaning, gHint, 2, first.pl);
     }
     if (first.num === 7) {
       const l = declineCzAdj7(baseMeaning, gHint, 6, first.pl);
-      return `${czPrepV(l)} ${l} (česky 6. p.${plTag})`;
+      return `${czPrepV(l)} ${l}`;
     }
     if (first.num === 4) {
-      return `${declineCzAdj7(baseMeaning, gHint, 3, first.pl)} (česky 3. p.${plTag})`;
+      return declineCzAdj7(baseMeaning, gHint, 3, first.pl);
     }
     if (first.num === 2) {
-      return `${declineCzAdj7(baseMeaning, gHint, 4, first.pl)} (česky 4. p.${plTag || ' j. č.'})`;
+      return declineCzAdj7(baseMeaning, gHint, 4, first.pl);
     }
-    return `${lowercaseCzGloss(declineCzAdj7(baseMeaning, gHint, 1, first.pl))} (česky 1. p.${plTag || ' j. č.'})`;
+    return lowercaseCzGloss(declineCzAdj7(baseMeaning, gHint, 1, first.pl));
   }
 
   const d = computeFullDecl(spec, baseMeaning);
@@ -1767,10 +1765,9 @@ export function inflectCzechSubanta(sktStemAscii, meaning, cases) {
   const firstAcc = d.acc.split(',')[0].trim();
   const firstIns = d.ins.split(',')[0].trim();
 
-  // Pokud je tvar základním kmenem (prātipadika) bez jiného pádového významu než 8. p. oslovení,
-  // dle BRONZOVÉHO PRAVIDLA vždy uveď i gramatické zařazení „(základní kmen)“!
+  // Pokud je tvar základním kmenem (prātipadika) bez jiného pádového významu než 8. p. oslovení, vrať čisté podstatné jméno
   if (cases.some((c) => /základní kmen/i.test(String(c))) && cases.every((c) => /základní kmen|8\.\s*pád/i.test(String(c)))) {
-    return `${lowercaseCzGloss(d.nom)} (základní kmen)`;
+    return lowercaseCzGloss(d.nom);
   }
 
   // Parsuj sanskrtské pády ze seznamu `cases`
@@ -1813,68 +1810,60 @@ export function inflectCzechSubanta(sktStemAscii, meaning, cases) {
     if (seenKey.has(key)) continue;
     seenKey.add(key);
 
-    const numTag = item.pl ? ' mn. č.' : ' j. č.';
     let outStr = '';
     let coreTxt = '';
 
+    // V modrém poli zobrazujeme ČISTÝ český překlad ve správném pádu a čísle (gramatický popis je vždy v zeleném štítku nad ním!)
     if (item.num === 1) {
-      // Sanskrtský 1. pád (Nominativ) = český 1. pád (BRONZOVÉ PRAVIDLO: vždy s přesným pádem i číslem!)
       const form = lowercaseCzGloss(item.pl ? d.plNom : d.nom);
       coreTxt = form;
       const hasAccToo = ordered.some((x) => x.num === 2 && x.pl === item.pl);
       if (hasAccToo) {
         seenKey.add(`2-${item.pl ? 'pl' : 'sg'}`);
         if (!item.pl && (k === 'sat' || k === 'sad')) {
-          outStr = 'skutečné, čisté bytí / Jsoucno (česky 1./4. p. j. č. · též „ke skutečnému“)';
+          outStr = 'skutečné, čisté bytí / Jsoucno (též „ke skutečnému“)';
         } else if (!item.pl && ['jyotis', 'amrta', 'amrtam', 'brahma', 'brahman', 'moksa', 'mukti'].includes(k)) {
-          outStr = `${form} (česky 1./4. p. j. č. · též „${czPrepK(firstDat)} ${lowercaseCzGloss(firstDat)}“)`;
+          outStr = `${form} (též „${czPrepK(firstDat)} ${lowercaseCzGloss(firstDat)}“)`;
         } else {
-          outStr = `${form} (česky 1./4. p.${numTag})`;
+          outStr = form;
         }
       } else {
-        outStr = `${form} (česky 1. p.${numTag})`;
+        outStr = form;
       }
     } else if (item.num === 2) {
-      // Sanskrtský 2. pád (Akuzativ) = český 4. pád
       const form = lowercaseCzGloss(item.pl ? d.plAcc : firstAcc);
       coreTxt = form;
-      outStr = `${form} (česky 4. p.${numTag})`;
+      outStr = form;
     } else if (item.num === 3) {
-      // Sanskrtský 3. pád (Instrumentál) = český 7. pád (kým/čím; „skrze“ se pojí se 4. p.!)
       const insForm = lowercaseCzGloss(item.pl ? d.plIns : firstIns);
       const accForm = lowercaseCzGloss(item.pl ? d.plAcc : firstAcc);
       coreTxt = insForm;
-      outStr = `${insForm}, skrze ${accForm} (česky 7. p.${numTag})`;
+      outStr = `${insForm}, skrze ${accForm}`;
     } else if (item.num === 4) {
-      // Sanskrtský 4. pád (Dativ) = český 3. pád (komu/čemu; „pro“ se 4. p.)
       const datForm = lowercaseCzGloss(item.pl ? d.plDat : firstDat);
       const accForm = lowercaseCzGloss(item.pl ? d.plAcc : firstAcc);
       coreTxt = datForm;
-      outStr = `${datForm}, pro ${accForm} (česky 3. p.${numTag})`;
+      outStr = `${datForm}, pro ${accForm}`;
     } else if (item.num === 5) {
-      // Sanskrtský 5. pád (Ablativ) = český 2. pád s předložkou z/od
       const g1 = lowercaseCzGloss(item.pl ? d.plGen : firstGen);
       const abl = secondGen && !item.pl
         ? `${czPrepZ(g1)} ${g1}, od ${lowercaseCzGloss(secondGen)}`
         : `${czPrepZ(g1)} ${g1}, od ${g1}`;
       coreTxt = abl;
-      outStr = `${abl} (česky 2. p.${numTag} · ablativ)`;
+      outStr = abl;
     } else if (item.num === 6) {
-      // Sanskrtský 6. pád (Genitiv) = český 2. pád
       const g1 = lowercaseCzGloss(item.pl ? d.plGen : d.gen);
       coreTxt = g1;
-      outStr = `${g1} (česky 2. p.${numTag})`;
+      outStr = g1;
     } else if (item.num === 7) {
-      // Sanskrtský 7. pád (Lokativ) = český 6. pád s předložkou v/ve
       const l1 = lowercaseCzGloss(item.pl ? d.plLoc : firstLoc);
       coreTxt = `${czPrepV(l1)} ${l1}`;
-      outStr = `${czPrepV(l1)} ${l1} (česky 6. p.${numTag})`;
+      outStr = `${czPrepV(l1)} ${l1}`;
     } else if (item.num === 8) {
-      // Sanskrtský 8. pád (Vokativ) = český 5. pád (oslovení)
       if (pieces.length > 0) continue;
       const v1 = lowercaseCzGloss(item.pl ? d.plNom : (d.voc || firstNom));
       coreTxt = `ó ${v1}!`;
-      outStr = `ó ${v1}! (česky 5. p.${numTag} · oslovení)`;
+      outStr = `ó ${v1}!`;
     }
 
     if (outStr && !seenFormText.has(coreTxt.toLowerCase())) {
