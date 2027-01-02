@@ -1073,6 +1073,13 @@ export class SamasaAnalyzer {
         wholeCase = '4. pád j. č. (-āya · dativ)';
       }
     }
+    if (finalSuf === 'ah') {
+      if (/(?:āḥ|ās|āś|āṣ|ār)$/.test(cleanedIast)) {
+        wholeCase = '1. pád mn. č. (-āḥ · nominativ)';
+      } else if (/(?:aḥ|o|as|aś|aṣ|ar)$/.test(cleanedIast)) {
+        wholeCase = '1. pád j. č. (-aḥ · nominativ)';
+      }
+    }
     if (!finalSuf && lastPart.lex.kind === 'suffix' && (lastPart.lex.key === 'mat' || lastPart.lex.key === 'vat')) {
       wholeCase = 'základní kmen / 1.–2. pád stř. (-mat / -vat; 1. pád muž. -mān / -vān)';
     }

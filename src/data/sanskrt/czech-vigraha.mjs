@@ -491,10 +491,12 @@ function renderPhrase(ph, cas = 'nom') {
   const g = h.g || 'm';
   const usePl = Boolean(ph.plural);
   let headStr = '';
-  if (usePl && h.plNom) {
-    headStr = cas === 'gen' ? h.plGen : cas === 'ins' ? h.plIns : h.plNom;
-  } else if (ph.numGenPl && cas === 'nom' && h.plGen) {
-    headStr = h.plGen;
+  if (usePl) {
+    const fullH = h.plNom ? h : computeFullDecl(h, h.nom);
+    headStr = cas === 'gen' ? fullH.plGen : cas === 'ins' ? fullH.plIns : fullH.plNom;
+  } else if (ph.numGenPl && cas === 'nom') {
+    const fullH = h.plGen ? h : computeFullDecl(h, h.nom);
+    headStr = fullH.plGen;
   } else {
     headStr = cas === 'gen' ? h.gen : cas === 'ins' ? h.ins : h.nom;
   }
@@ -1047,7 +1049,7 @@ export function buildVigrahaAndCzech(parts, samasaType, wholeCase, enclitic = nu
   // --- KROK 11: Zohledni koncový pád i číslo celku v češtině (3. pád instr., 4. pád dat., 5. pád abl., 6. pád gen., 7. pád lok., mn. č., api) ---
   const wc = wholeCase || '';
   const wcMain = wc.split(' / ')[0];
-  const isPlWhole = /mn\.\s*č\./i.test(wcMain);
+  const isPlWhole = /mn\.\s*č\./i.test(wcMain) && !/j\.\/mn\.\s*č\./i.test(wcMain);
   const phrForCase = isPlWhole && !cur.phrase.fixed ? { ...cur.phrase, plural: true } : cur.phrase;
   let finalCz = renderPhrase(phrForCase, 'nom');
   if (cur.phrase.adiBase) {
@@ -1147,9 +1149,10 @@ function sktCaseBracketToCz(wc) {
   const s = String(wc || '').trim();
   if (!s || /^základní/i.test(s)) return '';
   const mainPart = s.split(' / ')[0];
-  const isPl = /mn\.\s*č\./i.test(mainPart);
+  const isSgPl = /j\.\/mn\.\s*č\./i.test(mainPart);
+  const isPl = /mn\.\s*č\./i.test(mainPart) && !isSgPl;
   const isDu = /duál/i.test(mainPart) && !/j\.\s*č\./i.test(mainPart);
-  const numStr = isPl ? ' mn. č.' : isDu ? ' duál' : ' j. č.';
+  const numStr = isSgPl ? ' j./mn. č.' : isPl ? ' mn. č.' : isDu ? ' duál' : ' j. č.';
   const m = mainPart.match(/^([1-8])(?:\.\/([1-8]))?\.\s*pád/);
   if (!m) return '';
   const sktToCz = { 1: '1.', 2: '4.', 3: '7.', 4: '3.', 5: '2. (ablativ)', 6: '2.', 7: '6.', 8: '5. (oslovení)' };
