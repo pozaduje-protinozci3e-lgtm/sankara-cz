@@ -1,50 +1,67 @@
-# sankara.cz — Studijní knihovna advaita-védánty Ádi Šankaráčárji
+# sankara.cz — Studijní knihovna advaita-védánty Ádi Šankaráčárji & Dílna sanskrtu
 
-> Kompletní česká sanskrtsko-česká studijní knihovna děl Ádi Šankaráčárji a klasické tradice advaita-védánty. Všechny texty jsou zpracovány v jednotném čtyřvrstvém FORMÁTU 4 (Mūla v dévanágarí a IAST, autentická Śāṅkara-bhāṣya či etymologie klíčových slov s kořeny dhātu, plný český překlad a filosofický výklad v kontextu advaita-védánty), vzájemně prolinkovány napříč celou knihovnou a dostupné online i v 76 knižních PDF edicích zdarma.
+> Otevřená, nekomerční sanskrtsko-česká studijní knihovna děl Ádi Šankaráčárji (48 kompletních knih) a první velký český akademický nástroj pro studium sanskrtu — obousměrný sanskrtsko-český slovník **Śaṅkara-kośa (12 543 hesel)** a **Studijní dílna sanskrtu** se skloňovačem všech **108 Pāṇiniho vzorů (*Siddhānta-kaumudī*)**, časovačem **1 017 slovesných kořenů (√dhātu)**, kalkulačkou *sandhi* a inteligentním rozkladem složenin (*samāsa*). Všechny texty jsou zpracovány v jednotném čtyřvrstvém FORMÁTU 4 (dévanágarí, klikací IAST, Šankarova *bhāṣya* či etymologie slov, český překlad a filosofický výklad) a jsou zcela zdarma online i ke stažení ve **112 PDF** (102 kapitolových + 10 souborných jednosvazkových) a **48 e-knihách EPUB**.
 
-## Hlavní rozcestníky a průvodci studiem
-- [Úvodní stránka](https://sankara.cz/): Přehled knihovny, plnotextové vyhledávání (česky, IAST, dévanágarí), Verš dne a metodika FORMÁT 4.
-- [Knihovna (stromový přehled)](https://sankara.cz/knihovna/): Kompletní stromová struktura kánonu Prasthānatrayī a 10 traktátů Prakaraṇa-grantha.
-- [Studijní cesty](https://sankara.cz/studijni-cesty/): Tři stupňovité cesty knihovnou (První kroky 30 dní → Bhagavadgítá a krátké Upanišady → Velké Upanišady a Brahmasútra) s osobním checklistem.
-- [Klenoty védánty](https://sankara.cz/klenoty-vedanty/): Čtyři velké výroky Upanišad (Mahāvākyas) s rozborem bhāga-tyāga-lakṣaṇā a deset klasických podobenství advaita-védánty (Dṛṣṭāntas).
-- [Mapa vědomí](https://sankara.cz/mapa-vedomi/): Interaktivní vizuální mapa tří těl, pěti obalů (Pañca-kośa), tří stavů vědomí a neproměnného Svědka (Turīya / Ātman).
-- [Tematický kompas](https://sankara.cz/temata/): Srovnávací rozcestník 8 životních a filosofických témat prolinkovaných napříč celou knihovnou.
-- [Verš dne](https://sankara.cz/vers-dne/): 60 vybraných veršů, manter a súter ze všech 22 knih pro každodenní tiché rozjímání (nididhyāsana).
-- [Otázky hledajících](https://sankara.cz/otazky/): 16 poctivých odpovědí na nejčastější otázky o advaita-védántě, karmě, životě po smrti a meditaci, prolinkovaných přímo do písem.
-- [Slovník pojmů advaita-védánty](https://sankara.cz/slovnik/): 108 klíčových sanskrtských pojmů (dévanágarí, IAST, český překlad v kontextu Šankarovy advaity, vyākaraṇa, etymologie a Amarakośa) s hlubokým prolinkováním do knihovny.
-- [PDF a EPUB soubory ke stažení](https://sankara.cz/pdf-soubory/): Všech 76 knižních PDF edic (A4) a 22 kompletních e-knih EPUB pro čtečky Kindle, PocketBook, Kobo a Apple Books.
-- [Co představuje advaita-védánta](https://sankara.cz/advaita-vedanta/): Srozumitelný 27odstavcový úvod do nedvojné filosofie v kontextu indických škol.
-- [Kdo je Ádi Šankaráčárja](https://sankara.cz/adi-sankaracarja/): Ilustrovaný životní příběh Ádi Šankaráčárji ve 27 odstavcích.
-- [O projektu a metodice](https://sankara.cz/o-projektu/): Detailní vysvětlení metodiky FORMÁT 4 a návod ke studiu.
+## Nejhledanější nástroje pro studium sanskrtu (zdarma online v češtině)
+- [Sanskrtsko-český a česko-sanskrtský slovník online (Śaṅkara-kośa · 12 543 hesel)](https://sankara.cz/slovnik/): První velký obousměrný slovník sanskrtu v češtině (12 543 lemmatizovaných hesel dle Macdonella 1893, Monier-Williamse 1899, *Amarakoši*, *ṣaḍ-darśana* a korpusu 48 knih) + Velký Šankarův védántský lexikon (1 080 pojmů dle *Śaṅkara-Vedānta-Kośa*) + Zlatých 108 klíčových pojmů advaita-védánty.
+- [Studijní dílna sanskrtu: Skloňovač (108 Pāṇiniho vzorů), Časovač (1 017 √dhātu), Kořeny a Mluvnice](https://sankara.cz/sanskrt/):
+  - **Skloňovač (Subanta):** všech **108 klasických Pāṇiniho vzorů** (*30 Ajanta + 47 Halanta + 23 Sarvanāma + 8 Saṅkhyā*), 8 pádů × 3 čísla (jednotné, duál, množné), pravidlo *ṇatva* a živý český význam ze *Śaṅkara-kośa*.
+  - **Časovač (Tiṅanta):** živé časování všech **1 017 slovesných kořenů (√dhātu)** v 10 třídách (*gaṇa* I–X), 5 časech/způsobech (přítomný, imperfektum, optativ, imperativ, futurum), aktivu (*Parasmaipada*), médiu (*Ātmanepada*) a trpném rodě, včetně inteligentního zpětného rozpoznání skloňovaných i časovaných tvarů.
+  - **Kořeny (Dhātupāṭha):** 1 017 slovesných kořenů s předponami (*upasarga*) a výskytem ve védántě.
+  - **Základy mluvnice:** písmo dévanágarí a přepis IAST, živá kalkulačka *sandhi*, stupňování *guṇa/vṛddhi*, 6 druhů složenin (*samāsa*) a *cvi*-tvary (`-ī- + √kṛ / √bhū`).
+- [Šest klíčových nástrojů studia na sankara.cz](https://sankara.cz/nastroje/): Kompletní průvodce interaktivním IAST v textech i Šankarových komentářích, rozkladem dlouhých složenin (*samāsa*), kapesní etymologií a propojením se skloňovačem a časovačem.
 
-## 1. Prasthānatrayī — Tři základní pilíře védánty (se Šankarovou bhāṣyou)
-- [Bhagavadgítá (Śāṅkara-bhāṣya)](https://sankara.cz/bhagavadgita/): Všech 18 kapitol, 700 veršů, Šankarova předmluva a Upodghāta + 18 knižních PDF.
-- [Brahmasútra (Śāṅkara-bhāṣya)](https://sankara.cz/brahmasutra/): Adhyāsa-bhāṣya a všech 555 súter ve 4 Adhyāyách + 5 knižních PDF.
-- [Deset hlavních Upanišad (Daśopaniṣad)](https://sankara.cz/upanisady/): Kompletní komentáře Ádi Šankaráčárji + 22 knižních PDF:
-  - [Īśāvāsya-upaniṣad](https://sankara.cz/upanisady/isavasya/) (18 manter)
+## Hlavní rozcestníky, průvodci studiem a kontemplace
+- [Úvodní stránka](https://sankara.cz/): Přehled celé knihovny, Maṅgalācaraṇa, plnotextové vyhledávání (česky, IAST i dévanágarí s rozkladem slov a samás), Verš dne a metodika FORMÁT 4.
+- [109. korálek · Meru — Tiché spočinutí v Já (Nididhyāsana / Ātma-vicāra)](https://sankara.cz/meru/): Kontemplativní most od studia slov k přímému sebedotazování („Kdo jsem já?“) a celoobrazovkovému režimu ticha (*Mauna*) se šesti zrcadlovými verši Ádi Šankaráčárji.
+- [PDF a EPUB knihy ke stažení zdarma](https://sankara.cz/pdf-soubory/): Všech **112 PDF** (102 kapitolových + 10 souborných jednosvazkových PDF s obálkami a klikatelným obsahem, např. celá Bhagavadgítá 813 str., celá Brahmasútra 744 str., Pañcadaśī 1 789 str.) a **48 EPUB e-knih** pro Kindle, PocketBook, Kobo a Apple Books.
+- [Knihovna (stromový přehled 48 děl)](https://sankara.cz/knihovna/): Přehled všech 4 větví kánonu (*Prasthānatrayī*, *Prakaraṇa-granthas*, *Itihāsa-bhāṣya* a *Stotra-sāhitya*).
+- [Studijní cesty](https://sankara.cz/studijni-cesty/): Tři stupňovité cesty knihovnou s osobním checklistem.
+- [Klenoty védánty — 4 Mahāvākyas a 10 podobenství advaity](https://sankara.cz/klenoty-vedanty/): *Tat tvam asi*, *Ahaṃ brahmāsmi*, *Prajñānaṃ brahma*, *Ayam ātmā brahma* (s metodou *bhāga-tyāga-lakṣaṇā*) a 10 klasických podobenství (*dṛṣṭānta*).
+- [Mapa vědomí](https://sankara.cz/mapa-vedomi/): Interaktivní mapa tří těl, pěti obalů (*pañca-kośa*), tří stavů vědomí a neproměnného Svědka (*Turīya / Ātman*).
+- [Tematický kompas](https://sankara.cz/temata/): Srovnávací průvodce 8 životními a filosofickými tématy napříč knihovnou.
+- [Otázky hledajících (FAQ advaita-védánty a sanskrtu)](https://sankara.cz/otazky/): Poctivé odpovědi na nejčastější otázky o iluzi (*māyā*), karmě, smrti, slavných mantrách (*Om asato mā sad gamaya*, *Pūrṇam adaḥ*, *Tat tvam asi*), sebedotazování i studiu sanskrtu.
+- [Verš dne](https://sankara.cz/vers-dne/): Výběr veršů, manter a súter pro každodenní tiché rozjímání.
+- [Co představuje advaita-védánta](https://sankara.cz/advaita-vedanta/) a [Kdo je Ádi Šankaráčárja](https://sankara.cz/adi-sankaracarja/)
+- [English Overview (Native EN Guides)](https://sankara.cz/en/): `/en/advaita-vedanta/`, `/en/adi-sankaracarja/`, `/en/jewels-of-vedanta/`, `/en/map-of-consciousness/`, `/en/tattvabodha/`.
+
+## 1. Prasthānatrayī — Tři základní pilíře védánty (14 děl se Šankarovou bhāṣyou)
+- [Bhagavadgítá (Śāṅkara-bhāṣya)](https://sankara.cz/bhagavadgita/): Kompletních 18 kapitol (700 veršů) + Šankarova předmluva a *Upodghāta* + 18 kapitolových PDF i 1 souborné PDF (813 str.).
+- [Brahmasútra (Śāṅkara-bhāṣya)](https://sankara.cz/brahmasutra/): *Adhyāsa-bhāṣya* + všech 555 súter ve 4 *Adhyāyách* + 5 PDF i 1 souborné PDF (744 str.).
+- [Dvanáct tradičních Upanišad (Dvādaśopaniṣad)](https://sankara.cz/upanisady/): Kompletní komentáře Ádi Šankaráčárji + 24 PDF:
+  - [Īśāvāsya-upaniṣad](https://sankara.cz/upanisady/isavasya/) (18 manter · *Pūrṇam adaḥ*)
   - [Kena-upaniṣad](https://sankara.cz/upanisady/kena/) (35 manter)
-  - [Kaṭha-upaniṣad](https://sankara.cz/upanisady/katha/) (119 manter)
+  - [Kaṭha-upaniṣad](https://sankara.cz/upanisady/katha/) (119 manter · Načikéta a Jama)
   - [Praśna-upaniṣad](https://sankara.cz/upanisady/prasna/) (67 manter)
-  - [Muṇḍaka-upaniṣad](https://sankara.cz/upanisady/mundaka/) (64 manter)
-  - [Māṇḍūkya-upaniṣad a Gauḍapāda-kārikā](https://sankara.cz/upanisady/mandukya/) (12 manter + syntéza 4 prakaraṇ)
-  - [Taittirīya-upaniṣad](https://sankara.cz/upanisady/taittiriya/) (3 vallī, 31 anuvāk)
-  - [Aitareya-upaniṣad](https://sankara.cz/upanisady/aitareya/) (3 adhyāye, 33 manter)
-  - [Chāndogya-upaniṣad](https://sankara.cz/upanisady/chandogya/) (všech 8 prapāṭhak)
-  - [Bṛhadāraṇyaka-upaniṣad](https://sankara.cz/upanisady/brihadaranyaka/) (všech 6 adhyāy)
+  - [Muṇḍaka-upaniṣad](https://sankara.cz/upanisady/mundaka/) (64 manter · *Satyameva jayate*)
+  - [Māṇḍūkya-upaniṣad a Gauḍapāda-kārikā](https://sankara.cz/upanisady/mandukya/) (12 manter + 215 kārik · *Ayam ātmā brahma*, *Turīya*)
+  - [Taittirīya-upaniṣad](https://sankara.cz/upanisady/taittiriya/) (3 *vallī* · *Pañca-kośa*, *Satyaṃ jñānam anantaṃ brahma*)
+  - [Aitareya-upaniṣad](https://sankara.cz/upanisady/aitareya/) (33 manter · *Prajñānaṃ brahma*)
+  - [Chāndogya-upaniṣad](https://sankara.cz/upanisady/chandogya/) (8 *prapāṭhak* · 631 manter · *Tat tvam asi*)
+  - [Bṛhadāraṇyaka-upaniṣad](https://sankara.cz/upanisady/brihadaranyaka/) (6 *adhyāy* · 438 manter · *Asato mā sad gamaya*, *Ahaṃ brahmāsmi*, *Neti neti*)
+  - [Śvetāśvatara-upaniṣad](https://sankara.cz/upanisady/svetasvatara/) (113 manter)
+  - [Nṛsiṃha-pūrva-tāpanīya-upaniṣad](https://sankara.cz/upanisady/nrsimha-purva-tapaniya/) (31 oddílů)
 
-## 2. Prakaraṇa-granthas — 10 klasických pomocných a výkladových traktátů
-- [Přehled Prakaraṇa-granthas](https://sankara.cz/prakarana-granthas/): Všech 10 traktátů ve FORMÁTU 4 s etymologií slov (31 PDF):
-  - [Átmabódha](https://sankara.cz/atmabodha/) (Ádi Šankaráčárja · 68 veršů · 1 PDF)
-  - [Tattvabódha](https://sankara.cz/tattvabodha/) (Ádi Šankaráčárja · 40 oddílů · 1 PDF)
-  - [Aparokṣānubhūti](https://sankara.cz/aparoksanubhuti/) (Ádi Šankaráčárja · 144 veršů · 1 PDF)
-  - [Vivekačúdámani](https://sankara.cz/vivekacudamani/) (Ádi Šankaráčárja · 580 veršů · 6 PDF)
-  - [Upadéšasáhasrí](https://sankara.cz/upadesasahasri/) (Ádi Šankaráčárja · Gadyabandha 116 §§ + Padyabandha 670 veršů · 6 PDF)
-  - [Dṛg-dṛśya-viveka](https://sankara.cz/drg-drsya-viveka/) (46 veršů · 1 PDF)
-  - [Pañcadaśī](https://sankara.cz/pancadasi/) (Svámí Vidyāraṇya · 15 kapitol, 1 571 veršů · 9 PDF)
-  - [Jīvanmuktiviveka](https://sankara.cz/jivanmukti-viveka/) (Svámí Vidyāraṇya · 5 prakaraṇ, 160 oddílů · 2 PDF)
-  - [Vedāntasāra](https://sankara.cz/vedantasara/) (Sadānanda Yogīndra · 227 oddílů · 2 PDF)
-  - [Naiṣkarmyasiddhi](https://sankara.cz/naiskarmyasiddhi/) (Suréšvaráčárja · 4 kapitoly, 423 veršů · 2 PDF)
+## 2. Prakaraṇa-granthas — 16 klasických traktátů advaita-védánty
+- [Přehled všech 16 Prakaraṇa-granthas](https://sankara.cz/prakarana-granthas/):
+  - [Átmabódha](https://sankara.cz/atmabodha/) (68 veršů) · [Tattvabódha](https://sankara.cz/tattvabodha/) (40 oddílů) · [Aparokṣānubhūti](https://sankara.cz/aparoksanubhuti/) (144 veršů)
+  - [Vivekačúdámani](https://sankara.cz/vivekacudamani/) (580 veršů) · [Upadéšasáhasrí](https://sankara.cz/upadesasahasri/) (*Gadyabandha* 116 §§ + *Padyabandha* 670 veršů)
+  - [Pañcīkaraṇam](https://sankara.cz/pancikaranam/) · [Sādhana-pañcakam](https://sankara.cz/sadhana-pancakam/) · [Hastāmalakīya](https://sankara.cz/hastamalakiya/) · [Vākyavṛtti](https://sankara.cz/vakyavrtti/) · [Śataślokī](https://sankara.cz/satasloki/) · [Prabodha-sudhākara](https://sankara.cz/prabodha-sudhakara/)
+  - [Naiṣkarmyasiddhi](https://sankara.cz/naiskarmyasiddhi/) (Suréšvaráčárja · 423 veršů) · [Dṛg-dṛśya-viveka](https://sankara.cz/drg-drsya-viveka/) (46 veršů)
+  - [Pañcadaśī](https://sankara.cz/pancadasi/) (Svámí Vidyāraṇya · 1 571 veršů) · [Jīvanmuktiviveka](https://sankara.cz/jivanmukti-viveka/) (160 oddílů) · [Vedāntasāra](https://sankara.cz/vedantasara/) (Sadānanda · 227 oddílů)
 
-## Sitemap a kontakt
-- Sitemap: https://sankara.cz/sitemap-index.xml
+## 3. Mahābhārata-bhāṣya — 2 komentované dialogy z eposu
+- [Sanatsujātīya-bhāṣya](https://sankara.cz/sanatsujatiya/) (Šankarův komentář k učení mudrce Sanatsudžáty králi Dhrtaráštrovi o překonání smrti)
+- [Viṣṇu-sahasranāma-bhāṣya](https://sankara.cz/visnu-sahasranama/) (Tisíc jmen Višnua se Šankarovým etymologickým a nedvojným výkladem)
+
+## 4. Šankarovy Stotry — 16 duchovních hymnů s překladem, etymologií a zpěvem
+- [Přehled všech 16 Šankarových Stoter](https://sankara.cz/stotry/):
+  - [Bhaja Govindam (*Moha-mudgara*)](https://sankara.cz/stotry/bhaja-govindam/) · [Nirvāṇa-ṣaṭkam (*Ātma-ṣaṭkam* · *Śivo ’ham*)](https://sankara.cz/stotry/nirvana-satkam/) · [Dakṣiṇāmūrti-stotra](https://sankara.cz/stotry/daksinamurti-stotra/) · [Manīṣā-pañcakam](https://sankara.cz/stotry/manisa-pancakam/)
+  - [Guru-aṣṭakam](https://sankara.cz/stotry/guru-astakam/) · [Brahma-jñānāvalī-mālā](https://sankara.cz/stotry/brahmajnanavalimala/) · [Prātaḥ-smaraṇa-stotra](https://sankara.cz/stotry/pratah-smarana/) · [Kāśī-pañcakam](https://sankara.cz/stotry/kasi-pancakam/)
+  - [Kanakadhārā-stotra](https://sankara.cz/stotry/kanakadhara-stotra/) · [Annapūrṇā-stotra](https://sankara.cz/stotry/annapurna-stotra/) · [Daśaślokī](https://sankara.cz/stotry/dasasloki/) · [Kāla-bhairava-aṣṭakam](https://sankara.cz/stotry/kalabhairava-astakam/)
+  - [Śiva-pañcākṣara-stotra](https://sankara.cz/stotry/siva-pancaksara/) · [Gaṅgā-stotra](https://sankara.cz/stotry/ganga-stotra/) · [Śivānanda-laharī](https://sankara.cz/stotry/sivananda-lahari/) · [Saundarya-laharī](https://sankara.cz/stotry/saundarya-lahari/)
+
+## Sitemap, licence a kontakt
+- Sitemap (699 stránek): https://sankara.cz/sitemap-index.xml
+- Všechny texty, PDF/EPUB i sanskrtské nástroje jsou bez reklam a zdarma pro studium.
 - Kontakt: info@eshaman.cz

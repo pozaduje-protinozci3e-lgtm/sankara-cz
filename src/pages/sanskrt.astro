@@ -119,23 +119,72 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebApplication',
+      '@id': 'https://sankara.cz/sanskrt/#app',
+      name: 'Studijní dílna sanskrtu — Online skloňovač (108 Pāṇiniho vzorů), časovač (1 017 √dhātu) a mluvnice',
+      alternateName: ['Skloňování sanskrtu online', 'Časování sanskrtu online', 'Sanskrt gramatika online', 'Sandhi kalkulačka'],
+      url: 'https://sankara.cz/sanskrt/',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      inLanguage: ['cs', 'sa'],
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
+      description:
+        'Kompletní česká online gramatika a mluvnická dílna sanskrtu zdarma: Skloňovač všech 108 klasických Pāṇiniho vzorů (Siddhānta-kaumudī: Ajanta, Halanta, Sarvanāma, Saṅkhyā), živý Časovač 1 017 slovesných kořenů (10 tříd, 5 časů), databáze kořenů √dhātu, kalkulačka sandhi a přehled složenin samāsa.',
+      featureList: [
+        'Skloňovač 108 Pāṇiniho vzorů (8 pádů × 3 čísla: jednotné, duál, množné) + pravidlo ṇatva',
+        'Časovač 1 017 slovesných kořenů √dhātu ve všech 10 slovesných třídách (gaṇa I–X)',
+        'Živá kalkulačka pravidel sandhi a stupňování samohlásek (guṇa / vṛddhi)',
+        'Přehled 6 druhů složenin (samāsa), cvi-tvarů a písma dévanágarí s přepisem IAST',
+      ],
+    },
+    {
       '@type': 'LearningResource',
       '@id': 'https://sankara.cz/sanskrt/#resource',
-      name: 'Sanskrtské kořeny (√dhātu) a mluvnice pro četbu advaita-védánty',
+      name: 'Sanskrt gramatika online: Skloňovač (108 Pāṇiniho vzorů), Časovač (1 017 √dhātu) a Základy mluvnice',
       description:
-        'Interaktivní studijní průvodce sanskrtem pro čtenáře Šankarovy advaita-védánty: 108 klíčových slovesných kořenů (√dhātu) s předponami (upasarga), interaktivní časovač všech 10 slovesných tříd (gaṇa I–X), skloňovač jmen a zájmen (8 pádů × 16 vzorů včetně pravidla ṇatva) a interaktivní kalkulačka sandhi, guṇa/vṛddhi a složenin samāsa.',
+        'Interaktivní studijní učebnice a gramatická dílna sanskrtu v češtině: 108 kompletních Pāṇiniho vzorů skloňování, 1 017 slovesných kořenů (√dhātu) s předponami (upasarga), živý časovač všech 10 tříd (gaṇa I–X), kalkulačka sandhi, guṇa/vṛddhi a složeniny samāsa.',
       url: 'https://sankara.cz/sanskrt/',
-      inLanguage: 'cs',
+      inLanguage: ['cs', 'sa'],
+      isAccessibleForFree: true,
       educationalLevel: 'Beginner to Advanced',
       learningResourceType: 'Interactive Reference & Grammar Workbench',
-      about: ['Sanskrit grammar', 'Dhātupāṭha', 'Advaita Vedānta', 'Tiṅanta', 'Subanta', 'Sandhi'],
+      about: ['Sanskrit grammar', 'Pāṇini', 'Siddhānta-kaumudī', 'Dhātupāṭha', 'Subanta', 'Tiṅanta', 'Sandhi', 'Samāsa'],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Kolik pádů a čísel má skloňování v sanskrtu a jak funguje online skloňovač?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Sanskrt rozlišuje 8 pádů (nominativ, akuzativ, instrumentál, dativ, ablativ, genitiv, lokativ, vokativ) a 3 čísla (jednotné, dvojné — duál, množné). Skloňovač na sankara.cz obsahuje všech 108 klasických Pāṇiniho vzorů ze Siddhānta-kaumudī (30 samohláskových Ajanta, 47 souhláskových Halanta, 23 zájmen Sarvanāma a 8 číslovek Saṅkhyā) a automaticky skloňuje libovolné zadané slovo včetně pravidla ṇatva a českého významu ze Śaṅkara-kośa.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Jak funguje časování sanskrtských sloves (10 tříd gaṇa) na sankara.cz?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Časovač pokrývá všech 1 017 slovesných kořenů (√dhātu) napříč 10 slovesnými třídami (gaṇa I–X) v aktivu (Parasmaipada), médiu (Ātmanepada) i trpném rodě v 5 časech a způsobech (přítomný čas, imperfektum, optativ, imperativ a futurum). Stačí zadat kořen nebo i libovolný vyčasovaný tvar z textu (např. prāhuḥ, bhavati, gamaya) a nástroj tvar sám rozpozná.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Co jsou pravidla sandhi a složeniny samāsa v sanskrtu?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Sandhi je zákonité hláskové splývání na rozhraní slov a morfémů (např. ca + ūrdhvam → cordhvam). Samāsa je skládání více kmenů do jediného složeného výrazu (Tatpuruṣa, Karmadhāraya, Bahuvrīhi, Dvandva, Avyayībhāva, Dvigu). V Dílně sanskrtu najdete živou sandhi kalkulačku, přehled 6 druhů samás i rozklad složenin přímo v textech knihovny.',
+          },
+        },
+      ],
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
-        { '@type': 'ListItem', position: 2, name: 'Studijní cesty', item: 'https://sankara.cz/studijni-cesty/' },
-        { '@type': 'ListItem', position: 3, name: 'Sanskrt & Kořeny (108 dhātu)', item: 'https://sankara.cz/sanskrt/' },
+        { '@type': 'ListItem', position: 2, name: 'Studijní dílna sanskrtu (gramatika online)', item: 'https://sankara.cz/sanskrt/' },
       ],
     },
   ],
@@ -146,21 +195,21 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Studijní dílna sanskrtu: Skloňovač (108 Pāṇiniho vzorů), Časovač (1 017 √dhātu), Kořeny a Mluvnice | sankara.cz</title>
+    <title>Sanskrt gramatika online: Skloňovač (108 vzorů), Časovač (1 017 kořenů) a Sandhi | sankara.cz</title>
     <link rel="canonical" href="https://sankara.cz/sanskrt/" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta
       name="description"
-      content="Studijní dílna sanskrtu na sankara.cz: Skloňovač 108 kompletních Pāṇiniho vzorů (Ajanta, Halanta, Sarvanāma, Saṅkhyā), živý Časovač všech 1 017 slovesných kořenů (10 tříd, 5 časů), Kořeny √dhātu (Zlatých 108 / 1 017) a Základy mluvnice."
+      content="Online gramatika a učebnice sanskrtu zdarma v češtině: Skloňovač všech 108 Pāṇiniho vzorů (Ajanta, Halanta, zájmena, číslovky), živý Časovač 1 017 slovesných kořenů √dhātu (10 tříd, 5 časů), kalkulačka sandhi, složeniny samāsa a dévanágarí."
     />
     <meta name="theme-color" content="#7c3f1d" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
-    <meta property="og:title" content="Studijní dílna sanskrtu — Skloňovač (108 vzorů), Časovač, Kořeny a Mluvnice | sankara.cz" />
+    <meta property="og:title" content="Sanskrt gramatika online: Skloňovač (108 Pāṇiniho vzorů), Časovač a Sandhi | sankara.cz" />
     <meta
       property="og:description"
-      content="Čtyři velké interaktivní nástroje sanskrtu pod jednou střechou: Skloňovač 108 Pāṇiniho vzorů, Časovač 1 017 kořenů v 10 třídách, Kořeny √dhātu a Základy mluvnice."
+      content="Čtyři velké interaktivní nástroje sanskrtu zdarma: Skloňovač 108 Pāṇiniho vzorů, Časovač 1 017 slovesných kořenů v 10 třídách, databáze √dhātu, sandhi kalkulačka a základy mluvnice."
     />
     <meta property="og:url" content="https://sankara.cz/sanskrt/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
@@ -1083,7 +1132,7 @@ const jsonLd = {
           <button type="button" class="cta-btn-primary" id="sanskrt-open-ety">
             <span lang="sa" translate="no">अ</span> Otevřít kapesní etymologii
           </button>
-          <a class="cta-btn-secondary" href="/slovnik/">Slovník 108 pojmů →</a>
+          <a class="cta-btn-secondary" href="/slovnik/">Śaṅkara-kośa · Slovník (12 543 hesel) →</a>
         </div>
       </section>
     </main>

@@ -79,13 +79,33 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebApplication',
+      '@id': 'https://sankara.cz/slovnik/#app',
+      name: 'Śaṅkara-kośa — Obousměrný sanskrtsko-český a česko-sanskrtský slovník online',
+      alternateName: ['Sanskrtsko-český slovník online', 'Česko-sanskrtský slovník', 'Překladač sanskrtských slov'],
+      url: 'https://sankara.cz/slovnik/',
+      applicationCategory: 'ReferenceApplication',
+      operatingSystem: 'Web',
+      inLanguage: ['cs', 'sa'],
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
+      description:
+        'První velký bezplatný obousměrný sanskrtsko-český a česko-sanskrtský slovník online (12 543 lemmatizovaných hesel dle Macdonella 1893, Monier-Williamse 1899, Amarakoši a 6 daršan) + Velký Šankarův védántský lexikon (1 080 pojmů) a Zlatých 108.',
+      featureList: [
+        'Obousměrné vyhledávání: sanskrt → čeština i čeština → sanskrt',
+        'Vyhledávání v dévanágarí, IAST i běžné latince bez diakritiky',
+        'Přímé propojení každého substantiva do Skloňovače (108 Pāṇiniho vzorů)',
+        'Přímé propojení kořenů do Časovače (1 017 √dhātu) a do 48 knih advaita-védánty',
+      ],
+    },
+    {
       '@type': 'DefinedTermSet',
       '@id': 'https://sankara.cz/slovnik/#termset',
-      name: 'Slovník pojmů Šankarovy advaita-védánty',
+      name: 'Śaṅkara-kośa a Slovník pojmů advaita-védánty (12 543 hesel + 1 080 + 108)',
       description:
-        'Odborný sanskrtsko-český slovník 108 klíčových pojmů advaita-védánty: dévanágarí, IAST, český překlad v kontextu Ádi Šankaráčárji, vyākaraṇa (Pāṇiniho mluvnice), etymologie (√dhātu) a klasický tezaurus Amarakośa.',
+        'Obousměrný sanskrtsko-český slovník (12 543 hesel) a odborný lexikon 1 080 + 108 klíčových pojmů advaita-védánty: dévanágarí, IAST, český překlad v kontextu Ádi Šankaráčárji, vyākaraṇa (Pāṇiniho mluvnice), etymologie (√dhātu) a klasický tezaurus Amarakośa.',
       url: 'https://sankara.cz/slovnik/',
-      inLanguage: 'cs',
+      inLanguage: ['cs', 'sa'],
       hasDefinedTerm: allTerms.map((t) => ({
         '@type': 'DefinedTerm',
         name: `${t.headword} (${t.sanskrit})`,
@@ -96,10 +116,39 @@ const jsonLd = {
       })),
     },
     {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Jak funguje obousměrný sanskrtsko-český slovník Śaṅkara-kośa?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Do vyhledávacího pole lze zadat libovolné sanskrtské slovo v dévanágarí, vědeckém přepisu IAST i v běžné latince bez diakritiky (např. atman, brahman, dharma, maya, yoga), stejně jako české slovo (např. vědomí, světlo, poznání, voda). Slovník okamžitě vyhledá přes 12 543 ověřených hesel zdarma a bez registrace.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Z jakých pramenů čerpá sanskrtsko-český slovník na sankara.cz?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Heslář 12 543 položek vychází z akademických děl projektu Cologne Digital Sanskrit Dictionaries (A. A. Macdonell 1893, Sir M. Monier-Williams 1899), Pāṇiniho Dhātupāṭhy (1 017 kořenů), tezauru Amarakośa, šesti indických filosofických škol (ṣaḍ-darśana) a z 48 českých překladů knih advaita-védánty. Doplňuje jej 1 080 védántských hesel dle Śaṅkara-Vedānta-Kośa.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Umí slovník také skloňovat a časovat nalezená sanskrtská slova?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ano. U podstatných a přídavných jmen vede jediný klik přímo do Skloňovače všech 108 Pāṇiniho vzorů (8 pádů × 3 čísla), u slovesných kořenů přímo do živého Časovače všech 1 017 √dhātu v 10 třídách a 5 časech.',
+          },
+        },
+      ],
+    },
+    {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://sankara.cz/' },
-        { '@type': 'ListItem', position: 2, name: 'Slovník pojmů advaita-védánty', item: 'https://sankara.cz/slovnik/' },
+        { '@type': 'ListItem', position: 2, name: 'Sanskrtsko-český slovník online (Śaṅkara-kośa)', item: 'https://sankara.cz/slovnik/' },
       ],
     },
   ],
@@ -110,21 +159,21 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Śaṅkara-kośa · Velký obousměrný slovník sanskrtu a advaita-védánty | sankara.cz</title>
+    <title>Sanskrtsko-český a česko-sanskrtský slovník online (Śaṅkara-kośa · 12 543 hesel) | sankara.cz</title>
     <link rel="canonical" href="https://sankara.cz/slovnik/" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta
       name="description"
-      content="Śaṅkara-kośa — první velký akademický obousměrný sanskrtsko-český a česko-sanskrtský slovník (12 400+ lemmatizovaných hesel: Macdonell, Monier-Williams, Amarakośa, 6 daršan, eposy, Pāṇini) + Velký Šankarův védántský lexikon (1 080 pojmů) a Zlatých 108."
+      content="Největší bezplatný obousměrný sanskrtsko-český a česko-sanskrtský slovník online (Śaṅkara-kośa · 12 543 hesel dle Macdonella, Monier-Williamse, Amarakoši a 6 daršan) + Velký Šankarův védántský lexikon (1 080 pojmů) a Zlatých 108 s napojením na skloňovač a časovač."
     />
     <meta name="theme-color" content="#7c3f1d" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Ádi Šankaráčárja · sankara.cz" />
-    <meta property="og:title" content="Śaṅkara-kośa · Obousměrný slovník sanskrtu (12 400+ hesel) | sankara.cz" />
+    <meta property="og:title" content="Sanskrtsko-český slovník online (Śaṅkara-kośa · 12 543 hesel) | sankara.cz" />
     <meta
       property="og:description"
-      content="Velký obousměrný sanskrtsko-český a česko-sanskrtský slovník (12 400+ hesel dle Macdonella, Monier-Williamse, Amarakoši a Pāṇiniho) + Velký Šankarův védántský lexikon (1 080 pojmů) s přímým napojením na Skloňovač, Časovač a 48 knih."
+      content="Obousměrný sanskrtsko-český a česko-sanskrtský slovník zdarma (12 543 hesel dle Macdonella, Monier-Williamse, Amarakoši a Pāṇiniho) + Velký Šankarův védántský lexikon (1 080 pojmů) s přímým napojením na Skloňovač 108 vzorů, Časovač 1 017 kořenů a 48 knih."
     />
     <meta property="og:url" content="https://sankara.cz/slovnik/" />
     <meta property="og:image" content="https://sankara.cz/images/og-sankara.png" />
@@ -447,6 +496,9 @@ const jsonLd = {
         </p>
         <p style="margin-top:8px;">
           Všech <strong>1 080 výkladových hesel Velkého Šankarova lexikonu</strong> představuje původní české odborné zpracování v linii Ádi Šankaráčárji (<em>Śaṅkara-sampradāya</em>), opřené přímo o sanskrtské komentáře <em>Prasthānatrayī-bhāṣya</em>, traktáty <em>Prakaraṇa-grantha</em>, <em>Vedānta-paribhāṣu</em> a terminologický rejstřík <em>Śaṅkara-Vedānta-Kośa</em> (Dr. Muralīdhara Pāṇḍeya, Sampurnanand Sanskrit Vishvavidyalaya, Váránasí).
+        </p>
+        <p style="margin-top:8px;">
+          <strong>Jak slovník používat:</strong> Vyhledávat můžete obousměrně — <strong>ze sanskrtu do češtiny</strong> (v dévanágarí, přepisu IAST i běžné latince bez diakritiky) i <strong>z češtiny do sanskrtu</strong>. Každé heslo lze jediným kliknutím přenést do <a href="/sanskrt/#sklonovac">Skloňovače (108 Pāṇiniho vzorů)</a>, <a href="/sanskrt/#casovac">Časovače (1 017 kořenů √dhātu)</a> nebo ověřit přímo v 48 knihách naší knihovny.
         </p>
       </section>
     </main>
